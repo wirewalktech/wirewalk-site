@@ -1,0 +1,24 @@
+---
+layout: none
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Wirewalk Signal</title>
+  <subtitle>HPC and AI infrastructure news and research</subtitle>
+  <link rel="self" href="{{ '/signal/feed.xml' | absolute_url }}"/>
+  <link href="{{ '/signal/' | absolute_url }}"/>
+  <id>{{ '/signal/' | absolute_url }}</id>
+  <author><name>Wirewalk Advisory</name></author>
+  {% assign editions = site.data.signal | sort: "week" | reverse %}
+  {% assign newest = editions | first %}
+  <updated>{{ newest.week | date_to_xmlschema }}</updated>
+  {% for edition in editions %}
+  <entry>
+    <title>Wirewalk Signal — week of {{ edition.week | date: "%B %-d, %Y" }}</title>
+    <link href="{{ '/signal/' | absolute_url }}#week-{{ edition.week }}"/>
+    <id>{{ '/signal/' | absolute_url }}#week-{{ edition.week }}</id>
+    <updated>{{ edition.week | date_to_xmlschema }}</updated>
+    <summary>{{ edition.summary | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

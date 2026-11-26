@@ -1,0 +1,128 @@
+---
+layout: none
+permalink: /signal/desk/
+sitemap: false
+---
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Wirewalk Signal Research Desk</title>
+<style>
+:root{font:16px system-ui;color:#203147;background:#f2f6fa;--ink:#10233d;--accent:#006579;--line:#d6e1eb}*{box-sizing:border-box}body{margin:0}header{background:var(--ink);color:white;padding:34px max(5vw,20px) 42px;border-bottom:5px solid #34c6cd}header a{color:#8de9eb;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(2.5rem,7vw,4.8rem);letter-spacing:-.07em;margin:12px 0 0}header p{margin:6px 0 0;color:#d1e5f4}main{max-width:1240px;margin:auto;padding:24px 20px 60px}nav,.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}button,input,select,textarea{font:inherit;border:1px solid #a9bacb;border-radius:6px;padding:9px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}a{color:var(--accent)}section,.panel{border:1px solid var(--line);background:white;border-radius:12px;padding:20px;margin-bottom:15px}section[hidden]{display:none}h2,h3{margin:0 0 10px}p{line-height:1.5}.muted{color:#4f637a}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}.card{border:1px solid var(--line);padding:16px;border-radius:8px;overflow-wrap:anywhere}.card p{margin:8px 0}.tag{font-size:.875rem;background:#def3f6;color:#005669;padding:3px 8px;border-radius:4px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}dialog{max-width:760px;width:94vw;max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233d99}label{display:grid;gap:5px;font-weight:600}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-bottom:16px}textarea{width:100%;min-height:70px}#output{min-height:230px}summary{cursor:pointer;font-weight:650}
+</style>
+<header><a href="/signal/">WIREWALK SIGNAL</a><h1>Wirewalk Signal</h1><p>Industry developments and systems research for HPC infrastructure decisions.</p></header>
+<main><nav aria-label="News sections"><button data-page="news" aria-pressed="true">HPC &amp; AI News</button><button data-page="research" aria-pressed="false">Research Frontiers</button></nav>
+<section id="news"><h2>HPC &amp; AI News</h2><p class="muted">Track infrastructure announcements, deployments and market developments.</p><div class="bar"><button class="primary" id="add-news">Add news item</button><a href="https://www.wirewalk.com/feed.xml">Wirewalk Atom feed</a></div><div class="cards" id="news-items"></div></section>
+<section id="research" hidden><h2>Research Frontiers</h2><p class="muted">Review publications and findings from research labs, universities, and computing centers.</p>
+<div class="bar"><button class="primary" id="add-research">Add research item</button><button id="import-editions">Import published items</button><span id="import-status" role="status"></span><button data-view="intake" aria-pressed="true">Intake &amp; triage</button><button data-view="compare" aria-pressed="false">Compare evidence</button><button data-view="follow" aria-pressed="false">Follow-ups</button><button data-view="brief" aria-pressed="false">Weekly briefing</button></div>
+<div id="research-content"></div>
+<details><summary>Research sources</summary><ul><li><a href="https://www.olcf.ornl.gov/">Oak Ridge Leadership Computing Facility</a></li><li><a href="https://www.alcf.anl.gov/">Argonne Leadership Computing Facility</a></li><li><a href="https://www.nersc.gov/">NERSC / Berkeley Lab</a></li><li><a href="https://computing.llnl.gov/">Lawrence Livermore National Laboratory</a></li><li><a href="https://www.riken.jp/en/research/labs/r-ccs/">RIKEN Center for Computational Science</a></li><li><a href="https://www.cscs.ch/">Swiss National Supercomputing Centre</a></li><li><a href="https://sc26.supercomputing.org/program/papers/">SC technical papers</a></li><li><a href="https://arxiv.org/list/cs.DC/recent">arXiv Distributed, Parallel, and Cluster Computing</a></li></ul></details></section>
+<p class="muted">Research notes and saved briefings are stored in this browser. The public Signal feed is maintained separately.</p></main>
+<dialog id="editor"><form id="form"><h2 id="form-title">Add item</h2><div id="fields" class="fields"></div><div class="bar"><button type="submit" class="primary">Save item</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script>
+'use strict';
+const key='wirewalk-signal-v1';
+const domains=['GPU systems','Accelerator platforms','Cluster networking','Distributed storage','Job scheduling'];
+const statuses=['Intake','Reviewing','Briefing ready','Revisit','Archived'];
+const shared=[['title','Title','required'],['url','Primary source URL','url'],['org','Organization'],['published','Publication date','date']];
+const specification={news:[...shared,['report','Reported development','text'],['impact','Infrastructure implications','text']],research:[...shared,['authors','Authors'],['venue','Venue / DOI / report identifier'],['result','Underlying result date','date'],['domain','Primary domain',domains],['kind','Record type',['Paper','Technical report','Open question','Follow-up reading']],['review','Publication status',['Unverified','Peer reviewed','Preprint','Technical report']],['stage','Triage status',statuses],['strength','Evidence strength',['Unassessed','Limited','Moderate','Strong']],['basis','Evidence rationale / limitations','text'],['platform','Platform, scale and workload','text'],['baseline','Metrics and baseline','text'],['report','Source-reported finding','text'],['verified','Verified finding and verification method','text'],['interpretation','Interpretation','text'],['assumptions','Assumptions','text'],['architecture','Architecture implications','text'],['performance','Performance implications','text'],['operations','Operations implications','text'],['follow','Open questions / follow-up reading URLs','text'],['revisit','Revisit date','date']]};
+const seed={id:'network-guide',type:'research',title:"The Researcher’s Guide to HPC Networks",url:'https://arxiv.org/abs/2608.09953',org:'El Capitan / Lawrence Livermore National Laboratory (system profiled)',venue:'arXiv:2608.09953',domain:'Cluster networking',kind:'Paper',review:'Preprint',stage:'Intake',strength:'Unassessed',report:'A survey of HPC networking layers with El Capitan as an architecture case study.',follow:'Check the arXiv version history and trace platform-level claims to primary references.'};
+let state={items:[seed],briefs:{}};
+try{state=JSON.parse(localStorage.getItem(key)||'null')||state}catch{}
+let view='intake',type='news',editing=null,domain='',status='',selected=new Set(),period='2026-11-23';
+const $=id=>document.getElementById(id);
+const esc=(value='')=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safe(url){try{const parsed=new URL(url);return ['http:','https:'].includes(parsed.protocol)?parsed.href:''}catch{return ''}}
+function persist(){localStorage.setItem(key,JSON.stringify(state))}
+function source(r){const url=safe(r.url);return url?'<a href="'+esc(url)+'">Primary source</a>':''}
+function openEditor(next,id){
+ type=next;editing=state.items.find(r=>r.id===id)||null;
+ $('form-title').textContent=editing?'Edit item':'Add '+type+' item';
+ $('fields').innerHTML=specification[type].map(([k,label,kind])=>{
+  const value=esc(editing?.[k]||'');
+  let input='<input name="'+k+'" type="'+(['date','url'].includes(kind)?kind:'text')+'" value="'+value+'" '+(kind==='required'?'required':'')+'>';
+  if(Array.isArray(kind)) input='<select name="'+k+'">'+kind.map(x=>'<option '+(x===editing?.[k]?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+  if(kind==='text') input='<textarea name="'+k+'">'+value+'</textarea>';
+  return '<label>'+label+input+'</label>';
+ }).join('');
+ $('editor').showModal();
+}
+function cards(items,empty){return items.length?items.map(r=>'<article class="card"><span class="tag">'+esc(r.domain||'Industry news')+'</span><h3>'+esc(r.title)+'</h3><p class="muted">'+esc([r.org,r.published?'Published '+r.published:'Publication date unknown',r.type==='research'?'Result date '+(r.result||'unknown'):'',r.stage].filter(Boolean).join(' · '))+'</p><p>'+esc(r.verified||r.report||'')+'</p>'+(r.impact?'<p>'+esc(r.impact)+'</p>':'')+(r.type==='research'?'<p>'+esc(r.review)+' · '+esc(r.strength)+' evidence</p>':'')+'<div class="bar">'+source(r)+' <button data-edit="'+esc(r.id)+'">Review / edit</button></div></article>').join(''):'<p class="muted">'+empty+'</p>'}
+function options(values,current){return '<option value="">All</option>'+values.map(x=>'<option '+(x===current?'selected':'')+'>'+esc(x)+'</option>').join('')}
+function render(){
+ $('news-items').innerHTML=cards(state.items.filter(r=>r.type==='news'),'No industry items have been added.');
+ const research=state.items.filter(r=>r.type==='research');
+ const rows=research.filter(r=>(!domain||r.domain===domain)&&(!status||r.stage===status));
+ const filters='<div class="bar"><label>Domain<select id="domain">'+options(domains,domain)+'</select></label><label>Triage status<select id="stage">'+options(statuses,status)+'</select></label></div>';
+ let output=filters+'<div class="cards">'+cards(rows,'No research items match.')+'</div>';
+ if(view==='compare'){
+  const columns=[['title','Publication'],['domain','Domain'],['platform','Platform and workload'],['baseline','Metrics and baseline'],['strength','Evidence'],['basis','Limitations'],['verified','Verified finding'],['architecture','Architecture'],['performance','Performance'],['operations','Operations']];
+  output=filters+'<div class="scroll"><table><thead><tr>'+columns.map(c=>'<th scope="col">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+columns.map(([k])=>'<td>'+esc(r[k]||'Unknown')+(k==='title'?'<br>'+source(r):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }
+ if(view==='follow'){
+  const items=research.filter(r=>r.follow||r.revisit||r.stage==='Revisit'||['Open question','Follow-up reading'].includes(r.kind)).sort((a,b)=>(a.revisit||'9999').localeCompare(b.revisit||'9999'));
+  output=items.length?items.map(r=>'<article class="panel"><h3>'+esc(r.title)+'</h3><p>'+esc(r.follow||'')+'</p><p>Revisit '+esc(r.revisit||'unscheduled')+'</p>'+source(r)+' <button data-edit="'+esc(r.id)+'">Review / edit</button></article>').join(''):'<p>No follow-ups yet.</p>';
+ }
+ if(view==='brief'){
+  const ready=research.filter(r=>r.stage==='Briefing ready');
+  output='<div class="panel"><label>Week starting<input type="date" id="week" value="'+esc(period)+'"></label><p>Select briefing-ready research to include.</p>'+ (ready.length?ready.map(r=>'<label><span><input type="checkbox" data-pick="'+esc(r.id)+'" '+(selected.has(r.id)?'checked':'')+'> '+esc(r.title)+'</span></label>').join(''):'<p>No items are marked briefing ready.</p>')+'<div class="bar"><button id="generate">Generate draft</button><button id="save-brief">Save briefing</button><button id="export-brief">Download Markdown</button></div><label>Briefing draft<textarea id="output">'+esc(state.briefs[period]||'')+'</textarea></label><p id="brief-status" role="status"></p></div>';
+ }
+ $('research-content').innerHTML=output;
+}
+function localMonday(){
+ const day=new Date();day.setDate(day.getDate()-(day.getDay()+6)%7);
+ return [day.getFullYear(),String(day.getMonth()+1).padStart(2,'0'),String(day.getDate()).padStart(2,'0')].join('-');
+}
+period=localMonday();
+$('add-news').onclick=()=>openEditor('news');$('add-research').onclick=()=>openEditor('research');$('cancel').onclick=()=>$('editor').close();
+$('import-editions').onclick=async()=>{
+ try{
+  const response=await fetch('/signal/editions.json');
+  if(!response.ok)throw new Error('Unable to read editions');
+  const issues=await response.json();
+  const known=new Set(state.items.map(item=>item.url));
+  let count=0;
+  for(const issue of issues){
+   for(const kind of ['news','research']){
+    for(const item of issue[kind]||[]){
+     if(known.has(item.url))continue;
+     state.items.push({...item,type:kind,id:crypto.randomUUID(),stage:'Intake'});
+     known.add(item.url);
+     count++;
+    }
+   }
+  }
+  persist();render();
+  $('import-status').textContent=count?count+' items imported.':'Published items are already in the desk.';
+ }catch{$('import-status').textContent='Could not import the published editions.'}
+};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const values=Object.fromEntries(new FormData(e.target));
+ if((values.url&&!safe(values.url))||(!values.url&&!['Open question','Follow-up reading'].includes(values.kind))){e.target.elements.url.setCustomValidity('Enter an HTTP or HTTPS source URL.');e.target.elements.url.reportValidity();return}
+ const record={...values,type,id:editing?.id||crypto.randomUUID()};
+ state.items=editing?state.items.map(r=>r.id===record.id?record:r):[record,...state.items];
+ persist();$('editor').close();render();
+};
+$('form').addEventListener('input',e=>e.target.setCustomValidity(''));
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='domain'){domain=t.value;render()}
+ if(t.id==='stage'){status=t.value;render()}
+ if(t.id==='week'&&t.value){period=t.value;$('output').value=state.briefs[period]||''}
+ if(t.dataset.pick){if(t.checked)selected.add(t.dataset.pick);else selected.delete(t.dataset.pick)}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.page){document.querySelectorAll('[data-page]').forEach(n=>{const active=n===b;n.setAttribute('aria-pressed',active);$(n.dataset.page).hidden=!active})}
+ if(b.dataset.view){view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(n=>n.setAttribute('aria-pressed',n===b));render()}
+ if(b.dataset.edit){const r=state.items.find(n=>n.id===b.dataset.edit);if(r)openEditor(r.type,r.id)}
+ if(b.id==='generate'){
+  const items=state.items.filter(r=>r.stage==='Briefing ready'&&selected.has(r.id));
+  $('brief-status').textContent=items.length?'Draft generated.':'Select at least one briefing-ready item.';
+  if(!items.length)return;
+  const fields=[['verified','Verified finding'],['report','Source-reported finding'],['basis','Evidence rationale'],['interpretation','Interpretation'],['assumptions','Assumptions'],['architecture','Architecture'],['performance','Performance'],['operations','Operations'],['follow','Follow-up']];
+  $('output').value=['# Wirewalk Signal | Research Frontiers','Week of '+period,...items.map(r=>['## '+r.title,r.domain+' | '+r.review+' | '+r.strength+' evidence','Published '+(r.published||'unknown')+' | Result date '+(r.result||'unknown'),...fields.filter(([k])=>r[k]).map(([k,label])=>'- **'+label+'** '+r[k]),'Source: '+(r.url||'Not recorded')].join('\n'))].join('\n\n');
+ }
+ if(b.id==='save-brief'){$('brief-status').textContent='Briefing saved for '+period+'.';state.briefs[period]=$('output').value;persist()}
+ if(b.id==='export-brief'){const url=URL.createObjectURL(new Blob([$('output').value],{type:'text/markdown'}));const a=document.createElement('a');a.href=url;a.download='wirewalk-signal-'+period+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+});
+render();
+</script></html>

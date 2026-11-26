@@ -16,3 +16,6 @@
 - title: Rates
   url: /order/
   section: rates
+- title: Signal
+  url: /signal/
+  section: signal

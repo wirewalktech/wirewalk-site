@@ -1,0 +1,66 @@
+- week: "2026-11-23"
+  summary: "Oak Ridge opens Lux to users as the TOP500 leadership holds steady. New research examines GPU stall diagnosis, compressed NVMe I/O, and scheduling irregular Julia workloads."
+  news:
+    - title: Oak Ridge opens Lux to scientific users
+      org: Oak Ridge Leadership Computing Facility
+      published: "2026-11-16"
+      url: https://www.olcf.ornl.gov/2026/11/16/lux-genesis-mission/
+      report: Oak Ridge announced that Lux had opened to scientific users and debuted at No. 14 on TOP500 with 220.79 petaflop/s on HPL.
+      impact: For mixed HPC and AI facilities, compare application throughput, I/O and allocation policy alongside the HPL figure.
+    - title: The November TOP500 holds steady at the top
+      org: TOP500
+      published: "2026-11-16"
+      url: https://www.top500.org/news/top500-leadership-holds-steady-new-system-turnover-falls-historic-low/
+      report: The announcement lists 27 new systems and an unchanged top 10, with LineShine, El Capitan and Frontier occupying the first three spots.
+      impact: Use the list to identify deployed platform configurations. Compare HPL, HPCG and representative application results when sizing a system.
+  research:
+    - title: "LEO: Tracing GPU Stall Root Causes via Cross-Vendor Backward Slicing"
+      org: Rice University
+      authors: Yuning Xia and John Mellor-Crummey
+      venue: SC26 technical papers
+      presented: "2026-11-17"
+      url: https://sc26.supercomputing.org/proceedings/papers/paper_files/pap534s4-file2.pdf
+      domain: GPU systems
+      kind: Paper
+      review: Peer reviewed
+      strength: Limited
+      basis: Conference slides establish platform coverage. Full methods and quantitative results were not assessed for this edition.
+      platform: NVIDIA GH200, AMD MI300A and Intel Max 1100
+      verified: The conference slides document a cross-vendor GPU stall tracing method and name three GPU platforms.
+      architecture: Evaluate profiler portability alongside application portability when planning heterogeneous GPU capacity.
+      follow: Check the full paper and artifact for counter availability, tracing overhead and unsupported kernels.
+    - title: "Z-SPDK: Accelerating Lossy Compressed I/O on NVMe-SSDs"
+      org: University of Florida, UC Merced and Argonne National Laboratory
+      authors: Darren Ng, Abdullah Naveed, Duo Zhang, Guanpeng Li, Sheng Di and Xiaoyi Lu
+      venue: SC26 technical papers
+      presented: "2026-11-17"
+      url: https://sc26.conference-program.com/presentation/?id=pap1023&sess=sess202
+      domain: Distributed storage
+      kind: Paper
+      review: Peer reviewed
+      strength: Moderate
+      basis: The conference abstract describes five datasets and three compressors. The listed maxima are author-reported, and the full methods and artifact were not assessed.
+      platform: NVMe SSD I/O and SPDK with scientific datasets and HDF5
+      baseline: Runtime and NVMe bandwidth utilization
+      report: The authors report up to 12× runtime speedup in their evaluation and up to 82.56% lower runtime in their HDF5 evaluation.
+      performance: Test compression and decompression throughput alongside device throughput under the application's error budget.
+      operations: Check whether the approach works through the site's actual parallel file system and checkpoint path.
+      assumptions: End-to-end gains depend on data compressibility and the CPU and device resources available.
+      follow: Check hardware, CPU allocation and error targets, then compare end-to-end checkpoint and restart behavior.
+    - title: "Torcalia.jl: An MPI-based Runtime System for Asynchronous Task Parallelism in Julia"
+      org: ARIS supercomputer evaluation
+      authors: Argiris Sofotasios, Dimitris Metaxakis, Chrysostomos Stylios and Panagiotis Hadjidoukas
+      venue: arXiv:2611.30776
+      published: "2026-11-23"
+      url: https://arxiv.org/abs/2611.30776v1
+      domain: Job scheduling
+      kind: Paper
+      review: Preprint
+      strength: Limited
+      basis: The authors evaluated four workloads on one reported system. Independent replication has not been established.
+      platform: ARIS supercomputer and MPI.jl
+      baseline: Wall-clock time versus Julia Dagger
+      report: The authors report up to an 18.1% reduction in wall-clock time compared with Dagger on their ARIS evaluation.
+      interpretation: The research addresses task placement inside an HPC allocation. Cluster queue policy and scheduler behavior were outside this comparison.
+      operations: Use a fixed allocation and check MPI launch, rank placement and core binding before comparing runtimes.
+      follow: Test the public implementation on a representative irregular workload under Slurm.
