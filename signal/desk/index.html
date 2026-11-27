@@ -3,19 +3,57 @@ layout: none
 permalink: /signal/desk/
 sitemap: false
 ---
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Wirewalk Signal Research Desk</title>
-<style>
-:root{font:16px system-ui;color:#203147;background:#f2f6fa;--ink:#10233d;--accent:#006579;--line:#d6e1eb}*{box-sizing:border-box}body{margin:0}header{background:var(--ink);color:white;padding:34px max(5vw,20px) 42px;border-bottom:5px solid #34c6cd}header a{color:#8de9eb;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(2.5rem,7vw,4.8rem);letter-spacing:-.07em;margin:12px 0 0}header p{margin:6px 0 0;color:#d1e5f4}main{max-width:1240px;margin:auto;padding:24px 20px 60px}nav,.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}button,input,select,textarea{font:inherit;border:1px solid #a9bacb;border-radius:6px;padding:9px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}a{color:var(--accent)}section,.panel{border:1px solid var(--line);background:white;border-radius:12px;padding:20px;margin-bottom:15px}section[hidden]{display:none}h2,h3{margin:0 0 10px}p{line-height:1.5}.muted{color:#4f637a}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}.card{border:1px solid var(--line);padding:16px;border-radius:8px;overflow-wrap:anywhere}.card p{margin:8px 0}.tag{font-size:.875rem;background:#def3f6;color:#005669;padding:3px 8px;border-radius:4px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}dialog{max-width:760px;width:94vw;max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233d99}label{display:grid;gap:5px;font-weight:600}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-bottom:16px}textarea{width:100%;min-height:70px}#output{min-height:230px}summary{cursor:pointer;font-weight:650}
-</style>
-<header><a href="/signal/">WIREWALK SIGNAL</a><h1>Wirewalk Signal</h1><p>Industry developments and systems research for HPC infrastructure decisions.</p></header>
-<main><nav aria-label="News sections"><button data-page="news" aria-pressed="true">HPC &amp; AI News</button><button data-page="research" aria-pressed="false">Research Frontiers</button></nav>
-<section id="news"><h2>HPC &amp; AI News</h2><p class="muted">Track infrastructure announcements, deployments and market developments.</p><div class="bar"><button class="primary" id="add-news">Add news item</button><a href="https://www.wirewalk.com/feed.xml">Wirewalk Atom feed</a></div><div class="cards" id="news-items"></div></section>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Research Desk — Wirewalk Signal</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/wirewalk/wirewalk-mark.svg">
+  {% include site-style.html %}
+  <style>
+    .signal-desk .desk-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px }
+    .signal-desk :is(button,input,select,textarea) { font:inherit; color:var(--tx); background:var(--bg); border:1px solid var(--ln2); border-radius:6px; padding:8px; min-width:0 }
+    .signal-desk :is(button,summary) { cursor:pointer; font-weight:600 }
+    .signal-desk :is(button[aria-pressed=true],.primary) { background:var(--acbg); border-color:var(--ac2); color:var(--tx) }
+    .signal-desk a { text-decoration:underline; text-underline-offset:.2em }
+    .signal-desk :is(section,.panel,.desk-card) { background:var(--alt); border:1px solid var(--ln); border-radius:8px; padding:16px; margin-bottom:14px }
+    .signal-desk section[hidden] { display:none }
+    .signal-desk h3 { margin:6px 0 }
+    .signal-desk .desk-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px }
+    .signal-desk .desk-card { background:var(--bg); overflow-wrap:anywhere }
+    .signal-desk .desk-tag { font-size:14px; color:var(--tx2); background:var(--acbg); padding:3px 7px; border-radius:4px }
+    .signal-desk .scroll { overflow:auto }
+    .signal-desk table { border-collapse:collapse; min-width:650px; width:100% }
+    .signal-desk :is(td,th) { text-align:left; vertical-align:top; padding:10px; border-bottom:1px solid var(--ln) }
+    .signal-desk dialog { position:fixed; inset:0; margin:auto; width:min(760px,94vw); max-height:90vh; border:1px solid var(--ln2); border-radius:8px; padding:20px; background:var(--bg); color:var(--tx) }
+    .signal-desk dialog::backdrop { background:#1F1E1D88 }
+    .signal-desk label { display:grid; gap:5px; font-weight:600 }
+    .signal-desk .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:10px; margin:12px 0 }
+    .signal-desk textarea { width:100%; min-height:70px }
+    .signal-desk #output { min-height:230px }
+    .signal-desk ul { margin-left:1.25rem }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+{% assign active = 'signal' %}
+{% include header.html %}
+<main id="main-content" tabindex="-1" class="sec"><div class="wrap signal-desk">
+  <div class="sh-split"><div><span class="eyebrow"><a href="/signal/">Wirewalk Signal</a></span><h1>Research Desk</h1></div><p>Review sources, compare evidence, and prepare the weekly Wirewalk Signal briefing.</p></div>
+  <nav class="desk-controls" aria-label="News sections"><button data-page="news" aria-pressed="true">HPC &amp; AI News</button><button data-page="research" aria-pressed="false">Research Frontiers</button></nav>
+<section id="news"><h2>HPC &amp; AI News</h2><p class="muted">Track infrastructure announcements, deployments and market developments.</p><div class="desk-controls"><button class="primary" id="add-news">Add news item</button><a href="/signal/feed.xml">Wirewalk Atom feed</a></div><div class="desk-cards" id="news-items"></div></section>
 <section id="research" hidden><h2>Research Frontiers</h2><p class="muted">Review publications and findings from research labs, universities, and computing centers.</p>
-<div class="bar"><button class="primary" id="add-research">Add research item</button><button id="import-editions">Import published items</button><span id="import-status" role="status"></span><button data-view="intake" aria-pressed="true">Intake &amp; triage</button><button data-view="compare" aria-pressed="false">Compare evidence</button><button data-view="follow" aria-pressed="false">Follow-ups</button><button data-view="brief" aria-pressed="false">Weekly briefing</button></div>
+<div class="desk-controls"><button class="primary" id="add-research">Add research item</button><button id="import-editions">Import published items</button><span id="import-status" role="status"></span><button data-view="intake" aria-pressed="true">Intake &amp; triage</button><button data-view="compare" aria-pressed="false">Compare evidence</button><button data-view="follow" aria-pressed="false">Follow-ups</button><button data-view="brief" aria-pressed="false">Weekly briefing</button></div>
 <div id="research-content"></div>
 <details><summary>Research sources</summary><ul><li><a href="https://www.olcf.ornl.gov/">Oak Ridge Leadership Computing Facility</a></li><li><a href="https://www.alcf.anl.gov/">Argonne Leadership Computing Facility</a></li><li><a href="https://www.nersc.gov/">NERSC / Berkeley Lab</a></li><li><a href="https://computing.llnl.gov/">Lawrence Livermore National Laboratory</a></li><li><a href="https://www.riken.jp/en/research/labs/r-ccs/">RIKEN Center for Computational Science</a></li><li><a href="https://www.cscs.ch/">Swiss National Supercomputing Centre</a></li><li><a href="https://sc26.supercomputing.org/program/papers/">SC technical papers</a></li><li><a href="https://arxiv.org/list/cs.DC/recent">arXiv Distributed, Parallel, and Cluster Computing</a></li></ul></details></section>
-<p class="muted">Research notes and saved briefings are stored in this browser. The public Signal feed is maintained separately.</p></main>
-<dialog id="editor"><form id="form"><h2 id="form-title">Add item</h2><div id="fields" class="fields"></div><div class="bar"><button type="submit" class="primary">Save item</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<p class="muted">Research notes and saved briefings are stored in this browser. The public Signal feed is maintained separately.</p>
+<dialog id="editor"><form id="form"><h2 id="form-title">Add item</h2><div id="fields" class="fields"></div><div class="desk-controls"><button type="submit" class="primary">Save item</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+</div></main>
+{% include footer.html %}
+{% include core-js.html %}
 <script>
 'use strict';
 const key='wirewalk-signal-v1';
@@ -44,14 +82,14 @@ function openEditor(next,id){
  }).join('');
  $('editor').showModal();
 }
-function cards(items,empty){return items.length?items.map(r=>'<article class="card"><span class="tag">'+esc(r.domain||'Industry news')+'</span><h3>'+esc(r.title)+'</h3><p class="muted">'+esc([r.org,r.published?'Published '+r.published:'Publication date unknown',r.type==='research'?'Result date '+(r.result||'unknown'):'',r.stage].filter(Boolean).join(' · '))+'</p><p>'+esc(r.verified||r.report||'')+'</p>'+(r.impact?'<p>'+esc(r.impact)+'</p>':'')+(r.type==='research'?'<p>'+esc(r.review)+' · '+esc(r.strength)+' evidence</p>':'')+'<div class="bar">'+source(r)+' <button data-edit="'+esc(r.id)+'">Review / edit</button></div></article>').join(''):'<p class="muted">'+empty+'</p>'}
+function cards(items,empty){return items.length?items.map(r=>'<article class="desk-card"><span class="desk-tag">'+esc(r.domain||'Industry news')+'</span><h3>'+esc(r.title)+'</h3><p class="muted">'+esc([r.org,r.published?'Published '+r.published:'Publication date unknown',r.type==='research'?'Result date '+(r.result||'unknown'):'',r.stage].filter(Boolean).join(' · '))+'</p><p>'+esc(r.verified||r.report||'')+'</p>'+(r.impact?'<p>'+esc(r.impact)+'</p>':'')+(r.type==='research'?'<p>'+esc(r.review)+' · '+esc(r.strength)+' evidence</p>':'')+'<div class="desk-controls">'+source(r)+' <button data-edit="'+esc(r.id)+'">Review / edit</button></div></article>').join(''):'<p class="muted">'+empty+'</p>'}
 function options(values,current){return '<option value="">All</option>'+values.map(x=>'<option '+(x===current?'selected':'')+'>'+esc(x)+'</option>').join('')}
 function render(){
  $('news-items').innerHTML=cards(state.items.filter(r=>r.type==='news'),'No industry items have been added.');
  const research=state.items.filter(r=>r.type==='research');
  const rows=research.filter(r=>(!domain||r.domain===domain)&&(!status||r.stage===status));
- const filters='<div class="bar"><label>Domain<select id="domain">'+options(domains,domain)+'</select></label><label>Triage status<select id="stage">'+options(statuses,status)+'</select></label></div>';
- let output=filters+'<div class="cards">'+cards(rows,'No research items match.')+'</div>';
+ const filters='<div class="desk-controls"><label>Domain<select id="domain">'+options(domains,domain)+'</select></label><label>Triage status<select id="stage">'+options(statuses,status)+'</select></label></div>';
+ let output=filters+'<div class="desk-cards">'+cards(rows,'No research items match.')+'</div>';
  if(view==='compare'){
   const columns=[['title','Publication'],['domain','Domain'],['platform','Platform and workload'],['baseline','Metrics and baseline'],['strength','Evidence'],['basis','Limitations'],['verified','Verified finding'],['architecture','Architecture'],['performance','Performance'],['operations','Operations']];
   output=filters+'<div class="scroll"><table><thead><tr>'+columns.map(c=>'<th scope="col">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+columns.map(([k])=>'<td>'+esc(r[k]||'Unknown')+(k==='title'?'<br>'+source(r):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -62,7 +100,7 @@ function render(){
  }
  if(view==='brief'){
   const ready=research.filter(r=>r.stage==='Briefing ready');
-  output='<div class="panel"><label>Week starting<input type="date" id="week" value="'+esc(period)+'"></label><p>Select briefing-ready research to include.</p>'+ (ready.length?ready.map(r=>'<label><span><input type="checkbox" data-pick="'+esc(r.id)+'" '+(selected.has(r.id)?'checked':'')+'> '+esc(r.title)+'</span></label>').join(''):'<p>No items are marked briefing ready.</p>')+'<div class="bar"><button id="generate">Generate draft</button><button id="save-brief">Save briefing</button><button id="export-brief">Download Markdown</button></div><label>Briefing draft<textarea id="output">'+esc(state.briefs[period]||'')+'</textarea></label><p id="brief-status" role="status"></p></div>';
+  output='<div class="panel"><label>Week starting<input type="date" id="week" value="'+esc(period)+'"></label><p>Select briefing-ready research to include.</p>'+ (ready.length?ready.map(r=>'<label><span><input type="checkbox" data-pick="'+esc(r.id)+'" '+(selected.has(r.id)?'checked':'')+'> '+esc(r.title)+'</span></label>').join(''):'<p>No items are marked briefing ready.</p>')+'<div class="desk-controls"><button id="generate">Generate draft</button><button id="save-brief">Save briefing</button><button id="export-brief">Download Markdown</button></div><label>Briefing draft<textarea id="output">'+esc(state.briefs[period]||'')+'</textarea></label><p id="brief-status" role="status"></p></div>';
  }
  $('research-content').innerHTML=output;
 }
@@ -125,4 +163,6 @@ document.addEventListener('click',e=>{
  if(b.id==='export-brief'){const url=URL.createObjectURL(new Blob([$('output').value],{type:'text/markdown'}));const a=document.createElement('a');a.href=url;a.download='wirewalk-signal-'+period+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 });
 render();
-</script></html>
+</script>
+</body>
+</html>
