@@ -1,171 +1,1517 @@
-- week: "2026-11-23"
-  summary: "SC26 and November lab updates point to three infrastructure decisions: validate accelerator roadmaps against workload results, compare networking changes on end-to-end training, and test how shared inference and job management fit facility operations."
+- week: '2026-11-30'
+  summary: 'New storage and compute options deserve workload-specific validation. Research this week points to three
+    ways to avoid wrong capacity decisions: measure each stage of the data path, compare schedulers on completed
+    work, and verify results at matched quality and service targets.'
   news:
-    - title: Oak Ridge opens Lux to scientific users
-      org: Oak Ridge Leadership Computing Facility
-      published: "2026-11-16"
-      url: https://www.olcf.ornl.gov/2026/11/16/lux-genesis-mission/
-      report: Oak Ridge announced that Lux had opened to scientific users and debuted at No. 14 on TOP500 with 220.79 petaflop/s on HPL.
-      impact: For mixed HPC and AI facilities, compare application throughput, I/O and allocation policy alongside the HPL figure.
-    - title: The November TOP500 holds steady at the top
-      org: TOP500
-      published: "2026-11-16"
-      url: https://www.top500.org/news/top500-leadership-holds-steady-new-system-turnover-falls-historic-low/
-      report: The announcement lists 27 new systems and an unchanged top 10, with LineShine, El Capitan and Frontier occupying the first three spots.
-      impact: Use the list to identify deployed platform configurations. Compare HPL, HPCG and representative application results when sizing a system.
-    - title: "Argonne makes its IRI API available"
-      org: "Argonne Leadership Computing Facility"
-      published: "2026-11-25"
-      url: "https://www.alcf.anl.gov/support-center"
-      report: "Argonne posted a facility notice announcing availability of its Integrated Research Infrastructure API."
-      impact: "Investigate which allocation, workflow, and data operations the facility exposes before planning instrument-to-cluster integration."
-    - title: "NVIDIA announces Rubin HPC GPU and expanded Vera CPU platform"
-      org: "NVIDIA"
-      published: "2026-11-17"
-      url: "https://blogs.nvidia.com/blog/ian-buck-sc26/?type=Event"
-      report: "NVIDIA announced an HPC-focused Rubin GPU and expanded Vera CPU platform at SC26."
-      impact: "Treat this as a roadmap signal. Ask for delivered FP64 performance, memory capacity and bandwidth, fabric integration, and application benchmarks before sizing a procurement."
-    - title: "AMD outlines heterogeneous HPC and networking direction"
-      org: "AMD"
-      published: "2026-11-16"
-      url: "https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing/"
-      report: "AMD used SC26 to detail its approach to combining CPUs, accelerators, networking, and open software for scientific computing."
-      impact: "Evaluate the support matrix as a system. Compare ROCm library coverage, MPI and collective compatibility, and diagnostics on the exact proposed GPU and NIC combination."
-    - title: "EuroHPC reviews November TOP500 and Green500 results"
-      org: "EuroHPC Joint Undertaking"
-      published: "2026-11-16"
-      url: "https://www.eurohpc-ju.europa.eu/eurohpc-supercomputers-confirm-europes-strong-position-global-rankings-preparations-advance-next-2026-11-16_en"
-      report: "EuroHPC published an assessment of its operational systems against the new performance and energy-efficiency rankings."
-      impact: "Use Green500 as an HPL efficiency reference. Separately measure application energy to solution, facility overhead, and power caps."
-    - title: "Argonne expands shared inference with Tara and Minerva"
-      org: "Argonne Leadership Computing Facility"
-      published: "2026-11-04"
-      url: "https://www.alcf.anl.gov/news/new-systems-boost-capabilities-alcf-inference-service"
-      report: "Argonne added Tara with 2,688 GH200 Superchips and Minerva with 64 B200 GPUs to its inference service."
-      impact: "Compare model placement across accelerator generations. Measure time to first token, throughput, and tail latency before designing admission and capacity policies."
-    - title: "SC26 Slurm talks cover GPU-level draining and Kubernetes integration"
-      org: "SchedMD"
-      url: "https://slurm.schedmd.com/publications.html"
-      report: "The SC26 talk archive includes GPU-level draining and the Slinky Slurm Bridge. The individual slide publication dates are not specified."
-      impact: "Check release support and validate how a single degraded GPU affects scheduling and usable capacity. Test ownership and accounting before bridging Kubernetes and Slurm."
+  - title: Corsair details an eight-GPU Blackwell system for streamed XR
+    org: Corsair
+    published: '2026-11-30'
+    url: https://ir.corsair.com/news-releases/news-release-details/corsair-and-nvidia-announce-collaboration-deliver-enterprise-xr
+    report: In a company-issued release, Corsair announced FlexGrid VisionStream, a server platform based on NVIDIA’s
+      server XR reference design that supports up to eight RTX PRO 6000 Blackwell Server Edition GPUs.
+    impact: For shared visualization, measure concurrent streams per GPU and p95 motion-to-photon latency. Verify
+      isolation, uplink capacity, availability and support terms before sizing a deployment.
+  - title: Amazon OpenSearch adds trillion-scale vector search
+    org: Amazon Web Services
+    published: '2026-11-29'
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/
+    report: AWS says OpenSearch 3.9 or newer supports a trillion vectors in one domain. AWS reports p90 query latency
+      below 25 ms on hot data and recall above 90% in its tests.
+    impact: Compare p95 and p99 latency at fixed recall and representative cache temperatures. Include index construction,
+      incremental refresh, storage footprint and cost per query.
+  - title: AWS previews sixth-generation EPYC C9a compute instances
+    org: Amazon Web Services
+    published: '2026-11-29'
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-c9a-instances-preview/
+    report: AWS opened a preview of C9a instances with sixth-generation AMD EPYC processors and reported higher
+      network and EBS bandwidth than C8a. Its CPU inference tests showed up to 37% higher performance.
+    impact: Benchmark CPU-only solvers, preprocessing and inference separately. Compare MPI scaling, memory bandwidth,
+      EBS throughput and cost per completed job once pricing is available.
+  - title: AWS introduces a 48 TB EC2 High Memory instance
+    org: Amazon Web Services
+    published: '2026-11-29'
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-high-memory-u8inh-instances/
+    report: AWS made EC2 U8inh available with 48 TB of memory and 2,064 vCPUs. It uses the HPE Compute Scale-Up
+      Server 3250 with Intel Xeon 6 Granite Rapids processors and targets scale-up SAP HANA deployments.
+    impact: For similarly large in-memory workloads, benchmark NUMA locality, sustained memory bandwidth and application
+      licensing before comparing scale-up with a distributed design.
+  - title: S3 adds a bucket-wide Intelligent-Tiering default
+    org: Amazon Web Services
+    published: '2026-11-29'
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/
+    report: General-purpose S3 buckets can default new uploads to Intelligent-Tiering when clients omit a storage
+      class. Explicit per-object settings still take precedence.
+    impact: Review object size and read frequency before applying this across training datasets or checkpoint archives.
+      Test restart paths and compare cost using measured access patterns.
+  - title: S3 Files and EFS add regional mounts for agents outside a VPC
+    org: Amazon Web Services
+    published: '2026-11-29'
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/
+    report: AWS announced opt-in same-region mounts for supported outside-VPC agent runtimes, with access granted
+      through IAM.
+    impact: For agent workflows attached to HPC or AI datasets, test mount and metadata latency, throughput, identity
+      boundaries and failure behavior before changing how workers stage data.
   research:
-    - title: "LEO: Tracing GPU Stall Root Causes via Cross-Vendor Backward Slicing"
-      org: Rice University
-      authors: Yuning Xia and John Mellor-Crummey
-      venue: SC26 technical papers
-      presented: "2026-11-17"
-      url: https://sc26.supercomputing.org/proceedings/papers/paper_files/pap534s4-file2.pdf
-      domain: GPU systems
-      kind: Paper
-      review: Peer reviewed
-      strength: Limited
-      basis: Conference slides establish platform coverage. Full methods and quantitative results were not assessed for this edition.
-      platform: NVIDIA GH200, AMD MI300A and Intel Max 1100
-      verified: The conference slides document a cross-vendor GPU stall tracing method and name three GPU platforms.
-      architecture: Evaluate profiler portability alongside application portability when planning heterogeneous GPU capacity.
-      follow: Check the full paper and artifact for counter availability, tracing overhead and unsupported kernels.
-    - title: "Z-SPDK: Accelerating Lossy Compressed I/O on NVMe-SSDs"
-      org: University of Florida, UC Merced and Argonne National Laboratory
-      authors: Darren Ng, Abdullah Naveed, Duo Zhang, Guanpeng Li, Sheng Di and Xiaoyi Lu
-      venue: SC26 technical papers
-      presented: "2026-11-17"
-      url: https://sc26.conference-program.com/presentation/?id=pap1023&sess=sess202
-      domain: Distributed storage
-      kind: Paper
-      review: Peer reviewed
-      strength: Moderate
-      basis: The conference abstract describes five datasets and three compressors. The listed maxima are author-reported, and the full methods and artifact were not assessed.
-      platform: NVMe SSD I/O and SPDK with scientific datasets and HDF5
-      baseline: Runtime and NVMe bandwidth utilization
-      report: The authors report up to 12× runtime speedup in their evaluation and up to 82.56% lower runtime in their HDF5 evaluation.
-      performance: Test compression and decompression throughput alongside device throughput under the application's error budget.
-      operations: Check whether the approach works through the site's actual parallel file system and checkpoint path.
-      assumptions: End-to-end gains depend on data compressibility and the CPU and device resources available.
-      follow: Check hardware, CPU allocation and error targets, then compare end-to-end checkpoint and restart behavior.
-    - title: "Torcalia.jl: An MPI-based Runtime System for Asynchronous Task Parallelism in Julia"
-      org: ARIS supercomputer evaluation
-      authors: Argiris Sofotasios, Dimitris Metaxakis, Chrysostomos Stylios and Panagiotis Hadjidoukas
-      venue: arXiv:2611.30776
-      published: "2026-11-23"
-      url: https://arxiv.org/abs/2611.30776v1
-      domain: Job scheduling
-      kind: Paper
-      review: Preprint
-      strength: Limited
-      basis: The authors evaluated four workloads on one reported system. Independent replication has not been established.
-      platform: ARIS supercomputer and MPI.jl
-      baseline: Wall-clock time versus Julia Dagger
-      report: The authors report up to an 18.1% reduction in wall-clock time compared with Dagger on their ARIS evaluation.
-      interpretation: The research addresses task placement inside an HPC allocation. Cluster queue policy and scheduler behavior were outside this comparison.
-      operations: Use a fixed allocation and check MPI launch, rank placement and core binding before comparing runtimes.
-      follow: Test the public implementation on a representative irregular workload under Slurm.
-    - title: "RailX: Reconfigurable optical fabrics for hyperscale AI"
-      org: "Tsinghua University and ETH Zürich"
-      domain: "Cluster networking"
-      url: "https://sc26.conference-program.com/presentation/?id=pap137&sess=sess233"
-      presented: "2026-11-18"
-      authors: "Yinxiao Feng and colleagues"
-      venue: "SC26 technical papers"
-      kind: "Paper"
-      review: "Peer reviewed"
-      strength: "Limited"
-      report: "The authors propose a two-dimensional optical switching architecture to support ring collectives and all-to-all traffic."
-      basis: "Conference abstract. The proposed scale and relative costs are author claims. Production cost and reliability remain unverified."
-      platform: "Optical circuit switching versus packet-switched fat-tree"
-      follow: "Compare reconfiguration time, fault recovery, and utilization under mixed collective and tenant traffic."
-    - title: "Communication compression at 10,240 GPUs"
-      org: "Chinese Academy of Sciences and collaborators"
-      domain: "Cluster networking"
-      url: "https://sc26.conference-program.com/presentation/?id=pap224&sess=sess233"
-      presented: "2026-11-18"
-      authors: "Xingchen Liu and colleagues"
-      venue: "SC26 technical papers"
-      kind: "Paper"
-      review: "Peer reviewed"
-      strength: "Limited"
-      report: "The authors report up to 1.73× end-to-end training speedup with hierarchical communication compression in a Llama 3 evaluation on 10,240 GPUs."
-      basis: "Conference abstract reports evaluation scale and headline performance. Hardware details and baseline settings need full-paper review."
-      platform: "Llama 3 training at 10,240 GPUs"
-      follow: "Measure end-to-end time and convergence together. Vary the inter-node bottleneck and account for compression work on the GPUs."
-    - title: "OASIS: SQL offload across object-storage layers"
-      org: "Sogang University, SK hynix and collaborators"
-      domain: "Distributed storage"
-      url: "https://sc26.conference-program.com/presentation/?id=pap806&sess=sess202"
-      presented: "2026-11-17"
-      authors: "Soon Hwang and colleagues"
-      venue: "SC26 technical papers"
-      kind: "Paper"
-      review: "Peer reviewed"
-      strength: "Limited"
-      report: "The authors report up to 25% lower end-to-end query latency than Skyhook by selecting where in the storage hierarchy different query operations run."
-      basis: "Conference abstract identifies the comparator. Dataset and workload sensitivity require full-paper review."
-      platform: "Apache Spark over computation-enabled object storage"
-      follow: "Benchmark across selectivity and object sizes. Track both bytes moved and query completion time."
-    - title: "How Much Can Large Language Models Optimize Job Management in HPC Systems?"
-      org: "National University of Defense Technology and collaborators"
-      domain: "Job scheduling"
-      url: "https://sc26.conference-program.com/presentation/?id=pap753&sess=sess213"
-      presented: "2026-11-18"
-      authors: "Yiqin Dai and colleagues"
-      venue: "SC26 technical papers"
-      kind: "Paper"
-      review: "Peer reviewed"
-      strength: "Unassessed"
-      verified: "The official conference program lists this work as a technical paper."
-      basis: "Conference program verifies the title and session. Results remain unassessed."
-      platform: "HPC job management"
-      follow: "Read the paper and compare against existing scheduling heuristics on real queue traces before considering operational use."
-    - title: "FluidGPU: Kernel placement across heterogeneous GPUs"
-      org: "SC26 technical papers"
-      domain: "Accelerator platforms"
-      url: "https://sc26.conference-program.com/session/?sess=sess213"
-      presented: "2026-11-18"
-      authors: "Tiancheng Hu and colleagues"
-      venue: "SC26 technical papers"
-      kind: "Paper"
-      review: "Peer reviewed"
-      strength: "Unassessed"
-      verified: "The official conference program lists this work as a technical paper."
-      basis: "Conference program verifies the topic and presentation. Results remain unassessed."
-      platform: "Large-model inference on heterogeneous GPUs"
-      follow: "Measure transfer overhead, GPU memory pressure, and tail latency against whole-model placement."
+  - title: Anatomy of a Data Pipeline in Deep Learning Training
+    org: Samsung and IT University of Copenhagen
+    authors: Jens Birk Andersen, Vivek Shah, Javier González and Pınar Tözün
+    venue: arXiv:2611.37532
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37532
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The study measures several pipeline stages across workloads. The local NVMe results have limited transfer
+      to cold or remote storage.
+    platform: NVIDIA H100 GPUs, local NVMe and 11 PyTorch workloads spanning four domains
+    baseline: Per-batch pipeline timing and training throughput without checkpoint overhead
+    report: Local storage accounted for at most 7% of per-batch time in the tested setup. Decode reached 83% in
+      the medical-imaging case. For an 18 GiB checkpoint every 100 steps, asynchronous writes retained 89% of baseline
+      training throughput versus 70% with synchronous writes.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Profile CPU preprocessing and checkpoint serialization before buying more bandwidth.
+    follow: Repeat with cold data on the actual parallel filesystem and measure restart time as well as write throughput.
+  - title: 'Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch'
+    org: Tencent, Shanghai Jiao Tong University, Xi’an Jiaotong University and collaborators
+    authors: Honglin Zhu et al.
+    venue: arXiv:2611.37869
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37869
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The paper compares outputs at bit-level precision and includes end-to-end timing. Model, reduction and
+      kernel coverage limit portability.
+    platform: GPU rollout and training configurations, including Qwen3-30B-A3B
+    baseline: Unmodified implementations and the paper’s matched training and rollout computations
+    report: The authors report bitwise equality in the tested rollout and training configurations at 0.98–1.04×
+      unmodified step time, with a 300-step Qwen3-30B-A3B run.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Separate rollout and training parallelism may be feasible without giving up probability reproducibility
+      in the evaluated stack.
+    follow: Repeat across local GPU architectures, collective libraries and precision modes and extend the convergence
+      runs.
+  - title: 'Beyond Throttling: The Case for Dynamic NIC Oversubscription in IaaS Clouds'
+    org: École de technologie supérieure, Université du Québec
+    authors: Pierre Jacquet, Camille Coti and Marcos Dias De Assunção
+    venue: arXiv:2611.36366
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36366
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The large production trace supports the utilization finding. The proposed control needs independent validation
+      on other fabrics and traffic patterns.
+    platform: Network telemetry for more than 75,000 OVHcloud VMs
+    baseline: Fixed bandwidth entitlements and throttling policy
+    report: The authors observe unused allocated NIC capacity and report that readily available VM attributes poorly
+      predict peak demand. They propose filtering admission using measured workload behavior.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Trace-based admission is worth evaluating for mixed tenant pools. Synchronized GPU collectives
+      introduce a distinct contention pattern.
+    follow: Replay correlated RDMA traffic and measure tail slowdown, fairness and failover behavior.
+  - title: Memory-Aware Scheduling of Large Task Graphs
+    org: Huawei France, National Technical University of Athens and collaborators
+    authors: Ioannis Lamprou et al.
+    venue: arXiv:2611.36304
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36304
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Many graphs support the scheduler runtime comparison. End-to-end training gains come from a different
+      comparison and depend on memory headroom.
+    platform: 341 graphs, including training graphs with up to 115,528 tasks
+    baseline: MASTAG scheduling on four or eight processors and tuned MindSpore training schedules
+    report: The authors report 7–12× median scheduling speed over MASTAG for the indicated comparisons and up to
+      1.10× training speed versus tuned MindSpore with up to 3.62% more memory in the reported speedup cases.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Faster schedule generation may enable more frequent replanning for very large DAGs.
+    follow: Measure solver overhead, peak allocator memory and application makespan on workload graphs with the
+      site’s own dependency and memory patterns.
+  - title: 'TokenSimV3: Full-Stack Simulation for Agentic LLM Serving and Hardware-Software Co-Design'
+    org: Peking University and collaborators
+    authors: Zhuohang Bian et al.
+    venue: arXiv:2611.35704
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.35704
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Comparison against physical systems supports use within the calibration range. Portability to other accelerators,
+      networks and traffic mixes is open.
+    platform: NVIDIA GB200 and GB300 systems, with HBM, host DRAM and shared storage modeled as separate tiers
+    baseline: Measured serving throughput on the authors’ platform configurations
+    report: The authors report 7.1–9.9% throughput prediction error in evaluated multi-node configurations.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: A calibrated model can narrow the options for placing KV cache and allocating HBM before physical
+      trials.
+    follow: Calibrate on local prefill and decode traces, then check unseen load, cache-hit patterns and shared-storage
+      tail latency.
+  - title: 'CephMaestro: A Safety-Gated AI Agent for Natural-Language Ceph Storage Management'
+    org: Georgia State University
+    authors: Vladislav Esaulov and Lipeng Wan
+    venue: IEEE ICPADS 2026 and arXiv:2611.35236
+    published: '2026-11-30'
+    presented: '2026-11-26'
+    result: null
+    url: https://arxiv.org/abs/2611.35236
+    domain: Distributed storage
+    kind: Paper
+    review: Peer reviewed; arXiv version
+    strength: Limited
+    basis: The official program corroborates conference inclusion. The authors' prompt-based evaluation establishes
+      prototype behavior within the test set. Production reliability and safety remain open.
+    platform: Ceph administration workflows evaluated with 122 prompts
+    baseline: Guardrail outcomes for the evaluated workflows
+    report: The authors report that their prototype gated all 37 high-risk workflows in the test set.
+    verified: The official IEEE ICPADS program lists the paper in its November 26 technical program. arXiv records
+      submission on 2026-11-25 and a November 30 public listing. The experiment date is undisclosed and independent
+      replication was not located.
+    interpretation: A pilot can test the value of the guardrails without giving a model privileges to change cluster
+      state.
+    follow: Start in read-only or shadow mode and verify that approval, identity and audit controls are enforced
+      outside the model.
+  - title: 'Chase: Arbitrage-Aware Scheduling for Geo-Distributed AI Infrastructure'
+    org: University of Edinburgh and collaborators
+    authors: Matej Sandor et al.
+    venue: arXiv:2611.36086
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36086
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: A physical testbed and emulation cover different scales. The cost effect depends on the price traces,
+      service constraints and model movement costs.
+    platform: Four four-GPU NVIDIA GH200 nodes in the physical testbed, plus a larger emulated deployment using
+      European price traces
+    baseline: Comparison scheduling policies under the same workload and price traces
+    report: The authors report 27–35% electricity cost savings under volatile market conditions in their evaluation.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Regional placement could lower the electricity bill for flexible inference demand. Track energy
+      consumption separately from electricity cost.
+    follow: Test under local tariffs, residency constraints and latency SLOs. Count model staging, network egress
+      and failover costs.
+  - title: 'Mind the Gap: Minimizing Bubbles in Pipeline-Parallel LLM Serving'
+    org: Meta and University of Cambridge
+    authors: Youhe Jiang et al.
+    venue: arXiv:2611.36722
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36722
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Two models and a real-traffic replay improve relevance. Other request mixes and topologies could change
+      the result.
+    platform: Two LLMs replaying production coding traffic in colocated and disaggregated serving layouts
+    baseline: The authors’ baseline pipeline-parallel serving configurations
+    report: Headway reports average token throughput gains of 17.5% when colocated and 19.2% when disaggregated,
+      with comparable time to first token in replay.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Tune microbatch construction and stage partitioning together before adding capacity to a pipeline
+      bottleneck.
+    follow: Repeat with the local prompt-length distribution and measure p99 time to first token, serialization
+      and stage handoff cost.
+  - title: Scaling Engram Inference with Tiered CXL Memory and Cross-Block Execution
+    org: National University of Defense Technology
+    authors: Haojia Zhang et al.
+    venue: arXiv:2611.37738
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37738
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: The modeled memory tiers and limited model set leave sensitivity to physical CXL behavior unresolved.
+    platform: Qwen3-4B and Llama 3.1 8B in a study modeling a heterogeneous HBM, host DRAM, CXL-DRAM and CXL-PCM
+      hierarchy
+    baseline: VanillaEngram under the paper’s configuration
+    report: The authors report approximately 3.15% higher decode performance in their evaluation.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: The approach is a candidate for capacity-oriented lookup placement, with limited headroom if
+      real CXL tail latency rises.
+    follow: Measure latency and bandwidth on physical CXL devices under contention and test larger tables.
+  - title: 'ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks'
+    org: ServeCast research team
+    authors: Emilio Incerto et al.
+    venue: arXiv:2611.37708
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37708
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Multiple models and traces support the comparison. Local profiling, calibration and serving-engine changes
+      can shift errors.
+    platform: Three GPU models, six LLMs and three trace workloads
+    baseline: Vidur under the authors’ comparison settings
+    report: Calibrated ServeCast reports 11.9% error for time to first token and 6.4% throughput error, versus 25.0%
+      and 8.9% for Vidur.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Use simulation to eliminate weak sizing options before running service-level benchmarks.
+    follow: Hold out a local trace and test both methods across cache-hit rates, load changes and hardware.
+  - title: Parallel Block Jacobi SVD with Variable Column Partitioning
+    org: Parallel block Jacobi SVD research team
+    authors: Alessandro Carraro and Francesco Tudisco
+    venue: arXiv:2611.37581
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37581
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The paper supplies device-specific FP64 measurements. Speedups depend on matrix characteristics and the
+      comparison path.
+    platform: NVIDIA H200 NVL and FP64 block Jacobi SVD tests
+    baseline: Round-robin fixed partition, with workload-specific cuSOLVER comparisons
+    report: The authors report a median 1.6–2× speedup versus fixed round-robin pairing in the evaluated configurations.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Pairing strategy merits testing on large numerical jobs where convergence dominates GPU runtime.
+    follow: Check residuals, orthogonality, determinism and time to solution on application matrices.
+  - title: Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU
+    org: Rebellions ATOM+ evaluation
+    authors: Sungwon Woo and Seyeon Kim
+    venue: arXiv:2611.35587
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.35587
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Physical board measurements support the system comparison. Output changes and the 120-task evaluation
+      limit transfer to quality-sensitive uses.
+    platform: Rebellions ATOM+ NPU with Qwen3-4B and Qwen3-8B
+    baseline: Fastest tested linear baseline on each model
+    report: The authors report 12.2% and 13.2% throughput gains, and 10% and 11.1% less board energy per token,
+      respectively.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: A static-graph path is worth evaluating when the model and shapes are stable enough to specialize.
+    follow: Compare output parity, supported context lengths, compilation cost and full-node power at matched throughput.
+  - title: 'Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration'
+    org: Pacemaker research team
+    authors: Songyun Qu et al.
+    venue: arXiv:2611.37166
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37166
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The study includes a multi-node GPU evaluation and named baselines. The result is sensitive to agent
+      trajectory length and tool stalls.
+    platform: 64 NVIDIA H200 GPUs and a 124B hybrid linear-attention and mixture-of-experts model
+    baseline: QwenGyre, AReaL and veRL in the authors’ evaluation
+    report: The authors report 1.30–1.84× end-to-end throughput at comparable convergence under their evaluation.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Admission and GPU assignment can use completed training groups as the progress metric when tool
+      waits leave GPUs idle.
+    follow: Replay local tool-latency traces and compare job completion, convergence and GPU utilization.
+  - title: 'Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving'
+    org: Barter research team
+    authors: Longji Yao et al.
+    venue: arXiv:2611.36233
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36233
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Trace-driven results are conditional on the modeled workload. Behavior on production queues and failure
+      recovery are open.
+    platform: Trace-driven evaluation covering differing tool wait times
+    baseline: Continuum scheduler
+    report: The authors report 3.8–19.5% lower p90 job-completion times in medium, long and variable tool-wait scenarios.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Returning idle GPU capacity to the pool may improve turnaround when tool stages are long enough
+      to offset resume overhead.
+    follow: Replay measured waits and include GPU state restoration, placement fragmentation and cluster fairness.
+  - title: 'MoSAIC-X: Architecture-Aware Scheduling of Tiled Neural-Network Kernels on GPUs via Solver-Calibrated
+      Priority Search'
+    org: MoSAIC-X research team
+    authors: Ahir et al.
+    venue: arXiv:2611.35215
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.35215
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Most gains come from modeling. The single hardware case gives a modest measured effect.
+    platform: Modeled heterogeneous systems and a physical NVIDIA RTX 500 Ada result on one 901-task instance
+    baseline: HEFT for modeled makespan and the paper’s physical comparison
+    report: The authors report up to 12% lower modeled makespan versus HEFT and 1.015× measured speedup on the physical
+      test instance.
+    verified: The arXiv record gives a submission date of 2026-11-25 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Treat predicted placement gains as a hypothesis to test under actual transfer and launch costs.
+    follow: Repeat on multiple DAG types and GPU generations and report wall-clock makespan and scheduler overhead
+      separately.
+  - title: 'Upright DRAM on Logic: Edge-Connected Memory Cubes for Bandwidth-Bound LLM Inference'
+    org: Edge-DRAM research team
+    authors: Long et al.
+    venue: arXiv:2611.35524
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.35524
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: The larger gains depend on projected packaging assumptions. The paper does not establish performance
+      on fabricated hardware.
+    platform: Packaging and memory-system model comparing edge-DRAM and HBM
+    baseline: HBM bandwidth and an equal-compute modeled decode comparison
+    report: At realized design pitches the study estimates 2.6 TB/s edge-DRAM versus 8.9 TB/s HBM. Under projected
+      pitches it models 45.2 versus 14.9 TB/s and a 2.1–2.4× decode gain.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: The architecture is a roadmap input for bandwidth-limited decode.
+    follow: Revisit when measured pitch, yield, power, cooling and end-to-end throughput become available.
+  - title: How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts
+      in 62 Multi-LoRA Serving Papers
+    org: Multi-LoRA benchmarking study
+    authors: Georgii Kliukovkin
+    venue: arXiv:2611.35270
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.35270
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The review links comparison differences to inspected artifacts where available. Many papers lack artifacts
+      or enough configuration detail.
+    platform: Literature audit of 62 papers, including 24 artifact inspections
+    baseline: Configurations described as vLLM in multi-LoRA benchmark literature
+    report: The author reports that 27 papers named vLLM as a baseline and that the label covered five different
+      treatments.
+    verified: The arXiv record gives a submission date of 2026-11-25 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: In vendor and internal evaluations, pin serving-engine revision, adapter residency, batching
+      and cache settings before comparing cost per token.
+    follow: Make raw baseline recipes part of acceptance tests and reproduce a comparison with a fixed request trace.
+  - title: 'BudgetGT: Distributed Full-Graph Transformer on Large Graphs with Budgeted Attention and Memory'
+    org: BudgetGT research team
+    authors: Chu Zhao, Yuan Fang, Yuhai Zhao and Zhengkui Wang
+    venue: arXiv:2611.37397
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.37397
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Multiple graphs support the reported trends. Topology, attention budgets and accuracy targets affect
+      transferability.
+    platform: Multi-GPU full-graph training on five graph datasets
+    baseline: The study’s comparison with a distributed full-graph transformer
+    report: The authors report 2.2–5.6× faster epochs, up to tenfold less GPU memory and comparable or improved
+      accuracy across the evaluated graphs.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Budgeting graph attention may change HBM and GPU-count requirements for graph workloads.
+    follow: Measure convergence time and all-to-all traffic at fixed accuracy on the intended graphs.
+  - title: 'Presage: Server-Aware Configuration and Predictive Scheduling for LLM Agent Serving'
+    org: Presage research team
+    authors: Botao Zhu, Xiaoyi Fan and Yifei Zhu
+    venue: arXiv:2611.36851
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36851
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: The very wide range makes workload mix and baseline configuration essential to interpreting the comparison.
+    platform: Dependent inference and tool stages with GPU model allocation and switching
+    baseline: Existing serving and scheduling methods evaluated in the paper
+    report: The authors report average end-to-end latency reductions of 10.4–97.1% across evaluated workloads, alongside
+      improvements on their task-quality measures.
+    verified: The arXiv record gives a submission date of 2026-11-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: Accounting for model residency and likely downstream demand may reduce unnecessary GPU model
+      swaps.
+    follow: Replay with local load and model mixes. Compare p99 latency, misses, fairness and quality at an explicit
+      service target.
+  - title: 'EviCastKV: Query-Conditioned Multimodal KV Cache Compression'
+    org: EviCastKV research team
+    authors: Arup Kumar Sarker et al.
+    venue: arXiv:2611.36649
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.36649
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: The experiments pair quality and timing at matched initial budgets. Local baseline implementations and
+      two checkpoints constrain generalization.
+    platform: Two LLaVA checkpoints evaluated under explicit KV-cache capacity budgets
+    baseline: Local VL-Cache and LOOK-M implementations
+    report: At 40 MiB, the authors report 19.65% lower mean request time than their VL-Cache implementation on COCO
+      with a higher CIDEr score. At 16 MiB, they report a 38.6% request-time reduction against their LOOK-M implementation
+      on MileBench.
+    verified: The arXiv record gives a submission date of 2026-11-26 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: KV cache policy can alter the HBM budget for vision inference. Compare both initial and final
+      allocated bytes.
+    follow: Reproduce against production kernels and measure physical versus reserved KV capacity and accuracy by
+      task.
+  - title: 'ROSS: Dual-Plane Simulation for Efficient and Accurate LLM Serving Systems'
+    org: ROSS research team
+    authors: Ye Cao, Bohan Zhao and Yongchao He
+    venue: arXiv:2611.34978
+    published: '2026-11-30'
+    result: null
+    url: https://arxiv.org/abs/2611.34978
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The evaluation covers two serving engines and GPU families. Errors for new workloads still depend on
+      model profiling and simulator support.
+    platform: NVIDIA H200 and B200, seven models up to 671B parameters, vLLM and SGLang
+    baseline: Real execution of the same serving workloads
+    report: The authors report median errors below 6% for workload duration and time per output token, with more
+      than 11× single-instance simulation speedup.
+    verified: The arXiv record gives a submission date of 2026-10-27 and the paper appears in the November 30 public
+      listings. The experiment date is undisclosed and independent replication was not located.
+    interpretation: The simulator may reduce GPU time spent searching configurations while retaining the actual
+      serving control logic.
+    follow: Check sustained load and adverse traffic traces against held-out hardware measurements before using
+      it to size a cluster.
+  updated: '2026-12-01'
+- week: '2026-11-23'
+  summary: This week’s deployment milestones include Alecta’s first B200 nodes, the Donghae AI campus groundbreaking
+    and Microsoft’s Helios lab validation. Shared-fabric studies show why operators should track data-loader delays
+    separately from collective latency.
+  news:
+  - title: SC26 Slurm talks cover GPU-level draining and Kubernetes integration
+    org: SchedMD
+    url: https://slurm.schedmd.com/publications.html
+    report: The SC26 talk archive includes GPU-level draining and the Slinky Slurm Bridge. The individual slide
+      publication dates are not specified.
+    impact: Check release support and validate how a single degraded GPU affects scheduling and usable capacity.
+      Test ownership and accounting before bridging Kubernetes and Slurm.
+  - title: Oak Ridge opens Lux to scientific users
+    org: Oak Ridge Leadership Computing Facility
+    published: '2026-11-16'
+    url: https://www.olcf.ornl.gov/2026/11/16/lux-genesis-mission/
+    report: Oak Ridge announced that Lux had opened to scientific users and debuted at No. 14 on TOP500 with 220.79
+      petaflop/s on HPL.
+    impact: For mixed HPC and AI facilities, compare application throughput, I/O and allocation policy alongside
+      the HPL figure.
+  - title: The November TOP500 holds steady at the top
+    org: TOP500
+    published: '2026-11-16'
+    url: https://www.top500.org/news/top500-leadership-holds-steady-new-system-turnover-falls-historic-low/
+    report: The announcement lists 27 new systems and an unchanged top 10, with LineShine, El Capitan and Frontier
+      occupying the first three spots.
+    impact: Use the list to identify deployed platform configurations. Compare HPL, HPCG and representative application
+      results when sizing a system.
+  - title: Argonne makes its IRI API available
+    org: Argonne Leadership Computing Facility
+    published: '2026-11-25'
+    url: https://www.alcf.anl.gov/support-center
+    report: Argonne posted a facility notice announcing availability of its Integrated Research Infrastructure API.
+    impact: Investigate which allocation, workflow, and data operations the facility exposes before planning instrument-to-cluster
+      integration.
+  - title: NVIDIA announces Rubin HPC GPU and expanded Vera CPU platform
+    org: NVIDIA
+    published: '2026-11-17'
+    url: https://blogs.nvidia.com/blog/ian-buck-sc26/?type=Event
+    report: NVIDIA announced an HPC-focused Rubin GPU and expanded Vera CPU platform at SC26.
+    impact: Treat this as a roadmap signal. Ask for delivered FP64 performance, memory capacity and bandwidth, fabric
+      integration, and application benchmarks before sizing a procurement.
+  - title: AMD outlines heterogeneous HPC and networking direction
+    org: AMD
+    published: '2026-11-16'
+    url: https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing/
+    report: AMD used SC26 to detail its approach to combining CPUs, accelerators, networking, and open software
+      for scientific computing.
+    impact: Evaluate the support matrix as a system. Compare ROCm library coverage, MPI and collective compatibility,
+      and diagnostics on the exact proposed GPU and NIC combination.
+  - title: EuroHPC reviews November TOP500 and Green500 results
+    org: EuroHPC Joint Undertaking
+    published: '2026-11-16'
+    url: https://www.eurohpc-ju.europa.eu/eurohpc-supercomputers-confirm-europes-strong-position-global-rankings-preparations-advance-next-2026-11-16_en
+    report: EuroHPC published an assessment of its operational systems against the new performance and energy-efficiency
+      rankings.
+    impact: Use Green500 as an HPL efficiency reference. Separately measure application energy to solution, facility
+      overhead, and power caps.
+  - title: Argonne expands shared inference with Tara and Minerva
+    org: Argonne Leadership Computing Facility
+    published: '2026-11-04'
+    url: https://www.alcf.anl.gov/news/new-systems-boost-capabilities-alcf-inference-service
+    report: Argonne added Tara with 2,688 GH200 Superchips and Minerva with 64 B200 GPUs to its inference service.
+    impact: Compare model placement across accelerator generations. Measure time to first token, throughput, and
+      tail latency before designing admission and capacity policies.
+  - title: Slurm 26.11.0 ships
+    org: SchedMD
+    published: '2026-11-24'
+    url: https://slurm.schedmd.com/release_notes.html
+    report: The production release adds per-device GRES draining, an alternative AMD GPU autodetection plugin, TPU
+      plugins and step dependencies. It supersedes the SC26 preview.
+    impact: Rehearse the SlurmDBD schema migration using a production-sized copy. On a test partition, validate
+      that draining one failed GPU preserves allocation and isolation for the healthy devices.
+  - title: AMD publishes updated Ray beta for Instinct
+    org: AMD
+    published: '2026-11-25'
+    url: https://rocm.blogs.amd.com/artificial-intelligence/rocm10.1-ray/README.html
+    report: AMD documents Ray 2.59.0.amd0 on ROCm 10.1.0, with PyTorch 2.13 and vLLM 0.29 support across listed
+      Instinct models. The Ray build is a beta.
+    impact: Pin the tested software versions and compare placement, replica recovery and p99 latency on the exact
+      Instinct hardware and fabric before committing to rollout.
+  - title: AWS EFA 1.52.0 updates the MPI and collective stack
+    org: Amazon Web Services
+    published: '2026-11-23'
+    url: https://docs.aws.amazon.com/en_eu/AWSEC2/latest/UserGuide/efa-changelog.html
+    report: EFA 1.52.0 updates the driver, libfabric, Open MPI and AWS OFI NCCL plugin. Amazon Linux 2027 support
+      is a preview and its installer path uses Open MPI 5.
+    impact: Before replacing cluster images, check launcher and ABI assumptions. Repeat MPI and NCCL tests on the
+      same instance topology, including the containerized stacks users actually launch.
+  - title: EuroHPC lists a later submission deadline for INNOVATE
+    org: EuroHPC Joint Undertaking
+    published: '2026-10-19'
+    url: https://www.eurohpc-ju.europa.eu/acquisition-delivery-installation-and-hardware-and-software-maintenance-innovate-industrial-grade_en
+    report: EuroHPC's current notice for the CINECA-hosted industrial supercomputer lists December 3, 2026 at 16:00
+      CET, later than November 25 in the earlier EU portal listing. The initial notice was published October 19
+      and the revision date was not shown.
+    impact: This is a procurement milestone. The published deadline does not establish an award, final system architecture
+      or service date.
+  - title: Kioxia and NVIDIA test a petabyte-scale SSD tier for GPU workloads
+    org: Kioxia and NVIDIA
+    published: '2026-11-25'
+    url: https://americas.kioxia.com/en-ca/business/news/2026/ssd-20261125-1.html
+    report: Kioxia documents a Storage-Next proof of concept with NVIDIA SCADA, a GB200 NVL72 rack and 144 XD8 drives
+      of 7.68 TB each. The roughly 1.1 PB is raw SSD capacity. Kioxia describes the potential to process two trillion
+      vectors. Japan and Europe published the same announcement on November 26 and 27.
+    impact: Treat it as a fine-grained flash capacity tier. Require workload measurements for random-read tail latency,
+      data locality, GPU occupancy and performance under contention before sizing around it.
+  - title: Kioxia announces the GP2 direct-access SSD roadmap
+    org: Kioxia
+    published: '2026-11-25'
+    url: https://americas.kioxia.com/en-us/business/news/2026/ssd-20261125-2.html
+    report: Kioxia reports over 18 million random-read IOPS at 512 bytes for GP2, with evaluation samples planned
+      for select customers by the end of 2027. The announced GP2 is separate from the XD8 used in the rack proof
+      of concept.
+    impact: Ask for latency distributions, queue depth and power per I/O at realistic concurrency. Treat sampling
+      dates and vendor IOPS as roadmap inputs.
+  - title: NVIDIA ends security updates for Switch Infrastructure Config Manager 1.2.x
+    org: NVIDIA
+    published: '2026-11-28'
+    url: https://docs.nvidia.com/switch-infrastructure/config-manager/changelog/2026/11/28
+    report: NVIDIA's changelog identifies 1.2.x as out of security support and directs users to 1.3.x or 1.4.x.
+    impact: Inventory the management-plane version separately from switch firmware. Validate configuration backups,
+      integrations and staged rollback before upgrading.
+  - title: vLLM tenant data-isolation advisory receives a CVE identifier
+    org: vLLM maintainers and VulnCheck
+    published: '2026-11-26'
+    url: https://osv.dev/vulnerability/CVE-2026-137477
+    report: CVE-2026-137477 tracks an issue the maintainers disclosed November 9 in vLLM 0.16.0 through 0.20.2 under
+      affected serving configurations. The maintainer advisory lists 0.21.0 as the first patched version.
+    impact: Audit deployed image digests rather than relying on tags. Move affected deployments to a current supported
+      patched build and verify tenant isolation before returning shared serving pools to normal operation.
+  - title: Google opens a private preview of managed Spark on Standard GKE
+    org: Google Cloud
+    published: '2026-11-27'
+    url: https://docs.cloud.google.com/release-notes
+    report: Google announced a private preview of the next-generation Managed Service for Apache Spark on Standard
+      GKE clusters.
+    impact: For teams consolidating data preparation on existing Kubernetes capacity, validate autoscaling, execution
+      isolation and object-store throughput. Availability is private preview.
+  - title: Netweb launches Skylus Workspaces with access to GPU and HPC resources
+    org: Netweb Technologies
+    published: '2026-11-27'
+    url: https://nsearchives.nseindia.in/corporate/NETWEB1234_27112026075412_Intimation_Press_Release_Product_Launch.pdf
+    report: In an exchange filing, Netweb announced a platform spanning virtual desktops, containers and access
+      to accelerated computing environments, with centralized provisioning and identity integration.
+    impact: Confirm how a workspace maps to cluster queues, GPU placement, tenant isolation and cost accounting
+      before using it as an HPC access layer.
+  - title: StackHPC details Cambridge and Austrian open infrastructure deployments
+    org: StackHPC
+    published: '2026-11-27'
+    url: https://stackhpc.com/sc26.html
+    report: StackHPC's conference field report links presentations on Cambridge's Zenith and Austrian Scientific
+      Computing's use of OpenStack Ironic alongside Slurm and Kubernetes.
+    impact: Use the operator accounts to compare responsibilities for bare-metal provisioning, scheduler admission
+      and tenant separation. The report is a deployment case-study resource.
+  - title: Synopsys launches an engineering HPC access program in India
+    org: Synopsys, AWS and Syncious
+    published: '2026-11-26'
+    url: https://menafn.com/1112026319/Synopsys-Launches-EPIC-HPC-Scale-Up-Program-In-India-With-AWS-And-Syncious-To-Accelerate-Access-To-Cloud-Based-High-Performance-Computing
+    report: A company media release distributed by PR HUB describes EPIC as a ready-to-use AWS environment for engineering
+      simulation, supported by Syncious.
+    impact: Compare per-simulation turnaround and total cost with dedicated capacity, including solver licensing,
+      shared filesystem performance and data residence.
+  - title: Romania's Alecta brings its first 32 B200 GPUs online
+    org: AI Research Institute, Technical University of Cluj-Napoca
+    published: '2026-11-28'
+    url: https://airi.utcluj.ro/news%26events/news/alecta-relentless-by-design-the-first-phase-for-a-leading-supercomputer-for-ai-research-in-romania
+    report: The institute reports four operational servers with eight B200 GPUs, 25.6 TB of local NVMe and four
+      400 Gb/s NDR InfiniBand links per server. It plans a 16-node phase by September 2027.
+    impact: Validate multi-rail congestion and locality-sensitive NVMe staging on the first four nodes before expanding.
+  - title: GS breaks ground on the first phase of its Donghae AI campus
+    org: South Korean Ministry of Science and ICT and GS Group
+    published: '2026-11-29'
+    url: https://m.korea.kr/news/policyNewsView.do?newsId=148976705&pWise=mSub&pWiseSub=I1
+    report: The ministry reports a November 28 groundbreaking for the 1.2 GW first phase of the planned 2.4 GW campus,
+      with a 2029 operating target.
+    impact: Track grid connection, cooling and commissioning phase by phase. Campus power ratings do not establish
+      energized IT capacity or accelerator counts.
+  - title: Microsoft powers up its first AMD Helios rack for workload validation
+    org: AMD and Microsoft
+    published: '2026-11-23'
+    url: https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/
+    report: AMD reports Microsoft powered up a Helios rack at an Azure lab. The design combines MI455X, sixth-generation
+      EPYC, Pensando networking and ROCm.
+    impact: Treat this as an integration milestone. Compare workload throughput and recovery at matching scale before
+      assuming production availability or performance.
+  - title: Stony Brook receives hardware for the CPU-only Kitsune system
+    org: Stony Brook University and University at Buffalo
+    published: '2026-11-25'
+    url: https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune/
+    report: Stony Brook confirmed receipt of Kitsune hardware and lists a peak FP64 rating of 6.7 PFLOP/s. The CPU-only
+      system is expected to go through testing before allocation via ACCESS.
+    impact: Benchmark memory bandwidth, NUMA placement and CPU inference on the actual workloads before inferring
+      capacity from the peak FP64 rating.
+  - title: LTN Compute signs an agreement for additional B300s in Chennai
+    org: Larsen & Toubro and LTN Compute
+    published: '2026-11-23'
+    url: https://nse-bse-announcements.s3.ap-south-1.amazonaws.com/lt/PAM_23112026093338_PressRelease23112026.pdf
+    report: A company exchange filing announces a multi-year engagement for additional B300s as part of a 10,000-GPU
+      Chennai cluster. The incremental GPU count was undisclosed.
+    impact: Watch per-phase delivery, power and fabric acceptance when estimating available capacity.
+  - title: SGLang merges an opt-in shortcut for one-token disaggregated requests
+    org: SGLang maintainers
+    published: '2026-11-28'
+    url: https://github.com/sgl-project/sglang/pull/53321
+    report: The router merge can answer eligible one-token requests on the prefill worker and avoid the decode-worker
+      handoff. It is disabled by default.
+    impact: For classification and routing workloads, test whether avoiding this handoff reduces KV-transfer traffic,
+      decode-pool load and p99 latency. The merge does not establish a stable release.
+  research:
+  - title: 'LEO: Tracing GPU Stall Root Causes via Cross-Vendor Backward Slicing'
+    org: Rice University
+    authors: Yuning Xia and John Mellor-Crummey
+    venue: SC26 technical papers
+    presented: '2026-11-17'
+    url: https://sc26.supercomputing.org/proceedings/papers/paper_files/pap534s4-file2.pdf
+    domain: GPU systems
+    kind: Paper
+    review: Peer reviewed
+    strength: Limited
+    basis: Conference slides establish platform coverage. Full methods and quantitative results were not assessed
+      for this edition.
+    platform: NVIDIA GH200, AMD MI300A and Intel Max 1100
+    verified: The conference slides document a cross-vendor GPU stall tracing method and name three GPU platforms.
+    architecture: Evaluate profiler portability alongside application portability when planning heterogeneous GPU
+      capacity.
+    follow: Check the full paper and artifact for counter availability, tracing overhead and unsupported kernels.
+  - title: 'Z-SPDK: Accelerating Lossy Compressed I/O on NVMe-SSDs'
+    org: University of Florida, UC Merced and Argonne National Laboratory
+    authors: Darren Ng, Abdullah Naveed, Duo Zhang, Guanpeng Li, Sheng Di and Xiaoyi Lu
+    venue: SC26 technical papers
+    presented: '2026-11-17'
+    url: https://sc26.conference-program.com/presentation/?id=pap1023&sess=sess202
+    domain: Distributed storage
+    kind: Paper
+    review: Peer reviewed
+    strength: Moderate
+    basis: The conference abstract describes five datasets and three compressors. The listed maxima are author-reported,
+      and the full methods and artifact were not assessed.
+    platform: NVMe SSD I/O and SPDK with scientific datasets and HDF5
+    baseline: Runtime and NVMe bandwidth utilization
+    report: The authors report up to 12× runtime speedup in their evaluation and up to 82.56% lower runtime in their
+      HDF5 evaluation.
+    performance: Test compression and decompression throughput alongside device throughput under the application's
+      error budget.
+    operations: Check whether the approach works through the site's actual parallel file system and checkpoint path.
+    assumptions: End-to-end gains depend on data compressibility and the CPU and device resources available.
+    follow: Check hardware, CPU allocation and error targets, then compare end-to-end checkpoint and restart behavior.
+  - title: 'Torcalia.jl: An MPI-based Runtime System for Asynchronous Task Parallelism in Julia'
+    org: ARIS supercomputer evaluation
+    authors: Argiris Sofotasios, Dimitris Metaxakis, Chrysostomos Stylios and Panagiotis Hadjidoukas
+    venue: arXiv:2611.30776
+    published: '2026-11-23'
+    url: https://arxiv.org/abs/2611.30776v1
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: The authors evaluated four workloads on one reported system. Independent replication has not been established.
+    platform: ARIS supercomputer and MPI.jl
+    baseline: Wall-clock time versus Julia Dagger
+    report: The authors report up to an 18.1% reduction in wall-clock time compared with Dagger on their ARIS evaluation.
+    interpretation: The research addresses task placement inside an HPC allocation. Cluster queue policy and scheduler
+      behavior were outside this comparison.
+    operations: Use a fixed allocation and check MPI launch, rank placement and core binding before comparing runtimes.
+    follow: Test the public implementation on a representative irregular workload under Slurm.
+  - title: 'RailX: Reconfigurable optical fabrics for hyperscale AI'
+    org: Tsinghua University and ETH Zürich
+    domain: Cluster networking
+    url: https://sc26.conference-program.com/presentation/?id=pap137&sess=sess233
+    presented: '2026-11-18'
+    authors: Yinxiao Feng and colleagues
+    venue: SC26 technical papers
+    kind: Paper
+    review: Peer reviewed
+    strength: Limited
+    report: The authors propose a two-dimensional optical switching architecture to support ring collectives and
+      all-to-all traffic.
+    basis: Conference abstract. The proposed scale and relative costs are author claims. Production cost and reliability
+      remain unverified.
+    platform: Optical circuit switching versus packet-switched fat-tree
+    follow: Compare reconfiguration time, fault recovery, and utilization under mixed collective and tenant traffic.
+  - title: Communication compression at 10,240 GPUs
+    org: Chinese Academy of Sciences and collaborators
+    domain: Cluster networking
+    url: https://sc26.conference-program.com/presentation/?id=pap224&sess=sess233
+    presented: '2026-11-18'
+    authors: Xingchen Liu and colleagues
+    venue: SC26 technical papers
+    kind: Paper
+    review: Peer reviewed
+    strength: Limited
+    report: The authors report up to 1.73× end-to-end training speedup with hierarchical communication compression
+      in a Llama 3 evaluation on 10,240 GPUs.
+    basis: Conference abstract reports evaluation scale and headline performance. Hardware details and baseline
+      settings need full-paper review.
+    platform: Llama 3 training at 10,240 GPUs
+    follow: Measure end-to-end time and convergence together. Vary the inter-node bottleneck and account for compression
+      work on the GPUs.
+  - title: 'OASIS: SQL offload across object-storage layers'
+    org: Sogang University, SK hynix and collaborators
+    domain: Distributed storage
+    url: https://sc26.conference-program.com/presentation/?id=pap806&sess=sess202
+    presented: '2026-11-17'
+    authors: Soon Hwang and colleagues
+    venue: SC26 technical papers
+    kind: Paper
+    review: Peer reviewed
+    strength: Limited
+    report: The authors report up to 25% lower end-to-end query latency than Skyhook by selecting where in the storage
+      hierarchy different query operations run.
+    basis: Conference abstract identifies the comparator. Dataset and workload sensitivity require full-paper review.
+    platform: Apache Spark over computation-enabled object storage
+    follow: Benchmark across selectivity and object sizes. Track both bytes moved and query completion time.
+  - title: How Much Can Large Language Models Optimize Job Management in HPC Systems?
+    org: National University of Defense Technology and collaborators
+    domain: Job scheduling
+    url: https://sc26.conference-program.com/presentation/?id=pap753&sess=sess213
+    presented: '2026-11-18'
+    authors: Yiqin Dai and colleagues
+    venue: SC26 technical papers
+    kind: Paper
+    review: Peer reviewed
+    strength: Unassessed
+    verified: The official conference program lists this work as a technical paper.
+    basis: Conference program verifies the title and session. Results remain unassessed.
+    platform: HPC job management
+    follow: Read the paper and compare against existing scheduling heuristics on real queue traces before considering
+      operational use.
+  - title: 'FluidGPU: Kernel placement across heterogeneous GPUs'
+    org: SC26 technical papers
+    domain: Accelerator platforms
+    url: https://sc26.conference-program.com/session/?sess=sess213
+    presented: '2026-11-18'
+    authors: Tiancheng Hu and colleagues
+    venue: SC26 technical papers
+    kind: Paper
+    review: Peer reviewed
+    strength: Unassessed
+    verified: The official conference program lists this work as a technical paper.
+    basis: Conference program verifies the topic and presentation. Results remain unassessed.
+    platform: Large-model inference on heterogeneous GPUs
+    follow: Measure transfer overhead, GPU memory pressure, and tail latency against whole-model placement.
+  - title: Generalized tensor parallelism for trillion-parameter training
+    org: NVIDIA
+    authors: Shiqing Fan and colleagues
+    venue: arXiv:2611.32057
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32057v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: 12,288 NVIDIA GB300 GPUs for the largest run
+    baseline: Megatron-FSDP and a tuned 3D-parallel recipe in separate smaller-scale comparisons
+    report: The authors report 13.0 model EFLOP/s and 98% weak-scaling efficiency on an internal 2T-parameter MoE
+      model. On 256–1,024 GPUs they report 1.05–1.55 times Megatron-FSDP throughput across three MoE models.
+    basis: The paper describes large-scale measurements and smaller comparisons. The largest model is internal and
+      the largest run has no independent replication in this review.
+    interpretation: Scheduling parameter all-gathers per GEMM can trade memory pressure against communication overlap.
+      Model FLOP/s is a training metric and differs from peak chip or HPL performance.
+    follow: Benchmark against your existing parallelism recipe using the same tokens, optimizer and precision. Measure
+      peak memory and exposed collective time.
+  - title: PipeAxes separates compute and network granularity for LLM serving
+    org: Zhejiang University
+    authors: Xiaoqiang Guo and colleagues
+    venue: arXiv:2611.34615
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34615v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: A800, RTX 4090 and RTX 3090 GPUs with TCP transport
+    baseline: Native vLLM, calibrated Revisit-PP and a fixed-chunk baseline in separate tests
+    report: In one mixed 64K-context replay the authors report that p95 time to first token for short requests fell
+      from 129.8 seconds on native vLLM to 512 ms. They report 23.3 times the latency-qualified request rate versus
+      calibrated Revisit-PP on a separate four-stage pipeline.
+    basis: The paper reports 97 replays and 5,016 requests. Results depend on workload mix, topology, and baseline
+      tuning, and compressed transport changes numerical behavior.
+    interpretation: Separating token batching from activation-transfer sizing may help mixed PCIe GPU pools on constrained
+      links.
+    follow: Replay a representative prompt mix on the target fabric and compare tail latency, achieved goodput,
+      and task quality with INT4 and BF16 transport.
+  - title: The Recycler streams simulation data into training on Frontier
+    org: University of Delaware, Oak Ridge National Laboratory and collaborators
+    authors: Nikhil Rao and colleagues
+    venue: arXiv:2611.31434
+    published: '2026-11-23'
+    url: https://arxiv.org/abs/2611.31434v1
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: Frontier with AMD MI250X, HPE Slingshot and ADIOS2 SST
+    baseline: File-based simulation output as a workflow reference
+    report: The authors demonstrate streaming data from parallel simulations into training. Their Frontier implementation
+      ran producer and consumer as steps of one Slurm job to use the job's RDMA data plane.
+    basis: The implementation and its network constraints are documented on Frontier. Transferability and end-to-end
+      gains on other fabrics remain open.
+    interpretation: An in-transit pipeline can reduce dependence on staging files when data does not need full archival
+      retention. Queue coupling and back-pressure become operational dependencies.
+    follow: Compare durable file staging against in-transit streaming for producer slowdown, recoverability, and
+      data retained per allocation.
+  - title: LIBRA co-tunes batch size and parallelism during training
+    org: Chinese Academy of Sciences and collaborators
+    authors: Shengkai Lyu and colleagues
+    venue: arXiv:2611.32008
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32008v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint; authors report PPoPP 2027 acceptance
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: 8–256 Hygon gfx936 GPUs with 400 Gb/s InfiniBand NICs
+    baseline: Existing training configuration methods at a target validation loss
+    report: The authors report a mean 31.1% reduction in time to convergence, with tuning accounting for 0.3–3.5%
+      of end-to-end runtime.
+    basis: The experiments cover multiple models and scales on one cluster stack. The arXiv record reports acceptance
+      at PPoPP 2027 and the proceedings version was not verified.
+    interpretation: Model convergence and accelerator throughput should be evaluated jointly. A configuration that
+      improves tokens per second can still take longer to hit the loss target.
+    follow: Reproduce at fixed target loss and count all tuning GPU-hours before deciding whether to integrate online
+      tuning.
+  - title: ModelLess evaluates lending idle inference GPUs
+    org: Ant Group
+    authors: Ding Shi, Wei Wu, Jiayuan Chen and Chenghu Yang
+    venue: arXiv:2611.32634
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32634v1
+    domain: Job scheduling
+    kind: Technical report
+    review: Preprint
+    strength: Limited
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: Trace replay from 1,100 NVIDIA H20 cards and a separate one-node test
+    baseline: Fast host-memory wake compared with cold start, and pause/resume compared with abort/requeue
+    report: The authors estimate that roughly 38% of GPU-time could be lent in an idealized replay with seconds-scale
+      wake. With a 240-second cold start, the estimated share falls below 8%.
+    basis: The fleet result is a trace-replay upper bound. The live test was one node with one four-hour run per
+      policy, and some tiers were unevaluated.
+    interpretation: Reclaimable serving capacity depends on model wake latency and restoration semantics.
+    follow: Replay your own burst and model-residency traces. Include pinned host RAM, in-flight work loss, and
+      p99 online latency.
+  - title: Libtt brings a PJRT compiler and runtime to Tenstorrent
+    org: Libtt authors
+    authors: Philipp Moritz and Sarah Dong
+    venue: arXiv:2611.34273
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34273v1
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: Tenstorrent accelerators with PyTorch/JAX framework integrations
+    baseline: JAX and TorchTPU compatibility tests and application demonstrations
+    report: The authors report that Libtt passes most of the JAX and TorchTPU test suites and demonstrate serving
+      and training software on Tenstorrent.
+    basis: The preprint links source code and describes compatibility tests. Full operator coverage and production
+      reliability are unverified.
+    interpretation: PJRT could reduce framework porting effort, while custom kernels and multi-chip collectives
+      still require validation.
+    follow: Test the application operator and precision matrix, custom kernels, collectives, and recovery on target
+      hardware before comparing cost or throughput.
+  - title: RankCast balances prefill and decode differently for MoE serving
+    org: University of Illinois Urbana-Champaign and Meituan
+    authors: Kaidi Fu and colleagues
+    venue: arXiv:2611.33542
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.33542v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: Two eight-GPU NVIDIA H800 nodes over RoCE with SGLang and DeepEP
+    baseline: Default execution with unmodified expert routing in the serving stack
+    report: The authors report up to 19% higher prefill input throughput and up to 10% lower decode time per output
+      token, with less than one percentage point of reported quality cost.
+    basis: Two Qwen MoE models were tested on one hardware and software configuration. Results are not independently
+      reproduced in this review.
+    interpretation: Peak token load per rank and active experts per rank can bottleneck different inference phases.
+    follow: Capture rank imbalance and evaluate domain-specific quality alongside p99 latency before changing expert
+      routing.
+  - title: Power-aware tensor-core kernels reclaim performance at a fixed power cap
+    org: Joule research team
+    authors: Taowen Liu, Zhiwen Mo, Hongxiang Fan and Aaron Zhao
+    venue: arXiv:2611.32440
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32440v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: NVIDIA B200, H100 NVL and RTX PRO 6000, plus an eight-B200 fused MoE test
+    baseline: Selected cuBLAS algorithms for GEMM and upstream DeepGEMM for the fused MoE test
+    report: Across 60 dense-layer shapes the authors report geometric-mean speedups of 4.94%, 6.64%, and 2.12% over
+      cuBLAS on B200, H100 NVL and RTX PRO 6000 respectively.
+    basis: The paper reports multiple hardware comparisons with explicit baselines. These are kernel-level results
+      and the code was slated for later release.
+    interpretation: Reducing data movement can improve sustained clocks on power-capped GPUs even when the memory
+      latency is already hidden.
+    follow: Repeat under site power caps and steady-state temperatures with energy per operation, clock telemetry,
+      and end-to-end application timing.
+  - title: Norn adapts model-weight and KV-cache offload to context length
+    org: Keio University
+    authors: Naoto Sugiura and Hiroki Matsutani
+    venue: arXiv:2611.32295
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32295v1
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: RTX 5090 on PCIe 5.0 x16 and RTX 3090 Ti on PCIe 3.0 x16, each with 128 GiB host memory
+    baseline: Pipelined Sharding and its oracle variant
+    report: The authors report up to 16.8 times speedup against Pipelined Sharding and up to 4.2 times against its
+      oracle variant for Qwen3-14B and Qwen3-32B.
+    basis: Two single-GPU desktop configurations and selected models limit transferability to multi-tenant serving.
+    interpretation: Context length can change whether weights or KV-cache movement dominates PCIe traffic.
+    follow: Compare p95 latency across context lengths with host-memory bandwidth limits and concurrent streams.
+  - title: RePrism schedules workflow requests and cache representations together
+    org: Hunan University and Shanghai Jiao Tong University
+    authors: Xijiang Shen, Aoli Zhu, Yanbo Tan, Xiyuan Hu and Huailiang Tan
+    venue: arXiv:2611.32545
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32545v1
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: LLM agent serving with a shared GPU-memory budget for LoRA adapters and KV states
+    baseline: S-LoRA and request-first scheduling policies
+    report: At 1.8 sessions per second the authors report 1.37 times S-LoRA request throughput and p95 completion
+      time divided by 4.10.
+    basis: The headline result comes from one workload rate. The comparison uses a common memory budget and remains
+      author-reported.
+    interpretation: A serving scheduler may benefit from seeing workflow dependencies and managing adapter and cache
+      residency jointly.
+    follow: Compare under real dependency visibility, arrival rates, and adapter churn, with the same peak memory
+      budget.
+  - title: RankServe places compressed MoE experts across CPU and GPU
+    org: RankServe research team
+    authors: Hengyi Zhu and colleagues
+    venue: arXiv:2611.31869
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.31869v1
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: One CPU–GPU test platform with three compressed MoE models and batch sizes 1–32
+    baseline: Fastest of six compared serving systems for each tested metric and configuration
+    report: The authors report 1.69–2.29 times speedup for time to first token and 1.71–2.48 times for time per
+      output token using per-model geometric means.
+    basis: The experiments span several models and baselines on one platform and require fixed-rank compressed checkpoints.
+    interpretation: Balancing host execution against weight transfer may matter more than cache-hit rate alone on
+      memory-constrained serving nodes.
+    follow: Validate quality after compression and retest with the target CPU, PCIe generation, and memory configuration.
+  - title: BRAID-MoE overlaps expert communication with attention compute
+    org: MLIA, Concordia University and Mila
+    authors: John Zarka, Danyal Ahmed, Eugene Belilovsky and Edouard Oyallon
+    venue: arXiv:2611.32572
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32572v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: One or two nodes with four NVIDIA H100 GPUs each
+    baseline: Sequential execution and competing overlap strategies
+    report: For a converted Qwen3-30B-A3B checkpoint the authors report up to 1.29 times prefill speedup and 1.37
+      times decode speedup.
+    basis: Selected models, limited node count and checkpoint adaptation constrain generalization. The paper reports
+      training and inference comparisons.
+    interpretation: Changing internal model dependencies can create more time to hide expert communication, at an
+      adaptation and quality cost.
+    follow: Benchmark separately for fast intra-node and slower inter-node links and validate output quality after
+      conversion.
+  - title: Compiler artifacts improve estimates of GPU arithmetic intensity
+    org: Roofline research team
+    authors: Gregory Bolet and colleagues
+    venue: arXiv:2611.32975
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32975v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and the named authors. Benchmark outcomes are author-reported.
+    platform: Five kernel families on four AMD and NVIDIA GPUs across CUDA, HIP, OpenMP and OpenCL
+    baseline: Source-only estimates and profiled values
+    report: The authors report that supplying compiler artifacts moved the share of estimates within 20% multiplicative
+      tolerance from 8–14% to 26–32%. Reported classifications of the dominant bottleneck were correct in 78–92%
+      of runs.
+    basis: The study covers 179 combinations but precise memory-traffic estimates remain weak. The measured comparisons
+      are author-reported.
+    interpretation: Static estimates can triage kernels for profiling and should be checked against counters before
+      tuning memory traffic.
+    follow: Validate against your device counters and separate cache-sensitive from compute-bound kernels.
+  - title: Architecture-Agnostic Exascale Star-by-Star Simulation of Our Galaxy
+    org: RIKEN, University of Tokyo, Flatiron Institute and collaborators
+    authors: Keiya Hirashima and colleagues
+    venue: SC26 proceedings, pp. 1–13
+    presented: '2026-11-17'
+    url: https://sc26.supercomputing.org/proceedings/papers/paper_pages/gb101.html
+    domain: Accelerator platforms
+    kind: Paper
+    review: Peer reviewed
+    strength: Moderate
+    verified: SC26 published a proceedings record and lists the November 17 presentation. RIKEN released an English
+      research summary November 25. The proceedings posting date and dates of the benchmark runs were not established.
+    platform: ALCF Aurora, OLCF Frontier and JSC JUPITER with Intel, AMD and NVIDIA GPU platforms respectively
+    baseline: Prior N-body and smoothed particle hydrodynamics simulation throughput
+    report: The authors report 144 billion particles processed per second on Aurora, 101 billion on Frontier and
+      135 billion on JUPITER. The reported runs used different accelerator counts.
+    basis: Peer-reviewed proceedings report results across three systems. The benchmark rates are author-reported
+      and are not normalized across accelerator counts.
+    interpretation: The same application scaled across three accelerator ecosystems. These results do not establish
+      a per-device vendor ranking.
+    follow: Compare porting effort, communication scaling and energy per simulated step using fixed workloads and
+      precision.
+  - title: FlashQLA partitions long sequences across GPUs
+    org: FlashQLA research team
+    authors: Xi Lin and colleagues
+    venue: arXiv:2611.32039
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32039v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv lists version 1 and links code. Speedups are author-reported.
+    platform: Up to eight GPUs, with Gated DeltaNet contexts of up to one million tokens
+    baseline: Flash Linear Attention and its KCP context-parallel implementation
+    report: The authors report up to 4.4 times speedup in combined forward and backward execution compared with
+      FLA KCP in the eight-GPU evaluation.
+    basis: The preprint has single- and multi-GPU comparisons. The headline gain applies to the tested Gated DeltaNet
+      operation.
+    interpretation: Sequence partitioning can improve long-context training throughput for recurrent attention layers
+      where chunk-to-chunk dependencies limit concurrency.
+    follow: Measure peak memory and step time in full training runs at production context lengths and batch sizes.
+  - title: Joint collective scheduling cuts optical circuit reconfigurations
+    org: Shanghai Jiao Tong University and collaborators
+    authors: Xinchi Han and colleagues
+    venue: arXiv:2611.34759
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34759v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Modeled 64-supernode, 64-domain scheduling instance and synthetic training replays
+    baseline: Pairwise all-to-all and halving-doubling all-reduce without joint scheduling
+    report: The authors report reconfiguration counts falling from 62 to 3 for pairwise all-to-all and from 10 to
+      2 for halving-doubling all-reduce. Synthetic replays report up to about 34% lower iteration time.
+    basis: The paper provides a formal formulation and workloads parameterized from models. The headline iteration
+      gains are from synthetic replays, without production-fabric validation in this review.
+    interpretation: A topology can look inefficient if separate collectives reconfigure it in lockstep. Coordinating
+      compatible collective phases can reduce downtime.
+    follow: Replay concurrent training and serving collectives on actual switches under measured reconfiguration
+      delay, job churn and link faults.
+  - title: KuroANN reduces SSD reads for filtered vector search
+    org: Yonsei University and Sungshin Women's University
+    authors: Soobin Cho, Nakyung Lee, Jiwoong Park and Gyuyeong Kim
+    venue: arXiv:2611.32908
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32908v1
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Dual Xeon Silver 4514Y, 256 GB DDR5 and an 8 TB WD Black SN850X NVMe SSD
+    baseline: PipeANN-Filter and SSD-adapted Faiss at equal recall on 100 million vectors
+    report: The authors report up to 34.5 times and 9.10 times higher throughput than PipeANN-Filter and Faiss,
+      respectively, by calibrating query I/O budgets to filter match counts.
+    basis: Measured single-server data includes multiple datasets and explicit baselines. Maxima depend on selectivity,
+      recall target and reuse of offline calibration.
+    interpretation: For filtered retrieval, improving which blocks are read can matter more than increasing SSD
+      IOPS.
+    follow: Retest at fixed recall with representative tenant filters, mixed load, changing label distributions
+      and p99 latency.
+  - title: Collective progress informs congestion control for MoE serving
+    org: Beijing University of Posts and Telecommunications and Queen Mary University of London
+    authors: Weiye Chen, Qi Xin and Ahmed M. Abdelmoniem
+    venue: arXiv:2611.32083
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32083v1
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: SimAI packet-level ns-3 model of 16 GPUs and a leaf-spine fabric
+    baseline: HPCC and DCQCN under matched placement and request traces
+    report: At baseline arrival density, the authors report 6.32–19.41% lower mean time to first token and 7.02–27.33%
+      lower mean time per output token than HPCC.
+    basis: The reported comparison uses five trace-guided workloads in simulation. Mixed production traffic and
+      hardware deployment were not established.
+    interpretation: Link utilization alone may miss which collective progress determines inference latency.
+    follow: Pilot on instrumented hardware and measure coexistence with storage and background traffic, using the
+      same topology and inputs.
+  - title: TokenJoule models distributed LLM energy without fitting each workload
+    org: UCLA and imec
+    authors: George Karfakis, Lime Yao, Joyjit Kundu, Debjyoti Bhattacharjee and Puneet Gupta
+    venue: arXiv:2611.31509
+    published: '2026-11-23'
+    url: https://arxiv.org/abs/2611.31509v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: 151 activity-validation runs on NVIDIA A100 and H100, with energy validation on A100
+    baseline: Observed device activity and measured A100 energy
+    report: The authors report 3.3–6.6% activity prediction error and 3.0–6.8% A100 energy prediction error. The
+      model prices compute, memory and communication activity separately.
+    basis: Published methods distinguish measured A100 energy from design-space projections. The measurements do
+      not establish equivalent accuracy for a whole cluster or an unreleased accelerator.
+    interpretation: Use the model to shortlist power-sensitive parallelism and memory choices, then ground TCO in
+      metered jobs.
+    follow: Cross-check board and rack energy, including host, NIC and cooling overhead, across representative training
+      and inference workloads.
+  - title: Mayfly models flash-backed KV residency during inference bursts
+    org: National University of Singapore and Huazhong University of Science and Technology
+    authors: Chunlin Tian and colleagues
+    venue: arXiv:2611.32264
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32264v1
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: H200-based evaluation model with four or eight high-bandwidth flash sites
+    baseline: Parking KV on flash or reading directly whenever HBM is full
+    report: The authors report a 34% shorter run than parking KV at 128 concurrent sessions with four flash sites.
+      They report 55% at 256 sessions with eight sites.
+    basis: The paper uses traces and modeled flash behavior. Numbers depend on concurrency, controller assumptions
+      and the KV lifetime distribution.
+    interpretation: A flash overflow tier is sensitive to burst timing and write amplification. Capacity alone does
+      not determine usefulness.
+    follow: Measure decode-step tails, cold-read traffic and drive wear on target hardware using a representative
+      burst trace.
+  - title: Spade places disaggregated LLM replicas on heterogeneous fleets
+    org: University of Oslo and UiT The Arctic University of Norway
+    authors: Truong-Thanh Le and colleagues
+    venue: arXiv:2611.32881
+    published: '2026-11-24'
+    url: https://arxiv.org/abs/2611.32881v1
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Synthetic 30-device fleet spanning five device classes
+    baseline: Genetic search with dynamic-programming partitioning and exhaustive enumeration
+    report: The authors report that Spade found the optimal placement in 441 ms on their synthetic fleet, while
+      a compared method took about two hours and delivered a 19.7% worse congestion objective.
+    basis: The reported speed and quality are for planning on a synthetic device mix. The paper does not establish
+      production request latency from these figures.
+    interpretation: Pruning can make replanning practical as heterogeneous serving capacity fluctuates.
+    follow: Include real interconnect topology, memory pressure and unexpected node loss in a live evaluation before
+      trusting automated replanning.
+  - title: L2C2 balances sparse attention traffic across modeled accelerator chiplets
+    org: Peking University
+    authors: Kangbo Bai, Zhonghua Mu, Hongze Zhou and Tianyu Jia
+    venue: arXiv:2611.33691
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.33691v1
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint, with ICCAD 2026 acceptance reported by the authors
+    strength: Limited
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Modeled multi-chiplet system with a Llama 3.1 405B workload and modeled 32-GPU comparison systems
+    baseline: Conventional Ring Attention and unoptimized sparse-attention scheduling
+    report: The authors report 1.45 times partial-prefill speed and 1.53 times decode speed in their chiplet evaluation.
+    basis: The preprint reports ICCAD 2026 acceptance. The proceedings landing page did not resolve in this review.
+      Results are from modeled configurations.
+    interpretation: Die-to-die bandwidth and uneven KV traffic can govern the viability of context parallelism on
+      chiplets.
+    follow: Check sensitivity to actual chiplet bandwidth and the distribution of cache reuse before applying the
+      modeled gains.
+  - title: ISTS reuses partial sums in a modeled LLM accelerator
+    org: University of Science and Technology of China
+    authors: Yifan Wang, Zetao Guo, You Xiao, Wendi Sun and Song Chen
+    venue: arXiv:2611.34630
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34630v1
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Cycle-accurate accelerator model cross-checked against RTL timing simulation
+    baseline: Five prior accelerator designs reproduced in the simulator
+    report: The authors report average speedups ranging from 1.27 to 3.09 times across five comparator designs.
+    basis: The evidence comes from architecture modeling with RTL timing checks. Measured silicon performance is
+      unknown.
+    interpretation: The design suggests a route to reducing operations in compressed inference, with benefits depending
+      on weight and KV-cache bit patterns.
+    follow: Request measured throughput, off-chip memory traffic, performance per watt and accuracy on production
+      models as hardware matures.
+  - title: GB10 memory traffic inferred from GPU L2 counters
+    org: GB10 research team
+    authors: Deepak Panigrahy and colleagues
+    venue: arXiv:2611.29915
+    published: '2026-11-23'
+    url: https://arxiv.org/abs/2611.29915v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: NVIDIA DGX Spark and Acer GN100 with GB10 SoCs
+    baseline: Streaming transfers of known size on both platforms
+    report: The authors report that their inferred traffic differed from known transfer sizes by 0.28% or less across
+      the tested systems. They applied the same method to an inference workload.
+    basis: The preprint compares counters against known transfer volume on two platforms and links the tool. Accuracy
+      under highly concurrent workloads remains open.
+    interpretation: An indirect traffic measure can help distinguish workload bandwidth limits from GPU compute
+      limits when no direct interconnect counter is exposed.
+    follow: Validate counter semantics on the deployed driver and test concurrent copies and kernels before using
+      it in capacity models.
+  - title: Hopper-native decoding improves 4-bit KV-cache throughput in tested workloads
+    org: Hopper KV-cache research
+    authors: Jian Zhang
+    venue: arXiv:2611.30027
+    published: '2026-11-23'
+    url: https://arxiv.org/abs/2611.30027v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: NVIDIA H200 with Llama-3.1-8B and Qwen2.5-72B serving tests
+    baseline: FP8 KV paths and existing 4-bit kernels
+    report: The author reports that the proposed 4-bit path held 1.63 times as many tokens in one vLLM evaluation
+      and sustained higher request rates under selected latency targets. Prefill-heavy workloads showed a slowdown.
+    basis: The paper reports kernel, serving and accuracy checks. The outcome is sensitive to workload mixture and
+      the baseline kernel.
+    interpretation: Reduced KV capacity pressure can improve admission and throughput, while prefill and quality
+      results can constrain rollout.
+    follow: Replay production context lengths and measure both prefill and decode tails at fixed quality and memory
+      capacity.
+  - title: Hierarchical KV caching improves protected GPU-serving transfers in tests
+    org: HiPerfCC-KVCache research team
+    authors: Haoxuan Xu and colleagues
+    venue: arXiv:2611.28702
+    published: '2026-11-21'
+    url: https://arxiv.org/abs/2611.28702v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: NVIDIA H200 and RTX PRO 6000 Blackwell running SGLang under confidential computing
+    baseline: Staged, protected KV-transfer HiCache-Workers baseline
+    report: The authors report 1.74 times geometric-mean output-token throughput on H200 at the highest tested load
+      and 1.28 times on RTX PRO 6000 Blackwell.
+    basis: The evaluations cover three models and workloads on two GPU families. Results have not been independently
+      reproduced in this review.
+    interpretation: For confidential inference, transfer handling and scheduling can dominate the value of hierarchical
+      cache tiers.
+    follow: Benchmark protected serving at matched isolation and test peak and burst traffic alongside memory-residency
+      limits.
+  - title: Ossim extends full-stack cluster simulation with live Linux guests
+    org: National University of Singapore and Max Planck Institute for Software Systems
+    authors: Yiliang Wan and colleagues
+    venue: arXiv:2611.29173
+    published: '2026-11-22'
+    url: https://arxiv.org/abs/2611.29173v1
+    domain: Cluster networking
+    kind: Paper
+    review: Extended arXiv version of APSys 2026 paper
+    strength: Moderate
+    verified: The public version and authorship were checked. Benchmark outcomes are author-reported.
+    platform: Live Linux virtual machines with modeled network components and a 16-VM fat-tree case study
+    baseline: gem5 compositions with TimingSimple and O3 CPU models
+    report: The authors report simulated-time speedups of 57–121 times over TimingSimple composition in their distributed
+      comparison. They separately compare timing accuracy and synchronization tradeoffs.
+    basis: The posting extends prior APSys work. Speedups depend on substituting live execution for detailed CPU
+      simulation, so fidelity requirements determine applicability.
+    interpretation: A live-guest simulator can shorten early topology and provisioning experiments where instruction-level
+      fidelity is unnecessary.
+    follow: Calibrate latency and contention against a small physical cluster before relying on extrapolated topology
+      results.
+  - title: Shared Slingshot fabric shows separate storage and collective penalties
+    org: Nanyang Technological University and Lawrence Livermore National Laboratory
+    authors: Chen Wang, Wenzhao Wu, Hyojin Kim and Jae-Seung Yeom
+    venue: PDSW 2026 at SC26
+    presented: '2026-11-16'
+    url: https://sc26.supercomputing.org/proceedings/workshops/workshop_pages/ws_pdsw101.html
+    domain: Distributed storage
+    kind: Paper
+    review: Workshop proceedings, review details unconfirmed
+    strength: Moderate
+    verified: SC26 archive and program confirm authors and presentation date.
+    platform: GNN training on Slingshot-11 with Lustre, VAST and node-local NVMe
+    baseline: Lustre and VAST versus Nimbus NVMe staging
+    report: Authors report separate traffic classes reduce collective contention yet leave data-loader stalls. With
+      warm cache, Nimbus delivered 7.4 times Lustre throughput and 1.31 times VAST throughput in the reported workload.
+    basis: Real-system evidence covers one workload and network. Warm-cache throughput does not establish cold-start
+      performance.
+    interpretation: Fabric QoS and local caching address different sources of stalled GPU time.
+    follow: Test cold and warm cache at realistic sharding. Measure p99 data-loader and collective delays independently.
+  - title: Device-side NCCL collectives approach a measured scale-up latency bound
+    org: ETH Zürich and NVIDIA
+    authors: Siyuan Shen and colleagues
+    venue: SC26 technical papers
+    presented: '2026-11-18'
+    url: https://sc26.supercomputing.org/proceedings/papers/paper_pages/pap670.html
+    domain: Cluster networking
+    kind: Paper
+    review: Peer-reviewed conference paper
+    strength: Moderate
+    verified: The official SC26 archive and schedule confirm the paper and presentation date. The arXiv preprint
+      dates to July 17.
+    platform: GPU scale-up fabric with device-side NCCL and symmetric memory
+    baseline: Measured hardware latency lower bound and existing collective implementations
+    report: Authors report microbenchmark latency within 10% of their measured lower bound, plus application gains
+      in LLM inference and cuSOLVERMp.
+    basis: Measured microbenchmarks and two application cases. The within-domain result does not establish gains
+      on scale-out fabrics.
+    interpretation: Test small-collective latency separately from bulk all-reduce bandwidth for decode-heavy workloads.
+    follow: Sweep message size and placement, then measure inter-token latency and solver time on the intended platform.
+  - title: IO500 records Hammerspace pNFS on compute-local NVMe
+    org: Hammerspace Performance Lab and IO500
+    authors: Hammerspace Performance Lab submission
+    venue: SC26 IO500 10-Node Research List
+    published: '2026-11-23'
+    url: https://io500.org/submissions/view/838
+    domain: Distributed storage
+    kind: Technical report
+    review: Public benchmark submission
+    strength: Moderate
+    verified: IO500 records a November 8 submission date and lists ten client nodes, ten SSD data servers and Ethernet.
+      November 23 is the vendor announcement date. The execution date is unknown.
+    platform: Ten clients at 120 processes each, ten SSD data servers, Ethernet and a Hammerspace pNFS preview build
+    baseline: IO500 10-Node Research List entries with differing configurations
+    report: The registry records a score of 688.01, a bandwidth score of 449.86 GiB/s and a metadata score of 1,052.21
+      kIOP/s. Hammerspace describes client nodes as also serving data from local NVMe.
+    basis: The benchmark registry verifies the submitted configuration and scores. Independent reproduction was
+      not established.
+    interpretation: Compute-local NVMe can provide a fast tier, but mixed workloads and shared failure domains matter.
+    follow: Repeat with storage and training traffic together. Measure tail latency and verify drain and rebuild
+      behavior.
+  - title: CoordRoute evaluates routing multiple inference models under one compute budget
+    org: CoordRoute research team
+    authors: Boning Huangfu, Boxiao Du and Chen Chen
+    venue: arXiv:2611.34161
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34161v1
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    verified: arXiv confirms the dated submission and authors.
+    platform: Azure Conversation and BurstGPT arrival traces with candidate models including Qwen and Kimi
+    baseline: Routing methods including CARROT, MixLLM and Unified Cascade
+    report: Authors report 18.72% higher aggregate utility than the strongest compared router under their evaluated
+      workloads and budget.
+    basis: Trace-driven results depend on the utility and cost model. Production hardware gains were not established.
+    interpretation: Model selection can account for shared GPU or API capacity across requests.
+    follow: Replay local arrivals with measured costs, workload-specific utility and tail-latency limits.
+  - title: Asymmetric speculative decoding changes the draft-model prompt
+    org: HKUST and HKUST (Guangzhou)
+    authors: Guang Huang and Zeyi Wen
+    venue: arXiv:2611.34010
+    published: '2026-11-25'
+    url: https://arxiv.org/abs/2611.34010v1
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    verified: arXiv confirms the dated submission and author list.
+    platform: Llama 3.1 and Qwen experiments, including a fixed-hardware NVIDIA RTX A6000 comparison
+    baseline: Autoregressive decoding and compared speculative methods
+    report: Authors report 2.29–4.95 times speedup over autoregressive decoding across selected tasks. The relative
+      throughput advantage narrowed as batch size rose in their sweep.
+    basis: The paper tests several task classes. Headline speedups use autoregressive decoding as baseline, so gains
+      against a tuned production stack require validation.
+    interpretation: Changes to the draft-model prompt may reduce accelerator time without retraining, subject to
+      batching effects.
+    follow: Measure setup overhead, throughput, quality and p99 latency relative to the current speculative path
+      on the same hardware.
+  updated: '2026-12-01'

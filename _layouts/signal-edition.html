@@ -1,0 +1,63 @@
+---
+layout: base
+---
+{% assign edition = site.data.signal | where: "week", page.week | first %}
+<section class="sec"><div class="wrap">
+  <div class="sh-split">
+    <div><a class="eyebrow" href="{{ '/signal/' | relative_url }}">Wirewalk Signal</a><h1>{{ page.title | escape }}</h1></div>
+    <p>{{ edition.summary | escape }}</p>
+  </div>
+  <nav class="topic-nav" aria-label="Briefing sections">
+    <a href="#hpc-ai-news">HPC &amp; AI News</a>
+    <a href="#research-frontiers">Research Frontiers</a>
+    <a href="{{ '/signal/' | relative_url }}#weekly-briefing">All editions</a>
+  </nav>
+</div></section>
+{% assign groups = "news,research" | split: "," %}
+{% for group in groups %}
+{% if group == 'news' %}
+  {% assign label = 'HPC & AI News' %}{% assign anchor = 'hpc-ai-news' %}
+{% else %}
+  {% assign label = 'Research Frontiers' %}{% assign anchor = 'research-frontiers' %}
+{% endif %}
+<section class="sec" id="{{ anchor }}"><div class="wrap">
+  <h2>{{ label | escape }}</h2>
+  {% assign fields = "verified,report,architecture,performance,operations,interpretation,assumptions,follow" | split: "," %}
+  <div class="plist">
+  {% for item in edition[group] %}
+    <article class="pitem" id="{{ anchor }}-{{ item.title | slugify }}">
+      <div>
+        <h3>{{ item.title | escape }}</h3>
+        <p>{{ item.org | escape }}{% if item.venue %} · {{ item.venue | escape }}{% endif %}</p>
+        {% if item.authors %}<p>{{ item.authors | escape }}</p>{% endif %}
+        {% if group == 'news' %}
+          <p>{{ item.report | escape }}</p><p><b>Infrastructure implications</b><br>{{ item.impact | escape }}</p>
+        {% else %}
+          {% for field in fields %}
+            {% assign value = item[field] %}
+            {% if value %}
+              {% case field %}{% when 'verified' %}{% assign name = 'Verified in source' %}{% when 'report' %}{% assign name = 'Author-reported finding' %}{% when 'follow' %}{% assign name = 'Follow-up' %}{% else %}{% assign name = field | capitalize %}{% endcase %}
+              <p><b>{{ name }}</b><br>{{ value | escape }}</p>
+            {% endif %}
+          {% endfor %}
+          <details><summary>Evidence assessment</summary>
+            <p>{{ item.strength | escape }} · {{ item.basis | escape }}</p>
+            {% if item.platform %}<p><b>Platform and workload</b><br>{{ item.platform | escape }}</p>{% endif %}
+            {% if item.baseline %}<p><b>Metrics and baseline</b><br>{{ item.baseline | escape }}</p>{% endif %}
+          </details>
+        {% endif %}
+        <p><a href="{{ item.url | escape }}" aria-label="Source for {{ item.title | escape }}">Source</a></p>
+      </div>
+      <div class="pm">
+        {% if item.domain %}<b>{{ item.domain | escape }}</b>{% endif %}
+        {% if item.review %}<span>{{ item.review | escape }}</span>{% endif %}
+        <span>Published {% if item.published %}{{ item.published | date: "%b %-d, %Y" }}{% else %}date unknown{% endif %}</span>
+        {% if item.presented %}<span>Presented {{ item.presented | date: "%b %-d, %Y" }}</span>{% endif %}
+        {% if group == 'research' %}<span>Result date {% if item.result %}{{ item.result | date: "%b %-d, %Y" }}{% else %}unknown{% endif %}</span>{% endif %}
+      </div>
+    </article>
+  {% else %}<p>No items in this edition.</p>
+  {% endfor %}
+  </div>
+</div></section>
+{% endfor %}

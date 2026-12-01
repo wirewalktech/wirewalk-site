@@ -12,6 +12,9 @@
 <meta name="description" content="{{ meta_desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+{%- if page.signal_feed %}
+<link rel="alternate" type="application/atom+xml" title="Wirewalk Signal" href="{{ '/signal/feed.xml' | absolute_url }}">
+{%- endif %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ search_title | escape }}">
 <meta property="og:description" content="{{ meta_desc | escape }}">
@@ -34,6 +37,26 @@
 <meta property="og:locale" content="{{ site.locale | default: 'en_US' }}">
 <meta name="twitter:title" content="{{ search_title | escape }}">
 <meta name="twitter:description" content="{{ meta_desc | escape }}">
+{%- if page.signal_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ page.signal_schema | jsonify }},
+  "@id": {{ page.url | absolute_url | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ meta_desc | jsonify }},
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.organization | default: site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
+  }{% if page.week %},
+  "isPartOf": { "@type": "CollectionPage", "@id": {{ '/signal/' | absolute_url | jsonify }} }{% endif %}{% if mod_date %},
+  "dateModified": {{ mod_date | date: "%Y-%m-%d" | jsonify }}{% endif %}
+}
+</script>
+{%- endif %}
 {%- if page.layout == 'post' %}
 <meta name="author" content="{{ site.author }}">
 <meta property="article:author" content="{{ site.author_url | absolute_url }}">

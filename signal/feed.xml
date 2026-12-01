@@ -11,13 +11,13 @@ layout: none
   <author><name>Wirewalk Advisory</name></author>
   {% assign editions = site.data.signal | sort: "week" | reverse %}
   {% assign newest = editions | first %}
-  <updated>{{ newest.week | date_to_xmlschema }}</updated>
+  <updated>{{ newest.updated | default: newest.week | date_to_xmlschema }}</updated>
   {% for edition in editions %}
   <entry>
     <title>Wirewalk Signal — week of {{ edition.week | date: "%B %-d, %Y" }}</title>
-    <link href="{{ '/signal/' | absolute_url }}#week-{{ edition.week }}"/>
+    <link href="{{ '/signal/' | append: edition.week | append: '/' | absolute_url }}"/>
     <id>{{ '/signal/' | absolute_url }}#week-{{ edition.week }}</id>
-    <updated>{{ edition.week | date_to_xmlschema }}</updated>
+    <updated>{{ edition.updated | default: edition.week | date_to_xmlschema }}</updated>
     <summary>{{ edition.summary | xml_escape }}</summary>
   </entry>
   {% endfor %}

@@ -1,11 +1,16 @@
 ---
 layout: base
 title: Wirewalk Signal
-description: HPC and AI infrastructure news and research findings for cluster architecture, performance, and operations.
+seo_title: "Wirewalk Signal: HPC & AI Infrastructure News and Research"
+description: Weekly HPC and AI infrastructure news and research on GPU clusters, accelerators, high-speed fabrics, parallel storage, and workload scheduling.
+permalink: /signal/
 nav_section: signal
+signal_feed: true
+signal_schema: CollectionPage
 ---
 {% assign editions = site.data.signal | sort: "week" | reverse %}
 {% assign latest = editions | first %}
+{% assign latest_url = '/signal/' | append: latest.week | append: '/' %}
 <section class="sec"><div class="wrap">
   <div class="sh-split">
     <div><span class="eyebrow">Wirewalk Advisory</span><h1>Wirewalk Signal</h1></div>
@@ -14,66 +19,43 @@ nav_section: signal
   <nav class="topic-nav" aria-label="Signal sections">
     <a href="#hpc-ai-news">HPC &amp; AI News</a>
     <a href="#research-frontiers">Research Frontiers</a>
-    <a href="#weekly-briefing">Weekly briefing</a>
+    <a href="#weekly-briefing">Weekly editions</a>
     <a href="{{ '/signal/desk/' | relative_url }}">Research Desk</a>
     <a href="{{ '/signal/feed.xml' | relative_url }}">Atom feed</a>
   </nav>
 </div></section>
 <section class="sec" id="weekly-briefing"><div class="wrap">
-  <span class="eyebrow" id="week-{{ latest.week }}">Week of {{ latest.week | date: "%B %-d, %Y" }}</span>
   <h2>Weekly Briefing</h2>
-  <p>{{ latest.summary | escape }}</p>
-  {% for edition in editions offset:1 %}
-    <details id="week-{{ edition.week }}"><summary>Week of {{ edition.week | date: "%B %-d, %Y" }}</summary><p>{{ edition.summary | escape }}</p></details>
-  {% endfor %}
-</div></section>
-{% assign groups = "news,research" | split: "," %}
-{% for group in groups %}
-{% if group == 'news' %}
-  {% assign label = 'HPC & AI News' %}{% assign anchor = 'hpc-ai-news' %}
-{% else %}
-  {% assign label = 'Research Frontiers' %}{% assign anchor = 'research-frontiers' %}
-{% endif %}
-<section class="sec" id="{{ anchor }}"><div class="wrap">
-  <h2>{{ label | escape }}</h2>
-  {% assign fields = "verified,report,architecture,performance,operations,interpretation,assumptions,follow" | split: "," %}
-  {% for edition in editions %}
-  <h3>Week of {{ edition.week | date: "%B %-d, %Y" }}</h3>
   <div class="plist">
-  {% for item in edition[group] %}
-    <article class="pitem">
-      <div>
-        <h4><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h4>
-        <p>{{ item.org | escape }}{% if item.venue %} · {{ item.venue | escape }}{% endif %}</p>
-        {% if item.authors %}<p>{{ item.authors | escape }}</p>{% endif %}
-        {% if group == 'news' %}
-          <p>{{ item.report | escape }}</p><p><b>Infrastructure implications</b><br>{{ item.impact | escape }}</p>
-        {% else %}
-          {% for field in fields %}
-            {% assign value = item[field] %}
-            {% if value %}
-              {% case field %}{% when 'verified' %}{% assign name = 'Verified in source' %}{% when 'report' %}{% assign name = 'Author-reported finding' %}{% when 'follow' %}{% assign name = 'Follow-up' %}{% else %}{% assign name = field | capitalize %}{% endcase %}
-              <p><b>{{ name }}</b><br>{{ value | escape }}</p>
-            {% endif %}
-          {% endfor %}
-          <details><summary>Evidence assessment</summary>
-            <p>{{ item.strength | escape }} · {{ item.basis | escape }}</p>
-            {% if item.platform %}<p><b>Platform and workload</b><br>{{ item.platform | escape }}</p>{% endif %}
-            {% if item.baseline %}<p><b>Metrics and baseline</b><br>{{ item.baseline | escape }}</p>{% endif %}
-          </details>
-        {% endif %}
-      </div>
-      <div class="pm">
-        {% if item.domain %}<b>{{ item.domain | escape }}</b>{% endif %}
-        {% if item.review %}<span>{{ item.review | escape }}</span>{% endif %}
-        <span>Published {% if item.published %}{{ item.published | date: "%b %-d, %Y" }}{% else %}date unknown{% endif %}</span>
-        {% if item.presented %}<span>Presented {{ item.presented | date: "%b %-d, %Y" }}</span>{% endif %}
-        {% if group == 'research' %}<span>Result date {% if item.result %}{{ item.result | date: "%b %-d, %Y" }}{% else %}unknown{% endif %}</span>{% endif %}
-      </div>
-    </article>
-  {% else %}<p>No items in this edition.</p>
-  {% endfor %}
+    {% for edition in editions %}
+      {% assign issue_url = '/signal/' | append: edition.week | append: '/' %}
+      <article class="pitem" id="week-{{ edition.week }}">
+        <div>
+          <h3><a href="{{ issue_url | relative_url }}">Week of {{ edition.week | date: "%B %-d, %Y" }}</a></h3>
+          <p>{{ edition.summary | escape }}</p>
+        </div>
+        <div class="pm"><span>{{ edition.news.size }} news · {{ edition.research.size }} research</span></div>
+      </article>
+    {% endfor %}
   </div>
-  {% endfor %}
 </div></section>
-{% endfor %}
+<section class="sec" id="hpc-ai-news"><div class="wrap">
+  <h2>HPC &amp; AI News</h2>
+  <p>Accelerator deployments, system releases and infrastructure changes with implications for cluster operators.</p>
+  <ul>
+    {% for item in latest.news limit:3 %}
+      <li><a href="{{ latest_url | relative_url }}#hpc-ai-news-{{ item.title | slugify }}">{{ item.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ latest_url | relative_url }}#hpc-ai-news">Read the latest HPC and AI news</a></p>
+</div></section>
+<section class="sec" id="research-frontiers"><div class="wrap">
+  <h2>Research Frontiers</h2>
+  <p>Papers and technical reports with evidence assessments, benchmark context, and questions for follow-up.</p>
+  <ul>
+    {% for item in latest.research limit:3 %}
+      <li><a href="{{ latest_url | relative_url }}#research-frontiers-{{ item.title | slugify }}">{{ item.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ latest_url | relative_url }}#research-frontiers">Read the latest HPC systems research</a></p>
+</div></section>
