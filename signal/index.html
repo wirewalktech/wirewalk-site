@@ -11,51 +11,88 @@ signal_schema: CollectionPage
 {% assign editions = site.data.signal | sort: "week" | reverse %}
 {% assign latest = editions | first %}
 {% assign latest_url = '/signal/' | append: latest.week | append: '/' %}
-<section class="sec"><div class="wrap">
-  <div class="sh-split">
-    <div><span class="eyebrow">Wirewalk Advisory</span><h1>Wirewalk Signal</h1></div>
+
+<style>
+  .signal-front .signal-hero { padding: clamp(2.75rem, 8vw, 6rem) 0 2rem; }
+  .signal-front .signal-hero h1 { margin: 0; font-size: clamp(3rem, 8vw, 6.4rem); line-height: 1; }
+  .signal-front .signal-hero p { max-width: 42rem; margin: 1rem 0; }
+  .signal-front .signal-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .signal-front .signal-edition { padding: clamp(1.25rem, 3vw, 2rem); background: var(--alt); border: 1px solid var(--ln); border-radius: 8px; }
+  .signal-front .signal-edition p { max-width: 48rem; margin: .5rem 0 1rem; }
+  .signal-front .signal-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); padding: 3rem 0; }
+  .signal-front .signal-column { border-top: 3px solid var(--ac); padding-top: 1rem; }
+  .signal-front .signal-story { border-bottom: 1px solid var(--ln); padding: 1.25rem 0; }
+  .signal-front .signal-story h3 { margin: .3rem 0 .5rem; line-height: 1.25; }
+  .signal-front .signal-story p { margin: 0; }
+  .signal-front .signal-meta { font-size: .875rem; }
+  .signal-front .signal-more { display: inline-block; margin-top: 1rem; }
+  .signal-front .signal-archive { border-top: 1px solid var(--ln); padding: 2rem 0 4rem; }
+  @media (max-width: 700px) {
+    .signal-front .signal-columns { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="wrap signal-front">
+  <header class="signal-hero">
+    <h1>Wirewalk Signal</h1>
     <p>Infrastructure news and research for people who design, benchmark, and operate HPC and AI clusters.</p>
-  </div>
-  <nav class="topic-nav" aria-label="Signal sections">
-    <a href="#hpc-ai-news">HPC &amp; AI News</a>
-    <a href="#research-frontiers">Research Frontiers</a>
-    <a href="#weekly-briefing">Weekly editions</a>
-    <a href="{{ '/signal/desk/' | relative_url }}">Research Desk</a>
-    <a href="{{ '/signal/feed.xml' | relative_url }}">Atom feed</a>
-  </nav>
-</div></section>
-<section class="sec" id="weekly-briefing"><div class="wrap">
-  <h2>Weekly Briefing</h2>
-  <div class="plist">
-    {% for edition in editions %}
-      {% assign issue_url = '/signal/' | append: edition.week | append: '/' %}
-      <article class="pitem" id="week-{{ edition.week }}">
-        <div>
-          <h3><a href="{{ issue_url | relative_url }}">Week of {{ edition.week | date: "%B %-d, %Y" }}</a></h3>
-          <p>{{ edition.summary | escape }}</p>
-        </div>
-        <div class="pm"><span>{{ edition.news.size }} news · {{ edition.research.size }} research</span></div>
-      </article>
+    <nav class="signal-nav" aria-label="Signal sections">
+      <a href="#hpc-ai-news">HPC &amp; AI News</a>
+      <a href="#research-frontiers">Research Frontiers</a>
+      <a href="#weekly-briefing">Weekly editions</a>
+      <a href="{{ '/signal/desk/' | relative_url }}">Research Desk</a>
+      <a href="{{ '/signal/feed.xml' | relative_url }}">Atom feed</a>
+    </nav>
+  </header>
+
+  {% if latest %}
+  <section class="signal-edition" aria-labelledby="latest-edition">
+    <span class="eyebrow">Latest briefing</span>
+    <h2 id="latest-edition">Week of <time datetime="{{ latest.week }}">{{ latest.week | date: "%B %-d, %Y" }}</time></h2>
+    <p>{{ latest.summary | escape }}</p>
+    <a href="{{ latest_url | relative_url }}">Read the full briefing</a>
+  </section>
+
+  <div class="signal-columns">
+    {% assign sections = 'news:HPC &amp; AI News:hpc-ai-news,research:Research Frontiers:research-frontiers' | split: ',' %}
+    {% for section in sections %}
+      {% assign labels = section | split: ':' %}
+      {% assign category = labels[0] %}
+      {% assign heading = labels[1] %}
+      {% assign anchor = labels[2] %}
+      <section id="{{ anchor }}" class="signal-column" aria-labelledby="{{ anchor }}-heading">
+        <h2 id="{{ anchor }}-heading">{{ heading }}</h2>
+        {% for item in latest[category] limit:3 %}
+          <article class="signal-story">
+            <p class="signal-meta">
+              {{ item.org | escape }}
+              {% if item.published %} · <time datetime="{{ item.published }}">{{ item.published | date: "%b %-d, %Y" }}</time>{% endif %}
+            </p>
+            <h3><a href="{{ latest_url | relative_url }}#{{ anchor }}-{{ item.title | slugify }}">{{ item.title | escape }}</a></h3>
+            <p>{{ item.report | escape }}</p>
+          </article>
+        {% endfor %}
+        <a class="signal-more" href="{{ latest_url | relative_url }}#{{ anchor }}">See all {{ heading }}</a>
+      </section>
     {% endfor %}
   </div>
-</div></section>
-<section class="sec" id="hpc-ai-news"><div class="wrap">
-  <h2>HPC &amp; AI News</h2>
-  <p>Accelerator deployments, system releases and infrastructure changes with implications for cluster operators.</p>
-  <ul>
-    {% for item in latest.news limit:3 %}
-      <li><a href="{{ latest_url | relative_url }}#hpc-ai-news-{{ item.title | slugify }}">{{ item.title | escape }}</a></li>
-    {% endfor %}
-  </ul>
-  <p><a href="{{ latest_url | relative_url }}#hpc-ai-news">Read the latest HPC and AI news</a></p>
-</div></section>
-<section class="sec" id="research-frontiers"><div class="wrap">
-  <h2>Research Frontiers</h2>
-  <p>Papers and technical reports with evidence assessments, benchmark context, and questions for follow-up.</p>
-  <ul>
-    {% for item in latest.research limit:3 %}
-      <li><a href="{{ latest_url | relative_url }}#research-frontiers-{{ item.title | slugify }}">{{ item.title | escape }}</a></li>
-    {% endfor %}
-  </ul>
-  <p><a href="{{ latest_url | relative_url }}#research-frontiers">Read the latest HPC systems research</a></p>
-</div></section>
+  {% endif %}
+
+  {% if editions.size > 1 %}
+  <section class="signal-archive" id="weekly-briefing" aria-labelledby="archive-heading">
+    <h2 id="archive-heading">Previous editions</h2>
+    <div class="plist">
+      {% for edition in editions offset:1 %}
+        {% assign issue_url = '/signal/' | append: edition.week | append: '/' %}
+        <article class="pitem" id="week-{{ edition.week }}">
+          <div>
+            <h3><a href="{{ issue_url | relative_url }}">Week of {{ edition.week | date: "%B %-d, %Y" }}</a></h3>
+            <p>{{ edition.summary | escape }}</p>
+          </div>
+          <div class="pm"><span>{{ edition.news.size }} news · {{ edition.research.size }} research</span></div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
