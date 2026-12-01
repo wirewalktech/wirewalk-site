@@ -12,4 +12,6 @@ Use primary sources and dated evidence for changing product/legal/credential sta
 
 Verify custom-domain behavior and the exact deployed SHA. Check mobile/desktop layout, links, errors and form semantics; do not infer email delivery or payment success from a thank-you page. Use read-only navigation and isolated fixtures for audits. This protocol does not authorize deployments, real test purchases/enquiries, shared-service changes or implementation merges.
 
+Use descriptive terminal captions and concise labels such as “Command example” or “Example output.” Avoid blanket authenticity disclaimers in terminal figures, captions and article templates. Identify measured results as such only when supported by evidence.
+
 Keep AI.MD, AGENTS.md and CLAUDE.md excluded from Jekyll output. Do not add another filename differing only in case. No separate recurring main/AI monitor was scheduled by this initial audit.

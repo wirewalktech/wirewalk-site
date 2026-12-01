@@ -10,7 +10,7 @@
     "language": "bash",
     "image": "/assets/lab/powerscale-multiprotocol-identity-acls.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "weka-encryption-kms-recovery": {
     "title": "Establish the release and encryption state",
@@ -23,7 +23,7 @@
     "language": "bash",
     "image": "/assets/lab/weka-encryption-kms-recovery.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "s3-object-lock-version-aware-recovery": {
     "title": "Inspect a known test object",
@@ -36,7 +36,7 @@
     "language": "bash",
     "image": "/assets/lab/s3-object-lock-version-aware-recovery.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "nfs-auth-sys-kerberos-boundaries": {
     "title": "Inspect what the client actually mounted",
@@ -49,7 +49,7 @@
     "language": "bash",
     "image": "/assets/lab/nfs-auth-sys-kerberos-boundaries.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "suricata-ids-first-sensor": {
     "title": "Validate configuration and a known capture",
@@ -62,7 +62,7 @@
     "language": "bash",
     "image": "/assets/lab/suricata-ids-first-sensor.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "zeek-network-investigation-context": {
     "title": "Begin with a known capture",
@@ -75,7 +75,7 @@
     "language": "bash",
     "image": "/assets/lab/zeek-network-investigation-context.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "snort3-rule-validation": {
     "title": "Validate syntax and behavior separately",
@@ -88,7 +88,7 @@
     "language": "bash",
     "image": "/assets/lab/snort3-rule-validation.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "detection-rules-regression-tests": {
     "title": "Use the engine's parser",
@@ -101,7 +101,7 @@
     "language": "text",
     "image": "/assets/lab/detection-rules-regression-tests.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "missing-security-telemetry-prometheus": {
     "title": "Express freshness explicitly",
@@ -114,7 +114,7 @@
     "language": "promql",
     "image": "/assets/lab/missing-security-telemetry-prometheus.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "privileged-ssh-bastion-boundaries": {
     "title": "Inspect effective OpenSSH settings",
@@ -127,7 +127,7 @@
     "language": "bash",
     "image": "/assets/lab/privileged-ssh-bastion-boundaries.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "ucx-transport-gpu-memory-debugging": {
     "title": "Inventory the build the ranks will load",
@@ -140,7 +140,7 @@
     "language": "bash",
     "image": "/assets/lab/ucx-transport-gpu-memory-debugging.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "kueue-hpc-ai-batch-admission-setup-debugging": {
     "title": "Follow the first unsatisfied condition",
@@ -153,7 +153,7 @@
     "language": "bash",
     "image": "/assets/lab/kueue-hpc-ai-batch-admission-setup-debugging.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "when-storage-is-actually-the-fabric": {
     "title": "Working example",
@@ -166,7 +166,7 @@
     "language": "text",
     "image": "/assets/lab/when-storage-is-actually-the-fabric.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "nvidia-driver-kernel-upgrade-release-unit": {
     "title": "Capture the old release before changing it",
@@ -179,7 +179,7 @@
     "language": "bash",
     "image": "/assets/lab/nvidia-driver-kernel-upgrade-release-unit.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "nvidia-gpu-xid-ecc-fault-recovery-triage": {
     "title": "Build the device and workload inventory first",
@@ -192,7 +192,7 @@
     "language": "bash",
     "image": "/assets/lab/nvidia-gpu-xid-ecc-fault-recovery-triage.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "runai-hpc-ai-gpu-platform-setup-troubleshooting": {
     "title": "Install from the selected environment's instructions",
@@ -205,7 +205,7 @@
     "language": "bash",
     "image": "/assets/lab/runai-hpc-ai-gpu-platform-setup-troubleshooting.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "benchmarks-that-lie": {
     "title": "1. The read you measured was served from memory",
@@ -218,7 +218,7 @@
     "language": "bash",
     "image": "/assets/lab/benchmarks-that-lie.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "slurm-job-arrays-metadata-concurrency": {
     "title": "Make the task index refer to a stable input",
@@ -231,7 +231,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-job-arrays-metadata-concurrency.png",
     "width": 1440,
-    "height": 636
+    "height": 577
   },
   "selinux-denials-without-disabling": {
     "title": "Capture the actual denial",
@@ -244,7 +244,7 @@
     "language": "bash",
     "image": "/assets/lab/selinux-denials-without-disabling.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "nvidia-mig-slurm-profile-admission": {
     "title": "Validate discovery before writing resource names",
@@ -257,7 +257,7 @@
     "language": "bash",
     "image": "/assets/lab/nvidia-mig-slurm-profile-admission.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "nfs-nconnect-workload-validation": {
     "title": "Control the client's starting state",
@@ -270,7 +270,7 @@
     "language": "bash",
     "image": "/assets/lab/nfs-nconnect-workload-validation.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "ansible-linux-patching-canaries": {
     "title": "Control the batch size",
@@ -283,7 +283,7 @@
     "language": "yaml",
     "image": "/assets/lab/ansible-linux-patching-canaries.png",
     "width": 1440,
-    "height": 636
+    "height": 577
   },
   "cuda-gdb-compute-sanitizer-correctness": {
     "title": "Keep host and device debugging builds separate",
@@ -296,7 +296,7 @@
     "language": "bash",
     "image": "/assets/lab/cuda-gdb-compute-sanitizer-correctness.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "the-green-check-that-hides-a-broken-result": {
     "title": "Class one: the error that exits zero",
@@ -309,7 +309,7 @@
     "language": "text",
     "image": "/assets/lab/the-green-check-that-hides-a-broken-result.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "nvme-health-error-log-endurance-analysis": {
     "title": "Preserve a baseline with identity and time",
@@ -322,7 +322,7 @@
     "language": "bash",
     "image": "/assets/lab/nvme-health-error-log-endurance-analysis.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "openscap-hardening-evidence": {
     "title": "Inspect before evaluating",
@@ -335,7 +335,7 @@
     "language": "bash",
     "image": "/assets/lab/openscap-hardening-evidence.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "intel-oneapi-compiler-gdb-optimized-debugging": {
     "title": "Make optimization an explicit variable",
@@ -348,7 +348,7 @@
     "language": "bash",
     "image": "/assets/lab/intel-oneapi-compiler-gdb-optimized-debugging.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "slinky-slurm-operator-kubernetes-setup-debugging": {
     "title": "Pin the operator, CRDs and cluster chart",
@@ -361,7 +361,7 @@
     "language": "bash",
     "image": "/assets/lab/slinky-slurm-operator-kubernetes-setup-debugging.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "pcie-aer-link-width-gpu-nic-diagnostics": {
     "title": "Start with the platform's intended topology",
@@ -374,7 +374,7 @@
     "language": "bash",
     "image": "/assets/lab/pcie-aer-link-width-gpu-nic-diagnostics.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "slurm-efficiency-accounting-traps": {
     "title": "What CPU efficiency actually is",
@@ -387,7 +387,7 @@
     "language": "text",
     "image": "/assets/lab/slurm-efficiency-accounting-traps.png",
     "width": 1440,
-    "height": 815
+    "height": 756
   },
   "kubernetes-security-boundaries": {
     "title": "Inspect the deployed objects",
@@ -400,7 +400,7 @@
     "language": "bash",
     "image": "/assets/lab/kubernetes-security-boundaries.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "rdma-memory-registration-memlock-context": {
     "title": "Read limits from inside the actual allocation",
@@ -413,7 +413,7 @@
     "language": "bash",
     "image": "/assets/lab/rdma-memory-registration-memlock-context.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "slurm-checkpoint-signals-requeue-contract": {
     "title": "Send warnings to the process that can act on them",
@@ -426,7 +426,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-checkpoint-signals-requeue-contract.png",
     "width": 1440,
-    "height": 593
+    "height": 532
   },
   "dcgm-gpu-telemetry-job-attribution": {
     "title": "Validate the pipeline with known behavior",
@@ -439,7 +439,7 @@
     "language": "bash",
     "image": "/assets/lab/dcgm-gpu-telemetry-job-attribution.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "bcm-image-drift-release-validation": {
     "title": "Keep three inventories instead of one reassuring label",
@@ -452,7 +452,7 @@
     "language": "bash",
     "image": "/assets/lab/bcm-image-drift-release-validation.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "nsight-systems-compute-cache-core-analysis": {
     "title": "Find where elapsed time is actually spent",
@@ -465,7 +465,7 @@
     "language": "bash",
     "image": "/assets/lab/nsight-systems-compute-cache-core-analysis.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "ninety-seven-percent-of-the-work-was-unnecessary": {
     "title": "Measure the stages before touching anything",
@@ -478,7 +478,7 @@
     "language": "text",
     "image": "/assets/lab/ninety-seven-percent-of-the-work-was-unnecessary.png",
     "width": 1440,
-    "height": 593
+    "height": 532
   },
   "slurm-controller-ha-failover-state-validation": {
     "title": "Prove that the shared path is the intended filesystem",
@@ -491,7 +491,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-controller-ha-failover-state-validation.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "intel-vtune-pcm-core-cache-memory-analysis": {
     "title": "Inventory the CPU set the application can actually use",
@@ -504,7 +504,7 @@
     "language": "bash",
     "image": "/assets/lab/intel-vtune-pcm-core-cache-memory-analysis.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "lustre-striping-ai-hpc-workloads": {
     "title": "Understand the layout before tuning it",
@@ -517,7 +517,7 @@
     "language": "bash",
     "image": "/assets/lab/lustre-striping-ai-hpc-workloads.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "nvme-controller-namespace-identity-management": {
     "title": "Inventory from the top and the bottom",
@@ -530,7 +530,7 @@
     "language": "bash",
     "image": "/assets/lab/nvme-controller-namespace-identity-management.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "powerscale-isilon-nfs-performance-troubleshooting": {
     "title": "Establish what the Linux client actually mounted",
@@ -543,7 +543,7 @@
     "language": "bash",
     "image": "/assets/lab/powerscale-isilon-nfs-performance-troubleshooting.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "environment-modules-failure-modes": {
     "title": "What `module` actually is",
@@ -556,7 +556,7 @@
     "language": "text",
     "image": "/assets/lab/environment-modules-failure-modes.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
     "title": "Establish the host baseline before installing a network recipe",
@@ -569,7 +569,7 @@
     "language": "bash",
     "image": "/assets/lab/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "osu-micro-benchmarks": {
     "title": "The two that matter most",
@@ -582,7 +582,7 @@
     "language": "bash",
     "image": "/assets/lab/osu-micro-benchmarks.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "dns-mail-authentication-audit": {
     "title": "Inspect the exact names",
@@ -595,7 +595,7 @@
     "language": "bash",
     "image": "/assets/lab/dns-mail-authentication-audit.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "lustre-client-eviction-recovery-evidence": {
     "title": "Collect both sides of the conversation",
@@ -608,7 +608,7 @@
     "language": "bash",
     "image": "/assets/lab/lustre-client-eviction-recovery-evidence.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "node-local-state-and-the-reimage-that-erases-it": {
     "title": "Classify the change before making it",
@@ -621,7 +621,7 @@
     "language": "bash",
     "image": "/assets/lab/node-local-state-and-the-reimage-that-erases-it.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "infiniband-error-counters-deltas-not-totals": {
     "title": "The only reading that means anything is a delta",
@@ -634,7 +634,7 @@
     "language": "bash",
     "image": "/assets/lab/infiniband-error-counters-deltas-not-totals.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "hpcg-benchmarking": {
     "title": "Configuration",
@@ -647,7 +647,7 @@
     "language": "text",
     "image": "/assets/lab/hpcg-benchmarking.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "amd-uprof-ibs-core-cache-numa-analysis": {
     "title": "Map the topology the operating system exposes",
@@ -660,7 +660,7 @@
     "language": "bash",
     "image": "/assets/lab/amd-uprof-ibs-core-cache-numa-analysis.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "shell-idioms-that-corrupt-a-data-pipeline": {
     "title": "1. `IFS=$(printf '\\t')` is an empty IFS",
@@ -673,7 +673,7 @@
     "language": "bash",
     "image": "/assets/lab/shell-idioms-that-corrupt-a-data-pipeline.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "ior-mdtest-parallel-storage": {
     "title": "Defeating the cache, which is most of the work",
@@ -686,7 +686,7 @@
     "language": "bash",
     "image": "/assets/lab/ior-mdtest-parallel-storage.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "connectx-firmware-management-mft": {
     "title": "Start the driver, find the device",
@@ -699,7 +699,7 @@
     "language": "bash",
     "image": "/assets/lab/connectx-firmware-management-mft.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "gpfs-client-cluster-remote-mount": {
     "title": "Create the client cluster",
@@ -712,7 +712,7 @@
     "language": "bash",
     "image": "/assets/lab/gpfs-client-cluster-remote-mount.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "gpfs-ece-cluster-deployment": {
     "title": "Create the cluster",
@@ -725,7 +725,7 @@
     "language": "bash",
     "image": "/assets/lab/gpfs-ece-cluster-deployment.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "infiniband-lid-budget-lmc": {
     "title": "The constraint that actually bites",
@@ -738,7 +738,7 @@
     "language": "bash",
     "image": "/assets/lab/infiniband-lid-budget-lmc.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "nccl-tests-collective-bandwidth": {
     "title": "Building it",
@@ -751,7 +751,7 @@
     "language": "bash",
     "image": "/assets/lab/nccl-tests-collective-bandwidth.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "nvme-firmware-slots-activation-maintenance": {
     "title": "Read slot capabilities and the current state",
@@ -764,7 +764,7 @@
     "language": "bash",
     "image": "/assets/lab/nvme-firmware-slots-activation-maintenance.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "opensm-routing-engines": {
     "title": "Confirming what is running",
@@ -777,7 +777,7 @@
     "language": "bash",
     "image": "/assets/lab/opensm-routing-engines.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "quantum-switch-port-splitting": {
     "title": "The renumbering",
@@ -790,7 +790,7 @@
     "language": "bash",
     "image": "/assets/lab/quantum-switch-port-splitting.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "mpi-fanout-collective-scaling": {
     "title": "osu_mbw_mr, and why message rate is a separate ceiling",
@@ -803,7 +803,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-fanout-collective-scaling.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "mpi-layered-test-methodology": {
     "title": "Layer 0: inventory before measurement",
@@ -816,7 +816,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-layered-test-methodology.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "mpi-infiniband-vs-spectrumx": {
     "title": "Checking the chain",
@@ -829,7 +829,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-infiniband-vs-spectrumx.png",
     "width": 1440,
-    "height": 593
+    "height": 532
   },
   "mpi-multirail-multileg": {
     "title": "First: is the second rail carrying anything at all?",
@@ -842,7 +842,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-multirail-multileg.png",
     "width": 1440,
-    "height": 771
+    "height": 711
   },
   "linux-irq-rss-numa-network-cpu-tuning": {
     "title": "Inventory queue, interrupt and CPU topology",
@@ -855,7 +855,7 @@
     "language": "bash",
     "image": "/assets/lab/linux-irq-rss-numa-network-cpu-tuning.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "mpi-mixed-generation-fabrics": {
     "title": "The width trap",
@@ -868,7 +868,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-mixed-generation-fabrics.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "mpi-troubleshooting-playbook": {
     "title": "Hangs at startup",
@@ -881,7 +881,7 @@
     "language": "bash",
     "image": "/assets/lab/mpi-troubleshooting-playbook.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "prometheus-textfile-collector-silent-rejection": {
     "title": "How to tell",
@@ -894,7 +894,7 @@
     "language": "bash",
     "image": "/assets/lab/prometheus-textfile-collector-silent-rejection.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "measuring-compression-parallel-filesystem": {
     "title": "Ask the component that allocates blocks",
@@ -907,7 +907,7 @@
     "language": "bash",
     "image": "/assets/lab/measuring-compression-parallel-filesystem.png",
     "width": 1440,
-    "height": 326
+    "height": 265
   },
   "spectrum-x-multiplane-ra21-setup-validation": {
     "title": "Admit a canary only after each layer passes",
@@ -920,7 +920,7 @@
     "language": "bash",
     "image": "/assets/lab/spectrum-x-multiplane-ra21-setup-validation.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "reading-gpu-utilization-mfu-honestly": {
     "title": "What nvidia-smi's utilization field measures",
@@ -933,7 +933,7 @@
     "language": "bash",
     "image": "/assets/lab/reading-gpu-utilization-mfu-honestly.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "verifying-multi-terabyte-transfer-checksums": {
     "title": "Ask for a checksum that covers the whole object",
@@ -946,7 +946,7 @@
     "language": "bash",
     "image": "/assets/lab/verifying-multi-terabyte-transfer-checksums.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "directories-that-execute-everything-in-them": {
     "title": "The contract, stated plainly",
@@ -959,7 +959,7 @@
     "language": "text",
     "image": "/assets/lab/directories-that-execute-everything-in-them.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "caching-filesystems-where-the-acl-is-authoritative": {
     "title": "The cache is a view, and views do not own data",
@@ -972,7 +972,7 @@
     "language": "bash",
     "image": "/assets/lab/caching-filesystems-where-the-acl-is-authoritative.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "who-pays-for-egress-establish-it-behaviourally": {
     "title": "The configuration call you cannot make",
@@ -985,7 +985,7 @@
     "language": "bash",
     "image": "/assets/lab/who-pays-for-egress-establish-it-behaviourally.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "amd-rocm-rocgdb-rocprofv3-gpu-analysis": {
     "title": "Capture the actual host and device environment",
@@ -998,7 +998,7 @@
     "language": "bash",
     "image": "/assets/lab/amd-rocm-rocgdb-rocprofv3-gpu-analysis.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "the-scheduled-job-that-stopped-reporting": {
     "title": "1. The script that silences its own notifications",
@@ -1011,7 +1011,7 @@
     "language": "bash",
     "image": "/assets/lab/the-scheduled-job-that-stopped-reporting.png",
     "width": 1440,
-    "height": 414
+    "height": 355
   },
   "lustre-metadata-capacity-performance-operations": {
     "title": "Check capacity at target granularity",
@@ -1024,7 +1024,7 @@
     "language": "bash",
     "image": "/assets/lab/lustre-metadata-capacity-performance-operations.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "nvme-multipath-ana-failure-validation": {
     "title": "Establish one namespace identity across the paths",
@@ -1037,7 +1037,7 @@
     "language": "bash",
     "image": "/assets/lab/nvme-multipath-ana-failure-validation.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "storage-scale-filesets-inodes-quota-troubleshooting": {
     "title": "Confirm the filesystem behind the path",
@@ -1050,7 +1050,7 @@
     "language": "bash",
     "image": "/assets/lab/storage-scale-filesets-inodes-quota-troubleshooting.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "slurm-node-local-scratch-staging-result-publication": {
     "title": "Use a job-specific namespace",
@@ -1063,7 +1063,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-node-local-scratch-staging-result-publication.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "redfish-automation-state-machines-tasks-etags": {
     "title": "Discover resources instead of inventing their paths",
@@ -1076,7 +1076,7 @@
     "language": "bash",
     "image": "/assets/lab/redfish-automation-state-machines-tasks-etags.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "gpfs-multihomed-storage-arp-source-routing": {
     "title": "Capture the failing discovery exchange",
@@ -1089,7 +1089,7 @@
     "language": "bash",
     "image": "/assets/lab/gpfs-multihomed-storage-arp-source-routing.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "slurm-cgroup-v2-gpu-isolation-validation": {
     "title": "Establish what the node actually booted",
@@ -1102,7 +1102,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-cgroup-v2-gpu-isolation-validation.png",
     "width": 1440,
-    "height": 369
+    "height": 310
   },
   "slurm-pending-jobs-priority-backfill-qos": {
     "title": "Capture a complete request",
@@ -1115,7 +1115,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-pending-jobs-priority-backfill-qos.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "slurm-job-failure-memory-exit-code-debugging": {
     "title": "Read the allocation and its steps",
@@ -1128,7 +1128,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-job-failure-memory-exit-code-debugging.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "slurm-distributed-job-hangs-launch-ranks-fabric": {
     "title": "Prove the launch layer first",
@@ -1141,7 +1141,7 @@
     "language": "bash",
     "image": "/assets/lab/slurm-distributed-job-hangs-launch-ranks-fabric.png",
     "width": 1440,
-    "height": 503
+    "height": 444
   },
   "docker-apptainer-research-container-operating-models": {
     "title": "Make filesystem visibility part of the interface",
@@ -1154,7 +1154,7 @@
     "language": "bash",
     "image": "/assets/lab/docker-apptainer-research-container-operating-models.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "apptainer-mpi-rdma-host-container-compatibility": {
     "title": "Verify launcher compatibility separately",
@@ -1167,7 +1167,7 @@
     "language": "bash",
     "image": "/assets/lab/apptainer-mpi-rdma-host-container-compatibility.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   },
   "nvidia-enroot-pyxis-slurm-container-pipeline": {
     "title": "Launch a bounded GPU acceptance job",
@@ -1180,7 +1180,7 @@
     "language": "bash",
     "image": "/assets/lab/nvidia-enroot-pyxis-slurm-container-pipeline.png",
     "width": 1440,
-    "height": 593
+    "height": 532
   },
   "spectrum-x-spcx-ecn-firmware-parameter-audit": {
     "title": "Capture full firmware state before filtering it",
@@ -1193,7 +1193,7 @@
     "language": "bash",
     "image": "/assets/lab/spectrum-x-spcx-ecn-firmware-parameter-audit.png",
     "width": 1440,
-    "height": 548
+    "height": 489
   },
   "beegfs-buddy-mirroring-resync-recovery": {
     "title": "Qualify mirroring in an isolated namespace",
@@ -1206,6 +1206,6 @@
     "language": "bash",
     "image": "/assets/lab/beegfs-buddy-mirroring-resync-recovery.png",
     "width": 1440,
-    "height": 459
+    "height": 399
   }
 }
