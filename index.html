@@ -26,12 +26,47 @@ description: >-
   </div>
   <aside class="scopes" aria-label="Explore Wirewalk">
     <div class="hd"><span>Find what you need</span></div>
+    <a href="#latest-signal">HPC &amp; AI news and opinion</a>
     <a href="{{ '/guides/' | relative_url }}">Find a technical starting point<span aria-hidden="true">→</span></a>
     <a href="{{ '/experience/' | relative_url }}">Experience and background<span aria-hidden="true">→</span></a>
     <a href="{{ '/working-together/' | relative_url }}">How engagements work<span aria-hidden="true">→</span></a>
     <a href="{{ '/lab/' | relative_url }}">Lab tools and examples<span aria-hidden="true">→</span></a>
   </aside>
 </div></section>
+{% assign signal_editions = site.data.signal | sort: "week" | reverse %}
+{% assign signal_issue = signal_editions | first %}
+{% if signal_issue %}
+{% assign signal_url = '/signal/' | append: signal_issue.week | append: '/' %}
+{% for issue in signal_editions %}
+  {% if issue.analysis and issue.analysis.size > 0 %}
+    {% assign signal_opinion = issue.analysis | first %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<section class="sec" id="latest-signal" aria-labelledby="latest-signal-heading"><div class="wrap">
+  <div class="sh-split">
+    <div><span class="eyebrow">Wirewalk Signal</span><h2 id="latest-signal-heading">HPC &amp; AI news, research and opinion</h2></div>
+    <p><a class="ilink" href="{{ '/signal/' | relative_url }}">Browse Wirewalk Signal</a></p>
+  </div>
+  <div class="g3">
+    {% assign signal_news = signal_issue.news | first %}
+    {% if signal_news %}<div><span class="eyebrow">HPC &amp; AI News</span>
+      <h3><a href="{{ signal_url | relative_url }}#hpc-ai-news-{{ signal_news.title | slugify }}">{{ signal_news.title | escape }}</a></h3>
+      <p>{{ signal_news.report | truncate: 155 | escape }}</p>
+    </div>{% endif %}
+    {% assign signal_research = signal_issue.research | first %}
+    {% if signal_research %}<div><span class="eyebrow">Research Frontiers</span>
+      <h3><a href="{{ signal_url | relative_url }}#research-frontiers-{{ signal_research.title | slugify }}">{{ signal_research.title | escape }}</a></h3>
+      <p>{{ signal_research.report | default: signal_research.verified | truncate: 155 | escape }}</p>
+    </div>{% endif %}
+    {% if signal_opinion %}<div><span class="eyebrow">Wirewalk Analysis · Opinion</span>
+      <h3><a href="{{ signal_opinion.url | relative_url }}">{{ signal_opinion.title | escape }}</a></h3>
+      {% assign opinion_post = site.posts | where: "url", signal_opinion.url | first %}
+      {% if opinion_post.summary %}<p>{{ opinion_post.summary | strip_html | truncate: 155 | escape }}</p>{% endif %}
+    </div>{% endif %}
+  </div>
+</div></section>
+{% endif %}
 <section class="sec tint" id="start"><div class="wrap">
   <div class="sh"><span class="eyebrow">A place to start</span><h2>What would help your team move forward?</h2></div>
   <div class="g3">
