@@ -12,6 +12,7 @@
   {%- for post in site.posts %}
   <entry>
     <title>{{ post.title | xml_escape }}</title>
+    {% if post.author %}<author><name>{{ post.author | xml_escape }}</name></author>{% endif %}
     <link href="{{ post.url | absolute_url }}"/>
     <published>{{ post.date | date_to_xmlschema }}</published>
     <updated>{{ post.last_reviewed | default: post.date | date_to_xmlschema }}</updated>

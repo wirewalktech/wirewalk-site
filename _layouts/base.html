@@ -58,8 +58,10 @@
 </script>
 {%- endif %}
 {%- if page.layout == 'post' %}
-<meta name="author" content="{{ site.author }}">
-<meta property="article:author" content="{{ site.author_url | absolute_url }}">
+{%- assign byline = page.author | default: site.author -%}
+{%- assign byline_url = page.author_url | default: site.author_url -%}
+<meta name="author" content="{{ byline | escape }}">
+<meta property="article:author" content="{{ byline_url | absolute_url }}">
 <meta property="article:published_time" content="{{ pub_date | date_to_xmlschema }}">
 {% if mod_date %}<meta property="article:modified_time" content="{{ mod_date | date_to_xmlschema }}">{% endif %}
 {%- if page.category %}<meta property="article:section" content="{{ page.category }}">{% endif %}
@@ -70,7 +72,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
+  "@type": "{% if page.category == 'Wirewalk Analysis' %}Article{% else %}TechArticle{% endif %}",
   "@id": {{ page.url | absolute_url | append: '#article' | jsonify }},
   "headline": {{ page.title | jsonify }},
   "description": {{ meta_desc | jsonify }},
@@ -80,11 +82,11 @@
   {% if mod_date %}"dateModified": "{{ mod_date | date_to_xmlschema }}",{% endif %}
   "inLanguage": "en",
   "author": {
-    "@type": "Person",
-    "@id": {{ site.author_url | absolute_url | append: '#person' | jsonify }},
-    "name": {{ site.author | jsonify }},
-    "jobTitle": {{ site.author_role | jsonify }},
-    "url": {{ site.author_url | absolute_url | jsonify }}
+    "@type": "{% if page.author %}Organization{% else %}Person{% endif %}",
+    "@id": {% if page.author %}{{ byline_url | absolute_url | append: '#analysis' | jsonify }}{% else %}{{ byline_url | absolute_url | append: '#person' | jsonify }}{% endif %},
+    "name": {{ byline | jsonify }},{% unless page.author %}
+    "jobTitle": {{ site.author_role | jsonify }},{% endunless %}
+    "url": {{ byline_url | absolute_url | jsonify }}
   },
   "publisher": {
     "@type": "Organization",

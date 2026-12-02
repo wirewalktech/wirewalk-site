@@ -50,6 +50,13 @@ signal_schema: CollectionPage
     <span class="eyebrow">Latest briefing</span>
     <h2 id="latest-edition">Week of <time datetime="{{ latest.week }}">{{ latest.week | date: "%B %-d, %Y" }}</time></h2>
     <p>{{ latest.summary | escape }}</p>
+    {% if latest.analysis %}
+      <ul aria-label="Wirewalk Analysis">
+      {% for article in latest.analysis %}
+        <li><strong>Wirewalk Analysis</strong> · <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></li>
+      {% endfor %}
+      </ul>
+    {% endif %}
     <a href="{{ latest_url | relative_url }}">Read the full briefing</a>
   </section>
 

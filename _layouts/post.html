@@ -9,14 +9,10 @@ layout: base
     <h1>{{ page.title }}</h1>
     {%- if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
     <div class="art-meta">
-      {%- comment -%}
-        Byline in the layout, not in 60-odd front matter blocks: one place to change,
-        and no post can be published without it. rel=author + the itemprop pair give
-        the name a machine-readable home alongside the JSON-LD in the head.
-      {%- endcomment -%}
-      <span class="byline" itemprop="author" itemscope itemtype="https://schema.org/Person">By <a
-        href="{{ site.author_url | default: '/about/lenny-shovsky/' | relative_url }}"
-        rel="author"><span itemprop="name">{{ site.author }}</span></a></span>
+      {%- assign byline = page.author | default: site.author -%}
+      {%- assign byline_url = page.author_url | default: site.author_url -%}
+      <span class="byline" itemprop="author" itemscope itemtype="https://schema.org/{% if page.author %}Organization{% else %}Person{% endif %}">By <a
+        href="{{ byline_url | relative_url }}" rel="author"><span itemprop="name">{{ byline | escape }}</span></a></span>
       <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></span>
       <span>{{ mins }} min read</span>
       {%- for t in page.tags %}<a class="tag" href="{{ '/writing/topics/' | relative_url }}#t-{{ t | slugify }}">{{ t }}</a>{% endfor %}

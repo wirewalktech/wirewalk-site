@@ -6,6 +6,13 @@ layout: base
   <div class="sh-split">
     <div><a class="eyebrow" href="{{ '/signal/' | relative_url }}">Wirewalk Signal</a><h1>{{ page.title | escape }}</h1></div>
     <p>{{ edition.summary | escape }}</p>
+    {% if edition.analysis %}
+      <ul aria-label="Wirewalk Analysis">
+      {% for article in edition.analysis %}
+        <li><strong>Wirewalk Analysis</strong> · <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></li>
+      {% endfor %}
+      </ul>
+    {% endif %}
   </div>
   <nav class="topic-nav" aria-label="Briefing sections">
     <a href="#hpc-ai-news">HPC &amp; AI News</a>
