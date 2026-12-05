@@ -1,8 +1,49 @@
 - week: '2026-11-30'
-  summary: Google’s self-service GKE scaling and Lambda’s pod-scale optics comparison put deployment speed and fabric
-    serviceability in focus. Research covers scale-up training, multi-cluster job placement, image deduplication and
-    how workflow replay can change an inference benchmark.
+  summary: Google’s Managed Lustre customer reports put GPU training recovery in focus. This week also covers QFX fabrics
+    for Helios, a first standardized GPU capacity auction, and NVIDIA’s job-level Tensor Flop Utilization method.
   news:
+  - title: Google details shared Lustre for GKE training and recovery
+    org: Google Cloud, Atlassian and Harmonic
+    published: '2026-12-04'
+    url: https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre
+    report: Google published new customer accounts of training and checkpoint recovery on its existing Managed Lustre
+      service. Atlassian reports five-minute restores after preemption in its deployment, while Harmonic describes reusing
+      training checkpoints in downstream jobs. The post also revisits Google’s earlier shared KV-cache benchmark.
+    impact: Time replacement scheduling, volume mount, restore and the first resumed training step separately. Compare
+      shared storage with a durable checkpoint plus local staging under the same interruption pattern.
+  - title: Compute Exchange reports its first standardized GPU capacity auction
+    org: Compute Exchange
+    published: '2026-12-04'
+    url: https://compute.exchange/blogs/compute-exchange-completes-inaugural-gpu-capacity-auction-at-nvidia-gtc-dc
+    report: The operator reports clearing Blackwell and Blackwell Ultra capacity at $5.00 and $6.50 per GPU-hour for
+      standardized 12-month contracts starting April 1, 2027. The quotes apply to this auction and contract term.
+    impact: Compare offers with the same rack topology, interconnect, storage, placement guarantees and replacement
+      terms. Include minimum utilization and data-transfer costs in the budget.
+  - title: AMD outlines Arizona manufacturing plans for EPYC and future HPC chips
+    org: AMD
+    published: '2026-12-04'
+    url: https://newsroom.amd.com/news/amd-tsmc-build-future-advanced-computing-america/
+    report: AMD says it plans to ramp sixth-generation EPYC production on TSMC’s 2 nm process in Arizona and to use
+      the future A14 process there for HPC products. The update accompanied the groundbreaking of TSMC’s fifth Arizona
+      fab.
+    impact: Separate wafer-production milestones from packaging, system qualification and OEM ship dates when planning
+      supply.
+  - title: Brown plans to migrate research compute and storage to MGHPCC
+    org: Brown University
+    published: '2026-12-03'
+    url: https://www.brown.edu/news/2026-12-03/brown-joins-massachusetts-green-high-performance-computing-center
+    report: Brown announced an agreement to move its HPC environment from Providence to Holyoke, Massachusetts, with
+      a transition expected to take around five years from early 2027.
+    impact: Plan coexistence across sites. Test data paths, transfer throughput, restore procedures and scheduler access
+      before moving dependent research workloads.
+  - title: LUMI opens a manufacturing dataset call for its HPC-adjacent catalog
+    org: LUMI
+    published: '2026-12-03'
+    url: https://lumi-supercomputer.eu/open-call-for-manufacturing-datasets/
+    report: LUMI’s Datasets as a Service invited universities and research organizations to propose documented, AI-ready
+      manufacturing data for its curated catalog near HPC resources.
+    impact: Put data ownership, permissions, metadata and versioning into dataset onboarding. Benchmark ingest and concurrent
+      reads before using the catalog as a training input.
   - title: Google makes 5,000-node GKE bursts self-service
     org: Google Cloud
     published: '2026-12-03'
@@ -364,6 +405,32 @@
     impact: For agent workflows attached to HPC or AI datasets, test mount and metadata latency, throughput, identity
       boundaries and failure behavior before changing how workers stage data.
   research:
+  - title: NVIDIA details job-level Tensor Flop Utilization on production GPUs
+    org: NVIDIA
+    authors: Connor Pedersen, Matt Nightingale, Collin Neale, Dong Ahn and Michel Migdal
+    venue: NVIDIA Developer Technical Blog
+    published: '2026-12-04'
+    result: null
+    url: https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization
+    domain: GPU systems
+    kind: Technical report
+    review: Vendor technical write-up; related arXiv preprint
+    strength: Moderate
+    basis: Large physical production sample with a model-reported comparator. Closely related jobs and one vendor’s
+      telemetry limit generalization. Tensor activity counts padding and recomputation as work.
+    platform: Mixed-precision hybrid Mamba–Transformer MoE pretraining; 6,144 NVIDIA GB200 GPUs and 174 jobs in the
+      cited comparison
+    baseline: Application-reported Model FLOPs Utilization (MFU)
+    report: NVIDIA reports that its job-level Tensor Flop Utilization (TFU), based on tensor-pipe activity and a clock
+      correction, agreed with application-reported MFU within one percentage point on average. It reports a 0.98 per-job
+      correlation and documents collection through DCGM with job attribution.
+    verified: The technical write-up is dated December 4 and links the related May 20 preprint at arXiv:2605.20799.
+      The cited comparison lasted about 30 days, but calendar dates for that run are undisclosed. Independent replication
+      was not located.
+    interpretation: Use TFU to find changes worth investigating. Keep useful tokens or samples per GPU-hour alongside
+      it, and compare workloads with similar model, precision and phase.
+    follow: Check missing samples and job-to-GPU mappings, then validate against application MFU on representative jobs
+      before setting alert thresholds.
   - title: When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and
       Engines
     org: Prashant Kumar Pathak
@@ -2436,8 +2503,11 @@
       serving control logic.
     follow: Check sustained load and adverse traffic traces against held-out hardware measurements before using
       it to size a cluster.
-  updated: '2026-12-04'
+  updated: '2026-12-05'
   analysis:
+  - title: Time the first recovered step on preemptible GPU clusters
+    published: '2026-12-05'
+    url: /writing/time-the-first-recovered-step/
   - title: Benchmark the workflow before picking an inference engine
     published: '2026-12-04'
     url: /writing/benchmark-the-workflow-before-picking-an-inference-engine/
