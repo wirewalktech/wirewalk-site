@@ -2551,6 +2551,9 @@
       it to size a cluster.
   updated: '2026-12-06'
   analysis:
+  - title: Rehearse GPU cluster operations before the racks arrive
+    published: '2026-12-06'
+    url: /writing/rehearse-gpu-cluster-operations-before-delivery/
   - title: Buy GPU capacity your jobs can actually use
     published: '2026-12-06'
     url: /writing/buy-gpu-capacity-your-jobs-can-use/
