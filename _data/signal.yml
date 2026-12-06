@@ -1,7 +1,26 @@
 - week: '2026-11-30'
-  summary: Google’s Managed Lustre customer reports put GPU training recovery in focus. This week also covers QFX fabrics
-    for Helios, a first standardized GPU capacity auction, and NVIDIA’s job-level Tensor Flop Utilization method.
+  summary: SGLang 1.0 expands accelerator support and changes deployment behavior. Research Frontiers examines wide-beam
+    retrieval benchmarks, and Wirewalk Analysis looks at what a standardized GPU-hour buys a distributed workload.
   news:
+  - title: SGLang 1.0 changes serving defaults and expands accelerator support
+    org: SGLang project
+    published: '2026-12-04'
+    url: https://github.com/sgl-project/sglang/releases/tag/v1.0.0
+    report: The 1.0 release removes deprecated launch options, rejects invalid environment values at startup, and replaces
+      the bundled Model Gateway with sgl-router. It adds Cambricon MLU support and expands T-Head SAIL PPU support.
+      Maintainers report up to 59% higher throughput per GPU for disaggregated DeepSeek-V4.1-Flash serving on GB300
+      in their multi-turn workload.
+    impact: Run existing deployment manifests and router settings through a startup canary before upgrading. Replay
+      site traffic with the same model, layout, and latency limits before changing GPU pool size.
+  - title: NVIDIA documents pre-delivery GPU cluster testing with Mokka
+    org: NVIDIA
+    published: '2026-12-03'
+    url: https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/
+    report: NVIDIA documented how its open-source Mokka project presents simulated GPU discovery and health interfaces
+      to Kubernetes on CPU hosts, and how DSX Air adds a simulated fabric and rack layout. The simulator does not run
+      GPU kernels or move workload data.
+    impact: Rehearse device discovery, scheduler placement, and maintenance workflows before delivery. Keep real collectives,
+      link saturation, energy and failure recovery as physical acceptance tests.
   - title: Google details shared Lustre for GKE training and recovery
     org: Google Cloud, Atlassian and Harmonic
     published: '2026-12-04'
@@ -405,6 +424,33 @@
     impact: For agent workflows attached to HPC or AI datasets, test mount and metadata latency, throughput, identity
       boundaries and failure behavior before changing how workers stage data.
   research:
+  - title: SGLang contributors benchmark wide-beam retrieval across four GPU models
+    org: LMSYS and SGLang collaborators
+    authors: LinkedIn, NVIDIA, RadixArk, Tencent, Peking University, and the SGLang community
+    venue: LMSYS technical report and related arXiv:2611.22309 preprint
+    published: '2026-12-05'
+    result: null
+    url: https://staging.lmsys.org/blog/2026-12-05-sglang-generative-retrieval
+    domain: GPU systems
+    kind: Technical report
+    review: Project technical report with a related preprint
+    strength: Moderate
+    basis: The report documents physical hardware and a workload replay protocol. Its newer cross-GPU comparison uses
+      an in-review branch and historical baselines with some settings and sampling differences. The comparison does
+      not isolate one optimization.
+    platform: One H200 per LinkedIn replay; separate OneRec-1.7B tests on H20, RTX PRO 6000, A100 and L20
+    baseline: SGLang 0.5.19 with a Python custom logit processor for the H200 replay; previously published SGLang measurements
+      for the OneRec comparison
+    report: The authors report capacity rising from 3 to 28 queries per second and 6 to 24 on two H200 replays at their
+      1.2-second p95 and 98% completion criterion. In newer OneRec tests without catalog constraints, they report whole-batch
+      p99 latency fell by factors of 1.43 to 6.58 across 24 comparisons.
+    verified: 'The project report is dated December 5. The related arXiv manuscript was submitted November 17. Upstream
+      PR #53659 documents the merge of beam CUDA graphs, which the report identifies as outside the 1.0 release branch.
+      Benchmark run dates and independent replication were not located.'
+    interpretation: Size wide-beam retrieval separately from chat. Shared prompt reads, beam width and catalog constraints
+      can change the useful capacity of the same GPU.
+    follow: Re-run candidate builds with identical settings, catalog constraints, completion criteria and output quality.
+      Confirm which optimizations ship in the release under consideration.
   - title: NVIDIA details job-level Tensor Flop Utilization on production GPUs
     org: NVIDIA
     authors: Connor Pedersen, Matt Nightingale, Collin Neale, Dong Ahn and Michel Migdal
@@ -2503,8 +2549,11 @@
       serving control logic.
     follow: Check sustained load and adverse traffic traces against held-out hardware measurements before using
       it to size a cluster.
-  updated: '2026-12-05'
+  updated: '2026-12-06'
   analysis:
+  - title: Buy GPU capacity your jobs can actually use
+    published: '2026-12-06'
+    url: /writing/buy-gpu-capacity-your-jobs-can-use/
   - title: Time the first recovered step on preemptible GPU clusters
     published: '2026-12-05'
     url: /writing/time-the-first-recovered-step/
