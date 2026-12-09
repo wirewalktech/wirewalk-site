@@ -162,6 +162,9 @@
 {% include site-style.html %}
 {% include prose.html %}
 {% include resource-style.html %}
+{% unless page.noindex or page.robots == "noindex" or page.sitemap == false or page.redirect_to %}
+<script src="/assets/js/estate-traffic.js" defer></script>
+{% endunless %}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>

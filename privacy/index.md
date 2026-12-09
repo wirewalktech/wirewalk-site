@@ -21,10 +21,16 @@ The site can retain a small source record in this browser tab for optional attri
 
 If “Include this visit's starting page and campaign source” is checked when you send the contact form, the available source fields accompany the enquiry. Uncheck it to omit those fields. If browser storage is blocked or a Global Privacy Control signal is present, automatic source context is not retained. The record stays in this tab until it is cleared, replaced after expiration or removed when the tab closes. The ordinary form remains usable.
 
-The site does not load a new advertising or analytics tracker as part of this implementation. Browser interaction hooks distinguish a service view, download click, contact click and submission attempt; they do not send an analytics request. Search Console reporting, when connected by the owner, is separate from these browser hooks. A confirmed enquiry, quotation or paid engagement must be verified in the actual business records.
+Search Console reporting, when connected, provides search performance separately. A confirmed enquiry, quotation or paid engagement must be verified in the actual business records.
 
 <button type="button" id="clear-visit-context" class="btn btn-g">Clear visit context in this tab</button>
 <p id="visit-context-status" role="status" aria-live="polite"></p>
+
+<h2 id="traffic">Website traffic counts</h2>
+
+Wirewalk counts loads of selected public pages across Advisory, AI, the Institute, Studio, Print, Rentals, Forensics and Research. The browser sends a fixed site and page-group label to Wirewalk's counter hosted by Cloudflare. The counter stores the UTC day, label and total. The Institute also counts loads of individual public catalog pages and has separate campaign counts described in its privacy notice.
+
+Traffic counts use no cookies, browser storage, fingerprint or account identifier. The counter does not record page URLs, query strings, referrers, form content or IP addresses. Browsers that signal Global Privacy Control or Do Not Track are skipped. Aggregate totals are publicly readable. A repeat load can count again, so these figures measure loads rather than people.
 
 ## Public lab downloads
 
