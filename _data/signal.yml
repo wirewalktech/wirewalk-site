@@ -1,8 +1,43 @@
 - week: '2026-12-07'
-  summary: Horizon gains a 400 Gb/s research-network path. Research Frontiers covers WAN training, verified checkpoints,
-    NVMe graph workloads and GPU power ramps. Wirewalk Analysis proposes workflow-level acceptance tests for research
-    networking.
+  summary: Hitachi details a 6 MW AI facility module and Huairou links research datasets and compute. Research Frontiers
+    covers elastic quotas, pipelined training and RocksDB stalls. Wirewalk Analysis proposes commissioning modular
+    capacity against schedulable jobs.
   news:
+  - title: Hitachi standardizes a 6 MW module for rack-scale AI
+    org: Hitachi
+    published: '2026-12-10'
+    url: https://www.hitachi.com/content/dam/hitachi/global/en/press/files/2026/12/261210.pdf
+    report: Hitachi announced a design with a 6 MW minimum unit that combines site power distribution, cooling and
+      monitoring. It lists GB200, GB300 and Vera Rubin NVL72 among supported rack systems and is considering a first
+      project in Kanagawa, targeting construction completion in fiscal 2027.
+    impact: Require each delivery phase to specify usable rack power, cooling and schedulable fabric capacity, including
+      the capacity available during maintenance.
+  - title: Huairou launches a platform linking scientific datasets and compute
+    org: Huairou Science City
+    published: '2026-12-11'
+    url: https://www.ncsti.gov.cn/kjdt/scyq/hrkxc/cqdt/202612/t20261211_269023.html
+    report: Huairou Science City launched a platform for discovery and coordination across research datasets, models
+      and computing resources. Its announcement identifies a first batch of data from ten institutions and a catalog
+      mapping 37 research facilities.
+    impact: Check dataset access, staging throughput and queue entitlements separately when evaluating whether the
+      platform shortens time to first job.
+  - title: Nscale and Anyscale end their acquisition agreement
+    org: Nscale and Anyscale
+    published: '2026-12-09'
+    url: https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement
+    report: The two companies ended their July acquisition agreement and will remain independent. They outlined a
+      planned inference service for OpenRouter using Anyscale software on Nscale infrastructure.
+    impact: For procurement, confirm who provides capacity and support, which party owns the availability commitment,
+      and how cross-platform incidents will be escalated.
+  - title: Samsung signs an agreement to buy cooling supplier Modexus
+    org: Samsung Electronics
+    published: '2026-12-09'
+    url: https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth
+    report: Samsung announced a definitive agreement to acquire Modexus Solutions for approximately USD 14.5 billion
+      in equity value, subject to approvals and other closing conditions. It expects a mid-2027 close. The portfolio
+      includes air and liquid cooling and chillers.
+    impact: Ask integrators to identify approved cooling parts, controls and field service obligations for each rack
+      generation, including equipment already installed.
   - title: Internet2 and LEARN connect TACC’s Horizon to a 400 Gb/s national path
     org: Internet2, LEARN and TACC
     published: '2026-12-10'
@@ -157,6 +192,250 @@
     impact: Assess the compiler, collective library, restart path and model portability together when qualifying another
       accelerator stack. Request matched throughput and availability tests before projecting procurement savings.
   research:
+  - title: FuxiElastic adjusts quotas and capacity in a production cloud
+    org: Yuhao Lin et al.
+    authors: Yuhao Lin, Xianyang Zhao, Jiawei Shen, Zhi Li, Mingyan Shao, Xiduo Tian, Junqing Xiao, Pengyang Hou,
+      Chao Li, Zhiguo Zhang, Junhua Wang, Xiaokai Zhou, James Cheng, Chuang Hu, Jiawei Jiang, Xiao Yan
+    venue: arXiv:2612.16813
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16813
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Production observations and component experiments carry weight for MaxCompute. Results depend on its workload,
+      failure handling and quota model.
+    platform: Alibaba Cloud MaxCompute and Elastic Compute Service
+    baseline: Prior MaxCompute resource management and comparison algorithms for allocation and scaling
+    report: The authors report better utilization and request fulfillment with adaptive quotas, image-based scaling
+      and compensating capacity during failures.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 10, 2026. Test dates and independent
+      replication were not located.
+    interpretation: When evaluating elastic scheduling, measure quota satisfaction and request wait time alongside
+      utilization.
+    follow: Replay tenant demand peaks and a capacity loss, then inspect how quickly guarantees recover.
+  - title: PipeTempo tests smaller optimizer batches without reducing concurrent work
+    org: Artavazd Maranjyan et al.
+    authors: Artavazd Maranjyan, Philip Zmushko, Dan Alistarh, Volkan Cevher
+    venue: arXiv:2612.17260
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.17260
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The authors compare several training schedules at matched token budgets. The convergence result depends
+      on its stated assumptions and benchmarks cover a limited set of workloads.
+    platform: Pipelined language-model pretraining on FineWeb-Edu with Muon
+    baseline: Synchronous training, PipeDream and PipeDream-2BW at matched token budgets
+    report: The authors report lower validation loss at large concurrent batch sizes when later pipeline stages update
+      more frequently.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 10, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Tune optimizer batch size and concurrent work separately. Compare model quality along with accelerator
+      utilization.
+    follow: Benchmark wall-clock time and energy to a fixed loss under the intended pipeline placement and restart
+      policy.
+  - title: DiaLSM reports ICDE acceptance and quantifies RocksDB write stalls
+    org: Hongsu Byun et al.
+    authors: Hongsu Byun, Safdar Jamil, Honghyeon Yoo, Sungyong Park, Myungcheol Lee, Xubin He, Zhichao Cao, Youngjae
+      Kim
+    venue: arXiv:2609.14370v2
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2609.14370v2
+    domain: Distributed storage
+    kind: Paper
+    review: Author reports acceptance at IEEE ICDE 2027; proceedings pending
+    strength: Moderate
+    basis: A RocksDB implementation and three workload suites test the mechanism. Results concern an embedded database
+      write path.
+    platform: RocksDB with db_bench, YCSB and Sysbench OLTP workloads
+    baseline: ADOC and RocksDB Sub-Compaction
+    report: The authors report up to 2.4× throughput and up to 94% lower stalls by splitting writes, flushes and compactions
+      into shards and rerouting writes around stalled shards.
+    verified: arXiv records the original September 13 submission and the December 10 revision, listed December 11.
+      The revision adds the authors’ acceptance statement. Experiment dates and independent replication were not located.
+    interpretation: Measure database write tails under sustained pressure when RocksDB serves a metadata or control-plane
+      workload.
+    follow: Check write amplification and recovery on the exact SSD, filesystem and data distribution used in production.
+  - title: Alloy tests executable documentation for emerging accelerators
+    org: Yakup Koray Budanaz et al.
+    authors: Yakup Koray Budanaz, Shriram Chandran, Alexandru Calotoiu, Torsten Hoefler
+    venue: arXiv:2612.16421
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16421
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Execution tests and a best-known baseline support the reported case. The size of the gain depends on the
+      model, kernel set and target.
+    platform: Two RISC-V many-processing-element accelerators, with GEMM and Dual-GEMM tests on the research target
+    baseline: Vendor manuals and the best-known kernel implementation
+    report: For one model and target, the share of correct matrix kernels running at least 80% as fast as the best-known
+      implementation rose from 5% to 55% with tested primitives.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 10, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Require executable examples and runtime contracts as accelerator evaluation deliverables.
+    follow: Verify the documented primitives across compiler and firmware versions and test shape coverage.
+  - title: HESTIA tests encrypted scans and models processing in SSDs
+    org: Mayank Kabra et al.
+    authors: Mayank Kabra, Harshita Gupta, Phillip Widdowson, Eirini Tzermpou, Rakesh Nadig, Ataberk Olgun, Rakesh
+      Kumar, Onur Mutlu
+    venue: arXiv:2612.16627
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16627
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Measured software results cover nine queries. The computational-drive accelerator is modeled, with conclusions
+      limited by the model and workload.
+    platform: CPU and GPU implementations and a modeled NAND SSD accelerator; nine TPC-H and TPC-DS queries
+    baseline: Exact homomorphic-encryption software for CPU and GPU comparisons
+    report: The authors report 5.9× average speedup on CPU and 5.8× on GPU for exact encrypted queries. They project
+      a further gain from the modeled in-drive accelerator.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 10, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Benchmark the software gain first. Treat in-drive compute as a design option pending controller
+      and flash measurements.
+    follow: Repeat with larger-than-memory encrypted datasets, inclusion of ingest costs and measured SSD thermal
+      limits.
+  - title: Auto-KForge describes validation tests for generated GPU kernels
+    org: Ankita Nayak et al.
+    authors: Ankita Nayak, Burak Bartan, Taras Sereda, Natalie Serrino
+    venue: arXiv:2612.15895
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.15895
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Production failure cases motivate the proposal. Coverage and failure rates across independent fleets remain
+      unestablished.
+    platform: Generated GPU kernels and production inference case studies
+    baseline: Target hardware limits, production correctness contract and a range of input shapes
+    report: The authors describe ways to check how close kernels come to a hardware bound, whether they obey the full
+      correctness contract and how performance changes across input shapes.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 9, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Use a tuned reference and reject kernels that miss correctness or performance targets on deployment
+      shapes.
+    follow: Exercise unusual strides, tail shapes, data ranges and concurrent traffic before promoting generated kernels.
+  - title: ASIQ evaluates adaptive quantization for analog memory arrays
+    org: Wenshuai Yao et al.
+    authors: Wenshuai Yao, Wenyong Zhou, Zhiyuan Ning, Runteng Zhu, Yizhe Chen, Yuannuo Feng, Yuang Ma, Hanyong Shao,
+      Ru Huang, Kechao Tang
+    venue: arXiv:2612.16186
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16186
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Results span 28 models and use measured FeFET characteristics. Array simulations and quantization error
+      do not establish end-to-end power or throughput.
+    platform: Modeled FeFET–RRAM arrays and vision, language and multimodal models
+    baseline: Uniform INT5 at the same nominal weight bit budget
+    report: The authors report 24.5% lower weight quantization error for ViT-Base and 28.4% for Qwen2.5-7B under a
+      five-bit budget.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 10, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Ask for model-quality data alongside peripheral energy, conversion cost and realized array utilization.
+    follow: Validate on fabricated hardware with representative models and sustained inference.
+  - title: HELIOS models in-HBM classification
+    org: Ahmed Mamdouh et al.
+    authors: Ahmed Mamdouh, Sabrina Hassan Moon, John Taylor Maurer, Dayane Reis
+    venue: arXiv:2612.15743
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.15743
+    domain: Accelerator platforms
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Baseline software runs on physical CPU and GPU platforms. HELIOS engine area and timing use synthesis and
+      modeled memory behavior.
+    platform: In-HBM hyperdimensional computing design; four classification datasets
+    baseline: Torchhd run on Intel Core i9-13900K and NVIDIA RTX 4070 Ti
+    report: The authors estimate up to 3.2× faster training than the GPU baseline for the tested classification workloads.
+    verified: arXiv listed the preprint on December 11 after submission on Dec 9, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Evaluate near-memory compute when moving data dominates compact workloads and reserve performance
+      claims for comparable hardware.
+    follow: Measure bandwidth, power and software overhead on a physical implementation with host transfers included.
+  - title: A desktop inference study measures NVMe expert streaming
+    org: Shriniwas Ramesh Suram
+    authors: Shriniwas Ramesh Suram
+    venue: arXiv:2612.15529
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.15529
+    domain: Distributed storage
+    kind: Paper
+    review: Preprint
+    strength: Limited
+    basis: Physical runs and released routing traces cover one model and one host. Results are useful for cache design
+      and have limited application to production GPU serving.
+    platform: 32 GB Windows/WSL2 desktop, NVMe storage, CPU-only llama.cpp, 133 GB 4-bit Qwen3-235B checkpoint
+    baseline: Eight- versus twelve-slot expert cache on the same machine
+    report: The author reports 0.29 versus 0.38 tokens per second with eight versus twelve cache slots. Observed expert
+      reuse left limited room for the tested prefetch method.
+    verified: arXiv listed the preprint on December 11 after submission on Aug 27, 2026. Test dates and independent
+      replication were not located.
+    interpretation: Test expert residency patterns before planning SSD-tier inference. Include per-layer miss rate
+      and decode p99.
+    follow: Replay traces under concurrent requests and compare host caching with SSD streaming.
+  - title: An inference study separates prefill energy from decode energy
+    org: Abel Yagubyan
+    authors: Abel Yagubyan
+    venue: arXiv:2612.15580
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.15580
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Power telemetry, reruns and published logs support the observed cost ratios. Results depend on the models,
+      servers and selected tasks.
+    platform: NVIDIA RTX 4060 and Apple M4 test systems; small open models including quantized Qwen2.5-3B
+    baseline: Repeated sampling with voting and a single call versus several coordinated workflows
+    report: A fit to GPU measurements assigns 29–39 times more energy per generated token than per prompt token in
+      two tasks. At matched token cost, coordination generally failed to improve accuracy over the baseline.
+    verified: arXiv listed the November 25 submission on December 11. The authors date reruns to November 2026 and
+      identify earlier July runs. Exact result days and independent replication were not located.
+    interpretation: Budget inference services in joules per successful answer at a fixed quality target. Meter prefill
+      and decode separately.
+    follow: Repeat with the intended batch size, accelerator and cache hit rate before using the ratio for capacity
+      planning.
+  - title: EcoFlow-MADRL simulates energy-aware scientific workflow scheduling
+    org: Sahana Salagare et al.
+    authors: Sahana Salagare et al.
+    venue: Scientific Reports
+    published: '2026-12-11'
+    result: null
+    url: https://www.nature.com/articles/s41598-026-75899-x
+    domain: Job scheduling
+    kind: Paper
+    review: Peer-reviewed
+    strength: Limited
+    basis: The simulation covers three workflow graphs under several task counts and modeled failures. A production
+      cluster test is needed to establish transferability.
+    platform: GPUCloudSim with SIPHT, Epigenomics and CyberShake workflows
+    baseline: KTEEA, PACP-HEFT and ECMWS
+    report: The authors report reductions in energy, makespan and modeled cost relative to the compared schedulers.
+    verified: Scientific Reports published the peer-reviewed paper on December 11. Dates of the underlying experiments
+      and independent replication were not located.
+    interpretation: Use trace replay before adopting a scheduling policy that trades energy against deadlines.
+    follow: Validate the simulator against measured cluster power, queue delays and placement constraints.
   - title: A physical WAN study tests time to training accuracy
     org: Imane Ettifouri, Mostapha Zbakh, Claude Tadonki
     authors: Imane Ettifouri, Mostapha Zbakh, Claude Tadonki
@@ -2883,8 +3162,11 @@
       independent replication were not located.
     interpretation: Budget kernel optimization in measured trial time and preserve correctness gates.
     follow: Compare with tuned libraries on deployed accelerator generations.
-  updated: '2026-12-11'
+  updated: '2026-12-12'
   analysis:
+  - title: Commission modular AI capacity job by job
+    published: '2026-12-12'
+    url: /writing/commission-modular-ai-capacity-job-by-job/
   - title: Benchmark the workflow across the research WAN
     published: '2026-12-11'
     url: /writing/benchmark-the-workflow-across-the-research-wan/
