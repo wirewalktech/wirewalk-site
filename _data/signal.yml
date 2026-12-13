@@ -1,8 +1,25 @@
 - week: '2026-12-07'
-  summary: Hitachi details a 6 MW AI facility module and Huairou links research datasets and compute. Research Frontiers
-    covers elastic quotas, pipelined training and RocksDB stalls. Wirewalk Analysis proposes commissioning modular
-    capacity against schedulable jobs.
+  summary: A Kyoto colocation deal targets 2.64 MW of IT load and FlashInfer previews attention and MoE fixes. Research
+    Frontiers covers inference tuning, training schedules and accelerator evidence. Wirewalk Analysis proposes acceptance
+    tests for accelerator ports.
   news:
+  - title: Star seeds secures 2.64 MW of IT load for a Kyoto GPU cloud
+    org: Star seeds Digital and Computer Engineering & Consulting
+    published: '2026-12-11'
+    url: https://ssl4.eir-parts.net/doc/3083/tdnet/2928306/00.pdf
+    report: Star seeds disclosed a colocation agreement at the Keihanna Data Center in Kyoto Prefecture, following a
+      November memorandum. It targets a February 2027 occupancy start and a March GPU cloud launch. GPU models and counts
+      remain under discussion.
+    impact: Track when room power becomes available separately from when accepted GPU capacity can run customer jobs.
+      Confirm fabric, accelerator supply and storage commitments.
+  - title: FlashInfer 0.7.8 candidate tightens attention and MoE contracts
+    org: FlashInfer project
+    published: '2026-12-12'
+    url: https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8rc3
+    report: The third release candidate tightens layout and workspace validation in TRT-LLM attention and accepts one-dimensional
+      activation scales in a prequantized NVFP4 MoE path. It adds coverage for graph-replay collectives.
+    impact: In staging, replay representative attention layouts and quantized expert-parallel workloads. Compare outputs
+      and collective behavior against the release currently in use.
   - title: Hitachi standardizes a 6 MW module for rack-scale AI
     org: Hitachi
     published: '2026-12-10'
@@ -192,6 +209,211 @@
     impact: Assess the compiler, collective library, restart path and model portability together when qualifying another
       accelerator stack. Request matched throughput and availability tests before projecting procurement savings.
   research:
+  - title: A nano-vLLM case study checks MoE inference contracts
+    org: Jun Yang et al.
+    authors: Jun Yang, Wei Zhang, Kexin Pei, Shyam Ramji
+    venue: arXiv:2612.16993
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16993
+    domain: GPU systems
+    kind: Paper
+    review: Preprint; authors report NeurIPS 2026 workshop acceptance
+    strength: Moderate
+    basis: The Verus contracts cover stated shape, routing and composition properties. Physical benchmarks use one node
+      and one model. Production behavior needs separate validation.
+    platform: One node with eight NVIDIA A100-SXM4-80GB GPUs, NVLink and Qwen3-30B-A3B
+    baseline: Per-expert feed-forward loop and all-to-all schedule in nano-vLLM, with vLLM as a task-accuracy reference
+    report: The authors report that a fused expert kernel and an alternative collective schedule are equivalent within
+      their model, and that the resulting configuration improved end-to-end performance by up to 1.43× on the tested
+      setup.
+    verified: arXiv lists the December 10 submission in its December 11 batch. Exact dates of the underlying tests and
+      independent replication were not located.
+    interpretation: Write down shape, dtype and routing contracts before promoting a fused kernel or changing a collective.
+    follow: Test multiple nodes, shape extremes and independently check whether the production implementation meets
+      the same contracts.
+  - title: FleetRSI pools accelerators for inference tuning
+    org: Yifei Liu et al.
+    authors: Yifei Liu, Junbin Pan, Juntong Wu, Junyi Chen, Haiyuan Zhao, Xiaoxu Chen, Weihang Chen
+    venue: arXiv:2612.16214
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.16214
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: The paper exercises heterogeneous serving configurations and compares orchestration approaches. Results depend
+      on trial mix and how often resident engines can be reused.
+    platform: Reported evaluation scales to 128 tuning agents and 64 GPUs; deployment cases include NVIDIA and Ascend
+      configurations
+    baseline: Serial trials, statically bound parallel tuning and stock SGLang
+    report: The authors report reaching target serving throughput 1.58× sooner than statically bound multi-agent tuning.
+      Their scheduler groups trials that can reuse a warm serving engine.
+    verified: arXiv lists the December 10 submission in its December 11 batch. Exact dates of the underlying tests and
+      independent replication were not located.
+    interpretation: Size a shared optimization pool by validated trials per accelerator-hour and monitor restart overhead.
+    follow: Compare cold and warm run latency under concurrent tuning jobs and measure the cost of reproducing accepted
+      changes.
+  - title: Dynamic-USP packs variable-length multimodal training batches
+    org: Zhuoru Ma et al.
+    authors: Zhuoru Ma, Jiahao Zhang, Chuijing Zeng, Jinyuan Li, Xiaoling Zhou, Yiqiao Liao, Chengru Song
+    venue: arXiv:2612.15211v2
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2612.15211v2
+    domain: Cluster networking
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Traces and replay test the interaction between sequence packing, memory ceilings and inter-group wait. Replayed
+      savings have limited value outside the tested topology.
+    platform: Variable-length diffusion Transformer training and replay with sequence and expert parallelism
+    baseline: Static sequence-parallel degrees, cross-node merging and offline packing
+    report: The authors report up to 2.64% improvement over the best tested static sequence-parallel degree and 43%
+      less inter-group skew in expert-parallel replay.
+    verified: arXiv lists the second version in its December 11 batch, following initial December 9 submission and a
+      December 10 revision. Exact dates of the underlying tests and independent replication were not located.
+    interpretation: Capture per-rank memory, collective wait and step latency together before choosing the sequence-parallel
+      width.
+    follow: Recalibrate on the real node and fabric layout and replay the longest resolution and frame-count mix.
+  - title: Grouper expands tests of CPU scheduling for colocated services
+    org: Koosha Kazemi et al.
+    authors: Koosha Kazemi, Mohammad Siavashi, Ahmad Siavashi, Mohammad Izadi
+    venue: arXiv:2609.14123v2
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2609.14123v2
+    domain: Job scheduling
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Two evaluated applications and a tenant-load experiment cover the request path. Results depend on how closely
+      the applications share cores and caches.
+    platform: CPU microservice chains under varying load and tenant colocation
+    baseline: Fastest tested scheduler retaining per-service process isolation
+    report: The authors report at least 25% lower median request latency against that baseline when group members can
+      hand CPU cores directly between services.
+    verified: The December 11 arXiv listings include the December 10 revision. Its change note identifies an expanded
+      evaluation and revised system design. Exact dates of the underlying tests and independent replication were not
+      located.
+    interpretation: Evaluate CPU handoff delay in inference ingress and metadata services where several processes share
+      one request deadline.
+    follow: Repeat on the production NUMA layout and check tenant isolation during a large demand spike.
+  - title: FastGraph updates A100 benchmarks for exact GPU neighbor search
+    org: Aarush Agarwal et al.
+    authors: Aarush Agarwal, Jan Kieseler, Raymond He, Shah Rukh Qasim, Matteo Cremonesi
+    venue: arXiv:2511.10442v3
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2511.10442v3
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Physical A100 tests compare library backends across several pileup levels. The evidence covers low-dimensional
+      neighbors on a single accelerator.
+    platform: NVIDIA A100 80 GB PCIe; four-layer graph neural network for calorimeter reconstruction
+    baseline: cuVS brute force, FAISS FlatL2 and other GPU implementations
+    report: At the largest tested pileup, the authors report median forward-pass speedups of 9.8× against cuVS brute
+      force and 16.2× against FAISS FlatL2.
+    verified: arXiv lists the December 10 third revision on December 11. The revised abstract reports additional workload-level
+      comparisons. Exact dates of the underlying tests and independent replication were not located.
+    interpretation: Profile repeated graph construction together with model execution before buying additional accelerators
+      for low-dimensional point clouds.
+    follow: Repeat with the target data distribution and verify nearest-neighbor equivalence for borderline distances.
+  - title: CRE-Router benchmarks inference routing on self-hosted A100s
+    org: Yasmin Moslem et al.
+    authors: Yasmin Moslem, Magdalena Kacmajor, Vasudevan Nedumpozhimana, Ammar Abbas, Solmaz Panahi, Patricia Buffini,
+      John D. Kelleher
+    venue: arXiv:2606.27457v3
+    published: '2026-12-11'
+    result: null
+    url: https://arxiv.org/abs/2606.27457v3
+    domain: GPU systems
+    kind: Paper
+    review: Preprint
+    strength: Moderate
+    basis: Physical tests span three verified-answer suites and vary hardware allocations. Accuracy and cost frontiers
+      depend on the model pool and query mix.
+    platform: One or two NVIDIA A100 GPUs per model, pools of two to nine models
+    baseline: Single models and random splits at matched measured serving cost
+    report: At four of eight budgets below the cost of the strongest model, the authors report a significant accuracy
+      gain over the matched random split, peaking at 5.7 points.
+    verified: arXiv lists the December 10 third revision in its December 11 batch. Its updated abstract describes hardware-sensitive
+      routing and revised matched-cost tests. Exact dates of the underlying tests and independent replication were not
+      located.
+    interpretation: Recompute the routing policy with measured concurrency and latency on each intended deployment shape.
+    follow: Evaluate the cost of escalation, queueing and model residency at p99 on production-like requests.
+  - title: A calorimeter study compares analog compression with an FPGA
+    org: Rajat Gupta et al.
+    authors: Rajat Gupta, Yuvaraj Elangovan, Tae Min Hong, Jim Ignowski, John Moon, Aishwarya Natarajan, Stephen T.
+      Roche, Luca Buonanno
+    venue: npj Unconventional Computing
+    published: '2026-12-12'
+    result: null
+    url: https://www.nature.com/articles/s44335-026-00112-1
+    domain: Accelerator platforms
+    kind: Paper
+    review: Peer-reviewed
+    strength: Moderate
+    basis: The workflow uses simulated calorimeter data and a physical digital baseline. Analog throughput and latency
+      are simulator results, and FPGA energy is estimated.
+    platform: SST model of memristive analog content-addressable memory; AMD Versal VP1802 on a VPK180 board
+    baseline: Distilled digital encoder on the FPGA at 300 MHz and reconstruction against the original neural encoder
+    report: The authors report 12× compression on the simulated input data. They project 24 ns analog latency at four-bit
+      precision and measure a 43 ns FPGA pipeline.
+    verified: npj Unconventional Computing published the work on December 12. Exact result dates and independent replication
+      were not located.
+    interpretation: For scientific acquisition, compare candidate encoders at the same reconstruction accuracy, including
+      conversion and link costs.
+    follow: Validate on measured detector streams and include off-detector decoding and run-to-run calibration.
+  - title: A small memristor array tests switching speed and endurance
+    org: Yuwan Hong et al.
+    authors: Yuwan Hong, Yanming Liu, Ruoyu Zhao, Zijun Wang, Zhongyuan Pang, Zhibin Wang, Yuyang Peng, Peigen Zhang,
+      Yizhe Guo, Anhan Liu, Ao Tian, Songang Peng, Hao Guo, Tian-Ling Ren, He Tian
+    venue: Nature Communications
+    published: '2026-12-12'
+    result: null
+    url: https://www.nature.com/articles/s41467-026-79879-7
+    domain: Accelerator platforms
+    kind: Paper
+    review: Peer-reviewed accepted article
+    strength: Limited
+    basis: Fabricated devices support the cell-level results. The 10 × 10 array and hybrid evaluation do not establish
+      production accelerator throughput or reliability.
+    platform: Monolayer MoS₂ transistor and resistive-memory cells in a 10 × 10 test array
+    baseline: Prior device speed and endurance comparisons and the authors’ hybrid error-compensation evaluation
+    report: The authors measure 20 ns cell switching and endurance above 100,000 cycles, and test a hardware–software
+      method for coping with hard errors.
+    verified: Nature Communications published the work on December 12. Exact result dates and independent replication
+      were not located.
+    interpretation: Map cell endurance and variation to the expected write rate and test how much digital correction
+      the design requires.
+    follow: Measure yield, peripheral energy and workload accuracy on substantially larger arrays.
+  - title: FROST routes training state across multiple GPUs
+    org: Lei Zhao et al.
+    authors: Lei Zhao, Joseph Nke, Jongryool Kim, Chul-Ho Lee
+    venue: Proceedings of the ACM on Management of Data
+    published: '2026-12-10'
+    result: null
+    url: https://doi.org/10.1145/3856345
+    domain: GPU systems
+    kind: Paper
+    review: Peer-reviewed
+    strength: Moderate
+    basis: The publisher abstract reports eight models and six datasets; configuration-specific hardware and throughput
+      were unavailable in the abstract.
+    platform: Multi-GPU temporal graph neural network training with a shared host-worker pipeline
+    baseline: Temporal graph approaches spanning mutable node state and long-context history; matched published per-platform
+      figures were unavailable
+    report: The authors report higher training throughput and accuracy. The planner routes updated graph state over
+      host or direct GPU paths while preserving freshness within the training batch.
+    verified: ACM’s deposited metadata gives a December 10 online publication date. The authors make the implementation
+      available. Exact result dates and independent replication were not located.
+    interpretation: Measure synchronization and stale-state effects when splitting highly dynamic graph workloads across
+      GPUs.
+    follow: Reproduce comparisons on systems with and without GPU peer links, and track training quality and state consistency.
   - title: FuxiElastic adjusts quotas and capacity in a production cloud
     org: Yuhao Lin et al.
     authors: Yuhao Lin, Xianyang Zhao, Jiawei Shen, Zhi Li, Mingyan Shao, Xiduo Tian, Junqing Xiao, Pengyang Hou,
@@ -3162,8 +3384,11 @@
       independent replication were not located.
     interpretation: Budget kernel optimization in measured trial time and preserve correctness gates.
     follow: Compare with tuned libraries on deployed accelerator generations.
-  updated: '2026-12-12'
+  updated: '2026-12-13'
   analysis:
+  - title: Make accelerator ports prove what they support
+    published: '2026-12-13'
+    url: /writing/make-accelerator-ports-prove-what-they-support/
   - title: Commission modular AI capacity job by job
     published: '2026-12-12'
     url: /writing/commission-modular-ai-capacity-job-by-job/
