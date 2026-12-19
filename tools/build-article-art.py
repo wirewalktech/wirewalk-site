@@ -245,6 +245,23 @@ class Illustration:
         for v in range(10):
             self.dot(272+v*73, 456, 3, CLAY if v in (1, 5) else PALE_GREEN)
 
+    def digital_twin(self):
+        self.panel(134, 149, 426, 331)
+        self.panel(640, 149, 426, 331, True)
+        for x, y in ((205, 251), (316, 282), (427, 313)):
+            self.tray(x, y, 75, 4)
+            for left in (x + 506, x + 564):
+                self.line([(left, y), (left, y + 65)], PALE_GREEN, 2)
+            self.line([(x + 506, y + 65), (x + 564, y + 65), (x + 580, y + 54),
+                       (x + 580, y - 11), (x + 522, y - 11), (x + 506, y), (x + 564, y),
+                       (x + 580, y - 11)], PALE_GREEN, 2)
+            for row in (17, 34, 51):
+                self.line([(x + 506, y + row), (x + 564, y + row),
+                           (x + 580, y + row - 11)], "#82968a", 2)
+        self.arrow(573, 311, 627)
+        self.dot(940, 410, 17, "#3e524b", PALE_GREEN)
+        self.line([(932, 410), (938, 416), (949, 403)], PALE_CLAY, 3)
+
     def protection(self, detection=False):
         self.panel(172, 127, 856, 378, True)
         middle = self.random.randint(520, 680)
@@ -316,6 +333,7 @@ ALT = {
     "workflow": "Illustration of work moving through connected stages of a pipeline.",
     "recovery": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "operations": "Illustration of a row of server systems with status indicators.",
+    "digital_twin": "Illustration comparing physical server racks with a digital model checked against the installation.",
     "protection": "Illustration of a protective boundary around a computing system.",
     "detection": "Illustration of a monitoring display tracking activity across a system.",
 }
@@ -328,6 +346,7 @@ ANALYSIS_TOPICS = {
     "buy-gpu-capacity-your-jobs-can-use": "queue",
     "commission-modular-ai-capacity-job-by-job": "operations",
     "make-accelerator-ports-prove-what-they-support": "accelerator",
+    "make-the-digital-twin-an-acceptance-artifact": "digital_twin",
     "put-cold-starts-in-the-inference-capacity-plan": "workflow",
     "rehearse-gpu-cluster-operations-before-delivery": "operations",
     "test-the-failure-boundary-of-shared-inference-memory": "recovery",

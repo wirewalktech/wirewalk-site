@@ -227,6 +227,10 @@
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
     "src": "/assets/article-art/make-inference-schedulers-prove-their-tail-gains.jpg"
   },
+  "make-the-digital-twin-an-acceptance-artifact": {
+    "alt": "Illustration comparing physical server racks with a digital model checked against the installation.",
+    "src": "/assets/article-art/make-the-digital-twin-an-acceptance-artifact.jpg"
+  },
   "management-network-bmc-isolation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/management-network-bmc-isolation.jpg"
