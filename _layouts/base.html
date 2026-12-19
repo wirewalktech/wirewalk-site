@@ -20,14 +20,20 @@
 <meta property="og:description" content="{{ meta_desc | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<!-- summary_large_image without an image renders as nothing at all. -->
-<meta property="og:image" content="{{ '/assets/og.png' | absolute_url }}">
-<meta property="og:image:alt" content="Wirewalk Advisory — research computing and HPC infrastructure">
+{%- assign social_image = '/assets/og.png' -%}
+{%- assign social_image_alt = 'Wirewalk Advisory — research computing and HPC infrastructure' -%}
+{%- if page.layout == 'post' -%}
+  {%- assign article_art = site.data.article_art[page.slug] | default: site.data.article_art.default -%}
+  {%- assign social_image = article_art.src | default: social_image -%}
+  {%- assign social_image_alt = article_art.alt | default: social_image_alt -%}
+{%- endif %}
+<meta property="og:image" content="{{ social_image | absolute_url }}">
+<meta property="og:image:alt" content="{{ social_image_alt | escape }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image:alt" content="Wirewalk Advisory — research computing and HPC infrastructure">
+<meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ '/assets/og.png' | absolute_url }}">
+<meta name="twitter:image" content="{{ social_image | absolute_url }}">
 {%- assign pub_date = page.date -%}
 {%- comment -%}A factual review date is not a content-modification timestamp. Emit dateModified only when explicitly recorded.{%- endcomment -%}
 {%- assign mod_date = page.last_modified_at -%}
@@ -95,7 +101,7 @@
     "url": {{ '/' | absolute_url | jsonify }},
     "logo": { "@type": "ImageObject", "url": {{ '/assets/brand/wirewalk/wirewalk-mark-180.png' | absolute_url | jsonify }} }
   },
-  {% assign terminal_image = site.data.terminal_figures[page.slug] %}"image": {{ terminal_image.image | default: '/assets/og.png' | absolute_url | jsonify }}
+  "image": {{ social_image | absolute_url | jsonify }}
   {%- if page.category %},
   "articleSection": {{ page.category | jsonify }}
   {%- endif %}

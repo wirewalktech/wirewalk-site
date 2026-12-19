@@ -73,3 +73,20 @@ domain.
 form shows its confirmation without delivering anything. Point it at a form
 handler to make it live, and keep the destination address in that handler's
 configuration rather than in this repository.
+
+## Article artwork
+
+Article covers are original illustrations drawn from code in
+`tools/build-article-art.py`. The post layout and social preview use the same
+local JPEG. The shared illustration covers new posts until a dedicated one is
+added. Generate the dedicated artwork after adding the source post.
+
+```sh
+python3 -m pip install Pillow PyYAML
+python3 tools/build-article-art.py --post example-article-slug
+```
+
+Commit the image in `assets/article-art/` and its entry in
+`_data/article_art.json`. Each entry includes alternative text describing the
+illustration. Keep captions and evidence with measured charts and screenshots
+in the article body.

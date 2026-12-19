@@ -19,6 +19,12 @@ layout: base
     </div>
   </header>
 
+  {%- assign article_art = site.data.article_art[page.slug] | default: site.data.article_art.default -%}
+  {%- if article_art.src %}
+  <img class="art-cover" src="{{ article_art.src | relative_url }}" alt="{{ article_art.alt | escape }}"
+       width="1200" height="630" decoding="async">
+  {%- endif %}
+
   <div class="art-body">
     <div class="prose">
       {{ content }}
