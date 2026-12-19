@@ -1,0 +1,614 @@
+{
+  "a-public-lab-for-research-infrastructure": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/a-public-lab-for-research-infrastructure.jpg"
+  },
+  "ai-evaluation-thresholds-calibration": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/ai-evaluation-thresholds-calibration.jpg"
+  },
+  "ai-model-selection-operating-criteria": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/ai-model-selection-operating-criteria.jpg"
+  },
+  "amd-rocm-rocgdb-rocprofv3-gpu-analysis": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/amd-rocm-rocgdb-rocprofv3-gpu-analysis.jpg"
+  },
+  "amd-uprof-ibs-core-cache-numa-analysis": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/amd-uprof-ibs-core-cache-numa-analysis.jpg"
+  },
+  "ansible-linux-patching-canaries": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/ansible-linux-patching-canaries.jpg"
+  },
+  "apptainer-mpi-rdma-host-container-compatibility": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/apptainer-mpi-rdma-host-container-compatibility.jpg"
+  },
+  "bcm-image-drift-release-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/bcm-image-drift-release-validation.jpg"
+  },
+  "beegfs-buddy-mirroring-resync-recovery": {
+    "alt": "Illustration of storage repair traffic between the surviving servers after a chassis goes offline.",
+    "src": "/assets/article-art/beegfs-buddy-mirroring-resync-recovery.jpg"
+  },
+  "benchmark-mpi-placement-before-buying-more-cores": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/benchmark-mpi-placement-before-buying-more-cores.jpg"
+  },
+  "benchmark-rebuilds-before-buying-denser-storage": {
+    "alt": "Illustration of storage repair traffic between the surviving servers after a chassis goes offline.",
+    "src": "/assets/article-art/benchmark-rebuilds-before-buying-denser-storage.jpg"
+  },
+  "benchmark-the-workflow-across-the-research-wan": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/benchmark-the-workflow-across-the-research-wan.jpg"
+  },
+  "benchmark-the-workflow-before-picking-an-inference-engine": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/benchmark-the-workflow-before-picking-an-inference-engine.jpg"
+  },
+  "benchmarks-that-lie": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/benchmarks-that-lie.jpg"
+  },
+  "big-data-partitioning-columnar-small-files": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/big-data-partitioning-columnar-small-files.jpg"
+  },
+  "bring-up-amd-helios-with-slurm": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/bring-up-amd-helios-with-slurm.jpg"
+  },
+  "buy-gpu-capacity-your-jobs-can-use": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/buy-gpu-capacity-your-jobs-can-use.jpg"
+  },
+  "caching-filesystems-where-the-acl-is-authoritative": {
+    "alt": "Illustration of protected data copies across linked storage servers.",
+    "src": "/assets/article-art/caching-filesystems-where-the-acl-is-authoritative.jpg"
+  },
+  "commission-juniper-qfx5250-for-helios": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/commission-juniper-qfx5250-for-helios.jpg"
+  },
+  "commission-modular-ai-capacity-job-by-job": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/commission-modular-ai-capacity-job-by-job.jpg"
+  },
+  "connectx-firmware-management-mft": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/connectx-firmware-management-mft.jpg"
+  },
+  "cuda-gdb-compute-sanitizer-correctness": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-gdb-compute-sanitizer-correctness.jpg"
+  },
+  "dcgm-gpu-telemetry-job-attribution": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/dcgm-gpu-telemetry-job-attribution.jpg"
+  },
+  "default": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/default.jpg"
+  },
+  "detection-rules-regression-tests": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/detection-rules-regression-tests.jpg"
+  },
+  "directories-that-execute-everything-in-them": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/directories-that-execute-everything-in-them.jpg"
+  },
+  "distributed-ai-checkpoint-storage-restart-testing": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/distributed-ai-checkpoint-storage-restart-testing.jpg"
+  },
+  "distributed-training-parallelism-topology": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/distributed-training-parallelism-topology.jpg"
+  },
+  "dns-mail-authentication-audit": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/dns-mail-authentication-audit.jpg"
+  },
+  "docker-apptainer-research-container-operating-models": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/docker-apptainer-research-container-operating-models.jpg"
+  },
+  "encrypted-traffic-detection-boundaries": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/encrypted-traffic-detection-boundaries.jpg"
+  },
+  "entra-phishing-resistant-admin-access": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/entra-phishing-resistant-admin-access.jpg"
+  },
+  "environment-modules-failure-modes": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/environment-modules-failure-modes.jpg"
+  },
+  "gpfs-client-cluster-remote-mount": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/gpfs-client-cluster-remote-mount.jpg"
+  },
+  "gpfs-ece-cluster-deployment": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/gpfs-ece-cluster-deployment.jpg"
+  },
+  "gpfs-multihomed-storage-arp-source-routing": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/gpfs-multihomed-storage-arp-source-routing.jpg"
+  },
+  "gpudirect-storage-direct-path-validation": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/gpudirect-storage-direct-path-validation.jpg"
+  },
+  "hpcg-benchmarking": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/hpcg-benchmarking.jpg"
+  },
+  "hpl-benchmarking": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/hpl-benchmarking.jpg"
+  },
+  "hpl-mxp-mixed-precision": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/hpl-mxp-mixed-precision.jpg"
+  },
+  "incident-containment-preserve-recovery": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/incident-containment-preserve-recovery.jpg"
+  },
+  "infiniband-error-counters-deltas-not-totals": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/infiniband-error-counters-deltas-not-totals.jpg"
+  },
+  "infiniband-lid-budget-lmc": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/infiniband-lid-budget-lmc.jpg"
+  },
+  "intel-oneapi-compiler-gdb-optimized-debugging": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/intel-oneapi-compiler-gdb-optimized-debugging.jpg"
+  },
+  "intel-vtune-pcm-core-cache-memory-analysis": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/intel-vtune-pcm-core-cache-memory-analysis.jpg"
+  },
+  "ior-mdtest-parallel-storage": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/ior-mdtest-parallel-storage.jpg"
+  },
+  "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.jpg"
+  },
+  "kubernetes-security-boundaries": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/kubernetes-security-boundaries.jpg"
+  },
+  "kueue-hpc-ai-batch-admission-setup-debugging": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/kueue-hpc-ai-batch-admission-setup-debugging.jpg"
+  },
+  "linux-irq-rss-numa-network-cpu-tuning": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/linux-irq-rss-numa-network-cpu-tuning.jpg"
+  },
+  "lora-qlora-fine-tuning-memory-quality": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/lora-qlora-fine-tuning-memory-quality.jpg"
+  },
+  "lustre-client-eviction-recovery-evidence": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/lustre-client-eviction-recovery-evidence.jpg"
+  },
+  "lustre-metadata-capacity-performance-operations": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/lustre-metadata-capacity-performance-operations.jpg"
+  },
+  "lustre-striping-ai-hpc-workloads": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/lustre-striping-ai-hpc-workloads.jpg"
+  },
+  "make-accelerator-ports-prove-what-they-support": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/make-accelerator-ports-prove-what-they-support.jpg"
+  },
+  "make-fabric-upgrades-pass-a-provider-specific-test": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/make-fabric-upgrades-pass-a-provider-specific-test.jpg"
+  },
+  "make-inference-schedulers-prove-their-tail-gains": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/make-inference-schedulers-prove-their-tail-gains.jpg"
+  },
+  "management-network-bmc-isolation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/management-network-bmc-isolation.jpg"
+  },
+  "measure-the-payload-gap-in-optical-fabrics": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/measure-the-payload-gap-in-optical-fabrics.jpg"
+  },
+  "measuring-compression-parallel-filesystem": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/measuring-compression-parallel-filesystem.jpg"
+  },
+  "missing-security-telemetry-prometheus": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/missing-security-telemetry-prometheus.jpg"
+  },
+  "mpi-fanout-collective-scaling": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-fanout-collective-scaling.jpg"
+  },
+  "mpi-infiniband-vs-spectrumx": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-infiniband-vs-spectrumx.jpg"
+  },
+  "mpi-layered-test-methodology": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-layered-test-methodology.jpg"
+  },
+  "mpi-mixed-generation-fabrics": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-mixed-generation-fabrics.jpg"
+  },
+  "mpi-multirail-multileg": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-multirail-multileg.jpg"
+  },
+  "mpi-troubleshooting-playbook": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-troubleshooting-playbook.jpg"
+  },
+  "nccl-tests-collective-bandwidth": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/nccl-tests-collective-bandwidth.jpg"
+  },
+  "nfs-auth-sys-kerberos-boundaries": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/nfs-auth-sys-kerberos-boundaries.jpg"
+  },
+  "nfs-nconnect-workload-validation": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/nfs-nconnect-workload-validation.jpg"
+  },
+  "ninety-seven-percent-of-the-work-was-unnecessary": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/ninety-seven-percent-of-the-work-was-unnecessary.jpg"
+  },
+  "node-local-state-and-the-reimage-that-erases-it": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/node-local-state-and-the-reimage-that-erases-it.jpg"
+  },
+  "nsight-systems-compute-cache-core-analysis": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/nsight-systems-compute-cache-core-analysis.jpg"
+  },
+  "nvidia-driver-kernel-upgrade-release-unit": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/nvidia-driver-kernel-upgrade-release-unit.jpg"
+  },
+  "nvidia-enroot-pyxis-slurm-container-pipeline": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/nvidia-enroot-pyxis-slurm-container-pipeline.jpg"
+  },
+  "nvidia-gpu-xid-ecc-fault-recovery-triage": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/nvidia-gpu-xid-ecc-fault-recovery-triage.jpg"
+  },
+  "nvidia-mig-slurm-profile-admission": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/nvidia-mig-slurm-profile-admission.jpg"
+  },
+  "nvme-controller-namespace-identity-management": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/nvme-controller-namespace-identity-management.jpg"
+  },
+  "nvme-firmware-slots-activation-maintenance": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/nvme-firmware-slots-activation-maintenance.jpg"
+  },
+  "nvme-health-error-log-endurance-analysis": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/nvme-health-error-log-endurance-analysis.jpg"
+  },
+  "nvme-multipath-ana-failure-validation": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/nvme-multipath-ana-failure-validation.jpg"
+  },
+  "offboarding-sessions-keys-tokens": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/offboarding-sessions-keys-tokens.jpg"
+  },
+  "openscap-hardening-evidence": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/openscap-hardening-evidence.jpg"
+  },
+  "opensm-routing-engines": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/opensm-routing-engines.jpg"
+  },
+  "osu-micro-benchmarks": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/osu-micro-benchmarks.jpg"
+  },
+  "parallel-data-analysis-skew-shuffle": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/parallel-data-analysis-skew-shuffle.jpg"
+  },
+  "pcie-aer-link-width-gpu-nic-diagnostics": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/pcie-aer-link-width-gpu-nic-diagnostics.jpg"
+  },
+  "powerscale-isilon-ai-hpc-storage-design": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/powerscale-isilon-ai-hpc-storage-design.jpg"
+  },
+  "powerscale-isilon-nfs-performance-troubleshooting": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/powerscale-isilon-nfs-performance-troubleshooting.jpg"
+  },
+  "powerscale-multiprotocol-identity-acls": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/powerscale-multiprotocol-identity-acls.jpg"
+  },
+  "powerscale-smartlock-replication-retention": {
+    "alt": "Illustration of protected data copies across linked storage servers.",
+    "src": "/assets/article-art/powerscale-smartlock-replication-retention.jpg"
+  },
+  "price-the-prefill-decode-handoff": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/price-the-prefill-decode-handoff.jpg"
+  },
+  "privileged-ssh-bastion-boundaries": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/privileged-ssh-bastion-boundaries.jpg"
+  },
+  "production-ai-it-service-boundaries": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/production-ai-it-service-boundaries.jpg"
+  },
+  "progress-estimates-unevenly-sized-work": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/progress-estimates-unevenly-sized-work.jpg"
+  },
+  "prometheus-textfile-collector-silent-rejection": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/prometheus-textfile-collector-silent-rejection.jpg"
+  },
+  "put-cold-starts-in-the-inference-capacity-plan": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/put-cold-starts-in-the-inference-capacity-plan.jpg"
+  },
+  "pytorch-dataloader-bottlenecks-hpc-gpu-training": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/pytorch-dataloader-bottlenecks-hpc-gpu-training.jpg"
+  },
+  "qualify-scientific-compression-by-observable": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/qualify-scientific-compression-by-observable.jpg"
+  },
+  "quantum-switch-port-splitting": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/quantum-switch-port-splitting.jpg"
+  },
+  "rag-fine-tuning-pretraining-decision": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/rag-fine-tuning-pretraining-decision.jpg"
+  },
+  "rdma-memory-registration-memlock-context": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/rdma-memory-registration-memlock-context.jpg"
+  },
+  "reading-gpu-utilization-mfu-honestly": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/reading-gpu-utilization-mfu-honestly.jpg"
+  },
+  "recovery-after-admin-compromise": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/recovery-after-admin-compromise.jpg"
+  },
+  "redfish-automation-state-machines-tasks-etags": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/redfish-automation-state-machines-tasks-etags.jpg"
+  },
+  "redfish-firmware-rollout-slurm-admission-gates": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/redfish-firmware-rollout-slurm-admission-gates.jpg"
+  },
+  "redfish-telemetry-inventory-freshness": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/redfish-telemetry-inventory-freshness.jpg"
+  },
+  "rehearse-gpu-cluster-operations-before-delivery": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/rehearse-gpu-cluster-operations-before-delivery.jpg"
+  },
+  "replay-the-queue-before-trusting-runtime-predictions": {
+    "alt": "Illustration comparing an original job schedule with a replayed schedule and a shifted reservation boundary.",
+    "src": "/assets/article-art/replay-the-queue-before-trusting-runtime-predictions.jpg"
+  },
+  "replication-failback-clean-recovery": {
+    "alt": "Illustration of storage repair traffic between the surviving servers after a chassis goes offline.",
+    "src": "/assets/article-art/replication-failback-clean-recovery.jpg"
+  },
+  "reproducible-model-training-release-pipeline": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/reproducible-model-training-release-pipeline.jpg"
+  },
+  "restore-benchmark-business-recovery": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/restore-benchmark-business-recovery.jpg"
+  },
+  "retire-a-research-scheduler-only-after-workflows-move": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/retire-a-research-scheduler-only-after-workflows-move.jpg"
+  },
+  "retraining-drift-labels-promotion": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/retraining-drift-labels-promotion.jpg"
+  },
+  "roce-congestion-ecn-pfc-investigation": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/roce-congestion-ecn-pfc-investigation.jpg"
+  },
+  "runai-hpc-ai-gpu-platform-setup-troubleshooting": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/runai-hpc-ai-gpu-platform-setup-troubleshooting.jpg"
+  },
+  "s3-object-lock-version-aware-recovery": {
+    "alt": "Illustration of protected data copies across linked storage servers.",
+    "src": "/assets/article-art/s3-object-lock-version-aware-recovery.jpg"
+  },
+  "selinux-denials-without-disabling": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/selinux-denials-without-disabling.jpg"
+  },
+  "shell-idioms-that-corrupt-a-data-pipeline": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/shell-idioms-that-corrupt-a-data-pipeline.jpg"
+  },
+  "slinky-slurm-operator-kubernetes-setup-debugging": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/slinky-slurm-operator-kubernetes-setup-debugging.jpg"
+  },
+  "slurm-cgroup-v2-gpu-isolation-validation": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-cgroup-v2-gpu-isolation-validation.jpg"
+  },
+  "slurm-checkpoint-signals-requeue-contract": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/slurm-checkpoint-signals-requeue-contract.jpg"
+  },
+  "slurm-controller-ha-failover-state-validation": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/slurm-controller-ha-failover-state-validation.jpg"
+  },
+  "slurm-distributed-job-hangs-launch-ranks-fabric": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/slurm-distributed-job-hangs-launch-ranks-fabric.jpg"
+  },
+  "slurm-efficiency-accounting-traps": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-efficiency-accounting-traps.jpg"
+  },
+  "slurm-job-arrays-metadata-concurrency": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-job-arrays-metadata-concurrency.jpg"
+  },
+  "slurm-job-failure-memory-exit-code-debugging": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-job-failure-memory-exit-code-debugging.jpg"
+  },
+  "slurm-kubernetes-integration-resource-ownership": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/slurm-kubernetes-integration-resource-ownership.jpg"
+  },
+  "slurm-node-local-scratch-staging-result-publication": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/slurm-node-local-scratch-staging-result-publication.jpg"
+  },
+  "slurm-pending-jobs-priority-backfill-qos": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-pending-jobs-priority-backfill-qos.jpg"
+  },
+  "snort3-rule-validation": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/snort3-rule-validation.jpg"
+  },
+  "spectrum-x-multiplane-ra21-setup-validation": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/spectrum-x-multiplane-ra21-setup-validation.jpg"
+  },
+  "spectrum-x-spcx-ecn-firmware-parameter-audit": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/spectrum-x-spcx-ecn-firmware-parameter-audit.jpg"
+  },
+  "storage-audit-evidence-pipeline": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/storage-audit-evidence-pipeline.jpg"
+  },
+  "storage-scale-filesets-inodes-quota-troubleshooting": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/storage-scale-filesets-inodes-quota-troubleshooting.jpg"
+  },
+  "streaming-batch-watermarks-replay-correctness": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/streaming-batch-watermarks-replay-correctness.jpg"
+  },
+  "suricata-ids-first-sensor": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/suricata-ids-first-sensor.jpg"
+  },
+  "suricata-ips-controlled-rollout": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/suricata-ips-controlled-rollout.jpg"
+  },
+  "test-the-failure-boundary-of-shared-inference-memory": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/test-the-failure-boundary-of-shared-inference-memory.jpg"
+  },
+  "the-green-check-that-hides-a-broken-result": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/the-green-check-that-hides-a-broken-result.jpg"
+  },
+  "the-scheduled-job-that-stopped-reporting": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/the-scheduled-job-that-stopped-reporting.jpg"
+  },
+  "time-the-first-recovered-step": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/time-the-first-recovered-step.jpg"
+  },
+  "training-data-point-in-time-leakage": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/training-data-point-in-time-leakage.jpg"
+  },
+  "ucx-transport-gpu-memory-debugging": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/ucx-transport-gpu-memory-debugging.jpg"
+  },
+  "vast-indestructible-snapshots-security-boundary": {
+    "alt": "Illustration of protected data copies across linked storage servers.",
+    "src": "/assets/article-art/vast-indestructible-snapshots-security-boundary.jpg"
+  },
+  "vault-service-account-lifecycle": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/vault-service-account-lifecycle.jpg"
+  },
+  "verifying-multi-terabyte-transfer-checksums": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/verifying-multi-terabyte-transfer-checksums.jpg"
+  },
+  "wazuh-file-integrity-baselines": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/wazuh-file-integrity-baselines.jpg"
+  },
+  "weka-encryption-kms-recovery": {
+    "alt": "Illustration of a protective boundary around a computing system.",
+    "src": "/assets/article-art/weka-encryption-kms-recovery.jpg"
+  },
+  "weka-snap-to-object-recovery": {
+    "alt": "Illustration of protected data copies across linked storage servers.",
+    "src": "/assets/article-art/weka-snap-to-object-recovery.jpg"
+  },
+  "when-storage-is-actually-the-fabric": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/when-storage-is-actually-the-fabric.jpg"
+  },
+  "who-pays-for-egress-establish-it-behaviourally": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/who-pays-for-egress-establish-it-behaviourally.jpg"
+  },
+  "zeek-network-investigation-context": {
+    "alt": "Illustration of a monitoring display tracking activity across a system.",
+    "src": "/assets/article-art/zeek-network-investigation-context.jpg"
+  }
+}
