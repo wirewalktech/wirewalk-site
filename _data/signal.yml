@@ -1,7 +1,7 @@
 - week: '2026-12-14'
-  summary: Deloitte India launches an AI-factory digital twin and VAST Data adds a confidential-AI integration.
-    Research Frontiers covers SLO-aware inference scheduling, MoE sizing and energy-aware benchmarking. Wirewalk
-    Analysis argues that facility simulations should become procurement acceptance artifacts.
+  summary: No additional HPC & AI News met the primary-source threshold on December 20. Research Frontiers adds
+    peer-reviewed HiPC work on runtime-estimation bias and data-aware tiered-storage placement. Wirewalk Analysis
+    argues that storage policies should be accepted on held-out workloads.
   news:
   - title: Deloitte India launches an AI-factory digital twin
     org: Deloitte India and NVIDIA
@@ -372,6 +372,58 @@
     impact: Compare conversion efficiency over actual load profiles and test bypass, fault isolation and transient
       response before specifying a deployment.
   research:
+  - title: HiPC study tests walltime bias inside EASY Backfilling
+    org: Sai Rithvik Gundla et al.
+    authors: Sai Rithvik Gundla, Ana Gainaru, Heagen Bell, Hongyang Sun, Mary Jeevana Pudota
+    venue: 33rd IEEE International Conference on High Performance Computing (HiPC 2026)
+    published: '2026-12-18'
+    result: '2026-05-11'
+    url: https://eecs.ku.edu/beyond-regression-accuracy-evaluating-runtime-prediction-scheduling-input-sensitive-workloads
+    domain: Job scheduling
+    kind: Paper
+    review: Peer-reviewed conference paper
+    strength: Moderate
+    basis: The study connects application-derived runtime estimates to an EASY Backfilling simulation, but the public
+      abstract describes one MRI segmentation workload and does not identify a physical cluster or independent replication.
+    platform: MRI-based brain-segmentation jobs evaluated with EASY Backfilling in the Batsim simulator; hardware was
+      not stated in the public abstract
+    baseline: Regression accuracy, uniform walltime overestimation and multiplicatively calibrated machine-learning estimates;
+      scheduling outcomes include reservation timing and runtime exceedances
+    report: The authors report that regression accuracy alone did not determine scheduling performance. Mild multiplicative
+      calibration produced consistently competitive schedules, while underestimation caused severe degradation and cascading
+      job terminations in their experiments.
+    verified: The University of Kansas posted the abstract for a May 11, 2026 defense. HiPC lists the five authors, accepts
+      the paper and schedules it in the December 18 algorithms-and-scheduling session. The publication and earlier result
+      dates are therefore kept separate; independent replication was not located.
+    interpretation: Treat walltime bias as a scheduler control variable. Evaluate reservation movement, backfill opportunities
+      and overrun handling with trace replay before deploying a new predictor.
+    follow: Replay site traces under calibrated overestimation and underestimation, then compare wait time, slowdown, utilization
+      and terminated work across queue classes.
+  - title: Aneris tests data-importance placement on unseen I/O workloads
+    org: Neeraj Rajesh et al.
+    authors: Neeraj Rajesh, Xian-He Sun, Luke Logan, Anthony Kougkas
+    venue: 33rd IEEE International Conference on High Performance Computing (HiPC 2026)
+    published: '2026-12-18'
+    result: null
+    url: https://grc.iit.edu/research/projects/coeus/
+    domain: Distributed storage
+    kind: Paper
+    review: Peer-reviewed conference paper
+    strength: Moderate
+    basis: The project reports held-out workload results against heuristic placement policies, but the public source does
+      not expose per-workload hardware, tier capacities, latency distributions or independent replication.
+    platform: Runtime data-importance scoring across a multi-tier I/O hierarchy; exact hardware for the four held-out
+      workloads was not stated in the public project summary
+    baseline: Heuristic tiered-placement policies on four previously unseen workloads; reported outcome is I/O time
+    report: The authors report that Aneris reduced I/O time by 10% to 34% against heuristic tiered-placement policies
+      on four unseen workloads by scoring data importance during execution.
+    verified: Illinois Tech's Gnosis Research Center attributes the evaluation to an August 2026 final report. HiPC lists
+      the four authors, accepts the paper and schedules it in the December 18 data-management session. The exact August
+      result day and independent replication were not located.
+    interpretation: A learned or adaptive storage policy should prove that it generalizes beyond its training traces and
+      should expose migration, eviction and fallback behavior when its importance score is wrong.
+    follow: Hold out full applications during tuning, replay tier pressure and failures, and compare tail I/O time, bytes
+      migrated, eviction churn and application completion time against a transparent heuristic.
   - title: In STeP overlaps CPU and GPU work for dense-model inference
     org: Viren Luke Radhakrishnan et al.
     authors: Viren Luke Radhakrishnan, Dhruva Kashyap, Pranav K Nayak, Chiranjib Bhattacharyya, Prakash Raghavendra
@@ -2894,8 +2946,11 @@
       it on December 14. The exact experiment date and independent replication were not located.
     interpretation: Track memory capacity, yield and the cooling path together when assessing stacked packages.
     follow: Review the proceedings for measured versus modeled figures, package thermals, and workloads.
-  updated: '2026-12-19'
+  updated: '2026-12-20'
   analysis:
+  - title: Test tiered-storage policy on workloads it has not seen
+    published: '2026-12-20'
+    url: /writing/test-tiered-storage-policy-on-unseen-workloads/
   - title: Make the digital twin an acceptance artifact
     published: '2026-12-19'
     url: /writing/make-the-digital-twin-an-acceptance-artifact/

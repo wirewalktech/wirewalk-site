@@ -559,6 +559,10 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/test-the-failure-boundary-of-shared-inference-memory.jpg"
   },
+  "test-tiered-storage-policy-on-unseen-workloads": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/test-tiered-storage-policy-on-unseen-workloads.jpg"
+  },
   "the-green-check-that-hides-a-broken-result": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/the-green-check-that-hides-a-broken-result.jpg"
