@@ -2,7 +2,7 @@
   "powerscale-multiprotocol-identity-acls": {
     "title": "Inspect the client view",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "id\nfindmnt -t nfs,nfs4\nls -ln /mnt/security-lab\ngetfacl /mnt/security-lab/example.txt",
     "example_transcript": null,
     "source": "existing article example",
@@ -15,7 +15,7 @@
   "weka-encryption-kms-recovery": {
     "title": "Establish the release and encryption state",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "weka version\nweka fs\nweka security kms",
     "example_transcript": null,
     "source": "existing article example",
@@ -28,7 +28,7 @@
   "s3-object-lock-version-aware-recovery": {
     "title": "Inspect a known test object",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "aws s3api get-object-lock-configuration --bucket example-recovery-lab\naws s3api list-object-versions --bucket example-recovery-lab --prefix test.txt\naws s3api get-object-retention --bucket example-recovery-lab \\\n  --key test.txt --version-id EXAMPLE_VERSION_ID\naws s3api get-object-legal-hold --bucket example-recovery-lab \\\n  --key test.txt --version-id EXAMPLE_VERSION_ID",
     "example_transcript": null,
     "source": "existing article example",
@@ -41,7 +41,7 @@
   "nfs-auth-sys-kerberos-boundaries": {
     "title": "Inspect what the client actually mounted",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "findmnt -t nfs,nfs4\nnfsstat -m\nid\nklist",
     "example_transcript": null,
     "source": "existing article example",
@@ -54,7 +54,7 @@
   "suricata-ids-first-sensor": {
     "title": "Validate configuration and a known capture",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "suricata -T -c /etc/suricata/suricata.yaml\nmkdir -p ./suricata-lab-output\nsuricata -r ./approved-test.pcap -c /etc/suricata/suricata.yaml \\\n  -l ./suricata-lab-output",
     "example_transcript": null,
     "source": "existing article example",
@@ -67,7 +67,7 @@
   "zeek-network-investigation-context": {
     "title": "Begin with a known capture",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mkdir -p ./zeek-lab-output\ncd ./zeek-lab-output\nzeek -r ../approved-test.pcap LogAscii::use_json=T",
     "example_transcript": null,
     "source": "existing article example",
@@ -80,7 +80,7 @@
   "snort3-rule-validation": {
     "title": "Validate syntax and behavior separately",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "snort -T -c /etc/snort/snort.lua\nsnort -c /etc/snort/snort.lua -r ./approved-match.pcap -A alert_fast\nsnort -c /etc/snort/snort.lua -r ./approved-nonmatch.pcap -A alert_fast",
     "example_transcript": null,
     "source": "existing article example",
@@ -93,7 +93,7 @@
   "detection-rules-regression-tests": {
     "title": "Use the engine's parser",
     "kind": "Configuration example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "rule_id: locally assigned identifier\nengine_version: exact installed version\nconfiguration_hash: recorded SHA-256\nfixture_hash: recorded SHA-256\nexpected: alert present or alert absent\nobserved: matching identifiers and count",
     "example_transcript": null,
     "source": "existing article example",
@@ -106,7 +106,7 @@
   "missing-security-telemetry-prometheus": {
     "title": "Express freshness explicitly",
     "kind": "Configuration example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "(time() - security_last_event_timestamp_seconds{source=\"storage-audit\"}) > 900",
     "example_transcript": null,
     "source": "existing article example",
@@ -119,7 +119,7 @@
   "privileged-ssh-bastion-boundaries": {
     "title": "Inspect effective OpenSSH settings",
     "kind": "Illustrative session",
-    "caption": "A successful syntax check is quiet. It does not verify that an intended login or forwarding policy works.",
+    "caption": "Reference transcript. A successful syntax check is quiet. It does not verify that an intended login or forwarding policy works.",
     "transcript": "$ sudo sshd -t\n$ echo $?\n0",
     "example_transcript": "$ sudo sshd -t\n$ echo $?\n0",
     "source": "https://man.openbsd.org/sshd",
@@ -132,7 +132,7 @@
   "ucx-transport-gpu-memory-debugging": {
     "title": "Inventory the build the ranks will load",
     "kind": "Illustrative session",
-    "caption": "Resolve tool locations before interpreting their output. Executable paths alone do not prove which libraries the ranks load.",
+    "caption": "Reference transcript. Resolve tool locations before interpreting their output. Executable paths alone do not prove which libraries the ranks load.",
     "transcript": "$ command -v mpirun\n/opt/mpi/bin/mpirun\n$ command -v ompi_info\n/opt/mpi/bin/ompi_info\n$ command -v ucx_info\n/opt/ucx/bin/ucx_info",
     "example_transcript": "$ command -v mpirun\n/opt/mpi/bin/mpirun\n$ command -v ompi_info\n/opt/mpi/bin/ompi_info\n$ command -v ucx_info\n/opt/ucx/bin/ucx_info",
     "source": "https://raw.githubusercontent.com/openucx/ucx/v1.18.0/docs/source/faq.md",
@@ -156,9 +156,9 @@
     "height": 355
   },
   "when-storage-is-actually-the-fabric": {
-    "title": "Working example",
+    "title": "Compare the I/O paths",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ iostat -x 5 | grep -E 'Device|nvme0n1'   # write-side columns trimmed\nDevice   r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz  aqu-sz  %util\nnvme0n1  812.4  830617.6    0.0   0.00    0.41   1022.6    0.33  31.20",
     "example_transcript": null,
     "source": "existing article example",
@@ -171,7 +171,7 @@
   "nvidia-driver-kernel-upgrade-release-unit": {
     "title": "Capture the old release before changing it",
     "kind": "Illustrative session",
-    "caption": "Record GPU identity before comparing the driver, kernel and module build.",
+    "caption": "Reference transcript. Record GPU identity before comparing the driver, kernel and module build.",
     "transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "example_transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "source": "https://docs.nvidia.com/deploy/nvidia-smi/",
@@ -184,7 +184,7 @@
   "nvidia-gpu-xid-ecc-fault-recovery-triage": {
     "title": "Build the device and workload inventory first",
     "kind": "Illustrative session",
-    "caption": "Start with device identity. A GPU index can change; retain the UUID when correlating an incident.",
+    "caption": "Reference transcript. Start with device identity. A GPU index can change; retain the UUID when correlating an incident.",
     "transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "example_transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "source": "https://docs.nvidia.com/deploy/nvidia-smi/",
@@ -197,7 +197,7 @@
   "runai-hpc-ai-gpu-platform-setup-troubleshooting": {
     "title": "Install from the selected environment's instructions",
     "kind": "Illustrative session",
-    "caption": "A simplified platform Pod example. A Running status does not prove that a research job can obtain its requested GPU allocation.",
+    "caption": "Reference transcript. A simplified platform Pod example. A Running status does not prove that a research job can obtain its requested GPU allocation.",
     "transcript": "$ kubectl -n runai get pods\nNAME                     READY   STATUS    RESTARTS   AGE\nexample-platform-pod     1/1     Running   0          12m",
     "example_transcript": "$ kubectl -n runai get pods\nNAME                     READY   STATUS    RESTARTS   AGE\nexample-platform-pod     1/1     Running   0          12m",
     "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
@@ -210,7 +210,7 @@
   "benchmarks-that-lie": {
     "title": "1. The read you measured was served from memory",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mmlsconfig pagepool\nmmlsconfig nsdRAIDBufferPoolSizePct\n# and on one storage server, what is genuinely live:\nmmfsadm dump config | grep -iE 'pagepool|nsdRAIDBufferPoolSizePct'",
     "example_transcript": null,
     "source": "existing article example",
@@ -223,7 +223,7 @@
   "slurm-job-arrays-metadata-concurrency": {
     "title": "Make the task index refer to a stable input",
     "kind": "Command example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "#!/bin/bash\n#SBATCH --array=0-999%24\n#SBATCH --cpus-per-task=1\n#SBATCH --mem=2G\n#SBATCH --time=00:20:00\n#SBATCH --output=logs/%A_%a.out\nset -euo pipefail\npython worker.py --manifest inputs.jsonl --index \"$SLURM_ARRAY_TASK_ID\"",
     "example_transcript": null,
     "source": "existing article example",
@@ -236,7 +236,7 @@
   "selinux-denials-without-disabling": {
     "title": "Capture the actual denial",
     "kind": "Illustrative session",
-    "caption": "Confirm the policy mode before correlating access failures with AVC records. Enforcing is a mode, not a diagnosis.",
+    "caption": "Reference transcript. Confirm the policy mode before correlating access failures with AVC records. Enforcing is a mode, not a diagnosis.",
     "transcript": "$ getenforce\nEnforcing",
     "example_transcript": "$ getenforce\nEnforcing",
     "source": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/getting-started-with-selinux_using-selinux",
@@ -249,7 +249,7 @@
   "nvidia-mig-slurm-profile-admission": {
     "title": "Validate discovery before writing resource names",
     "kind": "Illustrative session",
-    "caption": "Identify the physical device first; this excerpt alone does not validate MIG profiles or Slurm admission.",
+    "caption": "Reference transcript. Identify the physical device first; this excerpt alone does not validate MIG profiles or Slurm admission.",
     "transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "example_transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "source": "https://docs.nvidia.com/deploy/nvidia-smi/",
@@ -262,7 +262,7 @@
   "nfs-nconnect-workload-validation": {
     "title": "Control the client's starting state",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "findmnt -t nfs,nfs4 -o TARGET,SOURCE,FSTYPE,OPTIONS\nnfsstat -m\ncat /proc/self/mountstats",
     "example_transcript": null,
     "source": "existing article example",
@@ -275,7 +275,7 @@
   "ansible-linux-patching-canaries": {
     "title": "Control the batch size",
     "kind": "Configuration example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "- name: Validate a small Linux maintenance batch\n  hosts: maintenance_canary\n  serial: 1\n  any_errors_fatal: true\n  tasks:\n    - name: Record the running kernel\n      ansible.builtin.command: uname -r\n      changed_when: false",
     "example_transcript": null,
     "source": "existing article example",
@@ -288,7 +288,7 @@
   "cuda-gdb-compute-sanitizer-correctness": {
     "title": "Keep host and device debugging builds separate",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nvcc -g -G -o solver-debug solver.cu\nnvcc -O3 -lineinfo -o solver-profile solver.cu",
     "example_transcript": null,
     "source": "existing article example",
@@ -301,7 +301,7 @@
   "the-green-check-that-hides-a-broken-result": {
     "title": "Class one: the error that exits zero",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ echo '{\"a\":1}' | jq -r '.b'\nnull\n$ echo $?\n0",
     "example_transcript": null,
     "source": "existing article example",
@@ -314,7 +314,7 @@
   "nvme-health-error-log-endurance-analysis": {
     "title": "Preserve a baseline with identity and time",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nvme id-ctrl /dev/nvme0 -o json\nnvme smart-log /dev/nvme0 -o json\nnvme error-log /dev/nvme0 -o json\njournalctl -k --since '-30 minutes' --no-pager",
     "example_transcript": null,
     "source": "existing article example",
@@ -327,7 +327,7 @@
   "openscap-hardening-evidence": {
     "title": "Inspect before evaluating",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "oscap -V\noscap info /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml",
     "example_transcript": null,
     "source": "existing article example",
@@ -340,7 +340,7 @@
   "intel-oneapi-compiler-gdb-optimized-debugging": {
     "title": "Make optimization an explicit variable",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "icpx -O0 -g -o solver-cpp-debug solver.cpp\nicpx -O2 -g -o solver-cpp-opt solver.cpp\nifx -O0 -g -o solver-fortran-debug solver.f90\nifx -O2 -g -o solver-fortran-opt solver.f90",
     "example_transcript": null,
     "source": "existing article example",
@@ -353,7 +353,7 @@
   "slinky-slurm-operator-kubernetes-setup-debugging": {
     "title": "Pin the operator, CRDs and cluster chart",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "helm show chart oci://ghcr.io/slinkyproject/charts/slurm-operator --version 1.0.3\nhelm show values oci://ghcr.io/slinkyproject/charts/slurm-operator --version 1.0.3\nhelm show values oci://ghcr.io/slinkyproject/charts/slurm --version 1.0.3",
     "example_transcript": null,
     "source": "existing article example",
@@ -366,7 +366,7 @@
   "pcie-aer-link-width-gpu-nic-diagnostics": {
     "title": "Start with the platform's intended topology",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "lspci -D -t\nlspci -D -nn\nnvidia-smi topo -m",
     "example_transcript": null,
     "source": "existing article example",
@@ -379,7 +379,7 @@
   "slurm-efficiency-accounting-traps": {
     "title": "What CPU efficiency actually is",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ seff 918442\nJob ID: 918442\nCluster: (redacted)\nUser/Group: user01/user01\nState: COMPLETED (exit code 0)\nNodes: 1\nCores per node: 8\nCPU Utilized: 04:14:07\nCPU Efficiency: 12.55% of 1-09:44:40 core-walltime\nJob Wall-clock time: 04:13:05\nMemory Utilized: 5.47 GB\nMemory Efficiency: 8.55% of 64.00 GB",
     "example_transcript": null,
     "source": "existing article example",
@@ -392,7 +392,7 @@
   "kubernetes-security-boundaries": {
     "title": "Inspect the deployed objects",
     "kind": "Illustrative session",
-    "caption": "The example policy object exists. Confirm its rules and enforcement by the installed network implementation before relying on it.",
+    "caption": "Reference transcript. The example policy object exists. Confirm its rules and enforcement by the installed network implementation before relying on it.",
     "transcript": "$ kubectl config current-context\nresearch-lab\n$ kubectl get networkpolicy -n example-app\nNAME              POD-SELECTOR   AGE\ndefault-deny      <none>         1d",
     "example_transcript": "$ kubectl config current-context\nresearch-lab\n$ kubectl get networkpolicy -n example-app\nNAME              POD-SELECTOR   AGE\ndefault-deny      <none>         1d",
     "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
@@ -418,7 +418,7 @@
   "slurm-checkpoint-signals-requeue-contract": {
     "title": "Send warnings to the process that can act on them",
     "kind": "Command example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "#!/bin/bash\n#SBATCH --job-name=restart-test\n#SBATCH --time=00:30:00\n#SBATCH --signal=USR1@180\n#SBATCH --requeue\nset -euo pipefail\nsrun python train.py --run-directory /shared/experiments/example-run",
     "example_transcript": null,
     "source": "existing article example",
@@ -431,7 +431,7 @@
   "dcgm-gpu-telemetry-job-attribution": {
     "title": "Validate the pipeline with known behavior",
     "kind": "Illustrative session",
-    "caption": "Anchor telemetry to a device UUID before joining it to job and allocation records.",
+    "caption": "Reference transcript. Anchor telemetry to a device UUID before joining it to job and allocation records.",
     "transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "example_transcript": "$ nvidia-smi -L\nGPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-00000000-0000-0000-0000-000000000001)",
     "source": "https://docs.nvidia.com/deploy/nvidia-smi/",
@@ -444,7 +444,7 @@
   "bcm-image-drift-release-validation": {
     "title": "Keep three inventories instead of one reassuring label",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "uname -r\nrpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}.%{ARCH}\\n' | sort\nfindmnt -rn -o TARGET,FSTYPE,SOURCE\nsystemctl --failed --no-pager",
     "example_transcript": null,
     "source": "existing article example",
@@ -457,7 +457,7 @@
   "nsight-systems-compute-cache-core-analysis": {
     "title": "Find where elapsed time is actually spent",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nsys profile --trace=cuda,nvtx --sample=none --output=solver-timeline ./solver",
     "example_transcript": null,
     "source": "existing article example",
@@ -470,7 +470,7 @@
   "ninety-seven-percent-of-the-work-was-unnecessary": {
     "title": "Measure the stages before touching anything",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ sacct -j 4182377 --units=G \\\n    --format=JobID,JobName%18,Elapsed,TotalCPU,MaxRSS,State\nJobID          JobName      Elapsed   TotalCPU     MaxRSS      State\n4182377        annot-batch  05:02:11  19:55:38                COMPLETED\n4182377.batch  batch        05:02:11  00:01:46      0.31G     COMPLETED\n4182377.0      vep          04:53:02  19:41:08         9.8G   COMPLETED\n4182377.1      post         00:08:57  00:12:44      1.20G     COMPLETED",
     "example_transcript": null,
     "source": "existing article example",
@@ -483,7 +483,7 @@
   "slurm-controller-ha-failover-state-validation": {
     "title": "Prove that the shared path is the intended filesystem",
     "kind": "Illustrative session",
-    "caption": "Both daemons respond in this example. Shared state durability and successful failover still need their own tests.",
+    "caption": "Reference transcript. Both daemons respond in this example. Shared state durability and successful failover still need their own tests.",
     "transcript": "$ scontrol ping\nSlurmctld(primary) at controller-a is UP\nSlurmctld(backup) at controller-b is UP",
     "example_transcript": "$ scontrol ping\nSlurmctld(primary) at controller-a is UP\nSlurmctld(backup) at controller-b is UP",
     "source": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-25-05-0-1/doc/html/quickstart_admin.shtml",
@@ -496,7 +496,7 @@
   "intel-vtune-pcm-core-cache-memory-analysis": {
     "title": "Inventory the CPU set the application can actually use",
     "kind": "Illustrative session",
-    "caption": "A deliberately small topology example. Use the actual socket, core and NUMA mapping when placing a profiling run.",
+    "caption": "Reference transcript. A deliberately small topology example. Use the actual socket, core and NUMA mapping when placing a profiling run.",
     "transcript": "$ lscpu -e=CPU,CORE,SOCKET,NODE\nCPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      0    0\n  2    2      1    1\n  3    3      1    1",
     "example_transcript": "$ lscpu -e=CPU,CORE,SOCKET,NODE\nCPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      0    0\n  2    2      1    1\n  3    3      1    1",
     "source": "https://github.com/util-linux/util-linux/blob/v2.40/sys-utils/lscpu.1.adoc",
@@ -509,7 +509,7 @@
   "lustre-striping-ai-hpc-workloads": {
     "title": "Understand the layout before tuning it",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "lfs getstripe /path/to/lustre/dataset/example-file\nlfs getstripe -d /path/to/lustre/dataset",
     "example_transcript": null,
     "source": "existing article example",
@@ -522,7 +522,7 @@
   "nvme-controller-namespace-identity-management": {
     "title": "Inventory from the top and the bottom",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nvme version\nnvme list -o json\nnvme list-subsys -o json\nlsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL,SERIAL\nfindmnt -rn -o TARGET,SOURCE,FSTYPE",
     "example_transcript": null,
     "source": "existing article example",
@@ -535,7 +535,7 @@
   "powerscale-isilon-nfs-performance-troubleshooting": {
     "title": "Establish what the Linux client actually mounted",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "findmnt -t nfs,nfs4\nnfsstat -m\ncat /proc/self/mountstats",
     "example_transcript": null,
     "source": "existing article example",
@@ -548,7 +548,7 @@
   "environment-modules-failure-modes": {
     "title": "What `module` actually is",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ $LMOD_CMD bash load gcc/12.3.0 2>/dev/null\nPATH=/opt/apps/gcc/12.3.0/bin:/usr/local/bin:/usr/bin:/bin; export PATH;\nLD_LIBRARY_PATH=/opt/apps/gcc/12.3.0/lib64; export LD_LIBRARY_PATH;\nLOADEDMODULES=gcc/12.3.0; export LOADEDMODULES;",
     "example_transcript": null,
     "source": "existing article example",
@@ -561,7 +561,7 @@
   "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
     "title": "Establish the host baseline before installing a network recipe",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "ip -br link\nip -br address\nrdma link show\nnvidia-smi -L\nnvidia-smi topo -m",
     "example_transcript": null,
     "source": "existing article example",
@@ -574,7 +574,7 @@
   "osu-micro-benchmarks": {
     "title": "The two that matter most",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# two ranks, one per node, pinned\nmpirun -np 2 -map-by ppr:1:node --bind-to core \\\n  ./osu_latency\nmpirun -np 2 -map-by ppr:1:node --bind-to core \\\n  ./osu_bw",
     "example_transcript": null,
     "source": "existing article example",
@@ -587,7 +587,7 @@
   "dns-mail-authentication-audit": {
     "title": "Inspect the exact names",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "dig +short TXT example.com\ndig +short TXT _dmarc.example.com\ndig +short TXT selector1._domainkey.example.com\ndig +short TXT deliberately-unused-label.example.com",
     "example_transcript": null,
     "source": "existing article example",
@@ -600,7 +600,7 @@
   "lustre-client-eviction-recovery-evidence": {
     "title": "Collect both sides of the conversation",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "uname -r\nfindmnt -t lustre -o TARGET,SOURCE,FSTYPE,OPTIONS\njournalctl -k --since '-30 minutes' --no-pager\nps -eo pid,ppid,stat,wchan:32,comm",
     "example_transcript": null,
     "source": "existing article example",
@@ -613,7 +613,7 @@
   "node-local-state-and-the-reimage-that-erases-it": {
     "title": "Classify the change before making it",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "findmnt --target /the/path -o SOURCE,FSTYPE,TARGET",
     "example_transcript": null,
     "source": "existing article example",
@@ -626,7 +626,7 @@
   "infiniband-error-counters-deltas-not-totals": {
     "title": "The only reading that means anything is a delta",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# sample, wait, sample again\nibqueryerrors --counters > /tmp/err.t0\nsleep 900\nibqueryerrors --counters > /tmp/err.t1",
     "example_transcript": null,
     "source": "existing article example",
@@ -639,7 +639,7 @@
   "hpcg-benchmarking": {
     "title": "Configuration",
     "kind": "Configuration example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "HPCG benchmark input file\nSandia National Laboratories; University of Tennessee, Knoxville\n104 104 104\n1800",
     "example_transcript": null,
     "source": "existing article example",
@@ -652,7 +652,7 @@
   "amd-uprof-ibs-core-cache-numa-analysis": {
     "title": "Map the topology the operating system exposes",
     "kind": "Illustrative session",
-    "caption": "A simplified CPU map, not a claim about a particular processor. Inspect cache-sharing and NUMA information before assigning profiling threads.",
+    "caption": "Reference transcript. A simplified CPU map, not a claim about a particular processor. Inspect cache-sharing and NUMA information before assigning profiling threads.",
     "transcript": "$ lscpu -e=CPU,CORE,SOCKET,NODE\nCPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      0    0\n  2    2      1    1\n  3    3      1    1",
     "example_transcript": "$ lscpu -e=CPU,CORE,SOCKET,NODE\nCPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      0    0\n  2    2      1    1\n  3    3      1    1",
     "source": "https://github.com/util-linux/util-linux/blob/v2.40/sys-utils/lscpu.1.adoc",
@@ -665,7 +665,7 @@
   "shell-idioms-that-corrupt-a-data-pipeline": {
     "title": "1. `IFS=$(printf '\\t')` is an empty IFS",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "IFS=$(printf '\\t')      # IFS is now the EMPTY STRING\nwhile read -r key value; do ...; done < data.tsv",
     "example_transcript": null,
     "source": "existing article example",
@@ -678,7 +678,7 @@
   "ior-mdtest-parallel-storage": {
     "title": "Defeating the cache, which is most of the work",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mpirun -np 128 ./ior \\\n  -a POSIX -w -r \\\n  -b 16g -t 4m -s 1 \\\n  -F -e -C -i 3 \\\n  -o /gpfs/scratch/iortest/file",
     "example_transcript": null,
     "source": "existing article example",
@@ -691,7 +691,7 @@
   "connectx-firmware-management-mft": {
     "title": "Start the driver, find the device",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "sudo mst start\nsudo mst status -v",
     "example_transcript": null,
     "source": "existing article example",
@@ -704,7 +704,7 @@
   "gpfs-client-cluster-remote-mount": {
     "title": "Create the client cluster",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mmcrcluster -N clientnodes -r /usr/bin/ssh -R /usr/bin/scp -C compute-cluster\nmmchlicense client --accept -N all",
     "example_transcript": null,
     "source": "existing article example",
@@ -717,7 +717,7 @@
   "gpfs-ece-cluster-deployment": {
     "title": "Create the cluster",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mmcrcluster -N nodefile -r /usr/bin/ssh -R /usr/bin/scp -C ece-cluster\nmmchlicense server --accept -N all",
     "example_transcript": null,
     "source": "existing article example",
@@ -730,7 +730,7 @@
   "infiniband-lid-budget-lmc": {
     "title": "The constraint that actually bites",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "ibdiagnet -o /var/tmp/ibdiag\nsmpquery SI <lid>          # switch info, including linear FDB capacity\nsaquery SI",
     "example_transcript": null,
     "source": "existing article example",
@@ -743,7 +743,7 @@
   "nccl-tests-collective-bandwidth": {
     "title": "Building it",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "git clone https://github.com/NVIDIA/nccl-tests\ncd nccl-tests\nmake MPI=1 MPI_HOME=/opt/openmpi CUDA_HOME=/usr/local/cuda",
     "example_transcript": null,
     "source": "existing article example",
@@ -756,7 +756,7 @@
   "nvme-firmware-slots-activation-maintenance": {
     "title": "Read slot capabilities and the current state",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nvme id-ctrl /dev/nvme0 -o json\nnvme fw-log /dev/nvme0 -o json\nnvme smart-log /dev/nvme0 -o json\nnvme list-subsys -o json",
     "example_transcript": null,
     "source": "existing article example",
@@ -769,7 +769,7 @@
   "opensm-routing-engines": {
     "title": "Confirming what is running",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "grep -iE 'routing engine|ftree|fallback|topology' /var/log/opensm.log | tail -40",
     "example_transcript": null,
     "source": "existing article example",
@@ -782,7 +782,7 @@
   "quantum-switch-port-splitting": {
     "title": "The renumbering",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "ibnetdiscover > topology-$(date +%F).txt\niblinkinfo\nibdiagnet -o /var/tmp/ibdiag-$(date +%F)",
     "example_transcript": null,
     "source": "existing article example",
@@ -795,7 +795,7 @@
   "mpi-fanout-collective-scaling": {
     "title": "osu_mbw_mr, and why message rate is a separate ceiling",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# 16 ranks per node, one node sending, one node receiving\nmpirun -np 32 -map-by ppr:16:node --bind-to core \\\n  -x UCX_NET_DEVICES=mlx5_0:1 \\\n  ./osu_mbw_mr",
     "example_transcript": null,
     "source": "existing article example",
@@ -808,7 +808,7 @@
   "mpi-layered-test-methodology": {
     "title": "Layer 0: inventory before measurement",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "pdsh -w node[01-64] 'ofed_info -s; ibv_devinfo -d mlx5_0 | grep -E \"fw_ver|board_id\"' \\\n  | dshbak -c",
     "example_transcript": null,
     "source": "existing article example",
@@ -821,7 +821,7 @@
   "mpi-infiniband-vs-spectrumx": {
     "title": "Checking the chain",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ mlnx_qos -i enp1s0f0\nDCBX mode: OS controlled\nPriority trust state: dscp\nCable len: 7\nPFC configuration:\n    priority    0   1   2   3   4   5   6   7\n    enabled     0   0   0   1   0   0   0   0",
     "example_transcript": null,
     "source": "existing article example",
@@ -834,7 +834,7 @@
   "mpi-multirail-multileg": {
     "title": "First: is the second rail carrying anything at all?",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "for d in mlx5_0 mlx5_1; do\n  echo -n \"$d before: \"\n  cat /sys/class/infiniband/$d/ports/1/counters/port_xmit_data\ndone\n\nmpirun -np 2 -map-by ppr:1:node ./osu_bw -m 8388608:8388608\n\nfor d in mlx5_0 mlx5_1; do\n  echo -n \"$d after: \"\n  cat /sys/class/infiniband/$d/ports/1/counters/port_xmit_data\ndone",
     "example_transcript": null,
     "source": "existing article example",
@@ -860,7 +860,7 @@
   "mpi-mixed-generation-fabrics": {
     "title": "The width trap",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "iblinkinfo -l | awk '$0 !~ /4X/ && /Active/ {print}'",
     "example_transcript": null,
     "source": "existing article example",
@@ -873,7 +873,7 @@
   "mpi-troubleshooting-playbook": {
     "title": "Hangs at startup",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mpirun --mca plm_base_verbose 10 --mca rmaps_base_verbose 5 -np 4 hostname",
     "example_transcript": null,
     "source": "existing article example",
@@ -886,7 +886,7 @@
   "prometheus-textfile-collector-silent-rejection": {
     "title": "How to tell",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ curl -s localhost:9100/metrics | grep node_textfile\nnode_textfile_scrape_error 1\nnode_textfile_mtime_seconds{file=\"repl.prom\"} 1.7613e+09",
     "example_transcript": null,
     "source": "existing article example",
@@ -899,7 +899,7 @@
   "measuring-compression-parallel-filesystem": {
     "title": "Ask the component that allocates blocks",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "mmrepquota -j --block-size 1K gpfs0",
     "example_transcript": null,
     "source": "existing article example",
@@ -912,7 +912,7 @@
   "spectrum-x-multiplane-ra21-setup-validation": {
     "title": "Admit a canary only after each layer passes",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "kubectl get crd | grep -i nicconfiguration\nkubectl -n nvidia-network-operator get nicconfigurationtemplates -o yaml\nip -br link\nip -br address\nrdma link show",
     "example_transcript": null,
     "source": "existing article example",
@@ -938,7 +938,7 @@
   "verifying-multi-terabyte-transfer-checksums": {
     "title": "Ask for a checksum that covers the whole object",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "aws s3api head-object --bucket \"$B\" --key \"$K\" \\\n  --checksum-mode ENABLED \\\n  --query '{Algo:ChecksumType,CRC64:ChecksumCRC64NVME,SHA256:ChecksumSHA256,ETag:ETag}'",
     "example_transcript": null,
     "source": "existing article example",
@@ -951,7 +951,7 @@
   "directories-that-execute-everything-in-them": {
     "title": "The contract, stated plainly",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ module avail\nmatlab/2025a\nmatlab/2025a.bak-lnhint       <-- loads the PRE-EDIT modulefile",
     "example_transcript": null,
     "source": "existing article example",
@@ -964,7 +964,7 @@
   "caching-filesystems-where-the-acl-is-authoritative": {
     "title": "The cache is a view, and views do not own data",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nfs4_setfacl -a 'A::collaborator@domain:rxtncy' /gpfs/cache/dataset/\n# correct output immediately afterwards\nnfs4_getfacl /gpfs/cache/dataset/\n# ... and the grant is gone some tens of seconds later",
     "example_transcript": null,
     "source": "existing article example",
@@ -977,7 +977,7 @@
   "who-pays-for-egress-establish-it-behaviourally": {
     "title": "The configuration call you cannot make",
     "kind": "Illustrative session",
-    "caption": "Command and response excerpt from this article. Values are examples, not a new lab measurement.",
+    "caption": "Reference transcript; output values are illustrative.",
     "transcript": "$ aws s3api get-bucket-request-payment --bucket \"$B\"\nAn error occurred (AccessDenied) when calling the GetBucketRequestPayment operation",
     "example_transcript": null,
     "source": "existing article example",
@@ -990,7 +990,7 @@
   "amd-rocm-rocgdb-rocprofv3-gpu-analysis": {
     "title": "Capture the actual host and device environment",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "amd-smi version\namd-smi list\namd-smi metric",
     "example_transcript": null,
     "source": "existing article example",
@@ -1003,7 +1003,7 @@
   "the-scheduled-job-that-stopped-reporting": {
     "title": "1. The script that silences its own notifications",
     "kind": "Command example",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "#!/bin/bash\nexec >> /var/log/replication.log 2>&1      # cron will now never have anything to mail",
     "example_transcript": null,
     "source": "existing article example",
@@ -1016,7 +1016,7 @@
   "lustre-metadata-capacity-performance-operations": {
     "title": "Check capacity at target granularity",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "lfs df -h /path/to/lustre\nlfs df -i /path/to/lustre",
     "example_transcript": null,
     "source": "existing article example",
@@ -1029,7 +1029,7 @@
   "nvme-multipath-ana-failure-validation": {
     "title": "Establish one namespace identity across the paths",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "nvme version\nnvme list -o json\nnvme list-subsys -o json\nlsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS\nfindmnt -rn -o TARGET,SOURCE,FSTYPE",
     "example_transcript": null,
     "source": "existing article example",
@@ -1042,7 +1042,7 @@
   "storage-scale-filesets-inodes-quota-troubleshooting": {
     "title": "Confirm the filesystem behind the path",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "id\nfindmnt -T /project/example/results\nstat -f /project/example/results\ndf -h /project/example/results\ndf -i /project/example/results",
     "example_transcript": null,
     "source": "existing article example",
@@ -1055,7 +1055,7 @@
   "slurm-node-local-scratch-staging-result-publication": {
     "title": "Use a job-specific namespace",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# Illustrative setup inside a scheduled job.\n: \"${SLURM_JOB_ID:?Run within a Slurm allocation}\"\n: \"${LOCAL_SCRATCH:?Set the site-approved scratch root}\"\nwork=$(mktemp -d \"${LOCAL_SCRATCH%/}/job-${SLURM_JOB_ID}.XXXXXX\")\nprintf 'Working directory: %s\\n' \"$work\"",
     "example_transcript": null,
     "source": "existing article example",
@@ -1068,7 +1068,7 @@
   "redfish-automation-state-machines-tasks-etags": {
     "title": "Discover resources instead of inventing their paths",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# The config contains site-managed authentication/TLS settings.\n# It must not enable verbose credential logging or insecure TLS bypass.\ncurl --config \"$REDFISH_READ_CONFIG\" \\\n  --connect-timeout 5 --max-time 20 --fail-with-body \\\n  'https://bmc.example.invalid/redfish/v1/'",
     "example_transcript": null,
     "source": "existing article example",
@@ -1081,7 +1081,7 @@
   "gpfs-multihomed-storage-arp-source-routing": {
     "title": "Capture the failing discovery exchange",
     "kind": "Illustrative session",
-    "caption": "The route can be on-link while neighbor resolution is incomplete. This does not prove the cause or an RDMA data path.",
+    "caption": "Reference transcript. The route can be on-link while neighbor resolution is incomplete. This does not prove the cause or an RDMA data path.",
     "transcript": "$ ip -4 route get 192.0.2.209\n192.0.2.209 dev ib0 src 192.0.2.23 uid 1000\n    cache\n$ ip -4 neigh show to 192.0.2.209 dev ib0\n192.0.2.209 INCOMPLETE",
     "example_transcript": "$ ip -4 route get 192.0.2.209\n192.0.2.209 dev ib0 src 192.0.2.23 uid 1000\n    cache\n$ ip -4 neigh show to 192.0.2.209 dev ib0\n192.0.2.209 INCOMPLETE",
     "source": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
@@ -1094,7 +1094,7 @@
   "slurm-cgroup-v2-gpu-isolation-validation": {
     "title": "Establish what the node actually booted",
     "kind": "Illustrative session",
-    "caption": "The filesystem type identifies a unified cgroup v2 mount; it does not establish that GPU access is correctly isolated.",
+    "caption": "Reference transcript. The filesystem type identifies a unified cgroup v2 mount; it does not establish that GPU access is correctly isolated.",
     "transcript": "$ stat -fc %T /sys/fs/cgroup\ncgroup2fs",
     "example_transcript": "$ stat -fc %T /sys/fs/cgroup\ncgroup2fs",
     "source": "https://www.kernel.org/doc/html/v6.12/admin-guide/cgroup-v2.html",
@@ -1107,7 +1107,7 @@
   "slurm-pending-jobs-priority-backfill-qos": {
     "title": "Capture a complete request",
     "kind": "Illustrative session",
-    "caption": "An example pending reason is a starting point. Inspect the job request and scheduler context before changing limits.",
+    "caption": "Reference transcript. An example pending reason is a starting point. Inspect the job request and scheduler context before changing limits.",
     "transcript": "$ squeue -j 123456 -o '%.18i %.9P %.20j %.8u %.2t %.10M %.6D %R'\n             JOBID PARTITION                 NAME     USER ST       TIME  NODES NODELIST(REASON)\n            123456       gpu             training   user01 PD       0:00      2 (Resources)",
     "example_transcript": "$ squeue -j 123456 -o '%.18i %.9P %.20j %.8u %.2t %.10M %.6D %R'\n             JOBID PARTITION                 NAME     USER ST       TIME  NODES NODELIST(REASON)\n            123456       gpu             training   user01 PD       0:00      2 (Resources)",
     "source": "https://slurm.schedmd.com/squeue.html",
@@ -1120,7 +1120,7 @@
   "slurm-job-failure-memory-exit-code-debugging": {
     "title": "Read the allocation and its steps",
     "kind": "Illustrative session",
-    "caption": "Synthetic accounting rows show allocation and step records together. Inspect job logs and memory evidence before attributing a nonzero exit to OOM.",
+    "caption": "Reference transcript. Synthetic accounting rows show allocation and step records together. Inspect job logs and memory evidence before attributing a nonzero exit to OOM.",
     "transcript": "$ sacct -j 123456 --parsable2 --format=JobID,State,ExitCode\nJobID|State|ExitCode\n123456|FAILED|1:0\n123456.batch|FAILED|1:0\n123456.extern|COMPLETED|0:0",
     "example_transcript": "$ sacct -j 123456 --parsable2 --format=JobID,State,ExitCode\nJobID|State|ExitCode\n123456|FAILED|1:0\n123456.batch|FAILED|1:0\n123456.extern|COMPLETED|0:0",
     "source": "https://slurm.schedmd.com/sacct.html",
@@ -1133,7 +1133,7 @@
   "slurm-distributed-job-hangs-launch-ranks-fabric": {
     "title": "Prove the launch layer first",
     "kind": "Illustrative session",
-    "caption": "Four labeled ranks reached the hostname command. That separates a basic launch check from a later MPI communication test.",
+    "caption": "Reference transcript. Four labeled ranks reached the hostname command. That separates a basic launch check from a later MPI communication test.",
     "transcript": "$ srun --ntasks=4 --label hostname\n0: node-a\n1: node-a\n2: node-b\n3: node-b",
     "example_transcript": "$ srun --ntasks=4 --label hostname\n0: node-a\n1: node-a\n2: node-b\n3: node-b",
     "source": "https://slurm.schedmd.com/srun.html",
@@ -1146,7 +1146,7 @@
   "docker-apptainer-research-container-operating-models": {
     "title": "Make filesystem visibility part of the interface",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "apptainer exec --cleanenv \\\n  --bind /project/example/input:/input:ro \\\n  --bind /project/example/output:/output \\\n  analysis.sif /opt/application/bin/analyze /input/manifest.json /output",
     "example_transcript": null,
     "source": "existing article example",
@@ -1159,7 +1159,7 @@
   "apptainer-mpi-rdma-host-container-compatibility": {
     "title": "Verify launcher compatibility separately",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# Run within a small allocation; confirm pmix support first.\nsrun --mpi=list\nsrun --mpi=pmix --ntasks=2 \\\n  apptainer exec mpi-validated.sif /opt/tests/mpi_hello",
     "example_transcript": null,
     "source": "existing article example",
@@ -1172,7 +1172,7 @@
   "nvidia-enroot-pyxis-slurm-container-pipeline": {
     "title": "Launch a bounded GPU acceptance job",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "# Within an allocation that explicitly includes a GPU.\nsrun --ntasks=1 \\\n  --container-image=/project/example/images/validated-pytorch.sqsh \\\n  --container-mounts=/project/example/input:/input:ro,/project/example/output:/output \\\n  python -c 'import torch; print(torch.cuda.is_available()); print(torch.ones(8, device=\"cuda\").sum().item())'",
     "example_transcript": null,
     "source": "existing article example",
@@ -1185,7 +1185,7 @@
   "spectrum-x-spcx-ecn-firmware-parameter-audit": {
     "title": "Capture full firmware state before filtering it",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "pci_bdf=0000:81:00.0\nnetdev=example0\nmlxconfig -d \"$pci_bdf\" -e q\nethtool -i \"$netdev\"\nmlnx_qos -i \"$netdev\"\nethtool -S \"$netdev\"",
     "example_transcript": null,
     "source": "existing article example",
@@ -1198,7 +1198,7 @@
   "beegfs-buddy-mirroring-resync-recovery": {
     "title": "Qualify mirroring in an isolated namespace",
     "kind": "Command sequence",
-    "caption": "An excerpt from the example below. Expand the text to read and copy the complete listing.",
+    "caption": "",
     "transcript": "beegfs-ctl --listmirrorgroups --nodetype=storage\nbeegfs-ctl --listmirrorgroups --nodetype=meta\nbeegfs-ctl --listtargets --nodetype=storage --state\nbeegfs-ctl --listtargets --nodetype=meta --state",
     "example_transcript": null,
     "source": "existing article example",

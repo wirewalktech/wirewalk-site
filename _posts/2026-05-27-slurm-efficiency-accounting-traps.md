@@ -277,7 +277,7 @@ END {
 $ awk -f slurm-eff.awk /tmp/acct-apr.psv
 ```
 
-Example output. `for (p in A)` iterates in an unspecified order, so the
+In the reference accounting rows below, `for (p in A)` iterates in an unspecified order, so the
 partition block comes out shuffled; sort it yourself if the order matters, but do not pipe the
 whole output through `sort` or the header and the `TOTAL` line get sorted along with the data:
 

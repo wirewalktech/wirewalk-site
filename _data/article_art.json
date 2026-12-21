@@ -59,9 +59,17 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/big-data-partitioning-columnar-small-files.jpg"
   },
+  "bounded-mpi-request-window": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/bounded-mpi-request-window.jpg"
+  },
   "bring-up-amd-helios-with-slurm": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/bring-up-amd-helios-with-slurm.jpg"
+  },
+  "budget-outstanding-mpi-requests": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/budget-outstanding-mpi-requests.jpg"
   },
   "buy-gpu-capacity-your-jobs-can-use": {
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
