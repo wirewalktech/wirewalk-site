@@ -27,6 +27,10 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 
 [Download the benchmark run record](/assets/lab-tools/benchmark-manifest.json) and [acceptance checklist](/assets/lab-tools/acceptance-checklist.csv). The manifest is an illustrative starting template; fill in actual identities and criteria before using it as evidence.
 
+## Validate numerical integrity and training quality
+
+Start with [the separate numerical acceptance gates](/writing/reproducibility-is-not-gpu-correctness/), then use the [matched-run training audit and downloadable scorecard](/writing/audit-training-acceptance-across-matched-runs/) for an offline quality-regression screen. Keep actual job-level evidence, and evaluate arithmetic integrity separately from run-to-run training accuracy. This also complements the [MPI scale-test audit](/writing/bounded-mpi-request-window/).
+
 ## See how the investigation could look
 
 [Read the related illustrative lab scenario](/investigations/gpu-rail-matching/). It explains the hypotheses, evidence and decision points without claiming a customer result.

@@ -27,6 +27,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/apptainer-mpi-rdma-host-container-compatibility.jpg"
   },
+  "audit-training-acceptance-across-matched-runs": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/audit-training-acceptance-across-matched-runs.jpg"
+  },
   "bcm-image-drift-release-validation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/bcm-image-drift-release-validation.jpg"
@@ -450,6 +454,10 @@
   "replication-failback-clean-recovery": {
     "alt": "Illustration of storage repair traffic between the surviving servers after a chassis goes offline.",
     "src": "/assets/article-art/replication-failback-clean-recovery.jpg"
+  },
+  "reproducibility-is-not-gpu-correctness": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/reproducibility-is-not-gpu-correctness.jpg"
   },
   "reproducible-model-training-release-pipeline": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",

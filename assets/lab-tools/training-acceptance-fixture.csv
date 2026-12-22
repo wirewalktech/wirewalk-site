@@ -1,0 +1,7 @@
+seed,configuration,accuracy
+11,baseline,0.723
+11,candidate,0.721
+23,baseline,0.725
+23,candidate,0.722
+37,baseline,0.719
+37,candidate,0.720
