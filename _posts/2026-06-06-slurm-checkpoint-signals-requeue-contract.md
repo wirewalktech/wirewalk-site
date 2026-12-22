@@ -83,4 +83,6 @@ Start with a small run whose progress and outputs are easy to inspect. Save a ch
 
 Then test an incomplete newest checkpoint, a missing component, an incompatible executable and unavailable storage. Each should produce a specific result rather than a fresh run disguised as recovery. Keep a successful checkpoint while testing failure paths.
 
+Once jobs checkpoint reliably, the scheduler can use that. A [preempt plugin that orders victims by work lost since the last checkpoint](/writing/slurm-preemption-least-lost-work-checkpoints/) takes the job that just saved before the one nine hours in.
+
 The acceptance question is concrete: after an interrupted allocation, can the next allocation recover the intended experiment, and can someone explain the amount of work lost? A job returning to `RUNNING` answers only the scheduling half.

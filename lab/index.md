@@ -13,6 +13,7 @@ eyebrow: Wirewalk lab
 <section class="resource-card"><h2><a href="/lab/cluster-simulator/">Build a virtual BCM-workflow cluster</a></h2><p>Choose Spectrum-X or InfiniBand, eight GPU rails, a bonded access network and Lustre or GPFS. Provision nodes, run jobs and investigate faults. Five-minute trial per verified account; optional prepaid access is $20 per hour. <a href="/lab/access/">Access details</a>.</p></section>
 <section class="resource-card"><h2><a href="/lab/walkthroughs/">Watch a narrated investigation</a></h2><p>Captioned scenario overviews of GPU peer paths, rail matching and storage feeding useful GPU work.</p></section>
 
+<section class="resource-card"><h2><a href="/lab/slurm-tools/">Slurm tools: explain, replay and what-if</a></h2><p>Trace a pending job to the jobs and nodes holding it, test a drain against the live queue, and add checkpoint-aware preemption and storage back-pressure.</p></section>
 <section class="resource-card"><h2><a href="/lab/inventory/">Local baseline collector</a></h2><p>Collect a small, read-only Linux, network, RDMA and GPU inventory. No automatic upload.</p></section>
 <section class="resource-card"><h2><a href="/lab/counter-deltas/">Counter-delta calculator</a></h2><p>Turn two or more counter samples into rates, with explicit units and reset detection.</p></section>
 <section class="resource-card"><h2><a href="/lab/benchmark-records/">Benchmark records and acceptance</a></h2><p>Record the workload, stack, placement, cache conditions and agreed acceptance criteria.</p></section>

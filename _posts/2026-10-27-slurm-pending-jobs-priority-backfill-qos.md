@@ -104,6 +104,8 @@ A predicted start can be inspected with:
 squeue --start -j 123456
 ```
 
+To see which jobs and nodes stand between the job and that start, and whether priority or resources account for the wait, the open [`wwslurm explain`](/lab/slurm-tools/) tool builds the same plan and prints the chain.
+
 Treat the result as a scheduling estimate. New submissions, job completion times, reservations and policy can change it. The [scheduling guide](https://slurm.schedmd.com/sched_config.html) explains why event-driven scheduling and backfill can produce different observations during the same investigation.
 
 ## Use a smaller diagnostic request carefully

@@ -21,7 +21,7 @@ A software or compute-image update can change that relationship. Administrator h
 
 ## Investigate difficult jobs
 
-Job troubleshooting follows the effective request, step records, application output and node observations. Pending work may be blocked by resource shape, an account or QOS limit, a reservation or scheduling priority. Failed or stalled work may need memory, launcher, storage or communication investigation.
+Job troubleshooting follows the effective request, step records, application output and node observations. Pending work may be blocked by resource shape, an account or QOS limit, a reservation or scheduling priority. Failed or stalled work may need memory, launcher, storage or communication investigation. For pending work I use the open [Slurm tools](/lab/slurm-tools/) I maintain, which trace a waiting job to the jobs and nodes holding it and test a proposed change against the live queue.
 
 For GPU and distributed jobs, I check the supported launch and container path rather than assuming that a running process proves useful progress. Changes are tested with an agreed reproduction before being applied more widely.
 
