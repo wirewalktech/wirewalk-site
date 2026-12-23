@@ -164,3 +164,5 @@ A result reported this way can be reproduced and argued with. "100% GPU utilizat
 and it is the number most often used to justify buying more hardware.
 
 For capacity planning, use useful throughput and MFU alongside utilization, with the model, precision and measurement window recorded. That provides a basis for deciding whether another GPU would help.
+
+Compare utilization with the rest of the workload using the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/), including a downloadable evidence worksheet.

@@ -11,6 +11,8 @@ eyebrow: Start with the problem
 
 ## Start with one question
 
+For a broader investigation, use the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/) and its downloadable evidence worksheet.
+
 Does a slow interval occur before a batch is ready, during computation, during a collective, or at a checkpoint? Record a short representative timeline rather than averaging the whole run.
 
 ## A useful route through the evidence

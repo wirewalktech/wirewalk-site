@@ -11,6 +11,8 @@ eyebrow: Start with the problem
 
 ## Start with one question
 
+For performance and acceptance beyond communication, follow the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/).
+
 Can every intended rank launch, and does the same small job behave differently when the node list, GPU placement or physical rail changes? Keep those changes separate.
 
 ## A useful route through the evidence

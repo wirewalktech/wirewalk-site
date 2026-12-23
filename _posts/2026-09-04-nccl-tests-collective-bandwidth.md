@@ -156,3 +156,5 @@ latency-bound regime, the rank count, and the driver, NCCL and firmware
 versions. Re-run it after every driver update and every firmware change.
 
 A collective slowdown may first appear as a small increase in training step time, with no error in the logs. Comparing the saved curves after a driver or firmware change can reveal it before it affects many long runs.
+
+Connect the collective baseline to application scaling, reliability and acceptance using the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/#communication).

@@ -9,6 +9,8 @@ service_id: "hpc-ai-benchmarking"
 
 ## Agree on the question before running tests
 
+For a self-directed first step, use the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/) and its downloadable evidence worksheet.
+
 Acceptance testing is most useful when the expected behavior is written down before delivery. We select workloads, configuration and thresholds that reflect what the cluster was bought to do. A headline bandwidth or FLOPS result alone may leave the important application paths untested.
 
 The service covers one cluster against an agreed acceptance plan. Results retain hardware and software identity, placement, input sizes and test settings, giving your team a basis for comparison after a vendor change or future upgrade.

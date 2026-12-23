@@ -15,6 +15,8 @@ What research must the delivered system support, with what correctness, turnarou
 
 ## A useful route through the evidence
 
+Use the [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/) to organize matched GPU workloads, fabric checks, reliability and the power envelope into one reusable evidence worksheet.
+
 1. **[Choose what each test establishes](/writing/hpl-benchmarking/)** — A compute result is useful evidence for its scope; it cannot stand in for the research workload.
 2. **[Measure the communication baseline](/writing/osu-micro-benchmarks/)** — Record placement and binding, then add the concurrency the real workload needs.
 3. **[Qualify GPU communication](/writing/nccl-tests-collective-bandwidth/)** — Check intra-node and inter-node behavior without substituting a headline collective result for application work.

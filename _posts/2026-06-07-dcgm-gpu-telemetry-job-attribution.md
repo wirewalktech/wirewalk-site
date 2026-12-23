@@ -86,3 +86,5 @@ Alert on sustained, attributable conditions with a useful response. A missing GP
 Attach the device identity, interval, relevant job mapping and recent inventory events to the alert. A responder should be able to distinguish a hardware problem from an exporter restart without rebuilding the timeline manually.
 
 Use [GPU utilization and useful work](/writing/reading-gpu-utilization-mfu-honestly/) alongside this monitoring contract. Reliable telemetry can tell you what the device was doing; application progress is still needed to decide whether the research benefited.
+
+The [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/#input-and-compute) connects job telemetry to input, compute and communication tests.
