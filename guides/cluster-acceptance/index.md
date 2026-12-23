@@ -31,6 +31,10 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 
 Start with [the separate numerical acceptance gates](/writing/reproducibility-is-not-gpu-correctness/), then use the [matched-run training audit and downloadable scorecard](/writing/audit-training-acceptance-across-matched-runs/) for an offline quality-regression screen. Keep actual job-level evidence, and evaluate arithmetic integrity separately from run-to-run training accuracy. This also complements the [MPI scale-test audit](/writing/bounded-mpi-request-window/).
 
+## Qualify the IT power envelope
+
+[Compare GPU configurations under a power budget](/writing/compare-gpu-configurations-under-a-power-budget/) using a common measured boundary, reserve, workload, quality and latency limits. The downloadable auditor ranks only configurations that pass the selected observed gates; it does not certify electrical safety.
+
 ## See how the investigation could look
 
 [Read the related illustrative lab scenario](/investigations/gpu-rail-matching/). It explains the hypotheses, evidence and decision points without claiming a customer result.

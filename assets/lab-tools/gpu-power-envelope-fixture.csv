@@ -1,0 +1,10 @@
+configuration,repeat,peak_it_w,energy_wh,duration_s,accepted_work,p99_ms,quality_pass
+4-full,1,4200,32,30,900,98,true
+4-full,2,4250,33,30,930,99,true
+4-full,3,4220,32,30,910,100,true
+6-capped,1,4050,30,30,1040,101,true
+6-capped,2,4100,31,30,1080,105,true
+6-capped,3,4080,31,30,1060,103,true
+8-capped,1,4600,35,30,1200,150,true
+8-capped,2,4590,36,30,1210,145,true
+8-capped,3,4650,36,30,1190,148,true
