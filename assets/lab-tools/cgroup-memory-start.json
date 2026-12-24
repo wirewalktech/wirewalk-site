@@ -1,0 +1,30 @@
+{
+  "path": "/sys/fs/cgroup/system.slice/demo.service",
+  "boot_id": "synthetic-boot",
+  "generation": "synthetic-1",
+  "device": 1,
+  "inode": 100,
+  "monotonic_ns": 100000000000,
+  "capture_span_ns": 1000000,
+  "current_bytes": 3900000000,
+  "high_bytes": 4000000000,
+  "max_bytes": 6000000000,
+  "pressure_us": {
+    "some": 1000000,
+    "full": 100000
+  },
+  "events_local": {
+    "low": 0,
+    "high": 10,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0
+  },
+  "events_tree": {
+    "low": 0,
+    "high": 12,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0
+  }
+}

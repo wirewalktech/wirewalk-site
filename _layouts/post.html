@@ -5,7 +5,7 @@ layout: base
 {%- assign mins = words | divided_by: 220 | plus: 1 -%}
 <article class="art"><div class="wrap">
   <header class="art-hd" data-rv>
-    <span class="eyebrow">{{ page.category | default: 'Notes' }}</span>
+    <span class="eyebrow">{{ page.category | default: 'Notes' }}{% if page.content_type %} · {{ page.content_type | escape }}{% endif %}</span>
     <h1>{{ page.title }}</h1>
     {%- if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
     <div class="art-meta">

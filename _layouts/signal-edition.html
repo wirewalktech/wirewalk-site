@@ -15,15 +15,22 @@ layout: base
     {% endif %}
   </div>
   <nav class="topic-nav" aria-label="Briefing sections">
-    <a href="#hpc-ai-news">HPC &amp; AI News</a>
+    <a href="#hpc-ai-news">HPC &amp; AI News + Enterprise Technology</a>
     <a href="#research-frontiers">Research Frontiers</a>
     <a href="{{ '/signal/' | relative_url }}#weekly-briefing">All editions</a>
   </nav>
+  <div class="article-tools" id="signal-tools" hidden>
+    <label for="signal-search">Search this edition</label>
+    <input id="signal-search" type="search" placeholder="Try Ceph, GPU, Linux or RDMA" aria-describedby="signal-results">
+    <label for="signal-domain">Filter by topic</label>
+    <select id="signal-domain"><option value="">All topics</option></select>
+    <p id="signal-results" role="status" aria-live="polite"></p>
+  </div>
 </div></section>
 {% assign groups = "news,research" | split: "," %}
 {% for group in groups %}
 {% if group == 'news' %}
-  {% assign label = 'HPC & AI News' %}{% assign anchor = 'hpc-ai-news' %}
+  {% assign label = 'HPC & AI News + Enterprise Technology' %}{% assign anchor = 'hpc-ai-news' %}
 {% else %}
   {% assign label = 'Research Frontiers' %}{% assign anchor = 'research-frontiers' %}
 {% endif %}
@@ -32,7 +39,7 @@ layout: base
   {% assign fields = "verified,report,architecture,performance,operations,interpretation,assumptions,follow" | split: "," %}
   <div class="plist">
   {% for item in edition[group] %}
-    <article class="pitem" id="{{ anchor }}-{{ item.title | slugify }}">
+    <article class="pitem signal-item" data-domain="{{ item.domain | default: 'Other infrastructure' | escape }}" id="{{ anchor }}-{{ item.title | slugify }}">
       <div>
         <h3>{{ item.title | escape }}</h3>
         <p>{{ item.org | escape }}{% if item.venue %} · {{ item.venue | escape }}{% endif %}</p>
@@ -57,6 +64,7 @@ layout: base
       </div>
       <div class="pm">
         {% if item.domain %}<b>{{ item.domain | escape }}</b>{% endif %}
+        {% if item.kind %}<span>{{ item.kind | escape }}</span>{% endif %}
         {% if item.review %}<span>{{ item.review | escape }}</span>{% endif %}
         <span>Published {% if item.published %}{{ item.published | date: "%b %-d, %Y" }}{% else %}date unknown{% endif %}</span>
         {% if item.presented %}<span>Presented {{ item.presented | date: "%b %-d, %Y" }}</span>{% endif %}
@@ -68,3 +76,38 @@ layout: base
   </div>
 </div></section>
 {% endfor %}
+
+<script>
+(function(){
+  const tools=document.getElementById('signal-tools');
+  const input=document.getElementById('signal-search');
+  const topic=document.getElementById('signal-domain');
+  const results=document.getElementById('signal-results');
+  const items=Array.from(document.querySelectorAll('.signal-item'));
+  [...new Set(items.map(item=>item.dataset.domain))].sort().forEach(name=>{
+    const option=document.createElement('option');
+    option.value=name; option.textContent=name; topic.append(option);
+  });
+  function filter(){
+    const words=input.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown=0;
+    items.forEach(item=>{
+      const matches=(!topic.value||item.dataset.domain===topic.value)&&words.every(word=>item.textContent.toLocaleLowerCase().includes(word));
+      item.hidden=!matches;
+      if(matches)shown++;
+    });
+    results.textContent=shown+' of '+items.length+' news and research items'+(shown?'':' — try another search or topic');
+  }
+  input.addEventListener('input',filter);
+  topic.addEventListener('change',filter);
+  tools.hidden=false;
+  filter();
+  window.addEventListener('hashchange',()=>{
+    const target=document.getElementById(location.hash.slice(1));
+    if(target&&target.classList.contains('signal-item')&&target.hidden){
+      input.value='';topic.value='';filter();target.scrollIntoView();
+    }
+  });
+})();
+</script>
+<style>.signal-item[hidden]{display:none!important}#signal-tools select{max-width:100%;font:inherit;color:inherit;background:var(--alt);padding:.5rem;border:1px solid var(--ln);border-radius:4px}</style>

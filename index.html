@@ -26,7 +26,7 @@ description: >-
   </div>
   <aside class="scopes" aria-label="Explore Wirewalk">
     <div class="hd"><span>Find what you need</span></div>
-    <a href="#latest-signal">HPC &amp; AI news and opinion</a>
+    <a href="#latest-signal">Technology news, research and opinion</a>
     <a href="{{ '/guides/' | relative_url }}">Find a technical starting point<span aria-hidden="true">→</span></a>
     <a href="{{ '/guides/gpu-benchmarking/' | relative_url }}">GPU benchmarking and troubleshooting<span aria-hidden="true">→</span></a>
     <a href="{{ '/experience/' | relative_url }}">Experience and background<span aria-hidden="true">→</span></a>
@@ -46,12 +46,12 @@ description: >-
 {% endfor %}
 <section class="sec" id="latest-signal" aria-labelledby="latest-signal-heading"><div class="wrap">
   <div class="sh-split">
-    <div><span class="eyebrow">Wirewalk Signal</span><h2 id="latest-signal-heading">HPC &amp; AI news, research and opinion</h2></div>
+    <div><span class="eyebrow">Wirewalk Signal</span><h2 id="latest-signal-heading">Technology news, HPC research and opinion</h2></div>
     <p><a class="ilink" href="{{ '/signal/' | relative_url }}">Browse Wirewalk Signal</a></p>
   </div>
   <div class="g3">
     {% assign signal_news = signal_issue.news | first %}
-    {% if signal_news %}<div><span class="eyebrow">HPC &amp; AI News</span>
+    {% if signal_news %}<div><span class="eyebrow">HPC &amp; AI News{% if signal_news.domain %} · {{ signal_news.domain | escape }}{% endif %}</span>
       <h3><a href="{{ signal_url | relative_url }}#hpc-ai-news-{{ signal_news.title | slugify }}">{{ signal_news.title | escape }}</a></h3>
       <p>{{ signal_news.report | truncate: 155 | escape }}</p>
     </div>{% endif %}
@@ -81,6 +81,6 @@ description: >-
 <div class="g3"><div><h3><a href="{{ '/investigations/' | relative_url }}">Walk through an investigation</a></h3><p>Illustrative GPU ACS, rail-matching and storage scenarios show the questions, tests and limits.</p></div><div><h3><a href="{{ '/samples/' | relative_url }}">See a sample deliverable</a></h3><p>Read the structure of an acceptance report, findings, topology and remediation plan before deciding on work.</p></div><div><h3><a href="{{ '/lab/' | relative_url }}">Use a tool in your own lab</a></h3><p>Download a local baseline collector, counter calculator and benchmark records without a signup.</p></div></div>
 </div></section>
 <section class="sec" id="recent-notes"><div class="wrap">
-  <div class="sh-split"><div><span class="eyebrow">Field notes</span><h2>Practical writing from across the system.</h2></div><p>Setup, troubleshooting and monitoring for the people running HPC and AI infrastructure. <a class="ilink" href="{{ '/writing/' | relative_url }}">Browse all {{ site.posts.size }} articles →</a></p></div>
+  <div class="sh-split"><div><span class="eyebrow">Field notes</span><h2>Practical writing from across the system.</h2></div><p>Enterprise systems, Linux, networking and storage runbooks, alongside flagship HPC and AI engineering. <a class="ilink" href="{{ '/writing/' | relative_url }}">Browse all {{ site.posts.size }} articles →</a></p></div>
   <div class="plist">{% for post in site.posts limit: 2 %}<article class="pitem"><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.summary | strip_html | truncate: 145 }}</p></div><div class="pm"><b>{{ post.category }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time></div></article>{% endfor %}</div>
 </div></section>

@@ -215,6 +215,10 @@
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
     "src": "/assets/article-art/kueue-hpc-ai-batch-admission-setup-debugging.jpg"
   },
+  "linux-cgroup-memory-pressure-triage": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/linux-cgroup-memory-pressure-triage.jpg"
+  },
   "linux-irq-rss-numa-network-cpu-tuning": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/linux-irq-rss-numa-network-cpu-tuning.jpg"
@@ -562,6 +566,10 @@
   "storage-audit-evidence-pipeline": {
     "alt": "Illustration of a protective boundary around a computing system.",
     "src": "/assets/article-art/storage-audit-evidence-pipeline.jpg"
+  },
+  "storage-engine-latency-curves": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/storage-engine-latency-curves.jpg"
   },
   "storage-scale-filesets-inodes-quota-troubleshooting": {
     "alt": "Illustration of three linked flash storage servers.",

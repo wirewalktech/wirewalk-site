@@ -1,8 +1,8 @@
 ---
 layout: base
 title: Wirewalk Signal
-seo_title: "Wirewalk Signal: HPC & AI Infrastructure News and Research"
-description: Weekly HPC and AI infrastructure news and research on GPU clusters, accelerators, high-speed fabrics, parallel storage, and workload scheduling.
+seo_title: "Wirewalk Signal: HPC, AI and Enterprise Technology News"
+description: Daily technology news and research on enterprise infrastructure, Linux, cloud and security, with in-depth HPC, GPU, networking, storage and scheduling coverage.
 permalink: /signal/
 nav_section: signal
 signal_feed: true
@@ -35,9 +35,9 @@ signal_schema: CollectionPage
 <div class="wrap signal-front">
   <header class="signal-hero">
     <h1>Wirewalk Signal</h1>
-    <p>Infrastructure news and research for people who design, benchmark, and operate HPC and AI clusters.</p>
+    <p>Infrastructure news and research for engineers and operators, from enterprise Linux, cloud and security to our flagship HPC and AI systems coverage.</p>
     <nav class="signal-nav" aria-label="Signal sections">
-      <a href="#hpc-ai-news">HPC &amp; AI News</a>
+      <a href="#hpc-ai-news">HPC &amp; AI News + Enterprise Technology</a>
       <a href="#research-frontiers">Research Frontiers</a>
       <a href="#weekly-briefing">Weekly editions</a>
       <a href="{{ '/signal/desk/' | relative_url }}">Research Desk</a>
@@ -61,7 +61,7 @@ signal_schema: CollectionPage
   </section>
 
   <div class="signal-columns">
-    {% assign sections = 'news:HPC &amp; AI News:hpc-ai-news,research:Research Frontiers:research-frontiers' | split: ',' %}
+    {% assign sections = 'news:HPC &amp; AI News + Enterprise Technology:hpc-ai-news,research:Research Frontiers:research-frontiers' | split: ',' %}
     {% for section in sections %}
       {% assign labels = section | split: ':' %}
       {% assign category = labels[0] %}
@@ -72,7 +72,7 @@ signal_schema: CollectionPage
         {% for item in latest[category] limit:3 %}
           <article class="signal-story">
             <p class="signal-meta">
-              {{ item.org | escape }}
+              {{ item.org | escape }}{% if item.domain %} · {{ item.domain | escape }}{% endif %}
               {% if item.published %} · <time datetime="{{ item.published }}">{{ item.published | date: "%b %-d, %Y" }}</time>{% endif %}
             </p>
             <h3><a href="{{ latest_url | relative_url }}#{{ anchor }}-{{ item.title | slugify }}">{{ item.title | escape }}</a></h3>
