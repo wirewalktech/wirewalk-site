@@ -20,7 +20,7 @@ signal_schema: CollectionPage
   .signal-front .signal-edition { padding: clamp(1.25rem, 3vw, 2rem); background: var(--alt); border: 1px solid var(--ln); border-radius: 8px; }
   .signal-front .signal-edition p { max-width: 48rem; margin: .5rem 0 1rem; }
   .signal-front .signal-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); padding: 3rem 0; }
-  .signal-front .signal-column { border-top: 3px solid var(--ac); padding-top: 1rem; }
+  .signal-front .signal-column { min-width: 0; overflow-wrap: anywhere; border-top: 3px solid var(--ac); padding-top: 1rem; }
   .signal-front .signal-story { border-bottom: 1px solid var(--ln); padding: 1.25rem 0; }
   .signal-front .signal-story h3 { margin: .3rem 0 .5rem; line-height: 1.25; }
   .signal-front .signal-story p { margin: 0; }
@@ -28,7 +28,7 @@ signal_schema: CollectionPage
   .signal-front .signal-more { display: inline-block; margin-top: 1rem; }
   .signal-front .signal-archive { border-top: 1px solid var(--ln); padding: 2rem 0 4rem; }
   @media (max-width: 700px) {
-    .signal-front .signal-columns { grid-template-columns: 1fr; }
+    .signal-front .signal-columns { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 
