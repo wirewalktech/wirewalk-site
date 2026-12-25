@@ -1,0 +1,11 @@
+{
+  "Status": 0,
+  "TC": false,
+  "AD": false,
+  "Question": [{"name":"service.example.test.","type":1}],
+  "Answer": [
+    {"name":"service.example.test.","type":5,"TTL":120,"data":"edge.example.test."},
+    {"name":"edge.example.test.","type":1,"TTL":60,"data":"192.0.2.10"},
+    {"name":"edge.example.test.","type":1,"TTL":60,"data":"192.0.2.11"}
+  ]
+}

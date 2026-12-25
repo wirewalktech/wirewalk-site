@@ -298,7 +298,7 @@ TOPICS = (
     ("protection", r"security|audit-evidence|authentic|kerberos|identity-acl|openscap|bastion|token-lifecycle|selinux|offboarding|vault|kms"),
     ("recovery", r"recovery|recover|failover|checkpoint|eviction|requeue|reimage"),
     ("queue", r"schedul|job-arrays|slurm.*(?:pending|admission|efficiency|cgroup|failure)|job-by-job|kueue|time-limit"),
-    ("fabric", r"fabric|rdma|infiniband|multirail|multihomed|switch|qfx|connectx|roce|spectrum-x|opensm|optical|osu-micro|collective|pci.*link|work.*wan|mpi"),
+    ("fabric", r"diagnose-dns-resolver|fabric|rdma|infiniband|multirail|multihomed|switch|qfx|connectx|roce|spectrum-x|opensm|optical|osu-micro|collective|pci.*link|work.*wan|mpi"),
     ("storage", r"storage|lustre|gpfs|isilon|powerscale|nvme|nfs|beegfs|filesystem|quota|data-movement|nconnect|egress"),
     ("benchmark", r"benchmarks|benchmarking|benchmark-the|compression|measur|validation.*(?:result|scientific)|throughput|mfu|scientific|progress-estimates|amd-uprof|intel-vtune"),
     ("accelerator", r"nvidia|amd|accelerator|gpu|compute-sanitizer|oneapi|nvlink|cuda|rocm|helio|nsight|lora"),

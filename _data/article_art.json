@@ -119,6 +119,10 @@
     "alt": "Illustration of a monitoring display tracking activity across a system.",
     "src": "/assets/article-art/detection-rules-regression-tests.jpg"
   },
+  "diagnose-dns-resolver-versus-service-failure": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/diagnose-dns-resolver-versus-service-failure.jpg"
+  },
   "directories-that-execute-everything-in-them": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/directories-that-execute-everything-in-them.jpg"
@@ -390,6 +394,10 @@
   "powerscale-smartlock-replication-retention": {
     "alt": "Illustration of protected data copies across linked storage servers.",
     "src": "/assets/article-art/powerscale-smartlock-replication-retention.jpg"
+  },
+  "price-cross-site-training-by-accepted-results": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/price-cross-site-training-by-accepted-results.jpg"
   },
   "price-the-prefill-decode-handoff": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
