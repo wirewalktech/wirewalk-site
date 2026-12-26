@@ -73,3 +73,5 @@ Compare candidate configurations against a written baseline and thresholds. Agre
 Use the [GPU performance evidence worksheet](/assets/lab-tools/gpu-performance-evidence.csv) to pair each question with a baseline, candidate, units, threshold and raw evidence reference. It is a blank planning worksheet with every row marked `not_run`. Complete it with your own observed values, interpretation, and action owner. Write `not_applicable` with a rationale when a test does not fit. Keep identifiers or sensitive telemetry private.
 
 A meaningful acceptance record keeps successful and unsuccessful trials, missing measurements, and remaining limits. Reserve time for a repeat run and document the previous supported configuration before a change. Read the [latest Wirewalk Signal research](/signal/) for new methods to evaluate, or [explore the benchmark service](/services/hpc-ai-benchmarking/) for independent testing support.
+
+[Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).

@@ -42,3 +42,5 @@ Start with [the separate numerical acceptance gates](/writing/reproducibility-is
 [Read the related illustrative lab scenario](/investigations/gpu-rail-matching/). It explains the hypotheses, evidence and decision points without claiming a customer result.
 
 [Explore the relevant service](/services/hpc-ai-benchmarking/), [see sample deliverables](/samples/) or [read how procurement works](/procurement/). You can use the guides and tools without starting an engagement.
+
+[Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#acceptance).

@@ -1,0 +1,59 @@
+---
+layout: resource
+title: "HPC Engineering Field Library"
+seo_title: "HPC Engineering Field Library: GPU, Fabric, Storage, Slurm and Scientific Computing"
+description: "Practical HPC and AI engineering guides on accelerator operations, high-speed networking, parallel storage, scientific workloads, cluster procurement and reproducible acceptance."
+nav_section: guides
+eyebrow: HPC & AI infrastructure
+permalink: /guides/engineering-field-library/
+---
+
+Use this collection to choose commissioning checks, diagnose workload constraints or design a defensible acceptance test. The guides distinguish documented procedures, worked planning models and actual local execution; none claim a physical cluster was tested without evidence.
+
+## GPU, accelerator and inference engineering
+{: #gpu-accelerators}
+
+- **[Qualify AMD ROCm and RCCL as a collective release unit](/writing/amd-rccl-collective-release-qualification/).** Pin the AMD accelerator stack, prove local and cross-node collective correctness, and narrow regressions before changing transport settings.
+- **[Diagnose GPU clock drops with event reasons and time alignment](/writing/gpu-clock-event-triage/).** Use clock-event deltas and workload timing to determine whether a GPU frequency change is a fault, policy or expected behavior.
+- **[Prove GPU rank affinity inside the allocation](/writing/gpu-rank-affinity-contract/).** Check the job's actual CUDA view, CPU affinity and physical GPU identifiers before interpreting distributed performance.
+- **[Dedicated GPUs, MIG and time slicing: define a capacity contract](/writing/kubernetes-gpu-sharing-capacity-contract/).** Advertised shared-GPU resources are admission slots, not necessarily independent devices or proportionate compute capacity.
+- **[Diagnose PyTorch GPU out-of-memory failures without guessing](/writing/pytorch-gpu-allocator-oom-forensics/).** Use phase-scoped allocator measurements, driver observations and bounded replay to find which GPU memory limit a workload actually reaches.
+- **[Qualify PyTorch checkpoints across different GPU counts](/writing/pytorch-reshard-checkpoint-portability/).** A checkpoint that loads after GPU loss is not yet a scientifically valid training restart. Test model, optimizer and data progression together.
+- **[Qualify a quantized model before promoting the serving release](/writing/quantized-model-release-acceptance/).** Smaller model files and faster throughput count only after the candidate preserves the required model behavior.
+- **[Measure prefix-cache residency under inference churn](/writing/vllm-prefix-cache-residency-acceptance/).** A warm-prefix demonstration is not evidence that cache reuse survives realistic model-serving traffic.
+
+## High-speed fabrics and parallel storage
+{: #fabric-storage}
+
+- **[Use Darshan DXT to find I/O tail latency hidden by aggregate bandwidth](/writing/darshan-dxt-storage-tail-latency/).** A fast aggregate bandwidth score can coexist with one rank repeatedly holding up the next collective. Trace the application's actual I/O calls.
+- **[Diagnose ECMP hash polarization on a GPU leaf-spine fabric](/writing/ecmp-hash-entropy-gpu-fabrics/).** A balanced topology does not imply balanced job traffic. Compare the routed path set, offered flow population and per-uplink deltas.
+- **[Plan Lustre OST headroom and drain capacity before a target fills](/writing/lustre-ost-headroom-drain-planning/).** A nearly full object storage target can stop an existing file from growing even if the filesystem still looks spacious in aggregate.
+- **[Find a crossed NCCL rail before blaming collective algorithms](/writing/nccl-physical-rail-identity-audit/).** An adapter named mlx5_0 is not necessarily rail zero on every host. Reconcile actual cable endpoints and isolated canary traffic.
+- **[Validate the pNFS data path for HPC and AI datasets](/writing/nfs-pnfs-data-path-validation-for-hpc/).** A layout can move data access away from the metadata service; multiple socket connections alone do not establish that it happened.
+- **[Qualify GPU fabric optics with FEC, not just link-up status](/writing/qualify-gpu-fabric-optics-with-fec/).** Distinguish a live link from a healthy link by recording optical and coding-layer evidence at both ends under controlled traffic.
+- **[Validate RoCEv2 GID, VLAN and MTU selection before load testing](/writing/rocev2-gid-vlan-mtu-validation/).** Resolve the intended RDMA session identity first; a successful ping or healthy PFC counters cannot prove it selected the right interface.
+- **[Audit Storage Scale descriptor quorum against real failure domains](/writing/storage-scale-descriptor-quorum-failure-domains/).** Two data replicas do not automatically imply a mounted filesystem after a rack failure. Test the placement of the control-plane descriptor too.
+
+## Slurm, research software and scientific workloads
+{: #scientific-workloads}
+
+- **[Qualify GROMACS PME offload before dedicating another GPU](/writing/gromacs-pme-offload-rank-gpu-qualification/).** Use the startup mapping, PME and nonbonded timing, accepted trajectory and total GPU-hours to decide whether dedicating an accelerator to long-range electrostatics pays off.
+- **[Benchmark LAMMPS GPU rank sharing, not only one rank per GPU](/writing/lammps-gpu-package-rank-sharing-workload-benchmark/).** Test the number of MPI ranks sharing each accelerator with the actual LAMMPS force field and scientific acceptance criteria.
+- **[Choose OpenFOAM decomposition and I/O by completed CFD workload](/writing/openfoam-domain-decomposition-io-acceptance/).** Separate mesh partition efficiency, solver scaling and parallel file-handling cost before buying CPU cores or tuning the filesystem for CFD.
+- **[Prove OpenMP thread placement inside a scientific batch allocation](/writing/openmp-thread-placement-oversubscription-acceptance/).** Measure the thread team, assigned CPU places and actual execution CPU before tuning scientific kernels or buying additional cores.
+- **[Audit Slurm Fair Tree before changing research allocation priorities](/writing/slurm-fair-tree-allocation-decay-review/).** Separate entitlement shares, decayed resource consumption, job priority and queue outcomes before administrators adjust Slurm fair-share policy.
+- **[Qualify heterogeneous Slurm jobs before coupling CPU and GPU stages](/writing/slurm-heterogeneous-job-component-placement/).** Verify concurrent resource admission, explicit component selection and failure behavior before putting coupled CPU/GPU scientific applications into one Slurm allocation.
+- **[Reconcile Slurm license reservations with the solver's actual token demand](/writing/slurm-license-token-admission-reconciliation/).** Keep finite token capacity, actual license demand and solver success aligned so that licensed HPC jobs do not waste expensive compute allocations.
+- **[Qualify Spack lockfiles and binary caches across HPC node generations](/writing/spack-lockfiles-cpu-target-buildcache-qualification/).** Treat the locked dependency graph, concrete machine target and external runtime compatibility as separate acceptance gates for research software.
+
+## Cluster procurement, architecture and acceptance
+{: #acceptance}
+
+- **[Deliver an HPC acceptance evidence manifest that survives a firmware change](/writing/deliver-hpc-acceptance-evidence-manifest/).** Keep evidence tied to the exact accepted node, image, firmware and workload rather than a folder of detached test logs.
+- **[Model GPU-hour costs using provisioned, eligible and accepted hours](/writing/model-hpc-gpu-hour-cost-denominators/).** Understand why cheap provisioned GPU hours can become expensive usable capacity without pretending all allocated work produces value.
+- **[Observe both cooling boundaries in a hybrid-cooled GPU rack](/writing/observe-liquid-cooled-gpu-rack-boundaries/).** Use synchronized facility and IT evidence to distinguish thermal headroom from workload or telemetry problems.
+- **[Plan GPU fleet acceptance sampling without hiding defective nodes](/writing/plan-gpu-fleet-acceptance-sampling/).** Use exact sampling arithmetic for expensive tests without treating a clean sample as proof that every GPU node is healthy.
+- **[Size HPC capacity by surviving failure domains, not spare GPU totals](/writing/size-hpc-capacity-by-failure-domain/).** Make the largest eligible job and simultaneous group count visible in normal and degraded cluster states.
+- **[Use blocked A/B pairs to avoid misleading HPC benchmark gains](/writing/test-hpc-benchmarks-with-blocked-pairs/).** Reduce confounding from rack choice, cache state and time of day when comparing two HPC software configurations.
+
+[All articles](/writing/) · [Problem-based guides](/guides/) · [Wirewalk Signal](/signal/)

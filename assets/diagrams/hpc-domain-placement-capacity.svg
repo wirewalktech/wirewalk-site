@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" width="960" height="366" role="img" aria-labelledby="title desc">
+<title id="title">Group capacity before and after a domain loss</title><desc id="desc">A model with domains A and B of 16 units each and C of eight fits two 12-unit groups. Losing A leaves 24 units but only one group, because C has only eight units and groups cannot cross domains.</desc>
+<rect width="960" height="366" rx="12" fill="#f6f0e5"/><g font-family="system-ui,sans-serif" fill="#283331">
+<text x="32" y="40" font-size="23" font-weight="700">Normal capacity</text><text x="512" y="40" font-size="23" font-weight="700">Domain A lost</text>
+<g font-size="16"><text x="32" y="88">A · 16</text><text x="32" y="156">B · 16</text><text x="32" y="224">C · 8</text><text x="512" y="88">A · lost</text><text x="512" y="156">B · 16</text><text x="512" y="224">C · 8</text></g>
+<g stroke="#547468" fill="#729586" stroke-width="1"><rect x="112" y="64" width="240" height="34" rx="5"/><rect x="112" y="132" width="240" height="34" rx="5"/><rect x="592" y="132" width="240" height="34" rx="5"/></g>
+<g fill="#ce9c7e"><rect x="352" y="64" width="80" height="34" rx="5"/><rect x="352" y="132" width="80" height="34" rx="5"/><rect x="112" y="200" width="160" height="34" rx="5"/><rect x="832" y="132" width="80" height="34" rx="5"/><rect x="592" y="200" width="160" height="34" rx="5"/></g>
+<rect x="592" y="64" width="320" height="34" rx="5" fill="none" stroke="#9f6b61" stroke-dasharray="8 5" stroke-width="2"/><path d="M734 72l36 18m0 -18l-36 18" stroke="#9f6b61" stroke-width="3"/>
+<g font-size="19" font-weight="600"><text x="32" y="278">40 eligible units; 2 complete groups</text><text x="512" y="278">24 eligible units; 1 complete group</text></g><line x1="480" y1="28" x2="480" y2="290" stroke="#d2c8b9"/>
+<rect x="33" y="314" width="24" height="18" rx="4" fill="#729586"/><text x="66" y="329" font-size="15">Complete 12-unit group</text><rect x="330" y="314" width="24" height="18" rx="4" fill="#ce9c7e"/><text x="364" y="329" font-size="15">Units outside a complete group</text><text x="735" y="329" font-size="15">Modeled placement only</text>
+</g></svg>

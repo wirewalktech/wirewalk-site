@@ -34,3 +34,5 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 [Read the related illustrative lab scenario](/investigations/gpu-rail-matching/). It explains the hypotheses, evidence and decision points without claiming a customer result.
 
 [Explore the relevant service](/services/infiniband-roce-diagnostics/), [see sample deliverables](/samples/) or [read how procurement works](/procurement/). You can use the guides and tools without starting an engagement.
+
+[Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).

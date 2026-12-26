@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-labelledby="title desc">
+<title id="title">Three GPU-hour denominators on one modeled cost base</title><desc id="desc">222,000 in modeled total cost divided by 184,320 provisioned hours, 150,000 eligible hours and 105,000 accepted hours produces costs per hour of 1.2044, 1.4800 and 2.1143.</desc>
+<rect width="960" height="350" rx="12" fill="#f6f0e5"/><g font-family="system-ui,sans-serif" fill="#283331"><text x="34" y="44" font-size="26" font-weight="700">Same modeled cost: 222,000</text><text x="32" y="83" font-size="15">GPU-hours in the reporting period</text><text x="762" y="83" font-size="15">Cost per GPU-hour</text>
+<g font-size="17" font-weight="600"><text x="34" y="130">Provisioned</text><text x="34" y="205">Eligible</text><text x="34" y="280">Accepted</text></g>
+<g><rect x="180" y="105" width="540" height="42" rx="5" fill="#58786d"/><rect x="180" y="180" width="439.5" height="42" rx="5" fill="#779486"/><rect x="180" y="255" width="307.6" height="42" rx="5" fill="#c67b55"/></g>
+<g font-size="19" font-weight="700" fill="#fff"><text x="198" y="133">184,320</text><text x="198" y="208">150,000</text><text x="198" y="283">105,000</text></g>
+<g font-size="23" font-weight="700"><text x="766" y="133">1.2044</text><text x="766" y="208">1.4800</text><text x="766" y="283">2.1143</text></g>
+<text x="34" y="329" font-size="15">Planning arithmetic, not an observed cluster or supplier quote.</text></g></svg>

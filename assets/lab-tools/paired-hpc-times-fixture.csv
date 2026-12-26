@@ -1,0 +1,7 @@
+block,order,a_seconds,b_seconds,status
+rack1-am,AB,100,93,accepted
+rack1-pm,BA,112,109,accepted
+rack2-am,BA,98,101,accepted
+rack2-pm,AB,110,102,accepted
+rack3-am,AB,105,99,accepted
+rack3-pm,BA,115,116,accepted

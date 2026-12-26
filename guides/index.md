@@ -8,6 +8,7 @@ eyebrow: Find the next useful check
 ---
 
 <div class="resource-grid">
+<section class="resource-card"><h2><a href="/guides/engineering-field-library/">HPC engineering field library</a></h2><p>Accelerator debugging, fabric and storage checks, scientific workloads, and cluster acceptance methods.</p></section>
 <section class="resource-card"><h2><a href="/guides/gpu-benchmarking/">GPU benchmarking and troubleshooting</a></h2><p>Choose a symptom, plan matched workload tests and compare performance, quality and power against acceptance criteria.</p></section>
 <section class="resource-card"><h2><a href="/guides/gpu-waiting/">Our GPUs are waiting on something</a></h2><p>Trace GPU idle time through input, CPU work, device communication and checkpoint I/O, then choose the next useful experiment.</p></section>
 <section class="resource-card"><h2><a href="/guides/distributed-jobs/">Distributed jobs hang or scale poorly</a></h2><p>Work through launch, rank placement, communication paths and concurrent fabric behavior for MPI and NVIDIA GPU jobs.</p></section>

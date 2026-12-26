@@ -82,5 +82,6 @@ description: >-
 </div></section>
 <section class="sec" id="recent-notes"><div class="wrap">
   <div class="sh-split"><div><span class="eyebrow">Field notes</span><h2>Practical HPC &amp; AI engineering.</h2></div><p>Accelerator, fabric, parallel storage and research-system runbooks. <a class="ilink" href="{{ '/writing/' | relative_url }}">Browse all {{ site.posts.size }} articles →</a></p></div>
+  <p><a class="ilink" href="/guides/engineering-field-library/">Explore the HPC engineering field library</a> for accelerator, storage, fabric, workload and acceptance guides.</p>
   <div class="plist">{% for post in site.posts limit: 2 %}<article class="pitem"><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.summary | strip_html | truncate: 145 }}</p></div><div class="pm"><b>{{ post.category }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time></div></article>{% endfor %}</div>
 </div></section>

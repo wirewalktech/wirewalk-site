@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="title desc">
+<title id="title">Observe facility liquid and air paths at a hybrid GPU rack</title><desc id="desc">Facility coolant supply and return connect a distribution boundary to rack and tray cold plates, while room air passes through air-cooled components. Both streams are correlated with workload and energy telemetry in read-only observation.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#557d86"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ba7453"/></marker></defs>
+<rect width="960" height="460" rx="12" fill="#f6f0e5"/><g font-family="system-ui,sans-serif" fill="#283331">
+<text x="34" y="42" font-size="24" font-weight="700">Hybrid cooling observation boundaries</text>
+<g stroke="#acb4a9" fill="#e8ecdf" stroke-width="1.5"><rect x="34" y="86" width="214" height="154" rx="9"/><rect x="334" y="86" width="190" height="154" rx="9"/><rect x="610" y="86" width="316" height="260" rx="9"/></g>
+<g font-size="18" font-weight="700"><text x="50" y="111">Facility loop</text><text x="350" y="111">Distribution</text><text x="626" y="111">Hybrid GPU rack</text></g>
+<g font-size="15"><text x="50" y="146">Supply / return</text><text x="50" y="172">Flow, pressure</text><text x="50" y="198">Facility alarms</text><text x="350" y="146">Delivery metrics</text><text x="350" y="172">Equipment state</text><text x="350" y="198">Leak alarms</text><text x="634" y="150">Cold plates / liquid path</text><text x="634" y="246">Air-cooled components</text><text x="634" y="314">Device and job metrics</text></g>
+<g fill="none" stroke="#557d86" stroke-width="4" marker-end="url(#a)"><path d="M248 128H334"/><path d="M524 128H610"/><path d="M610 208H524"/><path d="M334 208H248"/></g>
+<g fill="none" stroke="#ba7453" stroke-width="4" marker-end="url(#b)"><path d="M427 273H610"/><path d="M926 273H946"/></g><text x="421" y="260" font-size="15" fill="#8b5039">Room airflow</text>
+<path d="M34 365H926" stroke="#9daca2" stroke-dasharray="6 5"/>
+<rect x="34" y="385" width="892" height="44" rx="6" fill="#354b46"/><text x="480" y="413" text-anchor="middle" font-size="18" fill="#fff">Time-aligned read-only telemetry → approved acceptance criteria</text>
+</g></svg>
