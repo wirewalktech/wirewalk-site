@@ -140,7 +140,7 @@ have been accumulating since the last power cycle tell you nothing about today:
 ```bash
 ibclearerrors
 # ... run a representative workload ...
-ibqueryerrors -s PortXmitWait,PortRcvErrors,SymbolErrorCounter,LinkDownedCounter
+ibqueryerrors
 ```
 
 `PortXmitWait` is not an error. It counts ticks where a port had data to send and

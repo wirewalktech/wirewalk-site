@@ -32,9 +32,9 @@ Take two samples with a known interval between them and subtract.
 
 ```bash
 # sample, wait, sample again
-ibqueryerrors --counters > /tmp/err.t0
+ibqueryerrors > /tmp/err.t0
 sleep 900
-ibqueryerrors --counters > /tmp/err.t1
+ibqueryerrors > /tmp/err.t1
 ```
 
 </details>
@@ -118,7 +118,7 @@ An error sweep is only useful against a baseline, so the output needs to be diff
 set -uo pipefail
 OUT=${1:-/var/log/ibsweep/$(date +%Y%m%d-%H%M).tsv}
 mkdir -p "$(dirname "$OUT")"
-ibqueryerrors --counters --data 2>/dev/null \
+ibqueryerrors --data 2>/dev/null \
  | awk '/^Errors for/ {gid=$NF} /Counter/ {print gid"\t"$0}' > "$OUT"
 echo "$OUT"
 ```

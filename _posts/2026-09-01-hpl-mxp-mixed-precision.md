@@ -41,7 +41,7 @@ Here is the part that matters, and the part most often skipped.
 
 HPL-MxP does not report the number of low-precision operations it performed. It
 reports the operation count of the **equivalent double-precision HPL
-algorithm**, `(2/3)N³ + 2N²`, divided by the time the mixed-precision run
+algorithm**, `(2/3)N³ + (3/2)N²`, divided by the time the mixed-precision run
 actually took.
 
 So the metric answers a specific question: *if you needed an HPL-accurate

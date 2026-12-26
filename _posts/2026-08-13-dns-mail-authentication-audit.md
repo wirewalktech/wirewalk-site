@@ -34,7 +34,7 @@ The last query helps identify a wildcard response. An answer identical to the ap
 
 ## Separate the mechanisms
 
-SPF authorizes sending infrastructure for the envelope identity. DKIM associates a cryptographic signature with a signing domain. DMARC evaluates alignment with the visible From domain and publishes handling/reporting policy. The primary specifications are [SPF, RFC 7208](https://www.rfc-editor.org/rfc/rfc7208), [DKIM, RFC 6376](https://www.rfc-editor.org/rfc/rfc6376), and [DMARC, RFC 7489](https://www.rfc-editor.org/rfc/rfc7489).
+SPF authorizes sending infrastructure for the envelope identity. DKIM associates a cryptographic signature with a signing domain. DMARC evaluates alignment with the visible From domain and publishes handling/reporting policy. The primary specifications are [SPF, RFC 7208](https://www.rfc-editor.org/rfc/rfc7208), [DKIM, RFC 6376](https://www.rfc-editor.org/rfc/rfc6376), and [DMARC, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989).
 
 Consult current provider guidance and subsequent standards updates when implementing. This article's inspection method does not depend on copying a universal TXT record.
 

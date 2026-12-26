@@ -627,14 +627,14 @@
     "title": "The only reading that means anything is a delta",
     "kind": "Command sequence",
     "caption": "",
-    "transcript": "# sample, wait, sample again\nibqueryerrors --counters > /tmp/err.t0\nsleep 900\nibqueryerrors --counters > /tmp/err.t1",
+    "transcript": "# sample, wait, sample again\nibqueryerrors > /tmp/err.t0\nsleep 900\nibqueryerrors > /tmp/err.t1",
     "example_transcript": null,
     "source": "existing article example",
     "post": "2026-08-24-infiniband-error-counters-deltas-not-totals.md",
     "language": "bash",
     "image": "/assets/lab/infiniband-error-counters-deltas-not-totals.png",
     "width": 1440,
-    "height": 399
+    "height": 401
   },
   "hpcg-benchmarking": {
     "title": "Configuration",
@@ -663,17 +663,17 @@
     "height": 489
   },
   "shell-idioms-that-corrupt-a-data-pipeline": {
-    "title": "1. `IFS=$(printf '\\t')` is an empty IFS",
+    "title": "1. `IFS=$(printf '\\n')` is an empty IFS",
     "kind": "Command sequence",
     "caption": "",
-    "transcript": "IFS=$(printf '\\t')      # IFS is now the EMPTY STRING\nwhile read -r key value; do ...; done < data.tsv",
+    "transcript": "IFS=$(printf '\\n')      # IFS is now the EMPTY STRING\nfor path in $(cat manifest.txt); do ...; done",
     "example_transcript": null,
     "source": "existing article example",
     "post": "2026-09-02-shell-idioms-that-corrupt-a-data-pipeline.md",
     "language": "bash",
     "image": "/assets/lab/shell-idioms-that-corrupt-a-data-pipeline.png",
     "width": 1440,
-    "height": 310
+    "height": 311
   },
   "ior-mdtest-parallel-storage": {
     "title": "Defeating the cache, which is most of the work",
@@ -731,14 +731,14 @@
     "title": "The constraint that actually bites",
     "kind": "Command sequence",
     "caption": "",
-    "transcript": "ibdiagnet -o /var/tmp/ibdiag\nsmpquery SI <lid>          # switch info, including linear FDB capacity\nsaquery SI",
+    "transcript": "ibdiagnet -o /var/tmp/ibdiag\nsmpquery SI <lid>          # switch info, including linear FDB capacity\nsaquery SWIR",
     "example_transcript": null,
     "source": "existing article example",
     "post": "2026-09-04-infiniband-lid-budget-lmc.md",
     "language": "bash",
     "image": "/assets/lab/infiniband-lid-budget-lmc.png",
     "width": 1440,
-    "height": 355
+    "height": 356
   },
   "nccl-tests-collective-bandwidth": {
     "title": "Building it",

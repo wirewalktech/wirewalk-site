@@ -4,7 +4,7 @@ category: Operations
 tags: ["Bash", "Shell Scripting", "Linux", "Debugging", "Data Pipelines", "Automation", "IFS"]
 summary: >-
   Each of these is valid shell that runs without error and produces a wrong
-  answer: an empty field separator that looks like a tab, a grep that prints
+  answer: an empty field separator that looks like a newline, a grep that prints
   zero and fails, and an environment change discarded by a pipe.
 date: "2026-09-02"
 last_reviewed: "2026-10-17"
@@ -19,9 +19,9 @@ bad data rather than as an error.
 
 The six cases below show where a valid shell command can quietly corrupt the next stage's input.
 
-## 1. `IFS=$(printf '\t')` is an empty IFS
+## 1. `IFS=$(printf '\n')` is an empty IFS
 
-The intent is to split a TSV on tabs. The result splits on nothing.
+The intent is to split a manifest on newlines only, so that paths containing spaces survive. The result splits on nothing.
 
 {% include terminal-figure.html key="shell-idioms-that-corrupt-a-data-pipeline" %}
 
@@ -29,28 +29,32 @@ The intent is to split a TSV on tabs. The result splits on nothing.
 <summary>Read and copy the example as text</summary>
 
 ```bash
-IFS=$(printf '\t')      # IFS is now the EMPTY STRING
-while read -r key value; do ...; done < data.tsv
+IFS=$(printf '\n')      # IFS is now the EMPTY STRING
+for path in $(cat manifest.txt); do ...; done
 ```
 
 </details>
 
-Command substitution strips **trailing whitespace**, and a tab is whitespace. `$(printf '\t')`
-is therefore `""`. With an empty `IFS`, `read` performs no field splitting at all: the entire
-line lands in `$key` and `$value` is empty.
+Command substitution strips **trailing newlines**, and a newline is all that `printf '\n'` prints.
+`$(printf '\n')` is therefore `""`. With an empty `IFS`, the shell performs no field splitting at
+all: the loop runs once, with the entire manifest in `$path`.
 
-Downstream, every lookup keyed on `$key` misses, so a comparison script reports every object
+Downstream, every lookup keyed on `$path` misses, so a comparison script reports every object
 missing — a dramatic, alarming, completely wrong result from a script with no errors in it.
 
 ```bash
-IFS=$'\t'               # correct
+IFS=$'\n'               # correct
 ```
 
-With a caveat that produced the follow-on bug: `$'\t'` contains a single quote character in its
+The tab version of the same idiom, `IFS=$(printf '\t')`, does produce a tab, because only
+trailing newlines are stripped. Relying on which characters survive a command substitution is
+the fragile part; `$'...'` states the separator outright.
+
+With a caveat that produced the follow-on bug: `$'\n'` contains a single quote character in its
 *source form*, so embedding it inside a single-quoted remote command terminates the quoting:
 
 ```bash
-ssh host 'IFS=$'\t'; while read ...'      # the wrapper quote closes early
+ssh host 'IFS=$'\n'; for path in ...'      # the wrapper quote closes early
 ```
 
 Workarounds exist (`$'\''` gymnastics, double quotes with escaping), and all of them are harder
@@ -190,7 +194,7 @@ Pin `LC_ALL=C` for any comparison, and re-sort locally rather than trusting remo
 
 | Symptom | Cause |
 |---|---|
-| Whole line in the first variable, rest empty | `IFS` set from command substitution — it is empty |
+| Loop runs once with the whole input in one variable | `IFS` set from `$(printf '\n')` — it is empty |
 | "integer expression expected" on a count | `grep -c` printed 0 and `\|\| echo 0` printed another |
 | Environment change has no effect | Ran inside a pipeline or subshell |
 | Script kills itself | `pgrep -f` matched its own command line |

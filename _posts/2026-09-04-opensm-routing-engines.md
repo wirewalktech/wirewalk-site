@@ -49,8 +49,9 @@ requirements about what counts as a fat tree: the topology must be regular,
 constant bisectional bandwidth, with the compute nodes at the leaves and a
 consistent number of links between tiers.
 
-**`dnup`** inverts the up/down rule, and is occasionally the better fit where the
-traffic pattern is dominated by leaf-to-leaf rather than leaf-to-core.
+**`dnup`** is a variant of `updn` for fabrics where some hosts attach closer to the
+roots than some switches do. It ranks switches by their distance from the hosts
+rather than from the roots, and is not something you choose by traffic pattern.
 
 There are others — `lash`, `dor`, `torus-2QoS`, `dfsssp` — that matter on
 specific topologies. If you are running a torus or a dragonfly, the engine is not

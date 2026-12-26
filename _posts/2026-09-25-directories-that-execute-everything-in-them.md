@@ -65,7 +65,7 @@ Not exhaustive, but these cover most of it:
 | `/etc/cron.d/` | cron | **parsed and run as a job** |
 | `/etc/sudoers.d/` | sudo | grants or denies; `visudo -c` ignores files with a `.` in the name |
 | `/etc/profile.d/` | login shells | sourced — only `*.sh` and `*.csh`, so a `.bak` is inert here |
-| `/etc/yum.repos.d/` | dnf | an old `.repo.bak` is **not** read (needs `.repo`), but `.repo.orig` edits are |
+| `/etc/yum.repos.d/` | dnf | an old `.repo.bak` or `.repo.orig` is **not** read (needs `.repo`), but a copy whose name still ends in `.repo` is |
 | `/etc/systemd/system/*.d/` | systemd | only `*.conf`; other names ignored |
 | `/etc/ld.so.conf.d/` | ldconfig | only `*.conf` |
 | `/etc/NetworkManager/conf.d/` | NetworkManager | only `*.conf` |

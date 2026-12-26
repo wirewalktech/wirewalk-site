@@ -121,12 +121,12 @@ Eight links, all 4X, all at the same per-lane rate. `iblinkinfo` prints the
 200 Gb/s link. Read that column as the link rate and you will invent a capacity
 problem that does not exist.
 
-The second trap is to take the encoding overhead off twice. HDR uses 64b/66b line
-coding, but the 200 Gb/s that everyone quotes for 4X HDR is the IBTA *data* rate,
-already net of that coding — the per-lane signalling rate is the 53.125 Gbps in
-the column above. The same relationship holds one generation down, where EDR's
+The second trap is to take the encoding overhead off twice. HDR uses 256b/257b
+transcoding with Reed-Solomon FEC, but the 200 Gb/s that everyone quotes for 4X HDR is the IBTA *data* rate,
+already net of that overhead — the per-lane signalling rate is the 53.125 Gbps in
+the column above. The same idea holds one generation down with a simpler code, where EDR's
 25.78125 Gbps per lane × 64/66 is exactly 25, and 4X EDR is exactly 100 Gb/s.
-Dividing 200 by 66/64 a second time gets you 193.9 Gb/s and a ceiling that is 3%
+Dividing 200 by a coding ratio such as 66/64 a second time gets you 193.9 Gb/s and a ceiling that is 3%
 too low for no reason.
 
 So: 200 Gb/s is 25 GB/s, or 23.3 GiB/s, and that is the theoretical figure.
@@ -168,11 +168,11 @@ summed over all virtual lanes. Multiply by 4 to get bytes. Forget this and you g
 number four times too small — comfortingly close to a quarter of link rate, and
 exactly the kind of wrong answer that survives a sanity check.
 
-**The basic 32-bit counters wrap in well under a second.** A 32-bit counter in
+**The basic 32-bit counters fill in well under a second.** A 32-bit counter in
 units of 4 octets tops out at 2^32 × 4 = 17.18 GB, or 16 GiB. On an HDR link
-carrying 21.6 GiB/s that is 0.74 seconds; on NDR, half that. Sample the basic
-counters over a 60-second window and you are measuring the remainder after eighty
-wraps. The `-x` flag, and only that flag, gives the 64-bit versions. The extended
+carrying 21.6 GiB/s that is 0.74 seconds; on NDR, half that. They do not wrap: they stop at
+their maximum until cleared. Sample the basic counters over a 60-second window and you are
+reading a pegged value, not traffic. The `-x` flag, and only that flag, gives the 64-bit versions. The extended
 counter attribute is optional in the specification — a device advertises it in
 the performance class `CapabilityMask` — but present on anything you are likely
 to be buying.

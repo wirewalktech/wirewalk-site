@@ -20,7 +20,7 @@ Use this playbook when an MPI job is already failing and you need a check that d
 | Symptom | Most likely causes | First command |
 |---|---|---|
 | Hangs at `MPI_Init` | PMIx mismatch, launcher, hostfile | `mpirun --mca plm_base_verbose 10` |
-| Hangs at first collective | QP setup, memlock, one unreachable node | `srun -N all bash -c 'ulimit -l'` |
+| Hangs at first collective | QP setup, memlock, one unreachable node | `srun -N $SLURM_NNODES --ntasks-per-node=1 bash -c 'ulimit -l'` |
 | Runs, but ~10x slow | Silent TCP fallback | `UCX_TLS=rc_x,sm,self` |
 | Fails only above N ranks | RC queue-pair exhaustion, registration memory | `UCX_TLS=dc_x,sm,self` |
 | One rank always late | Degraded link, throttled node, stray daemon | Pairwize `ib_write_bw` sweep |

@@ -49,8 +49,8 @@ For anything beyond a spot check, use DCGM, which exposes occupancy and pipe act
 than a boolean "busy":
 
 ```bash
-dcgmi dmon -e 1002,1003,1004,1005,1009,1010 -c 10
-#        gr_engine_active, sm_active, sm_occupancy, tensor_active, ...
+dcgmi dmon -e 1001,1002,1003,1004,1005,1009,1010 -c 10
+#        gr_engine_active, sm_active, sm_occupancy, tensor_active, dram_active, ...
 ```
 
 `DCGM_FI_PROF_PIPE_TENSOR_ACTIVE` is the one that answers the real question for training work:

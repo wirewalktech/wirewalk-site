@@ -579,11 +579,11 @@ $ head -1 /gpfs/shared/apps/genomics/pipelines/annotation/1.2.0/bin/annotate
 $ head -1 /gpfs/shared/apps/genomics/pipelines/annotation/1.2.0/bin/annotate | wc -c
 137
 $ ./annotate
-bash: ./annotate: /gpfs/shared/apps/genomics/pipelines/annotation/1.2.0/conda/envs/annotation-tools-py311-bioconda-pinned-2026-05-rebuild/bin/py: bad interpreter: No such file or directory
+bash: ./annotate: /gpfs/shared/apps/genomics/pipelines/annotation/1.2.0/conda/envs/annotation-tools-py311-bioconda-pinned-2026-05-rebuild/bin/p: bad interpreter: No such file or directory
 ```
 
-Read the truncation point rather than the message: the path in the error stops at 126 characters,
-which is the 128-byte buffer less the two bytes taken by `#!`. That is the signature.
+Read the truncation point rather than the message: the path in the error stops at 125 characters,
+which is the 128-byte buffer less the two bytes taken by `#!` and the one the kernel keeps for the terminating NUL. That is the signature.
 
 The number is a kernel compile-time constant, `BINPRM_BUF_SIZE` in
 `include/uapi/linux/binfmts.h`, and it is 256 in current mainline. Current kernels also handle the

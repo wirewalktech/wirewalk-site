@@ -25,7 +25,7 @@ ECE earns its place when you want parallel-filesystem performance from servers y
 control, and you have a fast private network to spend on it. It is the wrong answer
 in three cases.
 
-**Too few nodes.** The documented minimum is four servers per recovery group. Four
+**Too few nodes.** The documented minimum is three servers per recovery group (four in older releases). Four
 is a number you can build, not a number you should run — see the fault tolerance
 arithmetic below. Six is a sensible floor and eight or more is where the model
 starts behaving the way the marketing describes.
@@ -56,7 +56,7 @@ losing that one server costs you two strips.
 | 8+2p | 10 | 8 | some hold 2 | **1** |
 | 8+2p | 10 | 11+ | 1 | 2 |
 | 4+2p | 6 | 8 | 1 | **2** |
-| 4+3p | 7 | 8 | 1 | 3 |
+| 4+3p | 7 | 8 | 1 | 2 (3 needs 9 or more servers) |
 
 An 8+2p array on eight servers gives you **node fault tolerance of 1**. That is not
 a theoretical concern:
@@ -69,7 +69,7 @@ a theoretical concern:
 
 The cost of fault tolerance 2 is capacity. A 4+2p code writes six strips for four
 of data, so usable capacity is raw divided by 1.5. An 8+2p code divides by 1.25.
-On the same hardware, moving from 8+2p to 4+2p costs you a fifth of your usable
+On the same hardware, moving from 8+2p to 4+2p costs you a sixth of your usable
 space and buys you the ability to service the cluster.
 
 Decide this deliberately. Converting later means building a second filesystem
@@ -132,7 +132,7 @@ parameters and load microcode from the firmware instead.
 
 ## Create the cluster
 
-Install `gpfs.base`, `gpfs.gpl`, `gpfs.ece` and the license packages, then build the
+Install `gpfs.base`, `gpfs.gpl`, the `gpfs.gnr` packages and the license packages, then build the
 portability layer with `mmbuildgpl`. Do this on every node before creating the
 cluster, not as part of it.
 

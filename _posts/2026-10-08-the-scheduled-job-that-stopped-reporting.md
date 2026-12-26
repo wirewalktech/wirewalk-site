@@ -114,7 +114,7 @@ The check that catches it is not `is-enabled`, it is asserting the intended end 
 
 ```bash
 systemctl start scratch-bind.service
-findmnt --target /scratch >/dev/null && echo present || echo "ABSENT - unit ran, nothing persisted"
+findmnt --mountpoint /scratch >/dev/null && echo present || echo "ABSENT - unit ran, nothing persisted"
 ```
 
 ## Make the job prove it ran

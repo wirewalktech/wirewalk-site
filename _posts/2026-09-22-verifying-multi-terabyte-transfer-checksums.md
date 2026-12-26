@@ -83,10 +83,10 @@ import base64
 
 crc = Model("CRC64-NVME")
 with open(sys.argv[1], "rb", buffering=0) as f:
-    h = crc.new()
+    value = None
     while chunk := f.read(16 << 20):     # 16 MiB reads suit a parallel filesystem
-        h.update(chunk)
-print(base64.b64encode(h.digest().to_bytes(8, "big")).decode())
+        value = crc.calc(chunk) if value is None else crc.calc(chunk, value)
+print(base64.b64encode((value or 0).to_bytes(8, "big")).decode())
 ```
 
 Note the base64: S3 returns the checksum base64-encoded, not as hex. Comparing a hex string to

@@ -12,10 +12,10 @@ description: "Calculate InfiniBand LID requirements as endpoint counts and LMC c
 
 A Local Identifier is the address a subnet manager assigns to a port so switches
 can forward to it. It is sixteen bits. The unicast range runs from `0x0001` to
-`0xBFFF`, which is a little over forty-eight thousand addresses, with the
+`0xBFFF`, which is a little over forty-nine thousand addresses, with the
 remainder reserved for multicast.
 
-Forty-eight thousand sounds like plenty, and on most fabrics it is. The number
+Forty-nine thousand sounds like plenty, and on most fabrics it is. The number
 that actually constrains you is usually not the LID space but the forwarding
 table capacity of the switches, and both move when the endpoint count changes.
 
@@ -64,7 +64,7 @@ entry per reachable LID, and its capacity is a property of the switch silicon,
 not of your configuration. When the number of LIDs in the subnet exceeds what a
 switch can hold, that switch cannot route to all of them.
 
-This is why the LID budget is not simply "am I under 48,000." It is "is every
+This is why the LID budget is not simply "am I under 49,151." It is "is every
 switch able to hold an entry for every LID in the subnet," and the answer depends
 on the smallest table in the fabric. A mixed-generation fabric is governed by its
 oldest switch.
@@ -80,7 +80,7 @@ model number:
 ```bash
 ibdiagnet -o /var/tmp/ibdiag
 smpquery SI <lid>          # switch info, including linear FDB capacity
-saquery SI
+saquery SWIR
 ```
 
 </details>

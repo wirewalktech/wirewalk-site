@@ -199,14 +199,15 @@ it is a difficult thing to suspect if you are not looking for it.
 The counters that show the loop working:
 
 ```bash
-ethtool -S enp1s0f0 | grep -E 'cnp|ecn'
+cd /sys/class/infiniband/mlx5_0/ports/1/hw_counters
+grep . np_ecn_marked_roce_packets np_cnp_sent rp_cnp_handled rp_cnp_ignored
 ```
 
 ```
-np_ecn_marked_roce_packets: 41229
-np_cnp_sent: 40871
-rp_cnp_handled: 39655
-rp_cnp_ignored: 0
+np_ecn_marked_roce_packets:41229
+np_cnp_sent:40871
+rp_cnp_handled:39655
+rp_cnp_ignored:0
 ```
 
 `np_ecn_marked_roce_packets` rising means the switch is marking, so ECN is

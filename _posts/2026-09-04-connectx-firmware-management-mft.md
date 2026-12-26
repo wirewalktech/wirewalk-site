@@ -31,7 +31,7 @@ sudo mst status -v
 </details>
 
 That prints paths under `/dev/mst/` of the form `mt4123_pciconf0` for a
-ConnectX-6 or `mt4125_pciconf0` for a ConnectX-7, alongside the PCI address, the
+ConnectX-6 or `mt4129_pciconf0` for a ConnectX-7, alongside the PCI address, the
 RDMA device name and the network interface. Everything downstream takes one of
 those paths as `-d`.
 
@@ -43,7 +43,7 @@ refuse the image. If `mst status` shows nothing for a card you can see in
 ## Query before touching anything
 
 ```bash
-sudo mlxfwmanager --query -d /dev/mst/mt4125_pciconf0
+sudo mlxfwmanager --query -d /dev/mst/mt4129_pciconf0
 ```
 
 Three fields matter, and only one of them is the version.
@@ -65,14 +65,14 @@ when you are querying online.
 Where the host has outbound access:
 
 ```bash
-sudo mlxfwmanager --online -u -d /dev/mst/mt4125_pciconf0
+sudo mlxfwmanager --online -u -d /dev/mst/mt4129_pciconf0
 ```
 
 On an isolated fabric, which is the normal case, fetch the image matching the
 PSID and burn it explicitly:
 
 ```bash
-sudo mlxfwmanager -u -d /dev/mst/mt4125_pciconf0 -i fw-ConnectX7-rel.bin
+sudo mlxfwmanager -u -d /dev/mst/mt4129_pciconf0 -i fw-ConnectX7-rel.bin
 ```
 
 ## The PSID trap
@@ -80,8 +80,8 @@ sudo mlxfwmanager -u -d /dev/mst/mt4125_pciconf0 -i fw-ConnectX7-rel.bin
 `flint` will burn an image whose PSID does not match the card, if you insist:
 
 ```bash
-sudo flint -d /dev/mst/mt4125_pciconf0 -i image.bin burn                       # refuses
-sudo flint -d /dev/mst/mt4125_pciconf0 -i image.bin --allow_psid_change burn   # does not
+sudo flint -d /dev/mst/mt4129_pciconf0 -i image.bin burn                       # refuses
+sudo flint -d /dev/mst/mt4129_pciconf0 -i image.bin --allow_psid_change burn   # does not
 ```
 
 The refusal is a feature. `--allow_psid_change` exists for genuine cases —
@@ -103,8 +103,8 @@ both.
 and are not part of the image:
 
 ```bash
-sudo mlxconfig -d /dev/mst/mt4125_pciconf0 query
-sudo mlxconfig -d /dev/mst/mt4125_pciconf0 set LINK_TYPE_P1=1
+sudo mlxconfig -d /dev/mst/mt4129_pciconf0 query
+sudo mlxconfig -d /dev/mst/mt4129_pciconf0 set LINK_TYPE_P1=1
 ```
 
 On a VPI-capable part, `LINK_TYPE_P1` and `LINK_TYPE_P2` decide whether a port
@@ -121,8 +121,8 @@ us to the step people skip.
 ## Reset, and when a reset is not enough
 
 ```bash
-sudo mlxfwreset -d /dev/mst/mt4125_pciconf0 query
-sudo mlxfwreset -d /dev/mst/mt4125_pciconf0 -y reset
+sudo mlxfwreset -d /dev/mst/mt4129_pciconf0 query
+sudo mlxfwreset -d /dev/mst/mt4129_pciconf0 -y reset
 ```
 
 The `query` subcommand reports which reset levels the card and the platform will
@@ -139,7 +139,7 @@ power-cycled.
 ## Verify against running state, from three directions
 
 ```bash
-sudo mlxfwmanager --query -d /dev/mst/mt4125_pciconf0 | grep -E 'PSID|FW'
+sudo mlxfwmanager --query -d /dev/mst/mt4129_pciconf0 | grep -E 'PSID|FW'
 ethtool -i <netdev>
 ibv_devinfo -d <rdma-dev> | grep -i fw_ver
 ```

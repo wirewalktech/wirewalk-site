@@ -478,7 +478,6 @@ does to the environment dies with it:
 ```
 $ x=1
 $ echo hi | { x=2; }
-hi
 $ echo "x=$x"
 x=1
 ```

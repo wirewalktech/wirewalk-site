@@ -270,7 +270,7 @@ changing only `--runtime` changes your answer, you divided a counter by elapsed
 time.
 
 The fix is to sample twice and difference. InfiniBand port counters, using the
-extended 64-bit set so they do not wrap mid-run:
+extended 64-bit set so they do not fill up mid-run:
 
 ```bash
 lid=37; port=12; interval=30
@@ -290,11 +290,11 @@ the InfiniBand architecture specification in units of four octets, so the delta
 is multiplied by 4 to get bytes — the source of a great many capacity claims
 that are exactly four times too low. And `-x` requests the extended
 (`PortCountersExtended`) set; the basic counters are 32-bit, which at four
-octets per unit is 17.2 GB of traffic before they wrap. On an HDR200 port
-carrying 25 GB/s that is a wrap in well under a second, producing a negative
-delta and, if your script does not check the sign, a negative or nonsensical
-bandwidth. The snippet above does not check it either — add the guard before you
-trust it unattended.
+octets per unit is 17.2 GB of traffic before they reach their maximum. On an HDR200 port
+carrying 25 GB/s that takes well under a second, and the counter then stays pegged
+until it is cleared, so two samples return the same value and the script reports
+an idle link. The snippet above does not check for a zero or pegged delta either — add
+the guard before you trust it unattended.
 
 Resist the urge to reach for `perfquery`'s reset flags (`-r`, `-R`) first. On a
 shared fabric you have just zeroed the inputs to somebody else's monitoring, and
@@ -340,8 +340,8 @@ least one request was in flight. An NVMe drive with 64 hardware queues can be at
 percent of its capability.
 
 The fields that actually carry information are `aqu-sz`, the average queue
-depth, and `r_await`, the average service latency. `aqu-sz` is the sysstat 12
-name; on sysstat 11 and earlier the same field is `avgqu-sz`, so a parser that
+depth, and `r_await`, the average service latency. `aqu-sz` is the name from sysstat 11.5.7
+onward; on sysstat 11.5.6 and earlier the same field is `avgqu-sz`, so a parser that
 greps for one of them will come back empty on the other. A device with `%util=100`,
 `aqu-sz=1.2` and `r_await=0.3` ms is nearly idle. The same device at
 `aqu-sz=180` with `r_await` climbing run over run is the constraint. Judge NVMe
@@ -497,7 +497,7 @@ Two unit traps will move a figure enough to matter. One GB is 10⁹ bytes and on
 GiB is 2³⁰; the gap is 7.37 percent, and one step down the scale the MiB-to-MB
 gap is 4.86 percent. fio prints both — `BW=6955MiB/s (7292MB/s)` — and IOR
 prints MiB/s only. Take fio's binary figure, relabel it with the decimal unit,
-and you understate by 4.9 percent at the MiB level or 7.4 percent at the GiB
+and you understate by 4.6 percent at the MiB level or 6.9 percent at the GiB
 level: roughly the size of the improvements people schedule maintenance windows
 for. And link rates are decimal: HDR200 is 200 × 10⁹ bit/s, which is 25.0 GB/s
 and 23.3 GiB/s, not 25.

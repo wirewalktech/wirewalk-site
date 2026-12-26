@@ -33,7 +33,7 @@ hours, nobody else can have those eight cores for those four hours, whether the 
 not. The numerator is what the job's processes actually burned, user time plus system time, as
 measured by the accounting plugin.
 
-That is exactly what `seff` computes. From the shipped Perl (`contribs/seff/seff.pl`):
+That is exactly what `seff` computes. From the shipped Perl (`contribs/seff/seff`):
 
 ```perl
 my $corewalltime = $walltime * $ncpus;
@@ -228,7 +228,7 @@ wc -l /tmp/acct-apr.psv
 2841577 /tmp/acct-apr.psv
 ```
 
-Two and a half million rows is a few hundred megabytes of text, so put it somewhere with room —
+Nearly three million rows is a few hundred megabytes of text, so put it somewhere with room —
 filling the root filesystem of a login or head node is an unpleasant way to learn that a month of
 accounting is bigger than it looks.
 

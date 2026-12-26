@@ -124,12 +124,12 @@ Do not infer it from bandwidth. Read the switch counters.
 # baseline
 ibclearerrors
 for lid in $SPINE_LIDS; do
-  perfquery -x $lid   # extended (64-bit) counters, all ports
+  perfquery -x -l -a $lid   # extended (64-bit) counters, each port
 done > /var/tmp/counters-before.txt
 
 mpirun -np 512 -map-by ppr:8:node ./osu_alltoall -m 1048576:1048576
 
-for lid in $SPINE_LIDS; do perfquery -x $lid; done > /var/tmp/counters-after.txt
+for lid in $SPINE_LIDS; do perfquery -x -l -a $lid; done > /var/tmp/counters-after.txt
 ```
 
 `PortXmitData` is in 32-bit words on most implementations, so multiply by four
@@ -145,10 +145,11 @@ uneven `PortXmitWait` across parallel uplinks is congestion concentrated on a
 subset of links, which is exactly the signature of a routing imbalance.
 
 <div class="note" markdown="1">
-Use the 64-bit extended counters (`perfquery -x`, or `perfquery -x -a`). The
-legacy 32-bit `PortXmitData` counter wraps in seconds at modern link rates, and
-a wrapped counter produces a delta that is not merely wrong but arbitrarily
-wrong — sometimes negative, sometimes plausible. This has cost people real
+Use the 64-bit extended counters (`perfquery -x`, with `-l -a` to read every
+port separately). The legacy 32-bit `PortXmitData` counter reaches its maximum
+in seconds at modern link rates and then stops counting until it is cleared, so
+a delta taken across it is not merely wrong but arbitrarily wrong — often zero,
+sometimes plausible. This has cost people real
 conclusions.
 </div>
 
@@ -177,12 +178,13 @@ not the algorithm — it is the fabric or a straggler.
 
 For **alltoall**, every rank sends to every other rank, so the total bytes
 crossing the fabric grows as `n²` while the bisection capacity of a
-non-blocking fat tree grows as `n`. On a genuinely non-blocking fabric, per-rank
-alltoall time at a fixed per-peer message size should stay roughly flat. The
-node count where it stops being flat is a measurement of where your fabric stops
-being non-blocking, and that is a genuinely useful number to own.
+non-blocking fat tree grows as `n`. Each rank also has to push `(n-1)` messages through its own
+NIC, so at a fixed per-peer message size alltoall time rises in step with `n`
+even on a perfect fabric. Divide the time by `(n-1)`: on a genuinely non-blocking
+fabric that normalized figure should stay roughly flat. The node count where it
+stops being flat is a measurement of where your fabric stops being non-blocking, and that is a genuinely useful number to own.
 
-Three distinct knee shapes and what each means:
+Three distinct knee shapes in the normalized curve and what each means:
 
 | Shape | Reading |
 |---|---|
