@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Why the storage server does not answer ARP for its second address</title>
+<desc>A client at 192.0.2.23 sends an ARP request for 192.0.2.209 that arrives on the storage server's ib1 interface. The server's main routing table sends traffic for the client out of ib0, so with arp_filter set to 1 no reply leaves ib1. With a source rule for 192.0.2.209 pointing at a table that routes the client network through ib1, the reply is sent.</desc>
+<defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker><marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">The ARP request arrives on ib1; the route back points at ib0</text>
+
+<rect x="40" y="70" width="210" height="150" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="145" y="98" text-anchor="middle" font-weight="600">Client</text>
+<rect x="70" y="116" width="150" height="80" fill="#FAF9F5" stroke="#8A8781"/>
+<text x="145" y="148" text-anchor="middle">ib0</text>
+<text x="145" y="172" text-anchor="middle">192.0.2.23/24</text>
+
+<rect x="640" y="60" width="280" height="250" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="780" y="88" text-anchor="middle" font-weight="600">Storage server</text>
+<rect x="670" y="104" width="220" height="70" fill="#FAF9F5" stroke="#8A8781"/>
+<text x="780" y="132" text-anchor="middle">ib0  (primary path)</text>
+<text x="780" y="156" text-anchor="middle">192.0.2.81/24</text>
+<rect x="670" y="216" width="220" height="70" fill="#FAF9F5" stroke="#C2603F" stroke-width="3"/>
+<text x="780" y="244" text-anchor="middle">ib1  (additional path)</text>
+<text x="780" y="268" text-anchor="middle">192.0.2.209/25</text>
+
+<text x="445" y="112" text-anchor="middle" fill="#5C5A54">one shared InfiniBand fabric</text>
+<line x1="250" y1="139" x2="668" y2="139" stroke="#D5D0C0" stroke-width="2"/>
+
+<path d="M250,170 C400,170 480,240 666,240" fill="none" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<text x="262" y="222">1  ARP request:</text>
+<text x="262" y="244">who has 192.0.2.209?</text>
+<path d="M666,266 C560,266 520,266 470,266" fill="none" stroke="#C2603F" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M458,256 L478,276 M478,256 L458,276" stroke="#C2603F" stroke-width="3"/>
+<text x="262" y="290" fill="#C2603F" font-weight="600">3  No reply leaves ib1</text>
+
+<line x1="40" y1="330" x2="920" y2="330" stroke="#D5D0C0" stroke-width="2"/>
+<text x="40" y="362" font-weight="600">2  The decision arp_filter=1 makes on the server: would I route to 192.0.2.23 out of ib1?</text>
+
+<rect x="40" y="380" width="430" height="96" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="58" y="406" fill="#5C5A54">Main table only</text>
+<text x="58" y="432" font-family="ui-monospace, Menlo, Consolas, monospace">192.0.2.0/24 dev ib0</text>
+<text x="58" y="460" fill="#C2603F" font-weight="600">Route selects ib0: request is not answered</text>
+
+<rect x="490" y="380" width="430" height="96" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="508" y="406" fill="#5C5A54">With a source rule for 192.0.2.209</text>
+<text x="508" y="432" font-family="ui-monospace, Menlo, Consolas, monospace">table 210: 192.0.2.0/24 dev ib1</text>
+<text x="508" y="460" font-weight="600">Route selects ib1: reply is sent</text>
+</svg>

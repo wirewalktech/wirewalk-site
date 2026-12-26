@@ -34,6 +34,10 @@ Use a test identity to establish what happens in your application estate:
 
 A failed new login says nothing about a browser window already open elsewhere.
 
+<figure class="lab-figure"><img src="/assets/diagrams/offboarding-sessions-keys-tokens.svg" alt="A disabled directory account connects directly to new SSO logins only, while existing browser sessions, API tokens, SSH keys or certificates and active server sessions each have their own control." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>One directory change, five forms of access.</strong> The solid arrow is what disabling the account does by itself; each dashed row needs its own control and its own access attempt.</figcaption></figure>
+
+**A departure that ended up in an SEC filing.** In April 2022 Block [told the SEC](https://www.sec.gov/Archives/edgar/data/1512673/000119312522095215/d343042d8k.htm) that a former employee had downloaded Cash App Investing reports on December 10, 2021, after their employment ended. The reports held full names and brokerage account numbers, and for some customers portfolio value, holdings or one day of trading activity. Block contacted about 8.2 million current and former customers. The filing says the employee had regular access to these reports in their old job; it does not say how that access was still open. Whatever it was, it is the case this checklist exists for: access that was legitimate on the last working day and still worked afterward.
+
 ## Handle SSH independently
 
 Inspect central key or certificate issuance and local authorized-key paths. OpenSSH supports multiple authorization mechanisms, documented in [sshd_config](https://man.openbsd.org/sshd_config). Removing one visible key file is incomplete if another source still grants access.

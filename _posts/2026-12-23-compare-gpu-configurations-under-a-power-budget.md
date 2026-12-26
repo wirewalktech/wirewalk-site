@@ -18,6 +18,8 @@ When rack or cluster IT power is constrained, compare configurations on accepted
 
 Work with the site facilities and platform teams to identify the approved IT power boundary and reserve; do not derive a safe electrical operating limit from GPU readings. Compare at the same boundary, including host, fabric and any storage inside it, and use the same meter type, calibrated timebase, sampling interval and integration window. Document any excluded loads. Short excursions below the meter's resolution cannot be excluded by its recorded peak. Electrical protection and cooling acceptance remain separate qualified-engineering tasks.
 
+**Why the integration window is part of the contract.** Supercomputer power rankings ran into this. A [2015 SC paper by Scogland and colleagues](https://rivoire.cs.sonoma.edu/pubs/scogland.2015.node.sc.pdf) examined the Level 1 rule then used for Green500 and Top500 power submissions, which required a reading over only 20% of the benchmark's core phase. On the GPU cluster L-CSC, the first 20% of the run averaged 63.9 kW and the last 20% averaged 46.8 kW. On the CPU system Colosse, the first 20%, last 20% and full core phase agreed within 0.25%. One rule left very different room to pick a flattering window. The authors recommended measuring the entire core phase, and the paper reports that the Energy Efficient HPC Working Group methodology adopted that.
+
 Select a repeatable workload and define accepted work units in advance, such as requests successfully completed within the workload's quality and deadline policy. Match the offered load, model, data, runtime, parallelism semantics, precision and evaluation policy. Agree on warmup, measurement window, failed-job accounting and retry treatment. Use paired workload seeds or identical traces over independently launched repeats; record raw run IDs and timing.
 
 | Measurement | Required evidence |
@@ -63,6 +65,8 @@ $ echo $?
 ```
 
 The CSV columns are `configuration,repeat,peak_it_w,energy_wh,duration_s,accepted_work,p99_ms,quality_pass`. The identifiers must match across configurations, and quality is `true` or `false`. All physical values must be finite; energy, duration and peak power must be positive. Average power inferred from energy and time cannot exceed the recorded peak for the same boundary and window. Exit 0 indicates at least one eligible candidate, 1 none, and 2 invalid input. A passing screen does not imply electrical safety, statistical equivalence or capacity under untested workloads.
+
+<figure class="lab-figure"><img src="/assets/diagrams/compare-gpu-configurations-under-a-power-budget.svg" alt="Bars of worst observed peak IT watts for the three fixture configurations against the 4,350 W limit, with minimum goodput, worst p99 and the audit result beside each." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>The first fixture run as a picture.</strong> Compare each bar with the dashed limit, then read across; the configuration with the most goodput is the one that fails power and p99.</figcaption></figure>
 
 ## 4. Review before promotion
 

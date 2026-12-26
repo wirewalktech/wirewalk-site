@@ -12,6 +12,8 @@ tags: ["Juniper","Networking","GPU"]
 
 HPE’s [validated Helios design](https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-and-amd-accelerate-open-at-scale-ai-infrastructure-solutions.html) assigns the QFX5252 switching tray to scale-up and the QFX5250 series to scale-out, front-end and storage roles. Commission the QFX5250 against the fabric you ordered. Use the delivered port map and software matrix to define what passes.
 
+<figure class="lab-figure"><img src="/assets/diagrams/commission-juniper-qfx5250-for-helios.svg" alt="A two-spine, two-leaf slice with endpoints A and B on leaf 1 and C on leaf 2, marking a same-leaf test, a cross-leaf test and one withdrawn uplink." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>The three passes below.</strong> Passes 1 and 2 are the endpoint pairs from the path section; the dashed accent link is the single uplink withdrawn in the last section.</figcaption></figure>
+
 ## Verify optics and lane mapping
 
 Create one row per physical connection with local and remote port, cable or optic part number, breakout channel, line rate, FEC and traffic role. On the switch, check the running inventory and interface names. Juniper documents the channel suffix for breakout interfaces in its [QFX5250 interface guide](https://www.juniper.net/documentation/us/en/hardware/qfx5250/topics/concept/ports.html).

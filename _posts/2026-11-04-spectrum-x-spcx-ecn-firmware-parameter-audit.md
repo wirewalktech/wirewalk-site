@@ -40,6 +40,8 @@ Separate these families:
 
 The [26.1.2 configuration rules](https://docs.nvidia.com/networking/display/kubernetes2612/nic-conf-operator/configuration-details.html) distinguish persistent NIC settings from runtime configuration. Do not infer active runtime state merely from the next-boot firmware column.
 
+<figure class="lab-figure"><img src="/assets/diagrams/spectrum-x-spcx-ecn-firmware-parameter-audit.svg" alt="Five states in a row, from intended profile through next-boot firmware, current firmware and runtime state to observed traffic, with three marked points where they can disagree." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Five states, three gaps.</strong> Read left to right; each accent note is a place where the state on its left can look correct while the one on its right is not.</figcaption></figure>
+
 ## Capture full firmware state before filtering it
 
 On the verified canary host, read-only observations might include:

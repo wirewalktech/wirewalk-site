@@ -39,6 +39,8 @@ $ echo $?
 
 The schema is `rank,request,event,time_ns`. Peak is the high-water mark of posted but not yet recorded as completed requests, including sends and receives. The longest observed lifetime is a diagnostic, not a transport latency benchmark. A drained rank must have zero outstanding handles. Exit 1 identifies a cap violation or undrained requests; exit 2 identifies malformed input. A pass cannot show that omitted or unlogged operations were absent.
 
+<figure class="lab-figure"><img src="/assets/diagrams/bounded-mpi-request-window.svg" alt="Request lifetimes from the fixture drawn as bars on a 0 to 60 nanosecond axis for rank 0 and rank 1." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>The fixture as a timeline.</strong> Count the bars stacked at any instant to get outstanding requests; the shaded span on rank 0 is where two overlap, which is why a cap of 1 fails that rank.</figcaption></figure>
+
 ## Introduce a bound without breaking matching
 
 For a symmetric two-peer test, first post a bounded group of matching receive buffers, then post the corresponding sends, then complete the group before buffers are reused. If each rank issues 16 receives and 16 sends, reserve up to 32 request slots per rank. For larger patterns use per-peer and global budgets that preserve progress; a rank must not wait for a send while withholding a receive required by its peer. With nonblocking collectives, every rank must still invoke collectives in the correct order.

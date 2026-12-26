@@ -24,6 +24,17 @@ rocminfo
 
 Capture the rank-to-device map inside the actual test launcher. If observed devices differ from the requested allocation, resolve scheduler and container isolation before comparing performance.
 
+### Try it on your own system
+
+Print what Slurm handed each task before any benchmark runs. From inside the test allocation, with the same task and GPU options as the real launch:
+
+```bash
+scontrol -d show job "$SLURM_JOB_ID"
+srun --label bash -c 'echo "$(hostname) ROCR=$ROCR_VISIBLE_DEVICES CUDA=$CUDA_VISIBLE_DEVICES"' | sort -n
+```
+
+`--label` prefixes each line with the task number, so the output is the rank-to-device map as Slurm sees it. Check that every task shows the devices you intended and that no two ranks share a device unless you asked for that. Slurm's [gres.conf documentation](https://slurm.schedmd.com/gres.conf.html) notes a known ROCm issue when both variables are set, because the runtime processes `ROCR_VISIBLE_DEVICES` first and `CUDA_VISIBLE_DEVICES` second. It recommends `Flags=amd_gpu_env` for AMD GPUs so only the ROCm variable is set. If the `CUDA=` field is not empty, review that setting.
+
 ## Move one boundary at a time
 
 | Stage | Acceptance check |

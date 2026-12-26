@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Where the handoff sits in split inference</title><desc>Flow from request trace to prefill pool, across a fabric handoff of KV cache state to a decode pool, with the costs to measure at the handoff and a colocated baseline below.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">Split inference: the cost lives between the pools</text>
+<rect x="30" y="80" width="150" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="105.0" y="107.2" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">Request trace</text>
+<text x="105.0" y="127.2" font-size="15" fill="#5C5A54" text-anchor="middle">ordinary mix,</text>
+<text x="105.0" y="147.2" font-size="15" fill="#5C5A54" text-anchor="middle">then long bursts</text>
+<rect x="230" y="80" width="190" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="325.0" y="107.2" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">Prefill pool</text>
+<text x="325.0" y="127.2" font-size="15" fill="#5C5A54" text-anchor="middle">reads the prompt,</text>
+<text x="325.0" y="147.2" font-size="15" fill="#5C5A54" text-anchor="middle">builds the KV cache</text>
+<rect x="720" y="80" width="210" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="825.0" y="107.2" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">Decode pool</text>
+<text x="825.0" y="127.2" font-size="15" fill="#5C5A54" text-anchor="middle">generates tokens</text>
+<text x="825.0" y="147.2" font-size="15" fill="#5C5A54" text-anchor="middle">from that cache</text>
+<line x1="182" y1="122.0" x2="227" y2="122.0" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="423" y1="122.0" x2="716" y2="122.0" stroke="#C2603F" stroke-width="4" marker-end="url(#b)"/>
+<text x="570" y="108.0" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">KV cache handoff over the fabric</text>
+<rect x="440" y="142.0" width="260" height="112" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2"/>
+<text x="570.0" y="163.2" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">Measure here</text>
+<text x="570.0" y="183.2" font-size="15" fill="#1F1E1D" text-anchor="middle">cache bytes per request</text>
+<text x="570.0" y="203.2" font-size="15" fill="#1F1E1D" text-anchor="middle">time waiting to transfer</text>
+<text x="570.0" y="223.2" font-size="15" fill="#1F1E1D" text-anchor="middle">receiver bandwidth</text>
+<text x="570.0" y="243.2" font-size="15" fill="#1F1E1D" text-anchor="middle">prefill repeated after a loss</text>
+<text x="325" y="188" font-size="15" fill="#5C5A54" text-anchor="middle">idle in quiet hours?</text>
+<text x="825" y="188" font-size="15" fill="#5C5A54" text-anchor="middle">idle in quiet hours?</text>
+<rect x="30" y="300" width="900" height="70" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="50" y="330" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Colocated baseline</text>
+<text x="205" y="330" font-size="16" fill="#1F1E1D" text-anchor="start">prefill and decode on the same accelerators, no handoff.</text>
+<text x="50" y="354" font-size="15" fill="#5C5A54" text-anchor="start">Same model, precision, quality checks, trace and service targets. The split design has to beat this line.</text>
+</svg>

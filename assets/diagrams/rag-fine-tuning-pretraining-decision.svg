@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Triage order for a wrong answer in a retrieval-based assistant</title>
+<desc>Three questions asked in order. If the valid revision was not retrieved, fix the document lifecycle. If the needed table was not in the retrieved text, fix parsing and chunking. If the answer ignored visible evidence, investigate the generator. Only a format or transformation failure that persists with correct evidence leads to a supervised adaptation experiment.</desc>
+<rect width="960" height="500" fill="#FAF9F5"/>
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="30" width="400" height="76" rx="6"/>
+<rect x="40" y="150" width="400" height="76" rx="6"/>
+<rect x="40" y="270" width="400" height="76" rx="6"/>
+<rect x="540" y="30" width="380" height="76" rx="6"/>
+<rect x="540" y="150" width="380" height="76" rx="6"/>
+<rect x="540" y="270" width="380" height="76" rx="6"/>
+<path d="M440 68 H530 M440 188 H530 M440 308 H530 M240 106 V140 M240 226 V260 M240 346 V380"/>
+</g>
+<path d="M540 68 l-10 -6 v12 z M540 188 l-10 -6 v12 z M540 308 l-10 -6 v12 z M240 150 l-6 -10 h12 z M240 270 l-6 -10 h12 z M240 390 l-6 -10 h12 z" fill="#8A8781"/>
+<rect x="40" y="390" width="880" height="80" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<g fill="#5C5A54" font-size="15">
+<text x="485" y="58" text-anchor="middle">no</text>
+<text x="485" y="178" text-anchor="middle">no</text>
+<text x="485" y="298" text-anchor="middle">no</text>
+<text x="254" y="130">yes</text>
+<text x="254" y="250">yes</text>
+<text x="254" y="370">yes</text>
+</g>
+<g text-anchor="middle" fill="#1F1E1D">
+<text x="240" y="62" font-weight="600">Was the valid revision retrieved?</text>
+<text x="240" y="88" font-size="15" fill="#5C5A54">check the returned document version</text>
+<text x="240" y="182" font-weight="600">Was the needed table in the text?</text>
+<text x="240" y="208" font-size="15" fill="#5C5A54">check what reached the generation step</text>
+<text x="240" y="302" font-weight="600">Did the answer use that evidence?</text>
+<text x="240" y="328" font-size="15" fill="#5C5A54">supply the evidence directly and retest</text>
+<text x="730" y="62" font-weight="600">Fix document lifecycle</text>
+<text x="730" y="88" font-size="15" fill="#5C5A54">new weights do not repair this</text>
+<text x="730" y="182" font-weight="600">Fix parsing and chunking</text>
+<text x="730" y="208" font-size="15" fill="#5C5A54">the source was found but cut apart</text>
+<text x="730" y="302" font-weight="600">Investigate the generator</text>
+<text x="730" y="328" font-size="15" fill="#5C5A54">instruction following, reasoning, validation</text>
+<text x="480" y="424" font-weight="600" fill="#C2603F">Format or transformation still wrong with correct evidence in hand</text>
+<text x="480" y="450" font-size="15" fill="#5C5A54">the case for a supervised adaptation experiment, measured on held-out inputs</text>
+</g>
+</svg>

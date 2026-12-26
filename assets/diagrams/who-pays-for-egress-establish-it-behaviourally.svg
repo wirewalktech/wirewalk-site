@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 376" width="960" height="376" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Outcomes of an S3 request with and without the request-payer header</title>
+<desc>A two by two grid. Without the header, a request succeeds only if Requester Pays is off and is rejected with 403 if it is on. With the header, the request succeeds in both cases, so only the bare request is informative.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="376" fill="#FAF9F5"/>
+<text x="40" y="42" fill="#1F1E1D" font-size="20" font-weight="600" text-anchor="start">One request, four possible outcomes</text>
+<text x="450" y="86" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">Requester Pays off</text>
+<text x="770" y="86" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">Requester Pays on</text>
+<text x="40" y="140" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">Request without the</text>
+<text x="40" y="162" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">x-amz-request-payer</text>
+<text x="40" y="184" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">header</text>
+<text x="40" y="254" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">Request with</text>
+<text x="40" y="276" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">x-amz-request-payer:</text>
+<text x="40" y="298" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">requester</text>
+<rect x="300" y="104" width="300" height="100" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="450" y="138" fill="#C2603F" font-size="16" font-weight="600" text-anchor="middle">Succeeds</text>
+<text x="450" y="162" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">Only possible when the</text>
+<text x="450" y="182" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">setting is off</text>
+<rect x="620" y="104" width="300" height="100" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="770" y="138" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">403</text>
+<text x="770" y="162" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">Owner is charged for the</text>
+<text x="770" y="182" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">rejected request</text>
+<rect x="300" y="218" width="300" height="100" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="450" y="252" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">Succeeds</text>
+<text x="450" y="276" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">Header is accepted; tells</text>
+<text x="450" y="296" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">you nothing</text>
+<rect x="620" y="218" width="300" height="100" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="770" y="252" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">Succeeds</text>
+<text x="770" y="276" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">Requester is charged for</text>
+<text x="770" y="296" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">request and transfer</text>
+<text x="40" y="350" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">A 403 on the bare request can also mean no access at all, so only the success is proof.</text>
+</svg>

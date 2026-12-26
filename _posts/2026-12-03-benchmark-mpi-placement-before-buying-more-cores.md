@@ -26,6 +26,8 @@ Start with a fixed mesh, solver build, convergence criterion and decomposition m
 
 Next, let each platform use a supported decomposition strategy. Record partition imbalance, the communication pattern and convergence so that the effect of changing the partitioner remains visible. Report both sets of results. Buyers need to know what the existing application can deliver on day one and what additional performance takes engineering work.
 
+<figure class="lab-figure"><img src="/assets/diagrams/benchmark-mpi-placement-before-buying-more-cores.svg" alt="Two benchmark tracks side by side with what each one answers: placement varied with everything else fixed, and decomposition allowed to change per platform." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Two tracks, two answers.</strong> Read each row left to right: what is held fixed or allowed to change, then the question that track answers.</figcaption></figure>
+
 ## Score useful work and resource cost
 
 Publish elapsed time to the same convergence target, iterations, and node-hours for each run. Add energy per completed case if suitable metering is available. For a job that owns the entire node, unused cores still belong in the resource bill. A sparse rank layout earns its place when it saves node-hours, improves deadline performance, or frees enough shared capacity under an isolation policy that can actually be supported.

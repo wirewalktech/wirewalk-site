@@ -108,6 +108,8 @@ srun --ntasks=1 bash -c '
 
 Use UUIDs to reconcile identity. Seeing the requested GPU is only the positive test. A site-owned validation program should also establish that a job cannot use an unallocated GPU under the supported launch paths. Do not assume listing behavior and compute-access behavior are identical.
 
+**Why there is no device list to read.** CPU and memory limits under cgroup v2 are files you can `cat`. Device limits are not. cgroup v1 had a device controller and cgroup v2 did not, until Roman Gushchin's [November 2017 kernel patch](https://kernel.googlesource.com/pub/scm/linux/kernel/git/sameo/nfc-next/+/ebc614f687369f9df99828572b1d85a7c2de3d92) added an eBPF program type, `BPF_PROG_TYPE_CGROUP_DEVICE`. The program is handed the device type, its major and minor numbers and the access requested, and either allows it or fails it with `-EPERM`. The kernel's [cgroup v2 guide](https://www.kernel.org/doc/html/v5.7/admin-guide/cgroup-v2.html) lists no interface files for this controller. Slurm's cgroup v2 documentation, linked above, describes the same mechanism: `slurmstepd` attaches an eBPF program to the cgroup, and only devices listed in `gres.conf` are managed. With `ConstrainDevices=yes` there is nothing in the job's cgroup directory to inspect, which is why the negative test has to be an attempt to use the device.
+
 Repeat through each supported container runtime. A runtime hook, device bind or broad privileged execution path can change the access boundary. Test a CPU-only job as well: the absence of a GPU request should not silently grant access to every device on the host.
 
 ## Include exit and cleanup in the contract

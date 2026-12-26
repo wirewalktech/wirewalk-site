@@ -26,6 +26,8 @@ Run shared CXL memory and an available GPU-direct RDMA design at the same usable
 
 On the test rack, restart a prefill worker during publication, restart a reader during a transfer and fill the shared pool while both classes of worker are busy. Then disconnect the pool in the test environment. Verify that incomplete cache blocks cannot be reused, measure time to the first request within the latency target and keep measuring until the request backlog clears. Force cold misses through the fallback at peak load and confirm operators can identify the cause from telemetry.
 
+<figure class="lab-figure"><img src="/assets/diagrams/test-the-failure-boundary-of-shared-inference-memory.svg" alt="A prefill worker publishes KV blocks to a shared CXL pool that a decode worker reads, with four numbered fault injection points and a dashed fallback path around the pool." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Where to break it.</strong> Each numbered circle is one fault from the paragraph above; the dashed path is the fallback whose capacity the purchase has to include.</figcaption></figure>
+
 ## Put degraded capacity in the purchase decision
 
 Write down the minimum goodput and maximum time to recover that the service can tolerate with the pool unavailable. Require an observable fallback plus spare capacity sized for the resulting prefill load. A platform that meets those terms and improves steady-state goodput has an architectural case. If the fallback requires most of the original cluster, include those resources when calculating the savings.

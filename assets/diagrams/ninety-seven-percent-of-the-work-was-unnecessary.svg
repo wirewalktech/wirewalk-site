@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Three passes over a gVCF and what each removes</title>
+<desc>Pass one drops records whose only ALT allele is the NON_REF placeholder. Pass two splits a record with a real allele plus the placeholder into one record per allele. Pass three drops the now standalone placeholder record, leaving only the real allele for the annotator.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker></defs>
+<rect width="960" height="450" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="22" font-weight="600">Three passes, and what each one removes</text>
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="68" width="280" height="66" rx="6"/><rect x="340" y="68" width="280" height="66" rx="6"/><rect x="640" y="68" width="280" height="66" rx="6"/>
+</g>
+<g text-anchor="middle">
+<text x="180" y="95" font-size="17" font-weight="600">1. Filter</text><text x="180" y="120" fill="#5C5A54">drop placeholder-only records</text>
+<text x="480" y="95" font-size="17" font-weight="600">2. Split</text><text x="480" y="120" fill="#5C5A54">norm -m -any: one allele each</text>
+<text x="780" y="95" font-size="17" font-weight="600">3. Filter again</text><text x="780" y="120" fill="#5C5A54">drop lone &lt;NON_REF&gt; and *</text>
+</g>
+
+<rect x="50" y="170" width="260" height="40" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="195" fill="#5C5A54">ALT=&lt;NON_REF&gt;</text><text x="298" y="195" text-anchor="end" fill="#5C5A54">removed</text>
+<rect x="50" y="240" width="260" height="40" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="62" y="265">ALT=CAACCCT,&lt;NON_REF&gt;</text>
+
+<rect x="350" y="240" width="260" height="40" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="362" y="265">ALT=CAACCCT</text>
+<rect x="350" y="310" width="260" height="40" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="362" y="335">ALT=&lt;NON_REF&gt;</text>
+
+<rect x="650" y="240" width="260" height="40" rx="4" fill="none" stroke="#C2603F" stroke-width="2.5"/>
+<text x="662" y="265" font-weight="600">ALT=CAACCCT</text><text x="898" y="265" text-anchor="end" fill="#C2603F" font-weight="600">annotated</text>
+<rect x="650" y="310" width="260" height="40" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="662" y="335" fill="#5C5A54">ALT=&lt;NON_REF&gt;</text><text x="898" y="335" text-anchor="end" fill="#5C5A54">removed</text>
+
+<g stroke="#8A8781" stroke-width="2" marker-end="url(#a)">
+<line x1="310" y1="260" x2="348" y2="260"/><line x1="310" y1="268" x2="348" y2="322"/>
+<line x1="610" y1="260" x2="648" y2="260"/><line x1="610" y1="330" x2="648" y2="330"/>
+</g>
+<text x="50" y="384" fill="#5C5A54">26,584,113 records in,</text>
+<text x="50" y="406" fill="#5C5A54">690,412 out (2.60%)</text>
+<text x="350" y="384" fill="#5C5A54">No pass reads a genotype, so no record is dropped</text>
+<text x="350" y="406" fill="#5C5A54">for the genotype it carries.</text>
+</svg>

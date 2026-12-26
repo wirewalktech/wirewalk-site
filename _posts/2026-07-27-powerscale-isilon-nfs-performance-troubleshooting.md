@@ -43,9 +43,27 @@ Tool availability and output vary by distribution. Preserve the mount version, s
 
 Do not copy a mount recipe from another cluster without checking support, failure behavior and its workload. A throughput improvement that changes error handling or application semantics needs explicit review.
 
+### Try it on your own system
+
+On a client with the export mounted (the tools ship with the distribution's NFS client utilities):
+
+```bash
+findmnt -t nfs,nfs4 -o TARGET,SOURCE,OPTIONS
+cp /proc/self/mountstats /tmp/mountstats.before
+sleep 60
+mountstats --since /tmp/mountstats.before --rpc
+nfsiostat 5 3
+```
+
+In `OPTIONS`, `addr=` is the node address this mount is talking to now, whatever the SmartConnect name would resolve to today. `mountstats --since` prints per-operation RPC statistics for those 60 seconds only, which is the interval delta described above. In `nfsiostat`, skip the first report, which covers the whole time since mount. Then compare three columns: `avg RTT` runs from the kernel sending a request to receiving the reply, `avg exe` is the whole request as the client saw it, and `avg queue` is time spent waiting to be transmitted. When `exe` sits far above `RTT`, the wait is on the client side of the wire.
+
 ## Verify connection distribution rather than assuming it
 
 Dell's [SmartConnect connection-policy explanation](https://www.dell.com/support/kbdoc/en-in/000008416/onefs-how-smartconnect-connection-policies-distribute-client-connections) distinguishes round-robin, connection-count, network-throughput and CPU policies. That is a reason to inspect the configured policy and the observed client distribution, not to switch policies reflexively.
+
+<figure class="lab-figure"><img src="/assets/diagrams/powerscale-isilon-nfs-performance-troubleshooting.svg" alt="Diagram of a Linux client looking up a SmartConnect zone name through site DNS, receiving one OneFS node address from the SmartConnect service IP, and mounting that single node." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>One lookup, one node.</strong> Follow steps 1 to 4: the connection policy acts at the DNS lookup, and the accent line is where the mount's traffic stays afterward.</figcaption></figure>
+
+Dell's [network design guide](https://www.dell.com/en-us/infohub/articles/dell-powerscale-network-design-considerations) describes the lookup: site DNS holds a delegation to the SmartConnect service IP, and the node hosting it returns one address chosen by the pool's policy. The connection-policy article adds that round-robin, the default, does not rebalance existing connections, so per-node counts can drift.
 
 Map affected clients to their active endpoints. Ask whether slow clients concentrate on a node, subnet, switch path or workload. DNS responses alone do not show where existing connections are carrying traffic.
 

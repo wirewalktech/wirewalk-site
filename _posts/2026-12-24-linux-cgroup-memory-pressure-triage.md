@@ -35,7 +35,29 @@ Use the documented [Linux 6.12 cgroup v2 memory interface](https://docs.kernel.o
 
 A growing `high` counter is evidence of enforced reclaim associated with a high boundary; it is not a duration or number of failed requests. A growing `oom_kill` counter indicates OOM-killed processes belonging to the scope, not necessarily one incident, an exact timestamp or an explanation of the initiating resource constraint. A high boundary is different from the OOM boundary.
 
+<figure class="lab-figure"><img src="/assets/diagrams/linux-cgroup-memory-pressure-triage.svg" alt="A bar of charged memory crossing memory.high, where tasks are throttled into reclaim, and reaching memory.max, where a failed reclaim leads to OOM events." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>memory.high and memory.max.</strong> Read left to right as memory.current grows; the highlighted band is where a service gets slow without being killed.</figcaption></figure>
+
 In PSI, `avg10`, `avg60` and `avg300` are rolling trends. For a custom interval, compute the difference between cumulative `total` samples in microseconds and divide by elapsed wall time in the same units. Multiply by 100 to express it as a percentage. Do not add `some` and `full`; the latter describes a subset of stalls. Do not infer the percentage of individual requests delayed from these fractions.
+
+**Where PSI came from.** Johannes Weiner developed PSI at Facebook. The [cover letter of the August 28, 2018 patch revision](https://lore.kernel.org/all/20180828205625.GA14030@cmpxchg.org/T/) describes the failure this article is about. With fast flash, reclaim could always find some clean cache to drop, so the OOM killer never fired, even while tasks spent 90% of their time thrashing the cache pages of their own executables. The letter says such hosts could be lost until a hard reset. The first use the letter lists was a proof-of-concept Python script of under 100 lines that watched memory pressure and killed work early. It says that code was later extended and deployed more widely, and links [oomd](https://github.com/facebookincubator/oomd).
+
+### Try it on your own system
+
+The host-wide file `/proc/pressure/memory` has the same format as a cgroup's `memory.pressure`, so you can practice the delta arithmetic before picking a service. This reads the cumulative `some` stall time twice, about ten seconds apart, and prints the stalled share of the interval. It reads one file and changes nothing.
+
+```bash
+read_some() { awk '$1=="some" {split($5,t,"="); print t[2]}' /proc/pressure/memory; }
+a=$(read_some); sleep 10; b=$(read_some)
+awk -v a="$a" -v b="$b" 'BEGIN {printf "some: %d us stalled in 10 s = %.3f%%\n", b-a, (b-a)/10e6*100}'
+```
+
+Run in an idle editorial workspace on a 6.18 kernel, it printed:
+
+```console
+some: 0 us stalled in 10 s = 0.000%
+```
+
+Run it again while the host is reclaiming and the number moves. `sleep 10` is only roughly ten seconds, which is fine for practice; for evidence, use measured elapsed time as the tool below does.
 
 ## 2. Find the exact service and scope
 

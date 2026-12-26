@@ -28,6 +28,8 @@ Choose profile candidates from the supported combinations on the actual GPU. Pro
 
 [NVIDIA's MIG deployment guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/deployment-considerations.html) describes platform-dependent mode and reset considerations. Establish whether the mode and configured instances survive the lifecycle events your site uses. A reboot test matters even if the previous node seemed persistent.
 
+**Why the reboot test answers differently on A100 and H100.** NVIDIA's [MIG getting-started guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/getting-started-with-mig.html) documents two behaviors. An Ampere GPU keeps its MIG mode in a status bit in the GPU InfoROM, so the mode is still enabled after a reboot. Hopper and later GPUs have no such bit: the mode lasts only while the driver's kernel modules stay loaded, and a module reload turns it off. On both, the GPU instances themselves are gone after a reboot and something has to recreate them, which is the job NVIDIA assigns to `mig-parted` and a systemd unit. A runbook proven on A100 nodes therefore skips a step that H100 nodes need.
+
 ## Keep partitioning outside ordinary job startup
 
 The [Slurm GRES guide](https://slurm.schedmd.com/gres.html) describes treating preconfigured MIG instances as GPU resources. Its MIG support expects the instances to exist; the ordinary scheduling mechanism is not a dynamic partition planner.
@@ -56,6 +58,18 @@ slurmd -G
 Run `slurmd -G` in the configured node environment with the permissions appropriate to the site; it tests and prints GRES information rather than proving an allocation can use it. Review its diagnostics, including ignored devices and mismatches.
 
 Use the supported NVML-based discovery and profile-type rules for the installed Slurm version. Do not invent a friendly type string and assume discovery will match it. Confirm what users should request, what `scontrol show node` advertises and which profile a real task receives.
+
+### Try it on your own system
+
+On a MIG node, compare what the driver has with what Slurm advertises:
+
+```bash
+nvidia-smi --query-gpu=pci.bus_id,mig.mode.current --format=csv
+nvidia-smi -L | grep -c MIG
+scontrol show node <nodename> | grep -i gres
+```
+
+The count of MIG devices from `nvidia-smi -L` should equal the MIG instance count in the node's `Gres=` line. Per the GRES guide, any type string there has to be a substring of the MIG profile name that `slurmd` logs at `debug2`, so a type that was typed from memory is the first thing to check when the two disagree.
 
 ## Test isolation through the launch path
 

@@ -11,6 +11,8 @@ seo_title: "MPI Performance Testing: From Link Checks to Applications"
 description: "Test MPI performance in layers: link state, RDMA verbs, point-to-point traffic, collectives and applications, recording what each test rules out."
 ---
 
+An adapter built for PCIe Gen5 x16 that trained at Gen4 x8 raises no error, links at its full InfiniBand rate, and caps the node at roughly a quarter of what the card can do. Every benchmark run above it is consistent, reproducible and wrong. The question is which test finds that in two minutes instead of two weeks.
+
 An MPI slowdown can originate in a link, the host, the communication libraries or the application. These components are often installed and maintained separately, which makes it easy for an investigation to jump between them without settling any one question.
 
 Work up from the hardware. Establish what each layer can deliver before checking the layer above it. A collective result becomes much easier to interpret once the links, verbs path and MPI point-to-point behavior have known baselines.
@@ -77,6 +79,19 @@ HDR200 or NDR200. NDR400 wants Gen5 x16. XDR at 800 Gb/s is 100 GB/s in each
 direction, which is more than a Gen5 x16 slot can carry, so on XDR hardware the
 slot generation is not a footnote — check it explicitly and check what the
 platform actually populated, not what the chassis datasheet says is possible.
+
+### Try it on your own system
+
+Without root, `lspci -vv` cannot read the capability block that holds `LnkCap` and `LnkSta`. The kernel publishes the same four values in sysfs for any user, so this runs unprivileged on a compute node:
+
+```bash
+for d in /sys/class/infiniband/*/device; do
+  echo "$(basename $(dirname $d)): now $(cat $d/current_link_speed) x$(cat $d/current_link_width)," \
+       "max $(cat $d/max_link_speed) x$(cat $d/max_link_width)"
+done
+```
+
+Look for any adapter whose "now" speed or width is below its "max." That device trained under what it supports, and it is the Gen4 x8 case above.
 
 ## Layer 1: the link
 

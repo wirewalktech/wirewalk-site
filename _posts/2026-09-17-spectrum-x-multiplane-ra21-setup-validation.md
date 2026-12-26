@@ -28,6 +28,8 @@ Give each connection a row containing node, GPU locality, physical NIC, PCI func
 
 A two-plane illustrative map might assign the first function of each relevant NIC to plane A and a second function to plane B. That mapping is an example to validate against the selected hardware mode, not a rule for every NIC layout. Hardware and software plane handling can expose different device arrangements.
 
+<figure class="lab-figure"><img src="/assets/diagrams/spectrum-x-multiplane-ra21-setup-validation.svg" alt="Two nodes, each with one NIC exposing two PCI functions; function 0 on both nodes connects to plane A and function 1 to plane B." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>An illustrative two-plane map.</strong> Follow each PCI function to its plane, then note the accent box: both planes still pass through the same NIC and node.</figcaption></figure>
+
 Record which components the planes share. Parallel planes do not establish independent power, PCIe or switch-failure domains merely because their names differ.
 
 ## Choose one supported reference-architecture combination

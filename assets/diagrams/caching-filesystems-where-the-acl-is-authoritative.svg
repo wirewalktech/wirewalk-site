@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="960" height="370" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>ACL set on an AFM cache is overwritten by home at revalidation</title>
+<desc>Timeline with two lanes. An ACL set on the cache fileset is visible until the revalidation interval ends, when the cache asks home and home returns its own ACL without the grant, which replaces the local change.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="370" fill="#FAF9F5"/>
+<text x="40" y="42" fill="#1F1E1D" font-size="20" font-weight="600" text-anchor="start">Why a grant set on the cache disappears</text>
+<text x="40" y="92" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Cache fileset</text>
+<text x="40" y="112" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">(AFM, on GPFS)</text>
+<text x="40" y="262" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Home</text>
+<text x="40" y="282" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">(the NAS)</text>
+<line x1="180" y1="100" x2="920" y2="100" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="180" y1="270" x2="920" y2="270" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="250" cy="100" r="7" fill="#1F1E1D"/>
+<text x="250" y="76" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="middle">1. ACL set on cache</text>
+<text x="250" y="128" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">grant visible</text>
+<circle cx="520" cy="100" r="7" fill="#1F1E1D"/>
+<text x="520" y="76" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="middle">2. Revalidation interval ends</text>
+<line x1="500" y1="110" x2="500" y2="258" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="490" y="190" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="end">asks home</text>
+<line x1="540" y1="260" x2="540" y2="112" stroke="#C2603F" stroke-width="2" marker-end="url(#aha)"/>
+<text x="552" y="182" fill="#C2603F" font-size="15" font-weight="normal" text-anchor="start">home&#39;s ACL,</text>
+<text x="552" y="202" fill="#C2603F" font-size="15" font-weight="normal" text-anchor="start">without the grant</text>
+<circle cx="520" cy="270" r="7" fill="#1F1E1D"/>
+<circle cx="800" cy="100" r="7" fill="#C2603F"/>
+<text x="800" y="76" fill="#C2603F" font-size="15" font-weight="600" text-anchor="middle">3. Grant gone</text>
+<text x="800" y="128" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">no error logged</text>
+<line x1="40" y1="316" x2="920" y2="316" stroke="#D5D0C0" stroke-width="1"/>
+<text x="40" y="346" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">Metadata flows one way: home to cache. Set the ACL on home, wait one interval, then verify on the cache.</text>
+</svg>

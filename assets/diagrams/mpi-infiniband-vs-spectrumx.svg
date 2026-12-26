@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>ECN, CNP and PFC in a RoCE fabric</title>
+<desc>Sender NIC, switch and receiver NIC in a row: data flows right, the switch marks ECN-CE, the receiver returns a CNP to the sender along a highlighted path, and a dashed PFC PAUSE arrow runs one hop back from the switch.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="430" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">The RoCE congestion loop: ECN and CNP do the work, PFC is the backstop</text>
+<rect x="40" y="96" width="220" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="150" y="130" text-anchor="middle" font-size="18" font-weight="600">Sender NIC</text>
+<text x="150" y="160" text-anchor="middle" fill="#5C5A54">reaction point</text>
+<text x="150" y="184" text-anchor="middle" fill="#5C5A54">ecn/roce_rp</text>
+<rect x="370" y="96" width="220" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="480" y="130" text-anchor="middle" font-size="18" font-weight="600">Switch</text>
+<text x="480" y="160" text-anchor="middle" fill="#5C5A54">marks when a queue</text>
+<text x="480" y="184" text-anchor="middle" fill="#5C5A54">passes its threshold</text>
+<rect x="700" y="96" width="220" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="810" y="130" text-anchor="middle" font-size="18" font-weight="600">Receiver NIC</text>
+<text x="810" y="160" text-anchor="middle" fill="#5C5A54">notification point</text>
+<text x="810" y="184" text-anchor="middle" fill="#5C5A54">ecn/roce_np</text>
+<line x1="262" y1="130" x2="366" y2="130" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<text x="314" y="120" text-anchor="middle">data</text>
+<line x1="592" y1="130" x2="696" y2="130" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<text x="645" y="120" text-anchor="middle">ECN-CE</text>
+<line x1="368" y1="186" x2="264" y2="186" stroke="#8A8781" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="315" y="208" text-anchor="middle" fill="#5C5A54">PAUSE</text>
+<path d="M810,216 V268 H150 V220" fill="none" stroke="#C2603F" stroke-width="3" marker-end="url(#aa)"/>
+<text x="480" y="258" text-anchor="middle" fill="#C2603F" font-weight="600">CNP back to the sender: the loop has to close here</text>
+<text x="40" y="316">1. The switch marks packets ECN-CE when its queue passes the threshold.</text>
+<text x="40" y="344">2. The receiver answers marked packets with CNPs (np_cnp_sent).</text>
+<text x="40" y="372">3. The sender cuts the rate for that queue pair, then recovers (rp_cnp_handled).</text>
+<text x="40" y="400">4. PFC PAUSE acts hop by hop and prevents loss when steps 1 to 3 are too slow.</text>
+
+</svg>

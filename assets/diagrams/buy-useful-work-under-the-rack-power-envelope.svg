@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Average power under the envelope while peaks cross it</title>
+<desc>A schematic power trace over time. The average of the trace sits below the agreed peak envelope, but two short excursions rise above the envelope.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="60" y="44" font-size="21" font-weight="600" fill="#1F1E1D">A low average does not prove the peak fits</text>
+<line x1="80" y1="80" x2="80" y2="330" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="80" y1="330" x2="900" y2="330" stroke="#8A8781" stroke-width="1.5"/>
+<text x="490" y="362" font-size="15" fill="#5C5A54" text-anchor="middle">Time during one run</text>
+<text x="52" y="205" font-size="15" fill="#5C5A54" text-anchor="middle" transform="rotate(-90 52 205)">Input power at the IT boundary</text>
+<line x1="80" y1="140" x2="900" y2="140" stroke="#1F1E1D" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="896" y="130" font-size="16" fill="#1F1E1D" text-anchor="end">Agreed peak envelope</text>
+<line x1="80" y1="236" x2="900" y2="236" stroke="#D5D0C0" stroke-width="2"/>
+<text x="896" y="260" font-size="16" fill="#5C5A54" text-anchor="end">Average (energy ÷ time)</text>
+<polyline fill="none" stroke="#8A8781" stroke-width="2.5" stroke-linejoin="round" points="80,290 120,286 150,210 190,200 230,214 262,196 276,150"/>
+<polyline fill="none" stroke="#C2603F" stroke-width="3" stroke-linejoin="round" points="276,150 284,112 296,104 308,118 316,150"/>
+<polyline fill="none" stroke="#8A8781" stroke-width="2.5" stroke-linejoin="round" points="316,150 330,200 370,212 410,198 440,270 480,282 520,274 548,206 580,196 606,150"/>
+<polyline fill="none" stroke="#C2603F" stroke-width="3" stroke-linejoin="round" points="606,150 614,116 628,108 640,122 648,150"/>
+<polyline fill="none" stroke="#8A8781" stroke-width="2.5" stroke-linejoin="round" points="648,150 662,204 690,212 704,282 760,290 830,284 900,288"/>
+<text x="296" y="90" font-size="16" font-weight="600" fill="#C2603F" text-anchor="middle">Excursions the average hides</text>
+<line x1="420" y1="88" x2="604" y2="102" stroke="#C2603F" stroke-width="1.5"/>
+<text x="490" y="386" font-size="15" fill="#5C5A54" text-anchor="middle">Schematic, not measured data.</text>
+</svg>

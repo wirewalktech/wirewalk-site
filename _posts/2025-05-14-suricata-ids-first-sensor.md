@@ -16,6 +16,8 @@ Suricata can be running with fresh rules while seeing none of the traffic you me
 
 Draw the path from a representative client to the protected service. Mark switches, virtual switches, firewalls, and encryption boundaries. A SPAN port observing an internet uplink may miss traffic between two servers on the same VLAN. A mirror that carries only one direction can impair stream interpretation.
 
+<figure class="lab-figure"><img src="/assets/diagrams/suricata-ids-first-sensor.svg" alt="A switch with an internet uplink mirrored to a Suricata sensor and two servers on one VLAN; traffic between the two servers never crosses the mirrored port." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Uplink mirror coverage.</strong> The dashed line is the only traffic the sensor receives; the highlighted server-to-server path stays inside the switch and is never copied.</figcaption></figure>
+
 Record the capture interface, expected networks, link capacity, and whether traffic can bypass the observation point. This is the sensor's coverage statement. Avoid describing it as coverage of the entire enterprise.
 
 ## Validate configuration and a known capture
@@ -57,6 +59,16 @@ Next generate the approved benign test on the actual monitored path. Find its ev
 ## Measure loss under ordinary load
 
 Watch capture and decoder statistics during representative busy periods. Compare the switch mirror's capacity with the traffic it aggregates. A mirror receiving two directions from several links can be oversubscribed even when the sensor's nominal interface speed looks adequate.
+
+### Try it on your own system
+
+On a running sensor with the default `stats.log` output enabled, pull the latest capture counters from the log directory (commonly `/var/log/suricata`):
+
+```bash
+grep -E 'capture\.kernel_(packets|drops)|tcp\.reassembly_gap' /var/log/suricata/stats.log | tail -n 6
+```
+
+Look at `capture.kernel_drops` as a share of `capture.kernel_packets`, and at whether `tcp.reassembly_gap` keeps climbing between samples. Suricata's [statistics guide](https://docs.suricata.io/en/latest/performance/statistics.html) explains both: kernel drops are packets discarded before reaching Suricata, and a reassembly gap is missing data inside a TCP stream, which ideally stays at 0. Gaps that grow while kernel drops stay flat suggest the loss is upstream of the sensor, for example at the mirror.
 
 Do not publish a throughput guarantee from a small fixture. Keep the configuration, rule count, traffic mix, CPU allocation, and observed drop statistics together.
 

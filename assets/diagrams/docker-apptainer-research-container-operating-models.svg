@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Process ownership under a rootful Docker daemon and under Apptainer</title>
+<desc>Two process trees on a compute node. With a rootful Docker daemon the container process is a child of the root daemon and sits outside the Slurm job cgroup. With Apptainer launched by srun the application stays in the job process tree as the submitting user.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="470" fill="#FAF9F5"/>
+<text x="40" y="48" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">Rootful Docker daemon on a compute node</text>
+<text x="510" y="48" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">Apptainer launched through srun</text>
+<line x1="480" y1="30" x2="480" y2="440" stroke="#D5D0C0" stroke-width="1.5"/>
+<rect x="40" y="80" width="410" height="120" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="56" y="104" text-anchor="start" font-size="15" fill="#5C5A54">Slurm job cgroup, submitting user</text>
+<rect x="60" y="125" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="135.0" y="155.0" text-anchor="middle" font-size="16" fill="#1F1E1D">slurmstepd</text>
+<rect x="270" y="125" width="160" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="350.0" y="155.0" text-anchor="middle" font-size="16" fill="#1F1E1D">docker CLI</text>
+<line x1="210" y1="150" x2="268" y2="150" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="350" y1="175" x2="350" y2="253" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="340" y="222" text-anchor="end" font-size="15" fill="#5C5A54">request over docker.sock</text>
+<rect x="240" y="255" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="345.0" y="285.0" text-anchor="middle" font-size="15" fill="#1F1E1D">dockerd, containerd (root)</text>
+<line x1="345" y1="305" x2="345" y2="343" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="240" y="345" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="345.0" y="375.0" text-anchor="middle" font-size="16" fill="#1F1E1D" font-weight="600">Container process</text>
+<text x="40" y="340" text-anchor="start" font-size="15" fill="#5C5A54">Outside the job cgroup:</text>
+<text x="40" y="362" text-anchor="start" font-size="15" fill="#5C5A54">a child of the daemon,</text>
+<text x="40" y="384" text-anchor="start" font-size="15" fill="#5C5A54">not of the job</text>
+<text x="40" y="435" text-anchor="start" font-size="15" fill="#1F1E1D">Slurm limits and accounting do not see this tree by default.</text>
+<rect x="510" y="80" width="410" height="330" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="526" y="104" text-anchor="start" font-size="15" fill="#5C5A54">Slurm job cgroup, submitting user</text>
+<rect x="610" y="125" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="715.0" y="155.0" text-anchor="middle" font-size="16" fill="#1F1E1D">slurmstepd</text>
+<line x1="715" y1="175" x2="715" y2="218" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="610" y="220" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="715.0" y="250.0" text-anchor="middle" font-size="16" fill="#1F1E1D">apptainer (user)</text>
+<line x1="715" y1="270" x2="715" y2="313" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="610" y="315" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="715.0" y="345.0" text-anchor="middle" font-size="16" fill="#1F1E1D" font-weight="600">Application (user)</text>
+<text x="510" y="435" text-anchor="start" font-size="15" fill="#1F1E1D">One tree: limits, accounting and cancellation apply.</text>
+</svg>

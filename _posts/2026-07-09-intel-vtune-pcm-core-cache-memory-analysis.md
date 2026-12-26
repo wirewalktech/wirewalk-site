@@ -102,6 +102,21 @@ Two threads updating independent values on the same cache line can create cohere
 
 [Intel's false-sharing example](https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2025-0/false-sharing.html) illustrates the kind of attribution required. Its measured speedups belong to that example, not to an arbitrary research code. Padding or partitioning is an experiment whose additional footprint and locality effects must also be measured.
 
+**The Linux tool built for this question.** `perf c2c` was written for exactly this attribution. Joe Mario's [September 2016 write-up](https://joemario.github.io/blog/2016/09/01/c2c-blog/) credits the implementation to Don Zickus, Dick Fowles and himself, with Jiri Olsa integrating it into perf. It looks for HITM events: loads that hit a cache line another core holds modified. On Intel processors the [perf-c2c manual](https://man7.org/linux/man-pages/man1/perf-c2c.1.html) says it samples load-latency and precise store events, then groups them by cache line so the report shows the offsets and code addresses that touched each one.
+
+### Try it on your own system
+
+Where `perf` and its memory events are permitted:
+
+```bash
+cat /sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size
+perf c2c record -- -o /tmp/c2c.data ./solver input.dat
+perf c2c report -i /tmp/c2c.data --stats
+perf c2c report -i /tmp/c2c.data --stdio
+```
+
+The first line is the cache line size in bytes. In the report, look for a line with a high HITM count whose accesses come from different threads at different offsets. That pattern is false sharing; different threads at the same offset is true sharing.
+
 A reduction in a coherence-related event is useful, but accept the change only after the application remains correct and completes the intended work faster or with a documented resource benefit.
 
 ## Finish with a model-specific conclusion

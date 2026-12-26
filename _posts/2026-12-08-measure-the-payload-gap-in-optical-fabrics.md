@@ -22,6 +22,8 @@ A [December optical interconnect preprint](https://arxiv.org/abs/2612.10301), co
 
 For each path change, record the command, last valid application payload on the old path and first valid payload on the new path. Report command-to-payload and the interruption at the application boundary. Instrument receiver readiness, retries and the packet fallback so a quick path acknowledgment cannot mask stalled or dropped transfers. Include changes in both directions, simultaneous changes and one degraded link. Check the p99 gap and the worst observed interruption alongside median recovery.
 
+<figure class="lab-figure"><img src="/assets/diagrams/measure-the-payload-gap-in-optical-fabrics.svg" alt="Timeline of one optical path change showing the switch acknowledgment arriving well before the first valid payload on the new path." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>One path change, seen from the application.</strong> The gray bracket is what a switch acknowledgment covers; the accent bracket, from last valid payload to first valid payload, is the interval to hold against the phase budget.</figcaption></figure>
+
 Run the same model, batch mix, expert placement and offered load with static paths, reconfigurable paths and packet fallback. For serving, compare first-token and inter-token latency and SLO-compliant tokens per second under decode bursts and prefill interference. For training, compare step tails and useful throughput over repeated changes. Hold topology and scheduler policy fixed across runs, then retest under competing jobs.
 
 ## Make the fabric earn each switch

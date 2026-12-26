@@ -26,6 +26,8 @@ Two further preprints complicate the picture. [WattVisor](https://arxiv.org/abs/
 
 Power is an instantaneous rate; energy is its time integral. A low average GPU power reading does not demonstrate that rack input stays within an agreed peak envelope. Lower energy per request is also not, by itself, evidence of adequate serving capacity. The procurement comparison needs both.
 
+<figure class="lab-figure"><img src="/assets/diagrams/buy-useful-work-under-the-rack-power-envelope.svg" alt="A schematic power trace whose average sits below the agreed peak envelope while two short excursions cross above it." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Power versus energy.</strong> The solid horizontal line is the average the energy figure gives you; the highlighted peaks are what only a peak reading at the same boundary shows.</figcaption></figure>
+
 Ask the facilities and platform teams to define the measured IT boundary, approved maximum and required reserve; the supplier should identify the board, module, host and fabric telemetry available inside it. Qualified facilities personnel must determine electrical and cooling design limits separately. The workload test is not an electrical safety certification.
 
 Compare two or more feasible configurations under the same available IT envelope: fewer accelerators at full approved operating settings, more at reduced approved settings, and a topology suited to the application's communication requirements. Match the software, request or job trace, data and quality objective. Include unused accelerator time, host overhead, fabric transfers and checkpoint traffic. Account for failed jobs and rejected requests rather than counting only successful fast ones.

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How stripe count maps a file onto Lustre OSTs</title>
+<desc>A file drawn as eight stripe-size chunks. With stripe count 1 all eight chunks are stored on one OST. With stripe count 4 the chunks are dealt in turn to four OSTs, so chunks 0 and 4 land on the same OST.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="460" fill="#FAF9F5"/>
+<rect x="30" y="20" width="900" height="200" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="50" y="52" font-size="18" fill="#1F1E1D" font-weight="600">Stripe count 1</text>
+<text x="910" y="52" font-size="15" fill="#5C5A54" text-anchor="end">every stripe-size chunk lands on one OST</text>
+<text x="50" y="92" font-size="15" fill="#5C5A54">File</text>
+<rect x="110" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="150.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">0</text>
+<rect x="198" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="238.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">1</text>
+<rect x="286" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="326.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">2</text>
+<rect x="374" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="414.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">3</text>
+<rect x="462" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="502.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">4</text>
+<rect x="550" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="590.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">5</text>
+<rect x="638" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="678.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">6</text>
+<rect x="726" y="70" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="766.0" y="93" font-size="16" fill="#1F1E1D" text-anchor="middle">7</text>
+<text x="50" y="170" font-size="15" fill="#5C5A54">OSTs</text>
+<rect x="110" y="135" width="190" height="60" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="205.0" y="158" font-size="15" fill="#5C5A54" text-anchor="middle">OST 0</text>
+<text x="205.0" y="182" font-size="16" fill="#1F1E1D" text-anchor="middle">chunks 0 to 7</text>
+<rect x="308" y="135" width="190" height="60" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="403.0" y="158" font-size="15" fill="#8A8781" text-anchor="middle">OST 1</text>
+<text x="403.0" y="182" font-size="16" fill="#5C5A54" text-anchor="middle">no data from this file</text>
+<rect x="506" y="135" width="190" height="60" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="601.0" y="158" font-size="15" fill="#8A8781" text-anchor="middle">OST 2</text>
+<text x="601.0" y="182" font-size="16" fill="#5C5A54" text-anchor="middle">no data from this file</text>
+<rect x="704" y="135" width="190" height="60" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="799.0" y="158" font-size="15" fill="#8A8781" text-anchor="middle">OST 3</text>
+<text x="799.0" y="182" font-size="16" fill="#5C5A54" text-anchor="middle">no data from this file</text>
+<rect x="30" y="240" width="900" height="200" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="50" y="272" font-size="18" fill="#1F1E1D" font-weight="600">Stripe count 4</text>
+<text x="910" y="272" font-size="15" fill="#5C5A54" text-anchor="end">chunk n goes to OST n mod 4; chunks 0 and 4 share an OST</text>
+<text x="50" y="312" font-size="15" fill="#5C5A54">File</text>
+<rect x="110" y="290" width="80" height="34" rx="3" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="150.0" y="313" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">0</text>
+<rect x="198" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="238.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">1</text>
+<rect x="286" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="326.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">2</text>
+<rect x="374" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="414.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">3</text>
+<rect x="462" y="290" width="80" height="34" rx="3" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="502.0" y="313" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">4</text>
+<rect x="550" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="590.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">5</text>
+<rect x="638" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="678.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">6</text>
+<rect x="726" y="290" width="80" height="34" rx="3" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="766.0" y="313" font-size="16" fill="#1F1E1D" text-anchor="middle">7</text>
+<text x="50" y="390" font-size="15" fill="#5C5A54">OSTs</text>
+<rect x="110" y="355" width="190" height="60" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="205.0" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">OST 0</text>
+<text x="205.0" y="402" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">chunks 0, 4</text>
+<rect x="308" y="355" width="190" height="60" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="403.0" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">OST 1</text>
+<text x="403.0" y="402" font-size="16" fill="#1F1E1D" text-anchor="middle">chunks 1, 5</text>
+<rect x="506" y="355" width="190" height="60" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="601.0" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">OST 2</text>
+<text x="601.0" y="402" font-size="16" fill="#1F1E1D" text-anchor="middle">chunks 2, 6</text>
+<rect x="704" y="355" width="190" height="60" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="799.0" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">OST 3</text>
+<text x="799.0" y="402" font-size="16" fill="#1F1E1D" text-anchor="middle">chunks 3, 7</text>
+</svg>

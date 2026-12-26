@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Three ways to combine Slurm and Kubernetes</title>
+<desc>Three panels. Separate worker pools: Slurm and Kubernetes each own a disjoint set of nodes, with a handoff between pools. Slurm hosted on Kubernetes: Kubernetes places Slurm worker pods and Slurm places jobs inside them, under a nested limit. Coordinated scheduling: both schedulers reach one shared pool through an integration. The boundary where a resource could be granted twice is highlighted in each panel.</desc>
+<defs>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+<marker id="a2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M12,0 L0,5 L12,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="18" font-weight="600">Three patterns, and where a GPU could be promised twice in each</text>
+
+<!-- panel 1 -->
+<rect x="25" y="56" width="290" height="432" fill="none" stroke="#D5D0C0" stroke-width="2"/>
+<text x="41" y="82" font-weight="600">Separate worker pools</text>
+<rect x="41" y="104" width="118" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="100" y="131" text-anchor="middle">Slurm</text>
+<rect x="181" y="104" width="118" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="240" y="131" text-anchor="middle">Kubernetes</text>
+<line x1="100" y1="148" x2="100" y2="196" stroke="#8A8781"/>
+<line x1="240" y1="148" x2="240" y2="196" stroke="#8A8781"/>
+<rect x="41" y="196" width="118" height="60" fill="#D5D0C0" fill-opacity="0.55" stroke="#8A8781"/>
+<text x="100" y="231" text-anchor="middle">Pool A nodes</text>
+<rect x="181" y="196" width="118" height="60" fill="#D5D0C0" fill-opacity="0.55" stroke="#8A8781"/>
+<text x="240" y="231" text-anchor="middle">Pool B nodes</text>
+<line x1="124" y1="282" x2="216" y2="282" stroke="#C2603F" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a2)"/>
+<text x="170" y="310" text-anchor="middle" fill="#C2603F" font-weight="600">node handoff</text>
+<text x="41" y="362" font-weight="600">Authority</text>
+<text x="41" y="383" fill="#5C5A54">each scheduler owns a disjoint pool</text>
+<text x="41" y="418" font-weight="600">Question</text>
+<text x="41" y="439" fill="#5C5A54">How is capacity transferred</text>
+<text x="41" y="460" fill="#5C5A54">safely?</text>
+
+<!-- panel 2 -->
+<rect x="335" y="56" width="290" height="432" fill="none" stroke="#D5D0C0" stroke-width="2"/>
+<text x="351" y="82" font-weight="600">Slurm hosted on Kubernetes</text>
+<rect x="351" y="104" width="258" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="480" y="131" text-anchor="middle">Kubernetes</text>
+<line x1="480" y1="148" x2="480" y2="172" stroke="#8A8781"/>
+<rect x="351" y="172" width="258" height="150" fill="none" stroke="#C2603F" stroke-width="2.5"/>
+<text x="365" y="196" fill="#C2603F" font-weight="600">Slurm worker pod: outer limit</text>
+<rect x="367" y="212" width="226" height="40" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="480" y="237" text-anchor="middle">Slurm job A</text>
+<rect x="367" y="264" width="226" height="40" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="480" y="289" text-anchor="middle">Slurm job B</text>
+<text x="351" y="362" font-weight="600">Authority</text>
+<text x="351" y="383" fill="#5C5A54">Kubernetes places Slurm; Slurm</text>
+<text x="351" y="404" fill="#5C5A54">places jobs inside it</text>
+<text x="351" y="432" font-weight="600">Question</text>
+<text x="351" y="453" fill="#5C5A54">How do nested limits and node</text>
+<text x="351" y="472" fill="#5C5A54">lifecycles interact?</text>
+
+<!-- panel 3 -->
+<rect x="645" y="56" width="290" height="432" fill="none" stroke="#D5D0C0" stroke-width="2"/>
+<text x="661" y="82" font-weight="600">Coordinated scheduling</text>
+<rect x="661" y="104" width="100" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="711" y="131" text-anchor="middle">Slurm</text>
+<rect x="819" y="104" width="100" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="869" y="131" text-anchor="middle">Kubernetes</text>
+<line x1="761" y1="126" x2="819" y2="126" stroke="#8A8781" stroke-dasharray="5 4"/>
+<text x="790" y="172" text-anchor="middle" fill="#5C5A54">integration</text>
+<line x1="711" y1="148" x2="750" y2="214" stroke="#8A8781"/>
+<line x1="869" y1="148" x2="830" y2="214" stroke="#8A8781"/>
+<rect x="661" y="214" width="258" height="60" fill="#C2603F" fill-opacity="0.16" stroke="#C2603F" stroke-width="2.5"/>
+<text x="790" y="249" text-anchor="middle">One shared pool of nodes</text>
+<text x="790" y="310" text-anchor="middle" fill="#C2603F" font-weight="600">granted by which scheduler?</text>
+<text x="661" y="362" font-weight="600">Authority</text>
+<text x="661" y="383" fill="#5C5A54">an integration coordinates</text>
+<text x="661" y="404" fill="#5C5A54">selected work</text>
+<text x="661" y="432" font-weight="600">Question</text>
+<text x="661" y="453" fill="#5C5A54">Who is authoritative for each</text>
+<text x="661" y="472" fill="#5C5A54">allocation and release?</text>
+</svg>

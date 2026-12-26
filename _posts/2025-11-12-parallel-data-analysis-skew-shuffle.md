@@ -52,7 +52,11 @@ Compare median, upper-percentile, and maximum task durations. Inspect the slowes
 
 A few slow tasks can indicate skew: a popular key, a single exceptionally large record, or one partition containing a disproportionate share of the data. Uniform task sizes with uniformly poor performance suggest a broader bottleneck. Tasks that become slow on one specific host suggest an infrastructure issue rather than a global query problem.
 
+**The 2004 version of this problem.** The MapReduce paper already had a section on stragglers. [Dean and Ghemawat](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean_html/index.html) describe a failing disk whose read rate fell from 30 MB/s to 1 MB/s, and an initialization bug that turned off processor caches and slowed the affected machines by more than a factor of one hundred. Their remedy was to launch backup copies of the last in-progress tasks; with that turned off, their roughly one-terabyte sort on about 1,800 machines took 1,283 seconds instead of 891, 44% longer. A backup copy helps when the host is slow. It does nothing for a hot key, because the copy receives the same oversized partition.
+
 Do not average away the evidence. If one partition contains half the records, adding workers does not split that partition unless the execution plan or data organization changes.
+
+<figure class="lab-figure"><img src="/assets/diagrams/parallel-data-analysis-skew-shuffle.svg" alt="Two task timelines, one with 4 GPUs and one with 8, in which the ordinary partitions finish early and a single hot partition ends the stage at the same time in both." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>More GPUs, same finish line.</strong> Each row is one GPU and each block is one partition's task; compare where the dashed line falls in the two panels.</figcaption></figure>
 
 ## Check join cardinality before tuning the transport
 

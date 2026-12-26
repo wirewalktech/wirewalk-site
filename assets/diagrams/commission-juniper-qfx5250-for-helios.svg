@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three commissioning passes on an illustrative two-leaf slice</title>
+<desc>Two spines above two leaves. Pass 1 runs between two endpoints on the same leaf, pass 2 between endpoints on different leaves, and pass 3 withdraws one uplink while a collective runs.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="430" fill="#FAF9F5"/>
+<text x="40" y="40" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Three passes, on an illustrative two-leaf slice</text>
+<rect x="300" y="70" width="120" height="50" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="360" y="101" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Spine 1</text>
+<rect x="540" y="70" width="120" height="50" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="600" y="101" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Spine 2</text>
+<rect x="180" y="200" width="180" height="50" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="270" y="231" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Leaf 1</text>
+<rect x="600" y="200" width="180" height="50" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="690" y="231" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Leaf 2</text>
+<line x1="240" y1="200" x2="345" y2="120" stroke="#C2603F" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="300" y1="200" x2="585" y2="120" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="660" y1="200" x2="375" y2="120" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="720" y1="200" x2="615" y2="120" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="180" y="320" width="75" height="46" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="217" y="349" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">A</text>
+<line x1="217" y1="320" x2="217" y2="250" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="285" y="320" width="75" height="46" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="322" y="349" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">B</text>
+<line x1="322" y1="320" x2="322" y2="250" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="652" y="320" width="75" height="46" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="689" y="349" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">C</text>
+<line x1="689" y1="320" x2="689" y2="250" stroke="#8A8781" stroke-width="1.5"/>
+<text x="270" y="400" font-size="16" fill="#1F1E1D" text-anchor="middle">1. Same leaf: A to B</text>
+<text x="690" y="400" font-size="16" fill="#1F1E1D" text-anchor="middle">2. Different leaves: A to C</text>
+<text x="40" y="150" font-size="16" fill="#C2603F" text-anchor="start">3. Withdraw one</text>
+<text x="40" y="172" font-size="16" fill="#C2603F" text-anchor="start">uplink under load</text>
+</svg>

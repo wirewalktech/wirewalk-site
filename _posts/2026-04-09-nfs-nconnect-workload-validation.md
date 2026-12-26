@@ -57,6 +57,18 @@ cat /proc/self/mountstats
 
 Save the outputs with timestamps and use interval differences for cumulative statistics. The [nfsstat reference](https://man7.org/linux/man-pages/man8/nfsstat.8.html) explains the available client and mount views. These commands describe observed state; none proves that an application has enough concurrency to benefit.
 
+**Where the option came from, and the trap it carries.** `nconnect` arrived with Linux 5.3. Trond Myklebust's [pull request of July 18, 2019](https://lkml.iu.edu/hypermail/linux/kernel/1907.2/02845.html) lists it as a new mount option for multiple TCP connections and notes that queue length is used to balance load across them. The [patch that added the option](https://lore.kernel.org/linux-nfs/155917688876.3988.2056442739107972319.stgit@noble.brown/) defines `NFS_MAX_CONNECTIONS` as 16, the same limit the manual gives today. The trap is transport sharing. An [Oracle Linux blog post](https://blogs.oracle.com/linux/rpc-transport-specific-nfs-mount-options) explains that mounts from one server share an RPC transport, so `nconnect` given on a second mount from that server is ignored with no error or warning. The first mount decides.
+
+### Try it on your own system
+
+Count the established TCP connections this client holds to each NFS server on the standard port, then compare the count with the `nconnect` value you think is in effect:
+
+```bash
+ss -Htn state established '( dport = :2049 )' | awk '{print $NF}' | sort | uniq -c
+```
+
+Each output line is a connection count followed by a server address and port. A server showing 1 when the mount command said `nconnect=8` usually means an earlier mount from that server set the transport first. No output means the client has no NFS connections over TCP to port 2049. NFS over RDMA does not appear here.
+
 ## Build a small comparison matrix
 
 Test a modest set of supported connection counts rather than every possible number. Keep the server, export, dataset, client CPU placement and application concurrency fixed. Repeat selected runs in different orders to expose cache warming and background interference.

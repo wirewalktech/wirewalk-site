@@ -36,6 +36,8 @@ If retrieval returned an obsolete revision, changing the generator weights does 
 
 A different failure is consistent use of the wrong response format or inability to perform a domain-specific transformation. More documents may not solve that behavior. Supervised examples and a suitable adaptation method may be a better experiment.
 
+<figure class="lab-figure"><img src="/assets/diagrams/rag-fine-tuning-pretraining-decision.svg" alt="Flow of three yes-or-no questions about retrieval, parsing and use of evidence, each with its own repair, ending in a supervised adaptation experiment only when all three pass." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>Triage order for a wrong answer.</strong> Start at the top left and stop at the first no; only a failure that survives all three questions points toward changing the model's weights.</figcaption></figure>
+
 ## Use retrieval when evidence should remain external
 
 Retrieval-augmented generation supplies relevant material at answer time. The [original RAG paper, submitted in May 2020](https://arxiv.org/abs/2005.11401), combined a parametric generator with a dense index. Enterprise implementations can differ substantially from that research architecture; the common design concern is how external evidence reaches generation.

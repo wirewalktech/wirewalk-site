@@ -18,6 +18,8 @@ Microsoft Entra Conditional Access provides authentication strengths that constr
 
 Confirm current licensing, supported methods, tenant configuration, and dependencies before rollout. Do not assume a policy named “strong MFA” actually requires the intended methods.
 
+**What the difference looked like on July 20, 2022.** Cloudflare's [write-up of a text-message phishing campaign](https://blog.cloudflare.com/2022-07-sms-phishing-attacks/) is the clearest public test of this distinction. At least 76 employees got texts pointing to a fake Okta login page on a domain registered less than 40 minutes earlier. Three of them typed in their credentials. The page also asked for a TOTP code and relayed it in real time, which is enough to beat one-time codes. It got nothing usable, because Cloudflare had issued FIDO2 hardware keys and did not use TOTP: a key bound to the real origin does not answer a look-alike domain. Both setups count as MFA. Only one of them survived three people being fooled.
+
 ## Prepare registration and recovery
 
 Select a pilot group and ensure users have registered the approved authenticators before enforcement. Test an alternative recovery route that does not recreate the same failure dependency. Losing a device should not leave the only administrator unable to operate the tenant.

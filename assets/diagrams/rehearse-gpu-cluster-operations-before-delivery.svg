@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Two acceptance milestones around hardware delivery</title><desc>Timeline with a software acceptance milestone before the racks arrive and a hardware milestone after, listing what each one can prove.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">Two sign-offs, one on each side of delivery</text>
+<line x1="30" y1="84" x2="925" y2="84" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<line x1="480" y1="62" x2="480" y2="392" stroke="#C2603F" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="410" y="62" width="140" height="28" rx="4" fill="#FAF9F5" stroke="#C2603F" stroke-width="2"/>
+<text x="480" y="81" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">racks arrive</text>
+<rect x="30" y="112" width="420" height="270" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="510" y="112" width="420" height="270" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="50" y="142" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Milestone 1: control plane</text>
+<text x="50" y="164" font-size="15" fill="#5C5A54" text-anchor="start">Simulated GPUs on CPU hosts</text>
+<circle cx="58" cy="191" r="3" fill="#8A8781"/>
+<text x="72" y="196" font-size="15" fill="#1F1E1D" text-anchor="start">Device plugin, admission policy, alert rules</text>
+<circle cx="58" cy="219" r="3" fill="#8A8781"/>
+<text x="72" y="224" font-size="15" fill="#1F1E1D" text-anchor="start">Node reports fewer devices than expected</text>
+<circle cx="58" cy="247" r="3" fill="#8A8781"/>
+<text x="72" y="252" font-size="15" fill="#1F1E1D" text-anchor="start">Replacement node advertises wrong topology</text>
+<circle cx="58" cy="275" r="3" fill="#8A8781"/>
+<text x="72" y="280" font-size="15" fill="#1F1E1D" text-anchor="start">Request spans an unsupported boundary</text>
+<text x="50" y="320" font-size="15" fill="#5C5A54" text-anchor="start">Evidence: jobs admitted, alerts fired,</text>
+<text x="50" y="342" font-size="15" fill="#5C5A54" text-anchor="start">operator actions taken</text>
+<text x="530" y="142" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Milestone 2: on the hardware</text>
+<text x="530" y="164" font-size="15" fill="#5C5A54" text-anchor="start">Same admission and recovery tests, then:</text>
+<circle cx="538" cy="191" r="3" fill="#8A8781"/>
+<text x="552" y="196" font-size="15" fill="#1F1E1D" text-anchor="start">Real collectives across the fabric</text>
+<circle cx="538" cy="219" r="3" fill="#8A8781"/>
+<text x="552" y="224" font-size="15" fill="#1F1E1D" text-anchor="start">Concurrent checkpoint traffic</text>
+<circle cx="538" cy="247" r="3" fill="#8A8781"/>
+<text x="552" y="252" font-size="15" fill="#1F1E1D" text-anchor="start">Node loss and sustained thermal load</text>
+<circle cx="538" cy="275" r="3" fill="#8A8781"/>
+<text x="552" y="280" font-size="15" fill="#1F1E1D" text-anchor="start">Limits on stalls, restore time, time to solution</text>
+<text x="530" y="320" font-size="15" fill="#C2603F" text-anchor="start" font-weight="600">Only this side proves fabric bandwidth</text>
+<text x="530" y="342" font-size="15" fill="#C2603F" text-anchor="start" font-weight="600">and job-level recovery at the promised scale.</text>
+</svg>

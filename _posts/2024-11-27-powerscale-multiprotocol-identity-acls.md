@@ -18,6 +18,10 @@ OneFS supports directory services, access zones, and identity mapping across pro
 
 For one affected file, record the client protocol, zone, authentication provider, user SID or UID, groups, and effective file permissions. Do not start with a recursive permission change. That destroys evidence and can widen access across a much larger tree.
 
+**What an unmapped token looks like.** Dell's [multiprotocol security paper](https://www.delltechnologies.com/asset/en-us/products/storage/industry-market/h13115-wp-emc-isilon-onefs-multiprotocol-security-untangled.pdf) walks through a cluster that uses Active Directory for SMB and LDAP for NFS with no user mapping. Over SMB the user gets a real SID and a UID that OneFS generated because the LDAP lookup found nothing. Over NFS the same person gets a real UID and a generated SID. Generated IDs come from a default range of 1,000,000 to 2,000,000, so a UID in that range in a token or a numeric listing is a clue that a lookup failed. `isi auth mapping token` prints the token OneFS builds for a user; check its arguments for the installed release.
+
+<figure class="lab-figure"><img src="/assets/diagrams/powerscale-multiprotocol-identity-acls.svg" alt="Two lanes show the same person receiving a token with a real SID and generated UID over SMB, and a real UID and generated SID over NFS, both checked against the same file." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>One person, two tokens.</strong> Follow each lane left to right; the highlighted identities are the ones OneFS generated because a lookup failed.</figcaption></figure>
+
 ## Construct a small access matrix
 
 Use a test share and export containing synthetic data. Choose an owner, a same-team reader, and an unrelated user. Exercise each from both client types.

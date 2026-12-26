@@ -51,7 +51,43 @@ srun python train.py --run-directory /shared/experiments/example-run
 
 The path and program are placeholders. This script does not implement checkpointing. Test that the real process receives the signal under the site's launcher, container and process-management configuration. The warning can arrive earlier than the requested offset because of Slurm event resolution; it is not an exact timer.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-checkpoint-signals-requeue-contract.svg" alt="A time axis for a job submitted with --signal=USR1@180: the warning can arrive between 240 and 180 seconds before the time limit, SIGTERM is sent at the limit and SIGKILL follows after KillWait." width="960" height="340" loading="lazy" decoding="async"><figcaption><strong>The end of the allocation.</strong> The accent band is the window in which the warning can land; the two black lines are what Slurm sends at the limit whether or not the checkpoint finished.</figcaption></figure>
+
+**How inexact.** The [sbatch man page](https://slurm.schedmd.com/sbatch.html) puts a number on it: the signal can be sent up to 60 seconds earlier than requested. At the limit itself, every task in every step gets SIGTERM and then SIGKILL, separated by [`KillWait`](https://slurm.schedmd.com/slurm.conf.html), which defaults to 30 seconds. A site that sets `OverTimeLimit` moves that hard stop later.
+
 A signal handler should generally request a checkpoint rather than perform complex distributed I/O directly. Let the training loop reach an agreed safe point and coordinate ranks through the application's supported mechanism. One rank writing while the others advance can produce a set of files that all exist but do not represent the same state.
+
+### Try it on your own system
+
+If you choose `B:`, the batch shell has to be free to run its handler. Bash [defers a trap](https://www.gnu.org/software/bash/manual/html_node/Signals.html) while it waits on a foreground command, and runs it at once when it is waiting in the `wait` builtin. This runs on any Linux host, no Slurm needed:
+
+```bash
+cat > /tmp/trap-fg.sh <<'EOF'
+#!/bin/bash
+trap 'echo "handler ran at ${SECONDS}s"' USR1
+sleep 6
+EOF
+cat > /tmp/trap-wait.sh <<'EOF'
+#!/bin/bash
+trap 'echo "handler ran at ${SECONDS}s"' USR1
+sleep 6 &
+wait $!
+EOF
+bash /tmp/trap-fg.sh & sleep 1; kill -USR1 $!; wait
+bash /tmp/trap-wait.sh & sleep 1; kill -USR1 $!; wait
+```
+
+```
+handler ran at 6s
+handler ran at 1s
+```
+
+The signal was sent at one second both times. In the first script the handler waited five more seconds for `sleep`; replace `sleep 6` with a nine-hour `srun` and a 180-second warning is spent before the handler starts. On the cluster, read the settings that shape the diagram above, and confirm a test job's requeue flag and restart count:
+
+```bash
+scontrol show config | grep -E 'KillWait|OverTimeLimit|JobRequeue'
+scontrol show job <jobid> | grep -E 'Requeue=|Restarts='
+```
 
 ## Budget time for the slow part of saving
 

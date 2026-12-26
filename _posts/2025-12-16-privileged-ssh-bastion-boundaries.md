@@ -18,6 +18,8 @@ Document which administrator devices can reach the bastion, which hosts it can r
 
 The boundary includes network policy and host authentication. Neither one substitutes for the other.
 
+<figure class="lab-figure"><img src="/assets/diagrams/privileged-ssh-bastion-boundaries.svg" alt="Four access cases around an SSH bastion: an approved administrator through the bastion is allowed, an unrelated user through the bastion is denied, direct SSH from an ordinary client network is refused, and an emergency console route still works." width="960" height="520" loading="lazy" decoding="async"><figcaption><strong>Four routes to test.</strong> Follow each numbered route from left to right; the accented one is the old direct path that has to fail for the bastion to mean anything.</figcaption></figure>
+
 ## Inspect effective OpenSSH settings
 
 OpenSSH documents configuration processing, `Match` rules, forwarding controls, and authorized principals in [sshd_config](https://man.openbsd.org/sshd_config). On a Linux lab server with an installed OpenSSH daemon:
@@ -50,7 +52,20 @@ If certificates are used, test expired and unauthorized principals with disposab
 
 Agent, TCP, and other forwarding features can extend authority beyond the apparent login route. Disable unnecessary features using the supported controls and test the workflows that remain. OpenSSH also notes that forwarding restrictions are not complete confinement for a user who can execute arbitrary code on the host.
 
+**How one forwarded agent became root on other hosts.** The [Matrix.org post-mortem for its April 2019 breach](https://matrix.org/blog/2019/05/08/post-mortem-and-remediations-for-apr-11-security-incident/) shows what forwarding does to a route. An attacker got into a public Jenkins server through CVE-2019-1003000 on March 13, reached a build machine from it, and left a trap there. On April 4 an engineer logged in to that machine over SSH with agent forwarding on, and the trap used the forwarded agent to add the attacker's key to root on other hosts. Forensics later found the same unrecognized key on 19 hosts. Several ops staff had `ForwardAgent yes` set for the whole domain. Matrix.org's fix was to disable agent forwarding on its servers and use `ssh -J` (ProxyJump) instead.
+
 Record session start, identity, destination, and privileged actions according to the organization's logging policy. Do not promise full command attribution merely because SSH authentication logs exist.
+
+### Try it on your own system
+
+On the bastion, list the forwarding settings that are actually in effect. On an administrator workstation, print the client settings that would apply to the bastion; `ssh -G` evaluates the configuration and exits without connecting. Replace the host name with your own.
+
+```bash
+sudo sshd -T | grep -Ei 'allowagentforwarding|allowtcpforwarding|permittunnel|gatewayports'
+ssh -G bastion.example.com | grep -Ei 'forwardagent|proxyjump'
+```
+
+Look for a `forwardagent yes` or an `allowagentforwarding yes` that nobody can name a workflow for.
 
 ## Roll out without losing recovery
 

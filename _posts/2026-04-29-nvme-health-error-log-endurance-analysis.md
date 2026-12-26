@@ -78,6 +78,8 @@ Correlate kernel timeout, reset, PCIe error and transport observations with the 
 
 Check application demand and host pressure as well. A long latency tail can arise from queueing, thermal operating constraints, firmware behavior or an overloaded service. Low percentage-used does not exclude those explanations.
 
+**A failure no wear counter predicts.** In November 2019 an SSD supplier notified HPE of a firmware defect in certain SAS solid-state drives: on HPE firmware older than HPD8, the drive fails at 32,768 power-on hours, about 3 years and 270 days of service. A second defect, reported in February 2020, does the same at 40,000 hours on firmware older than HPD7. [HPE's advisory](https://www.hpe.com/us/en/services/sas-ssd-advisory.html) warns that skipping the update ends in drive failure and data loss. These were SAS drives, not NVMe, but the point carries over. The trigger was elapsed hours under a specific firmware version, not consumed endurance. The two fields that identified an exposed drive were power-on hours and firmware revision, which is why both belong in every baseline.
+
 ## Make alerts reflect a supported operating decision
 
 Separate immediate warnings from trends that support planned replacement. A new critical warning, recurring unrecovered integrity failures and slowly increasing endurance consumption deserve different actions and response times.

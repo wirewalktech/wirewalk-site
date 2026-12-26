@@ -21,6 +21,8 @@ Build the investigation in stages. Preserve a reproducer, establish correctness,
 
 This workflow uses documented ROCm 6.4-era facilities as a baseline. It does not assume that every later profiling feature, accelerator family or device-debug capability is available in that release.
 
+<figure class="lab-figure"><img src="/assets/diagrams/amd-rocm-rocgdb-rocprofv3-gpu-analysis.svg" alt="Table of five investigation stages, from environment capture to the uninstrumented full run, with the tool for each, what it tells you and what it cannot tell you." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>The staged investigation at a glance.</strong> Read across each row; the orange column is the question that stage leaves open and the next one picks up.</figcaption></figure>
+
 ## Capture the actual host and device environment
 
 Record the GPU architecture and identity, kernel driver, ROCm runtime, compiler, communication libraries and application build. Include the container and launch command when those participate in the workload.
@@ -60,6 +62,19 @@ Keep the application's required target and link flags in the real build. A separ
 Set a breakpoint in a meaningful host or kernel source location, run the reproducer and inspect its context. Device threads in ROCgdb represent wavefronts rather than a list of independent HIP work items. Select the relevant wavefront and lane context using the documented controls before interpreting variables or registers.
 
 Inspect address calculations, bounds, lifetime and synchronization. A host stack at a synchronization call may be observing an earlier device failure. Adding synchronization can help localize the interval, but changes timing and should remain a clearly identified diagnostic modification.
+
+### Try it on your own system
+
+On a host with a supported AMD GPU, stop the `-O0` reproducer at a breakpoint inside a kernel and ask ROCgdb what it sees. The [AMD GPU chapter of the ROCgdb manual](https://rocm.docs.amd.com/projects/ROCgdb/en/docs-6.4.0/ROCgdb/gdb/doc/gdb/AMD-GPU.html) lists these commands as supported:
+
+```text
+(gdb) info agents
+(gdb) info queues
+(gdb) info dispatches
+(gdb) info threads
+```
+
+`info agents` shows nothing until the program has started running, so issue it after the breakpoint hits. In `info threads`, the device entries carry a Target ID that begins `AMDGPU Wave` followed by agent, queue, dispatch and wave numbers and the work-group position. Count them: the device side of the list has one entry per wavefront, usually far fewer than the work items the kernel launched.
 
 ## Keep debugging effects separate from the remedy
 

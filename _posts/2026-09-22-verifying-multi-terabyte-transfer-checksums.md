@@ -17,6 +17,8 @@ For data that will feed months of analysis, matching object counts and byte size
 
 Before starting the verification pass, find out which checksum the source supplies and what bytes it covers.
 
+**Why the transport's own checks are not enough.** In 2000, Jonathan Stone of Stanford and Craig Partridge of BBN studied two years of Internet packet traces and reported that about 1 packet in 30,000 failed the TCP checksum, on links whose own CRCs should have let almost nothing through. Their [SIGCOMM abstract](https://conferences2.sigcomm.org/sigcomm/2000/conf/abstract/9-1.htm) puts the rate at which the TCP checksum misses an error at roughly 1 packet in 200 million. They traced damage to every level of the network, not only the wire. A multi-terabyte transfer is billions of packets. TLS catches what TCP misses in flight, but neither sees what happens before encryption or after the bytes reach a disk, which is why the comparison has to be end to end.
+
 ## The ETag will usually not help you
 
 For an object uploaded in one piece, the S3 `ETag` is the MD5 of the content, and you can
@@ -92,6 +94,25 @@ print(base64.b64encode((value or 0).to_bytes(8, "big")).decode())
 Note the base64: S3 returns the checksum base64-encoded, not as hex. Comparing a hex string to
 a base64 string produces a mismatch on every object, which looks like catastrophic corruption
 for the ten minutes it takes to notice.
+
+### Try it on your own system
+
+Before hashing terabytes, confirm that your CRC implementation and your encoding are the ones S3 uses. The nine ASCII digits `123456789` are the conventional test input, and CRC-64/NVME of them is `ae8b14860a799888` (the same check value the [crc64fast-nvme source](https://docs.rs/crc64fast-nvme/1.2.1/src/crc64fast_nvme/lib.rs.html) tests against).
+
+```bash
+python3 - <<'EOF'
+from anycrc import Model
+import base64
+v = Model("CRC64-NVME").calc(b"123456789")
+print(v.to_bytes(8, "big").hex(), base64.b64encode(v.to_bytes(8, "big")).decode())
+EOF
+```
+
+```
+ae8b14860a799888 rosUhgp5mIg=
+```
+
+The second value is the form `head-object` returns. If your tool prints the first and you compare it with the second, every object fails.
 
 ## The rate is a parallelism problem, not a hashing problem
 

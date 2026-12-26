@@ -18,6 +18,8 @@ Include Dell iDRAC, HPE iLO, hypervisor managers, storage administration, switch
 
 Do not discover authority solely by scanning ports. Some capabilities exist behind a shared API or reverse proxy, while an open port says little about who can use it. Pair network observations with configuration and role review.
 
+**When an exposed BMC became a 14-day finding.** On June 13, 2023 CISA issued [Binding Operational Directive 23-02](https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02) on management interfaces that can be reached from the public internet. Out-of-band server management is on its list by name, with iLO and iDRAC as the examples, next to routers, switches, firewalls, VPN concentrators, proxies and load balancers. Federal civilian agencies get 14 days from CISA's notification or their own discovery to either take the interface off the internet or put it behind a separate policy enforcement point. The directive binds only those agencies, but it is a usable yardstick for anyone: this class of interface was judged serious enough that two weeks is the whole remediation window.
+
 ## Specify allowed flows
 
 Use an explicit matrix rather than “management VLAN accessible to IT”:

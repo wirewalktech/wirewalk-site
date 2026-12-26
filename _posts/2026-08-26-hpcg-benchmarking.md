@@ -14,6 +14,10 @@ HPCG was developed by the HPL authors to exercise the memory and communication c
 
 Expect a much smaller fraction of theoretical peak. A low single-digit percentage can be normal for HPCG because moving the data and coordinating the work limit how quickly the floating-point units can be fed.
 
+**The machine that prompted it.** The [June 2013 Sandia report](https://www.osti.gov/servlets/purl/1089988) in which Jack Dongarra and Michael Heroux proposed HPCG used Titan at Oak Ridge as its example: 18,688 nodes, each with a 16-core Opteron and an NVIDIA K20 GPU, ranked first on HPL in November 2012. In that HPL run, the report says, the Opterons had only a supporting role and all the floating-point work stayed on the GPUs, while applications newly ported to Titan typically ran on the CPUs and offloaded selected computations. The authors did not ask for HPL to be dropped. They proposed HPCG as a second ranking of the same list, the way the Green500 re-ranks it.
+
+The gap is not subtle. When [RIKEN announced Fugaku's June 2020 results](https://www.riken.jp/en/news_pubs/news/2020/20200623_1/index.html), the same machine posted 415.53 petaflops on HPL and 13,400 teraflops on HPCG, which is about 3 percent of its HPL figure.
+
 ## What it actually runs
 
 HPCG solves a sparse linear system with a preconditioned conjugate gradient

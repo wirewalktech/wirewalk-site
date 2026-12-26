@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three-stage release gate for an inference scheduling policy</title>
+<desc>Offline replay screens candidate policies, live shadow traffic tests whether the simulation tracks production, and a controlled canary against the incumbent decides whether to ship. The incumbent stays available for rollback.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="400" fill="#FAF9F5"/>
+<rect x="30" y="60" width="250" height="190" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="92" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">1. Offline replay</text>
+<text x="46" y="116" text-anchor="start" font-size="15" fill="#5C5A54">Screens candidates</text>
+<text x="46" y="150" text-anchor="start" font-size="15" fill="#1F1E1D">Replay the incumbent first</text>
+<text x="46" y="172" text-anchor="start" font-size="15" fill="#1F1E1D">and compare with its real</text>
+<text x="46" y="194" text-anchor="start" font-size="15" fill="#1F1E1D">metrics: queues, KV cache,</text>
+<text x="46" y="216" text-anchor="start" font-size="15" fill="#1F1E1D">prefill/decode balance.</text>
+<text x="30" y="284" text-anchor="start" font-size="15" fill="#5C5A54" font-weight="600">Gate</text>
+<text x="30" y="308" text-anchor="start" font-size="15" fill="#1F1E1D">If bursts are understated,</text>
+<text x="30" y="330" text-anchor="start" font-size="15" fill="#1F1E1D">use it only to narrow the field.</text>
+<rect x="320" y="60" width="250" height="190" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="336" y="92" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">2. Live shadow</text>
+<text x="336" y="116" text-anchor="start" font-size="15" fill="#5C5A54">Tests the model</text>
+<text x="336" y="150" text-anchor="start" font-size="15" fill="#1F1E1D">Does the simulation track</text>
+<text x="336" y="172" text-anchor="start" font-size="15" fill="#1F1E1D">production? Partition by</text>
+<text x="336" y="194" text-anchor="start" font-size="15" fill="#1F1E1D">model, prompt length, class</text>
+<text x="336" y="216" text-anchor="start" font-size="15" fill="#1F1E1D">and traffic window.</text>
+<text x="320" y="284" text-anchor="start" font-size="15" fill="#5C5A54" font-weight="600">Gate</text>
+<text x="320" y="308" text-anchor="start" font-size="15" fill="#1F1E1D">Check the bursty windows,</text>
+<text x="320" y="330" text-anchor="start" font-size="15" fill="#1F1E1D">not only the average.</text>
+<rect x="610" y="60" width="250" height="190" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="626" y="92" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">3. Controlled canary</text>
+<text x="626" y="116" text-anchor="start" font-size="15" fill="#C2603F" font-weight="600">Decides</text>
+<text x="626" y="150" text-anchor="start" font-size="15" fill="#1F1E1D">Trial against the incumbent</text>
+<text x="626" y="172" text-anchor="start" font-size="15" fill="#1F1E1D">on comparable placement,</text>
+<text x="626" y="194" text-anchor="start" font-size="15" fill="#1F1E1D">budgets and mix. TTFT and</text>
+<text x="626" y="216" text-anchor="start" font-size="15" fill="#1F1E1D">time per token, per class.</text>
+<text x="610" y="284" text-anchor="start" font-size="15" fill="#5C5A54" font-weight="600">Gate</text>
+<text x="610" y="308" text-anchor="start" font-size="15" fill="#1F1E1D">Minimum gain where it hurt;</text>
+<text x="610" y="330" text-anchor="start" font-size="15" fill="#1F1E1D">bounded regressions elsewhere.</text>
+<line x1="280" y1="155" x2="318" y2="155" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="570" y1="155" x2="608" y2="155" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="860" y1="155" x2="888" y2="155" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="890" y="130" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="915.0" y="160.0" text-anchor="middle" font-size="15" fill="#1F1E1D" font-weight="600">Ship</text>
+<line x1="735" y1="372" x2="300" y2="372" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ar)" stroke-dasharray="6 5"/>
+<text x="745" y="377" text-anchor="start" font-size="15" fill="#5C5A54">Incumbent kept for rollback</text>
+</svg>

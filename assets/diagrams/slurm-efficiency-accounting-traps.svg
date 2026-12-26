@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+<title>The same constructed month weighted by job count and by allocated core-hours</title>
+<desc>Two horizontal bars. By job count, 12,000 array tasks are 98.5 percent of rows and 180 wide jobs are 1.5 percent, giving a job-mean of 93.9 percent. By allocated core-hours the wide jobs are 99.6 percent, giving a core-weighted efficiency of 18.3 percent.</desc>
+<rect width="960" height="380" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="18" font-weight="600" fill="#1F1E1D">One month, two ways to weight it</text>
+<rect x="40" y="62" width="18" height="18" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="66" y="77" fill="#1F1E1D">12,000 array tasks, 95% efficient each</text>
+<rect x="400" y="62" width="18" height="18" fill="#C2603F"/>
+<text x="426" y="77" fill="#1F1E1D">180 wide jobs, 18% efficient each</text>
+<text x="40" y="132" font-weight="600" fill="#1F1E1D">Weighted by job count</text>
+<rect x="40" y="146" width="867" height="44" fill="#D5D0C0" stroke="#8A8781"/>
+<rect x="907" y="146" width="13" height="44" fill="#C2603F"/>
+<text x="52" y="174" fill="#1F1E1D">98.5% of rows</text>
+<text x="920" y="212" text-anchor="end" fill="#5C5A54">wide jobs: 1.5% of rows</text>
+<text x="40" y="212" fill="#1F1E1D">Job-mean efficiency reads 93.9%</text>
+<text x="40" y="272" font-weight="600" fill="#1F1E1D">Weighted by allocated core-hours</text>
+<rect x="40" y="286" width="4" height="44" fill="#D5D0C0" stroke="#8A8781"/>
+<rect x="44" y="286" width="876" height="44" fill="#C2603F"/>
+<text x="908" y="314" text-anchor="end" fill="#FAF9F5">99.6% of core-hours</text>
+<text x="40" y="352" font-weight="600" fill="#C2603F">Core-weighted efficiency reads 18.3%</text>
+<text x="920" y="352" text-anchor="end" fill="#5C5A54">array tasks: 0.4% of core-hours</text>
+</svg>

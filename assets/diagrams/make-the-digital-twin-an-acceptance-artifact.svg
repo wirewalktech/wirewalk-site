@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The digital twin as a loop of prediction, measurement and reconciliation</title>
+<desc>Four steps in a row: freeze the inputs, predict against an acceptance target, measure during commissioning, and reconcile while keeping the original prediction. A return path shows later changes being checked against the validated baseline.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600" fill="#1F1E1D">What makes the twin an acceptance artifact</text>
+<rect x="40" y="80" width="200" height="150" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="266" y="80" width="200" height="150" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="492" y="80" width="200" height="150" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="718" y="80" width="200" height="150" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<g stroke="#8A8781" stroke-width="1.5"><line x1="240" y1="155" x2="258" y2="155"/><line x1="466" y1="155" x2="484" y2="155"/><line x1="692" y1="155" x2="710" y2="155"/></g>
+<g fill="#8A8781"><path d="M254 149 L266 155 L254 161 Z"/><path d="M480 149 L492 155 L480 161 Z"/><path d="M706 149 L718 155 L706 161 Z"/></g>
+<g font-size="17" font-weight="600" fill="#1F1E1D">
+<text x="56" y="112">1. Freeze inputs</text>
+<text x="282" y="112">2. Predict</text>
+<text x="508" y="112">3. Measure</text>
+<text x="734" y="112" fill="#C2603F">4. Reconcile</text>
+</g>
+<g font-size="15" fill="#5C5A54">
+<text x="56" y="142">Inventory, rack load,</text><text x="56" y="163">coolant, battery state,</text><text x="56" y="184">control sequence.</text><text x="56" y="205">Versioned with the BOM.</text>
+<text x="282" y="142">Each scenario gets an</text><text x="282" y="163">observable target, such</text><text x="282" y="184">as ride-through time or</text><text x="282" y="205">rack inlet temperature.</text>
+<text x="508" y="142">Run a safe subset of</text><text x="508" y="163">the modeled events in</text><text x="508" y="184">commissioning. Capture</text><text x="508" y="205">the same variables.</text>
+<text x="734" y="142">Keep the original</text><text x="734" y="163">prediction, the observed</text><text x="734" y="184">result and the reason</text><text x="734" y="205">for each model change.</text>
+</g>
+<path d="M818 230 L818 290 L140 290 L140 242" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<path d="M134 244 L140 231 L146 244 Z" fill="#8A8781"/>
+<text x="480" y="322" font-size="16" fill="#1F1E1D" text-anchor="middle">After handover: check each proposed change against the validated baseline,</text>
+<text x="480" y="345" font-size="16" fill="#1F1E1D" text-anchor="middle">then confirm it on a small production slice.</text>
+<text x="480" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">If model and telemetry diverge, the prediction stops counting as evidence until the gap is explained.</text>
+</svg>

@@ -69,6 +69,18 @@ A warm cache in the ordinary application and a flushed cache in profiling can pr
 
 Do not compare a cache-hit ratio from one replay policy with a bandwidth figure from another and present the combination as a single observed execution. Keep related measurements in a coherent collection configuration, with limitations stated.
 
+### Try it on your own system
+
+The defaults already encode a policy. In the current [Nsight Compute CLI reference](https://docs.nvidia.com/nsight-compute/NsightComputeCli), `--replay-mode` defaults to `kernel` and `--cache-control` defaults to `all`, which flushes GPU caches before each replay pass. A report collected without those options describes a kernel that started every pass cold. On a system with a GPU and Nsight Compute installed, collect the same launch both ways:
+
+```bash
+ncu --list-sets
+ncu --set full --launch-count 1 --cache-control all  --export /tmp/kernel-flushed ./solver
+ncu --set full --launch-count 1 --cache-control none --export /tmp/kernel-unflushed ./solver
+```
+
+`--list-sets` shows what each set collects; `full` collects every section, including the memory ones. Compare the cache hit rates in the two reports. The size of the difference is how much of the default report's cache picture comes from the flush. The reference notes that values can vary between passes with `none`, so read that report as a range.
+
 ## Interpret cache behavior through traffic and useful work
 
 A low cache-hit rate can be expected for a streaming workload. A high hit rate can coexist with a slow kernel if dependencies, instruction throughput or synchronization dominate. Ask how much data is transferred for each useful output and which level serves it.

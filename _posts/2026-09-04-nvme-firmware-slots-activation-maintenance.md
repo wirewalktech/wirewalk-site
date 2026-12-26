@@ -50,6 +50,15 @@ The path is illustrative. Save output with identity and timestamps, using the in
 
 Determine the available slots, any read-only slot restriction, the active slot and any reported pending activation. Do not assume that an apparently empty slot is a guaranteed fallback location, or that the previous image can be activated after the new one changes persistent internal state.
 
+### Try it on your own system
+
+The first two read-only commands above already hold the answer; it is a matter of knowing which fields to read.
+
+- In the `id-ctrl` output, the `frmw` field says whether the first slot is read-only, how many slots the controller supports, and whether it can activate firmware without a reset ([field definitions](https://www.mankier.com/2/nvme_id_ctrl_frmw)).
+- In the `fw-log` output, the active firmware info (`afi`) byte carries two slot numbers: bits 2:0 are the slot running now, and bits 6:4 are the slot that will be activated at the next controller reset, with zero meaning none is pending ([log layout](https://learn.microsoft.com/windows/win32/api/nvme/ns-nvme-nvme_firmware_slot_info_log)).
+
+If the two slot numbers differ, a commit has been accepted and the activation event has not happened yet. That is the state a "success" message most often hides.
+
 ## Define the maintenance boundary before the transfer
 
 List every consumer of the affected controller or subsystem. Include filesystems, volume layers, raw-block users, virtual machines and other attached hosts. Resolve whether the device hosts the operating system, local scratch or shared research data.
@@ -72,6 +81,10 @@ The pinned [Firmware Commit manual](https://github.com/linux-nvme/nvme-cli/blob/
 | Service admitted | Identity, namespaces, data checks and representative workload outcome |
 
 A successful transfer does not establish the later states. Nor does a reset prove that the intended revision became active. Avoid building automation that marks the entire operation successful when only its first administrative command returned zero.
+
+<figure class="lab-figure"><img src="/assets/diagrams/nvme-firmware-slots-activation-maintenance.svg" alt="Four firmware update states in sequence, image downloaded, commit accepted, activation event and revision read back, with four firmware commit actions and what each one does." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>Where the tool reports success and where the new firmware actually runs.</strong> Read left to right; the highlighted box is where the command returns, and the action list shows that three of the four listed commit actions leave the old revision running until a reset.</figcaption></figure>
+
+The action names in the figure are the ones the `fw-commit` manual uses. The same page is blunt about what happens next: the tool takes no further action to reset the device, and a reset is usually what completes the activation ([man page](https://man.archlinux.org/man/nvme-fw-commit.1.en)).
 
 ## Use the required activation event, not a guessed equivalent
 

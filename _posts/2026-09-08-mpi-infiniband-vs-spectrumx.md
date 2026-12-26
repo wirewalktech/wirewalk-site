@@ -89,6 +89,8 @@ This is the mechanism behind the most confusing class of RoCE incident: every
 link is up, no interface shows errors, throughput between any two nodes you test
 is fine, and the alltoall is half what it should be.
 
+**What hop-by-hop pause can do at scale.** Microsoft's SIGCOMM 2016 paper, [RDMA over Commodity Ethernet at Scale](https://www.microsoft.com/en-us/research/publication/rdma-commodity-ethernet-scale/), describes an incident in which one server's NIC stopped handling received packets and kept emitting pause frames, more than two thousand per second as counted at its top-of-rack switch. The pauses spread from switch to switch, and half of one customer's servers were marked unhealthy until that single machine was power-cycled. The authors traced it to a NIC bug and added two watchdogs: one on the NIC that stops it sending pause frames once its receive pipeline has stalled, and one on the switch that turns off lossless mode on a server port that keeps receiving them. Find out whether your NICs and switches have an equivalent and whether it is on.
+
 ### Checking the chain
 
 On the NIC:
@@ -173,6 +175,8 @@ The loop: the switch marks packets ECN-CE when its queue exceeds a threshold; th
 receiving NIC sees the mark and returns a Congestion Notification Packet; the
 sending NIC reduces its rate for that queue pair and then recovers according to
 the DCQCN parameters.
+
+<figure class="lab-figure"><img src="/assets/diagrams/mpi-infiniband-vs-spectrumx.svg" alt="Sender NIC, switch and receiver NIC in a row, with data and ECN marks flowing right, a highlighted CNP path returning to the sender, and a dashed PFC pause arrow one hop back from the switch." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>The loop that has to close.</strong> Follow the numbered steps; the accent path is the CNP return, and the dashed arrow is PFC acting one hop at a time when that loop is too slow.</figcaption></figure>
 
 The switch side is a WRED-style configuration with a minimum threshold, a
 maximum threshold and a marking probability, per queue. Those numbers are the

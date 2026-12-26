@@ -25,6 +25,8 @@ Start with three runs using the same model, batch size, precision and device pla
 
 The gaps identify where to investigate; they are not additive costs because stages can overlap. Keep the real run long enough to expose cache exhaustion and periodic stalls. Record warmup separately.
 
+<figure class="lab-figure"><img src="/assets/diagrams/pytorch-dataloader-bottlenecks-hpc-gpu-training.svg" alt="Three diagnostic runs side by side: run 1 exercises only model execution, run 2 adds the host-to-device copy, and run 3 adds filesystem access, decoding, augmentation and worker coordination." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>What each run adds.</strong> Compare adjacent rows; the highlighted box is the only thing that changed between them.</figcaption></figure>
+
 PyTorch's [performance tuning guide](https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide) documents worker subprocesses and pinned memory as ways to overlap preparation and transfers. Neither guarantees that your workload gets faster.
 
 ## Measure batch wait and step time correctly
@@ -40,6 +42,22 @@ In distributed training, collect timings per rank. One process that receives bat
 Sweep a small set of worker counts while holding everything else fixed. Count workers across every training process on the node: eight ranks with four workers each create 32 loader workers, in addition to the ranks and any library threads.
 
 Check the CPU allocation, affinity and actual CPU use before increasing concurrency. More workers can increase context switching, memory consumption and pressure on shared storage. Limit nested numerical-library threading when it competes with the loader, then measure again.
+
+### Try it on your own system
+
+Inside the job's allocation, compare the CPUs the node has with the CPUs this process is allowed to run on:
+
+```bash
+python3 -c "import os; print(os.cpu_count(), len(os.sched_getaffinity(0)))"
+```
+
+On a two-CPU test VM, with the process pinned to one CPU by `taskset -c 0`, this printed:
+
+```
+2 1
+```
+
+The first number is the whole machine. The second is what the process can use, and it is the smaller one whenever Slurm confines the job with CPU affinity or a cpuset. A worker count derived from `os.cpu_count()` oversubscribes such a job. Divide the second number among the ranks on the node before choosing `num_workers`.
 
 The [DataLoader reference](https://docs.pytorch.org/docs/stable/data.html) explains worker count, prefetching, persistent workers and memory pinning. Test these options individually. Persistent workers may reduce epoch startup overhead, but worker state and random-seed behavior still need attention. Prefetch depth consumes memory; it is a buffer, not additional storage bandwidth.
 

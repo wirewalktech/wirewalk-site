@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Redfish operation states</title><desc>State machine for one Redfish mutation: planned, submitted, monitoring, completed, failed and outcome-unknown, with the transitions between them.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">One mutation, six journal states</text>
+<text x="30" y="60" font-size="15" fill="#5C5A54" text-anchor="start">Every arrow is a journal entry. The orange state is the one a lost response puts you in.</text>
+<rect x="30" y="130" width="150" height="56" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="105.0" y="163.6" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">planned</text>
+<rect x="280" y="130" width="150" height="56" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="355.0" y="163.6" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">submitted</text>
+<rect x="530" y="130" width="150" height="56" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="605.0" y="163.6" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">monitoring</text>
+<rect x="780" y="130" width="150" height="56" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="855.0" y="163.6" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">completed</text>
+<line x1="182" y1="158.0" x2="277" y2="158.0" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="230.0" y="130.0" font-size="15" fill="#5C5A54" text-anchor="middle">request</text>
+<text x="230.0" y="148.0" font-size="15" fill="#5C5A54" text-anchor="middle">sent</text>
+<line x1="432" y1="158.0" x2="527" y2="158.0" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="480.0" y="130.0" font-size="15" fill="#5C5A54" text-anchor="middle">202 +</text>
+<text x="480.0" y="148.0" font-size="15" fill="#5C5A54" text-anchor="middle">Location</text>
+<line x1="682" y1="158.0" x2="777" y2="158.0" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="730.0" y="130.0" font-size="15" fill="#5C5A54" text-anchor="middle">task ends,</text>
+<text x="730.0" y="148.0" font-size="15" fill="#5C5A54" text-anchor="middle">state verified</text>
+<path d="M355.0,130 C395.0,78 815.0,78 855.0,127" fill="none" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="605.0" y="84" font-size="15" fill="#5C5A54" text-anchor="middle">200 / 204: finished synchronously</text>
+<rect x="780" y="250" width="150" height="56" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="855.0" y="283.6" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">failed</text>
+<path d="M635.0,186 L635.0,278 L777,278" fill="none" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="645.0" y="270" font-size="15" fill="#5C5A54" text-anchor="start">task error</text>
+<rect x="255" y="250" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="355.0" y="283.6" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">outcome-unknown</text>
+<line x1="355.0" y1="188" x2="355.0" y2="246" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<text x="345.0" y="224" font-size="15" fill="#C2603F" text-anchor="end">timeout, no response</text>
+<path d="M575.0,188 L575.0,278.0 L459,278.0" fill="none" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<text x="469" y="300.0" font-size="15" fill="#C2603F" text-anchor="start">task record expired</text>
+<rect x="30" y="350" width="900" height="66" rx="6" fill="#FFFFFF" stroke="#D5D0C0" stroke-width="1.5"/>
+<line x1="355.0" y1="308" x2="355.0" y2="347" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<text x="50" y="377" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Reconcile before any replay:</text>
+<text x="278" y="377" font-size="16" fill="#1F1E1D" text-anchor="start">read the journal, look for the task, read the target resource.</text>
+<text x="50" y="401" font-size="15" fill="#5C5A54" text-anchor="start">Then move to monitoring, completed or failed, or hand the decision to an operator.</text>
+</svg>

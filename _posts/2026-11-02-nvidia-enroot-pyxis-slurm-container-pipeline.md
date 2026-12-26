@@ -26,9 +26,24 @@ Write down who owns the host driver, GPU device constraints, Enroot configuratio
 
 Pyxis documents a build compatibility requirement with the deployed Slurm release. Preserve the package build inputs and rebuild or validate the plugin as part of a Slurm upgrade, before returning compute nodes to service.
 
+**Where the rebuild requirement came from.** It dates from one release. The [Slurm 21.08 release notes](https://github.com/SchedMD/slurm/blob/slurm-21-08-8-2/RELEASE_NOTES#L119-L121) state that SPANK plugins must match the current Slurm release and be recompiled for each new major release, though not between maintenance releases. The same notes moved all SPANK error codes to start at 3000, which broke ABI compatibility with plugins compiled against older versions. The Pyxis README describes the failure you see if you skip the rebuild: Slurm refuses to load the plugin and reports `Incompatible plugin version`.
+
 Do not test only `srun --help` on a login node. Plugin availability at the client and successful initialization on compute nodes are separate observations. Use a canary allocation to verify parsing, launch and cleanup.
 
 Read Slurm's [container integration guide](https://slurm.schedmd.com/containers.html) before combining SPANK-based execution with built-in OCI configuration. The guide warns about conflicts between those paths. A site should have an intentional supported execution model rather than two partially configured mechanisms competing at launch time.
+
+### Try it on your own system
+
+Compare what the client advertises with what a compute node actually does. The first command runs on a login node; the other two run inside a small allocation, with a path to an image your site has already staged:
+
+```bash
+srun --help | grep -c '\[pyxis\]'
+srun --ntasks=1 grep PRETTY /etc/os-release
+srun --ntasks=1 --container-image=/project/example/images/validated-pytorch.sqsh \
+  grep PRETTY /etc/os-release
+```
+
+A nonzero count shows only that the client loaded the plugin. The last two lines should name different operating systems, host first and then image, and both steps should exit zero.
 
 ## Promote an image before a researcher requests it
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>What each GPU utilization metric can and cannot see</title>
+  <desc>Four metrics in order of how much they reveal: nvidia-smi utilization.gpu, DCGM SM activity, DCGM tensor activity, and model FLOPs utilization. Each row gives the question the metric answers and what it still cannot see. Only MFU measures useful model arithmetic.</desc>
+  <rect width="960" height="500" fill="#FAF9F5"/>
+  <text x="40" y="44" font-size="22" font-weight="600" fill="#1F1E1D">Four numbers, four different questions</text>
+
+  <text x="40" y="84" font-size="15" fill="#5C5A54">Metric</text>
+  <text x="300" y="84" font-size="15" fill="#5C5A54">Question it answers</text>
+  <text x="640" y="84" font-size="15" fill="#5C5A54">Still cannot see</text>
+  <line x1="40" y1="94" x2="920" y2="94" stroke="#D5D0C0" stroke-width="1.5"/>
+
+  <text x="40" y="126" font-size="17" font-weight="600" fill="#1F1E1D">utilization.gpu</text>
+  <text x="40" y="148" font-size="15" fill="#5C5A54">nvidia-smi</text>
+  <text x="300" y="126" font-size="16" fill="#1F1E1D">Was at least one kernel</text>
+  <text x="300" y="148" font-size="16" fill="#1F1E1D">executing during the sample?</text>
+  <text x="640" y="126" font-size="16" fill="#1F1E1D">How many SMs it used,</text>
+  <text x="640" y="148" font-size="16" fill="#1F1E1D">or what it was doing</text>
+  <line x1="40" y1="170" x2="920" y2="170" stroke="#D5D0C0" stroke-width="1.5"/>
+
+  <text x="40" y="202" font-size="17" font-weight="600" fill="#1F1E1D">SM activity</text>
+  <text x="40" y="224" font-size="15" fill="#5C5A54">DCGM field 1002</text>
+  <text x="300" y="202" font-size="16" fill="#1F1E1D">How often did the SMs have</text>
+  <text x="300" y="224" font-size="16" fill="#1F1E1D">at least one warp active?</text>
+  <text x="640" y="202" font-size="16" fill="#1F1E1D">Whether those warps computed</text>
+  <text x="640" y="224" font-size="16" fill="#1F1E1D">or waited on memory</text>
+  <line x1="40" y1="246" x2="920" y2="246" stroke="#D5D0C0" stroke-width="1.5"/>
+
+  <text x="40" y="278" font-size="17" font-weight="600" fill="#1F1E1D">Tensor activity</text>
+  <text x="40" y="300" font-size="15" fill="#5C5A54">DCGM field 1004</text>
+  <text x="300" y="278" font-size="16" fill="#1F1E1D">In what fraction of cycles was</text>
+  <text x="300" y="300" font-size="16" fill="#1F1E1D">the tensor pipe active?</text>
+  <text x="640" y="278" font-size="16" fill="#1F1E1D">Whether the arithmetic was</text>
+  <text x="640" y="300" font-size="16" fill="#1F1E1D">model work, padding or recompute</text>
+
+  <rect x="24" y="326" width="912" height="92" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+  <text x="40" y="362" font-size="17" font-weight="600" fill="#C2603F">MFU</text>
+  <text x="40" y="384" font-size="15" fill="#5C5A54">computed, not sampled</text>
+  <text x="300" y="362" font-size="16" fill="#1F1E1D">How much required model arithmetic</text>
+  <text x="300" y="384" font-size="16" fill="#1F1E1D">was delivered, against dense peak?</text>
+  <text x="640" y="362" font-size="16" fill="#1F1E1D">Which bottleneck is to blame;</text>
+  <text x="640" y="384" font-size="16" fill="#1F1E1D">use the rows above for that</text>
+
+  <text x="40" y="452" font-size="15" fill="#5C5A54">The first three come from the device. MFU needs tokens per second and the model definition,</text>
+  <text x="40" y="474" font-size="15" fill="#5C5A54">so a device monitor cannot report it.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Which side supplies each layer in the hybrid and bind MPI container models</title>
+<desc>Two stacks. In the hybrid model the image supplies the application, MPI library, PMIx client and fabric userspace, and the host supplies the launcher, kernel driver and devices. In the bind model the image supplies only the application and the MPI library and its dependencies are bind-mounted from the host.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+<text x="40" y="48" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">Hybrid model</text>
+<text x="520" y="48" text-anchor="start" font-size="18" fill="#1F1E1D" font-weight="600">Bind model</text>
+<line x1="480" y1="30" x2="480" y2="480" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="40" y="92" text-anchor="start" font-size="15" fill="#5C5A54">Supplied by the image</text>
+<rect x="40" y="104" width="400" height="44" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="240.0" y="131.0" text-anchor="middle" font-size="16" fill="#1F1E1D">Application</text>
+<rect x="40" y="158" width="400" height="44" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="240.0" y="185.0" text-anchor="middle" font-size="16" fill="#1F1E1D">MPI library</text>
+<rect x="40" y="212" width="400" height="44" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="240.0" y="239.0" text-anchor="middle" font-size="15" fill="#1F1E1D">PMIx client, UCX or libfabric, verbs userspace</text>
+<line x1="40" y1="284" x2="440" y2="284" stroke="#C2603F" stroke-width="2.5"/>
+<text x="40" y="308" text-anchor="start" font-size="15" fill="#C2603F" font-weight="600">Must match across this line:</text>
+<text x="40" y="330" text-anchor="start" font-size="15" fill="#1F1E1D">PMIx client and Slurm plugin; verbs userspace and driver</text>
+<text x="40" y="366" text-anchor="start" font-size="15" fill="#5C5A54">Supplied by the host</text>
+<rect x="40" y="378" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="240.0" y="405.0" text-anchor="middle" font-size="16" fill="#1F1E1D">srun and the Slurm PMIx plugin</text>
+<rect x="40" y="432" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="240.0" y="459.0" text-anchor="middle" font-size="16" fill="#1F1E1D">Kernel driver and RDMA devices</text>
+<text x="520" y="92" text-anchor="start" font-size="15" fill="#5C5A54">Supplied by the image</text>
+<rect x="520" y="104" width="400" height="44" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="720.0" y="131.0" text-anchor="middle" font-size="16" fill="#1F1E1D">Application</text>
+<line x1="520" y1="170" x2="920" y2="170" stroke="#C2603F" stroke-width="2.5"/>
+<text x="520" y="194" text-anchor="start" font-size="15" fill="#C2603F" font-weight="600">Must match across this line:</text>
+<text x="520" y="216" text-anchor="start" font-size="15" fill="#1F1E1D">the MPI ABI the application was linked against</text>
+<text x="520" y="258" text-anchor="start" font-size="15" fill="#5C5A54">Supplied by the host</text>
+<rect x="520" y="270" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="720.0" y="297.0" text-anchor="middle" font-size="16" fill="#1F1E1D">MPI library (bind-mounted)</text>
+<rect x="520" y="324" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="720.0" y="351.0" text-anchor="middle" font-size="15" fill="#1F1E1D">PMIx, UCX or libfabric, verbs userspace (bound)</text>
+<rect x="520" y="378" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="720.0" y="405.0" text-anchor="middle" font-size="16" fill="#1F1E1D">srun and the Slurm PMIx plugin</text>
+<rect x="520" y="432" width="400" height="44" rx="6" fill="#F1EFE8" stroke="#8A8781" stroke-width="1.5"/>
+<text x="720.0" y="459.0" text-anchor="middle" font-size="16" fill="#1F1E1D">Kernel driver and RDMA devices</text>
+</svg>

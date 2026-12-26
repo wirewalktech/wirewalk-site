@@ -32,6 +32,8 @@ Do not assume one interface must absorb the other. A shared storage platform, co
 
 These are not equivalent deployment options. They have different failure modes and support requirements. Start with the least complex pattern that satisfies an actual workload requirement, then measure whether its limitation justifies more coordination.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-kubernetes-integration-resource-ownership.svg" alt="Three panels: separate worker pools with a node handoff between them, Slurm hosted on Kubernetes with Slurm jobs nested inside a worker pod limit, and coordinated scheduling where both schedulers reach one shared pool; the ownership boundary is highlighted in each." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>The three patterns side by side.</strong> In each panel the highlighted element is the boundary where a resource could be granted twice, and so the thing to test first.</figcaption></figure>
+
 For separate pools, define a formal handoff if machines change roles: drain, finish work, clean state, change ownership, validate and admit. A node label alone is not evidence that old processes and device allocations have disappeared.
 
 ## Understand the scope of Slinky components

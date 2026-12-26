@@ -52,9 +52,25 @@ Permissions and log availability vary. Process names and paths can contain sensi
 
 Capture network errors and counter deltas over the same interval where possible. A cumulative error total from weeks of operation cannot establish what happened during this eviction.
 
+### Try it on your own system
+
+On a Lustre client, before any remount or reboot:
+
+```bash
+journalctl -k --no-pager | grep -i evict
+lctl get_param health_check
+lctl get_param timeout at_min at_max
+```
+
+The eviction line names the import that was dropped: a name containing `-OST0001-osc-` points at that object target, one containing `-MDT0000-mdc-` at the metadata target. That tells you which server's log to request for the same minute. `health_check` prints `healthy` on a node Lustre considers sound. Save the three timeout values with the incident record; `at_max=0` means adaptive timeouts are off and the static `timeout` governs. The [Lustre wiki's eviction guide](https://wiki.lustre.org/Lustre_Client_Eviction_Guide) lists the matching server-side checks.
+
 ## Understand recovery without assuming its outcome
 
 The [Lustre 2.x operations manual](https://doc.lustre.org/lustre_manual.pdf) describes filesystem recovery and client eviction. Use its model to interpret the target and client events in the installed release rather than treating every reconnect as a full recovery of every operation.
+
+<figure class="lab-figure"><img src="/assets/diagrams/lustre-client-eviction-recovery-evidence.svg" alt="Sequence diagram in which client B requests a lock held by client A, the server sends A a blocking callback, and A is evicted when it does not reply in time, with a note on the separate missed-ping path." width="960" height="510" loading="lazy" decoding="async"><figcaption><strong>What the server was waiting for.</strong> Read top to bottom; the accent arrow is the reply that did not arrive, and the boxed note is the second, lock-free route to the same outcome.</figcaption></figure>
+
+The manual's list of eviction reasons is short: a client that does not answer a lock callback in time, or one that stops pinging. Its static-timeout table gives the server 20 seconds on an OST and 6 on an MDS for the first reply to a callback, and one and a half times `timeout` before a silent client counts as stale. That is why a client starved of CPU or cut off for seconds, not minutes, can come back evicted.
 
 Identify whether the event followed a server restart, a network interruption or a client that could not respond within the required protocol interval. Check what the server reports about recovery progress and which clients are still involved. Avoid generating additional load by repeatedly running expansive filesystem commands during a stressed recovery.
 

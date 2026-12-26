@@ -18,6 +18,8 @@ Putting Slurm in Kubernetes gives the Slurm services a different operating envir
 
 The difficult incidents often cross the boundary: Kubernetes reports a running pod while Slurm considers its node unavailable, or the controller restarts cleanly against the wrong storage. A useful deployment plan makes both control systems visible.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slinky-slurm-operator-kubernetes-setup-debugging.svg" alt="Three pairs of facts joined by the words does not prove: a Running worker pod and an idle Slurm node, a Bound controller PVC and a recovered slurmctld, a GPU given to a pod and a GRES that counts it once." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Each side answers its own question.</strong> Read across a row: the left box is what kubectl shows, the right box is the Slurm fact it is often mistaken for.</figcaption></figure>
+
 This guide uses **Slinky Slurm Operator v1.0.3** as a fixed baseline. Its purpose is a deliberately small research cluster that can be expanded after persistence, scheduling and recovery have been demonstrated. Check the chart, CRDs and Slurm image versions together; features from later operator releases should not be assumed to exist here.
 
 ## Decide which scheduler owns the workload
@@ -107,6 +109,15 @@ scontrol show nodes
 ```
 
 Align the timestamps. A pending job may have a valid Slurm scheduling reason even while Kubernetes is healthy. A worker pod stuck Pending may explain why the Slurm node never becomes available. A running worker pod with a Slurm registration error calls for its daemon configuration and logs, not a larger Kubernetes node pool.
+
+**One place where the two views meet.** The [v1.0.3 operator documentation](https://slinky.schedmd.com/slurm-operator/v1.0.3/) says the operator writes each worker's Slurm node state onto its NodeSet pod as pod conditions. That gives a quick cross-check from the Kubernetes side, using a worker pod name from the listing above:
+
+```bash
+kubectl -n slurm get pod <nodeset-pod> \
+  -o jsonpath='{range .status.conditions[*]}{.type}={.status}{"\n"}{end}'
+```
+
+Compare the conditions with the same node's line in `sinfo -Nel`. If they disagree, or the Slurm-state conditions are missing, look at the operator's reconciliation and its connection to the Slurm API before touching the worker.
 
 For a specific job, record its requested resources, partition, constraints, state and reason. Check identity and storage access under the submitting user. For a failing distributed step, collect the earliest rank failure rather than only the final cancellation message.
 

@@ -30,6 +30,8 @@ This is arithmetic, not a measured product result. It excludes initialization, m
 
 If the business requires recovery in four hours, a fourteen-hour byte-transfer lower bound already demonstrates a design mismatch. No dashboard wording can close that gap.
 
+**GitLab's 18 hours.** GitLab.com's database outage of January 31, 2017 shows the lower bound at work. The [company's postmortem](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/) lists what was not there when needed: the scheduled `pg_dump` backups had been failing because a 9.2 binary was run against PostgreSQL 9.6, the failure emails were being rejected, and Azure disk snapshots were not enabled for the database servers. Recovery came from an LVM snapshot an engineer had taken by hand about six hours earlier. It lived in a staging environment on network disks throttled to around 60 Mbps, so copying it back to production took around 18 hours. GitLab estimated that roughly 5,000 projects, 5,000 comments and 700 new user accounts were affected. The slowest link on the recovery route was discovered during the recovery.
+
 ## Time the complete sequence
 
 | Milestone | Record |
@@ -40,6 +42,8 @@ If the business requires recovery in four hours, a fourteen-hour byte-transfer l
 | Namespace available | Initial mount or restore completion |
 | Working set read | Cold-access completion |
 | Application accepted | Business validation timestamp |
+
+<figure class="lab-figure"><img src="/assets/diagrams/restore-benchmark-business-recovery.svg" alt="Timeline of six recovery milestones from recovery authorized to application accepted, with only the segment between destination ready and namespace available marked as bulk data transfer." width="960" height="350" loading="lazy" decoding="async"><figcaption><strong>Where the throughput number lives.</strong> The accent segment is the only part a GiB-per-second figure describes; the bracket is the interval the service owner is asking about.</figcaption></figure>
 
 WEKA's [Snap-To-Object documentation](https://docs.weka.io/weka-filesystems-and-object-stores/snap-to-obj) notes on-demand recovery considerations. Similar distinctions should be investigated for any product that exposes data before all of it is local. Do not equate a quick mount with a fully recovered working set.
 

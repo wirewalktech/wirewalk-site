@@ -28,6 +28,10 @@ The [NVM Express namespace overview](https://nvmexpress.org/resource/nvme-namesp
 
 Record the subsystem identity, controller, namespace identifier and supported persistent namespace identifiers together. Include serial number, model and firmware where relevant. Keep transport address and physical slot mapping as additional evidence, not as substitutes for the namespace identity.
 
+<figure class="lab-figure"><img src="/assets/diagrams/nvme-controller-namespace-identity-management.svg" alt="Diagram of an NVM subsystem with two controllers leading to one namespace that carries the persistent identifiers, and the Linux block device, volume layers and filesystem built above it." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>The object to record.</strong> Controllers are paths to the namespace; the device name, the volume layers and the mount point are all assigned above it.</figcaption></figure>
+
+**When nvme0n1 was not on nvme0.** In September 2019 someone running a 5.3.0-rc8 kernel [asked the linux-nvme list](https://lore.kernel.org/all/20190914151913.GA562@keith-busch/T/) why `/dev/nvme0n1` resolved in sysfs to a path under controller `nvme1`. NVMe maintainer Keith Busch answered that the sysfs links were correct. For multipath-capable controllers the parent of a namespace is the subsystem, not a controller, so the number in the block device name and the controller number were simply unrelated. He added that a naming change staged for 5.4 would produce what people expect, since the old behavior had confused enough of them. The numbering got friendlier; the object model did not change. Read the parent from sysfs instead of inferring it from the digits.
+
 ## Inventory from the top and the bottom
 
 A read-only starting point is:
@@ -77,6 +81,20 @@ Where Linux exposes persistent device links, resolve them and compare the result
 Re-read identity immediately before a planned change. Discovery and execution may be separated by a reboot, reconnect or hardware replacement. A saved path from yesterday is not a sufficient target check for today's operation.
 
 If the identity evidence is contradictory, stop the change and resolve the mapping. That is a specific prerequisite, not a request to add a generic confirmation prompt to every read-only observation.
+
+### Try it on your own system
+
+This reads sysfs only and needs no root:
+
+```bash
+for n in /sys/block/nvme*n*; do
+  printf '%s\n  parent: %s\n  nsid: %s  wwid: %s\n' "${n##*/}" \
+    "$(dirname "$(readlink -f "$n")")" "$(cat "$n/nsid")" "$(cat "$n/wwid")"
+done
+ls -l /dev/disk/by-id/ | grep nvme
+```
+
+Look at two things. `parent` ends either in a controller directory or in `nvme-subsystem/nvme-subsysN`; in the second case the namespace hangs off the subsystem and the device name says nothing about which controller carries the I/O. `wwid` begins with `uuid.` or `eui.` when the namespace reports a UUID, NGUID or EUI-64. If it begins with `nvme.`, the device reported none of them and [the kernel assembled the string](https://codebrowser.dev/linux/linux/drivers/nvme/host/sysfs.c.html) from vendor ID, serial, model and namespace ID. That is a derived value, not an identifier the namespace carries.
 
 ## Describe the intended namespace change before choosing a command
 

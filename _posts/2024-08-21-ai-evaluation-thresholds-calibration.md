@@ -44,7 +44,11 @@ Imagine 100,000 decision opportunities containing 100 real positives. At 90% sen
 
 These are illustrative arithmetic values, not measured product results. They show why a seemingly small false-positive rate can overwhelm an operator when the target is rare. If the review team can handle only 200 cases, the policy is infeasible even though its sensitivity might look attractive in isolation.
 
+<figure class="lab-figure"><img src="/assets/diagrams/ai-evaluation-thresholds-calibration.svg" alt="Tree splitting 100,000 decision opportunities into 100 positives and 99,900 negatives, with a bar drawn to scale showing 90 real alerts beside 999 false ones." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>The same arithmetic, drawn to scale.</strong> Follow the two branches down to the bar: the short gray segment is every real case the system found, and the vertical mark is all the review team can handle.</figcaption></figure>
+
 Keep a confusion matrix with counts, not just percentages. Also report the population and sampling procedure. A balanced development set can be useful for studying errors, but its apparent precision is not the expected precision in a population with a much rarer event.
+
+**A sepsis alert measured at its real prevalence.** In 2021 a University of Michigan team published an [external validation of the Epic Sepsis Model](https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233) in JAMA Internal Medicine. It covered 38,455 hospitalizations at Michigan Medicine, 7% of them with sepsis. At a score threshold of 6, sensitivity was 33% and positive predictive value 12%. The score crossed that threshold in 18% of all hospitalizations, yet the model missed 67% of the patients who had sepsis. Hospitalization-level AUC came out at 0.63, against the 0.76 to 0.83 the study says the developer's internal documentation reported. The counts and the alert volume described the operating burden; the discrimination figure alone did not.
 
 ## Distinguish ranking from calibration
 

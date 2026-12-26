@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>GPFS remote mount: local device name and remote name</title>
+<desc>A client cluster maps its local device name gpfs0 and mount point /gpfs/gpfs0 to the filesystem fs1 owned by a separate storage cluster. A storage-side rename changes only the remote name.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="420" fill="#FAF9F5"/>
+<text x="40" y="42" fill="#1F1E1D" font-size="20" font-weight="600" text-anchor="start">One filesystem, two names</text>
+<rect x="40" y="70" width="380" height="210" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="60" y="100" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Client cluster</text>
+<text x="60" y="124" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">compute-cluster.example</text>
+<rect x="60" y="146" width="340" height="50" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="76" y="168" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Local device name</text>
+<text x="384" y="177" fill="#1F1E1D" font-size="18" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">gpfs0</text>
+<rect x="60" y="208" width="340" height="50" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="76" y="230" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Mount point</text>
+<text x="384" y="239" fill="#1F1E1D" font-size="18" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">/gpfs/gpfs0</text>
+<rect x="540" y="70" width="380" height="210" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="560" y="100" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Storage cluster</text>
+<text x="560" y="124" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">storage-cluster.example</text>
+<rect x="560" y="146" width="340" height="50" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="576" y="168" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Remote name (the real device)</text>
+<text x="884" y="186" fill="#C2603F" font-size="18" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">fs1</text>
+<rect x="560" y="208" width="340" height="50" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="576" y="230" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Contact nodes (-n)</text>
+<text x="576" y="250" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">storage01, storage02, storage03</text>
+<line x1="420" y1="171" x2="556" y2="171" stroke="#C2603F" stroke-width="2" marker-end="url(#aha)"/>
+<text x="480" y="160" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">mmremotefs</text>
+<text x="480" y="194" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">maps</text>
+<line x1="40" y1="306" x2="920" y2="306" stroke="#D5D0C0" stroke-width="1"/>
+<text x="40" y="338" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Storage side rebuilds or renames the filesystem:</text>
+<text x="40" y="366" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">Stays the same: gpfs0 and /gpfs/gpfs0, so job scripts, module paths and automation keep resolving.</text>
+<text x="40" y="392" fill="#C2603F" font-size="16" font-weight="normal" text-anchor="start">Changes: the remote name only. Anything that reads the filesystem name instead of the path sees it.</text>
+</svg>

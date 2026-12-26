@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>One starting layout: tensor-parallel groups inside a node, data parallelism across the fabric</title>
+<desc>Two GPU servers, each with four GPUs joined by NVLink and forming one tensor-parallel group and one data replica. The two replicas synchronize gradients through ConnectX adapters over an InfiniBand fabric. The layout is a hypothesis to measure, not a rule.</desc>
+<rect width="960" height="460" fill="#FAF9F5"/>
+<text x="480" y="36" text-anchor="middle" fill="#1F1E1D" font-weight="600">A starting layout to measure, not a rule</text>
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="60" width="400" height="270" rx="6"/>
+<rect x="520" y="60" width="400" height="270" rx="6"/>
+<rect x="150" y="270" width="180" height="44" rx="4"/>
+<rect x="630" y="270" width="180" height="44" rx="4"/>
+<path d="M240 314 V390 H720 V314" stroke-width="2"/>
+<path d="M240 234 V270 M720 234 V270" stroke="#D5D0C0" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#C2603F" stroke-width="2">
+<rect x="64" y="104" width="352" height="130" rx="6"/>
+<rect x="544" y="104" width="352" height="130" rx="6"/>
+</g>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="82" y="122" width="68" height="44" rx="4"/><rect x="164" y="122" width="68" height="44" rx="4"/><rect x="246" y="122" width="68" height="44" rx="4"/><rect x="328" y="122" width="68" height="44" rx="4"/>
+<rect x="562" y="122" width="68" height="44" rx="4"/><rect x="644" y="122" width="68" height="44" rx="4"/><rect x="726" y="122" width="68" height="44" rx="4"/><rect x="808" y="122" width="68" height="44" rx="4"/>
+</g>
+<g stroke="#C2603F" stroke-width="5">
+<line x1="82" y1="184" x2="396" y2="184"/><line x1="562" y1="184" x2="876" y2="184"/>
+</g>
+<g stroke="#C2603F" stroke-width="2">
+<path d="M116 166 V184 M198 166 V184 M280 166 V184 M362 166 V184 M596 166 V184 M678 166 V184 M760 166 V184 M842 166 V184"/>
+</g>
+<g text-anchor="middle" fill="#1F1E1D">
+<text x="240" y="88" font-weight="600">Node A: data replica 0</text>
+<text x="720" y="88" font-weight="600">Node B: data replica 1</text>
+<g font-size="15">
+<text x="116" y="149">GPU 0</text><text x="198" y="149">GPU 1</text><text x="280" y="149">GPU 2</text><text x="362" y="149">GPU 3</text>
+<text x="596" y="149">GPU 0</text><text x="678" y="149">GPU 1</text><text x="760" y="149">GPU 2</text><text x="842" y="149">GPU 3</text>
+<text x="240" y="216" fill="#C2603F">NVLink: tensor-parallel group</text>
+<text x="720" y="216" fill="#C2603F">NVLink: tensor-parallel group</text>
+<text x="240" y="297">ConnectX adapter</text>
+<text x="720" y="297">ConnectX adapter</text>
+</g>
+<text x="480" y="380" font-weight="600">InfiniBand fabric</text>
+<text x="480" y="420" font-size="15" fill="#5C5A54">gradient synchronization between data replicas, once per optimizer step</text>
+<text x="480" y="444" font-size="15" fill="#5C5A54">intra-layer exchange stays on NVLink, many times per step</text>
+</g>
+</svg>

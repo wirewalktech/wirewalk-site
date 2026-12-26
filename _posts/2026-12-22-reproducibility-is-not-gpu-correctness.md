@@ -14,6 +14,8 @@ tags: [HPC, GPU, AI Training, Benchmarking, Operations]
 
 **Opinion.** Accepting a GPU cluster on the basis of a single successful benchmark is a weak assurance of numerical integrity. But imposing bitwise identity on all production workloads is not a good substitute. Architects should write three separate acceptance gates: operation correctness, repeatability of workload quality, and portability across changes in arithmetic or platform. Passing any one of these gates should not waive the other two.
 
+<figure class="lab-figure"><img src="/assets/diagrams/reproducibility-is-not-gpu-correctness.svg" alt="A two-by-two grid of bitwise repeatable or varying results against correct or wrong answers, with the repeatable and wrong cell highlighted." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Repeatable versus correct.</strong> Pick the row and column that describe a result; the highlighted cell is the one repeat execution cannot catch.</figcaption></figure>
+
 ## Three different risks
 
 Three preprints newly listed in [Wirewalk Signal](/signal/2026-12-21/#research-frontiers-exascale-training-shows-run-to-run-accuracy-variation) illustrate the distinction.

@@ -85,6 +85,39 @@ The exporter's log gives the line number, if you can get at it:
 journalctl -u node_exporter --since -1h | grep -i textfile
 ```
 
+### Try it on your own system
+
+This starts a second, throwaway exporter on a loopback port against a scratch directory in
+`/tmp`, holding one good file and one that repeats a `# TYPE` line. It does not touch the
+exporter already running on the host. On Debian and Ubuntu the binary is called
+`prometheus-node-exporter`.
+
+```bash
+NE=$(command -v node_exporter || command -v prometheus-node-exporter)
+D=$(mktemp -d /tmp/tfc.XXXXXX)
+printf '# TYPE demo_good gauge\ndemo_good 1\n' > "$D/good.prom"
+printf '# TYPE demo_bad gauge\ndemo_bad{n="1"} 1\n# TYPE demo_bad gauge\ndemo_bad{n="2"} 2\n' > "$D/bad.prom"
+"$NE" --collector.disable-defaults --collector.textfile \
+      --collector.textfile.directory="$D" --web.listen-address=127.0.0.1:9199 2> "$D/log" &
+P=$!; sleep 1
+curl -s 127.0.0.1:9199/metrics | grep -E '^(demo_|node_textfile)'
+kill "$P"; grep -o 'error in line.*samples' "$D/log"; rm -rf "$D"
+```
+
+From node_exporter 1.7.0:
+
+```
+demo_good 1
+node_textfile_mtime_seconds{file="/tmp/tfc.WW5H0x/good.prom"} 1.798260615e+09
+node_textfile_scrape_error 1
+error in line 3: second TYPE line for metric name \"demo_bad\", or TYPE reported after samples
+```
+
+Both `demo_bad` samples are gone, including the one on line 2 that was valid on its own. Look
+at what else is missing: this version publishes no `node_textfile_mtime_seconds` for
+`bad.prom`, so the staleness rule has nothing to evaluate for a rejected file.
+`node_textfile_scrape_error` is the only series still reporting on it.
+
 ## Validate before you publish, not after
 
 The useful discipline is that the collector script should refuse to install a file it has not

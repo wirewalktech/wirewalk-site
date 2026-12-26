@@ -82,6 +82,10 @@ stays roughly flat, because it is measuring what the wire is doing. That makes
 `busbw` comparable against your hardware's per-link capability and comparable
 between a two-node run and a hundred-node run.
 
+**Where the factor comes from.** NVIDIA's own [performance notes for nccl-tests](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md) derive it without assuming a ring. Summing `n` buffers and delivering the result to all `n` ranks takes `n-1` additions and `n` assignments per element, and all but at most one of those steps crosses from one rank to another, which makes `2(n-1)` transfers. With `n` ranks that each have bandwidth `B` to the outside, the best possible time for a buffer of size `S` is `S × 2(n-1) / (n × B)`. Solve that for `B` and you have `busbw`. The notes say the result holds for ring, tree or any other algorithm built from point-to-point transfers.
+
+<figure class="lab-figure"><img src="/assets/diagrams/nccl-tests-collective-bandwidth.svg" alt="Bar chart of all-reduce algbw as a percentage of busbw at 2, 4, 8, 16 and 64 ranks, falling from 100 to 51 percent under a flat busbw line." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Same hardware, more ranks.</strong> The accent line is busbw, which should not move; the gray bars are the algbw that the same run reports at each rank count.</figcaption></figure>
+
 <div class="note" markdown="1">
 Track `busbw`. Someone reporting that all-reduce "got slower when we scaled up"
 is almost always reading `algbw`, where a decline is arithmetic rather than a

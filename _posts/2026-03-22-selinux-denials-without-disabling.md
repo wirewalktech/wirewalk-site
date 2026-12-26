@@ -12,6 +12,8 @@ description: "Investigate SELinux denials through labels, supported booleans and
 
 When an application fails under SELinux, capture the denial before changing enforcement. A mislabeled directory, a supported service setting and an operation the service should never perform need different fixes.
 
+**What enforcing mode was worth in February 2019.** CVE-2019-5736 let a process inside a container overwrite the host's `runc` binary through `/proc/self/exe` and from there gain full access to the host. Red Hat's Dan Walsh [published the AVC it produced](https://www.redhat.com/en/blog/latest-container-exploit-runc-can-be-blocked-selinux) on hosts in enforcing mode: container processes run as `container_t`, the policy lets that type write only to files labeled `container_file_t`, and `runc` is labeled `container_runtime_exec_t`, so the write was denied. The same post says plainly that root containers were vulnerable with SELinux disabled. A denial that breaks an application and a denial that stops an exploit come from the same mechanism, which is why the first step is to read it.
+
 ## Capture the actual denial
 
 On a RHEL-family host with SELinux and audit tools installed, begin with read-only inspection:
@@ -45,6 +47,16 @@ sudo restorecon -nRv /srv/example-app
 ```
 
 The `-n` preview reports prospective relabeling rather than applying it. A correct custom path may need a persistent file-context definition before any relabel operation; repeatedly applying a temporary label is not a durable deployment method.
+
+### Try it on your own system
+
+Before previewing a relabel, ask the system policy's file-context configuration what label it expects for the path and whether the disk agrees. Replace the path with your application's.
+
+```bash
+matchpathcon -V /srv/example-app
+```
+
+It reports either that the path is verified or the context it has next to the context it should have. A mismatch points at labeling, not at a missing allow rule.
 
 ## Prefer a narrow explanation
 

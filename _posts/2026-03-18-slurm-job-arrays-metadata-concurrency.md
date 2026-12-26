@@ -46,6 +46,8 @@ python worker.py --manifest inputs.jsonl --index "$SLURM_ARRAY_TASK_ID"
 
 Here, 1,000 tasks and a limit of 24 are illustrative choices, not recommended defaults. The `logs` directory must exist before the job starts. The worker must validate that its index resolves to one intended record and write an output associated with that record.
 
+**How high the index can go.** The largest index an array may use is `MaxArraySize` minus one, and the [slurm.conf default](https://slurm.schedmd.com/slurm.conf.html) for `MaxArraySize` is 1001. On an untuned cluster `--array=0-1000` is the ceiling, and a manifest with 5,000 lines needs an administrator's change, several arrays with an offset, or the batching described below. Every array task also counts against `MaxJobCount`, which defaults to 10,000 jobs for the whole controller.
+
 ## Measure what happens before computation
 
 Break task duration into environment setup, input discovery, data reads, computation and publication. A task that computes for two seconds after importing packages for twenty deserves a different execution design from a simulation that runs for two hours.
@@ -61,6 +63,19 @@ Hold input, environment and resource requests constant. Compare several bounded 
 A hypothetical test might find 12 tasks complete 30 items per minute, 24 complete 49, and 48 complete 45 while metadata latency rises. That supports investigating the 24-task region; it does not establish a universal optimum or prove that storage is the only constraint.
 
 Use enough work to get past cache warming and stagger effects. Repeat selected points and retain the distributions. A single fast run after a slow run can simply be the second run benefiting from already-read inputs.
+
+### Try it on your own system
+
+The `%` limit is not fixed at submission. `scontrol update JobId=<array_job_id> ArrayTaskThrottle=<count>` changes it on a queued or running array, so one array can supply several points of the sweep without being resubmitted. These read-only commands show the limits and the current state:
+
+```bash
+scontrol show config | grep -E 'MaxArraySize|MaxJobCount'
+scontrol show job <array_job_id> | grep ArrayTaskId
+squeue --me -r -h -t RUNNING | wc -l
+sacct -j <array_job_id> -X -n -o State | sort | uniq -c
+```
+
+The throttle is the number after the percent sign in `ArrayTaskId`. The `squeue` count is how many of your tasks are running now, and should not exceed it for a single array. The `sacct` line counts tasks by recorded state, which is scheduler evidence only; reconcile against the manifest as described below.
 
 ## Batch tiny work without hiding failures
 

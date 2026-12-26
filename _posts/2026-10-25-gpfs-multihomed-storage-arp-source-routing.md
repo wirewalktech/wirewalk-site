@@ -56,6 +56,8 @@ Two ports on one fabric also do not constitute two independent fabrics. Reachabi
 
 For this failure pattern, the relevant policy has `arp_filter=1`. The kernel considers routing when deciding whether to answer an ARP request on an interface. A request for the additional address can arrive on `ib1`, yet fail that decision because a route back to the requesting client selects `ib0`.
 
+<figure class="lab-figure"><img src="/assets/diagrams/gpfs-multihomed-storage-arp-source-routing.svg" alt="A client ARP request for 192.0.2.209 arrives on the storage server's ib1, the main table routes the reply toward ib0 so nothing is sent, and a source rule that routes through ib1 lets the reply go out." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>Where the reply is lost.</strong> Follow the numbered steps 1 to 3, then compare the two route lookups in the bottom row: the only difference is which interface the route back to the client selects.</figcaption></figure>
+
 `arp_ignore=1` is different: it restricts replies to target addresses configured on the receiving interface. `arp_announce` concerns source-address selection in outgoing ARP requests. `rp_filter` checks the source of received IPv4 packets; it does not filter ARP frames.
 
 The [Linux IPv4 sysctl documentation](https://www.kernel.org/doc/html/v6.12/networking/ip-sysctl.html) explains these distinctions and the source-routing requirement for `arp_filter`. It also documents how `all` and interface-specific values interact. `default` supplies settings for interfaces created later; it is not a readback of every existing interface.

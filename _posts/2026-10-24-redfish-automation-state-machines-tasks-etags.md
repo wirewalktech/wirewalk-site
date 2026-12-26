@@ -51,6 +51,8 @@ Make the proposed action reviewable: target identity, current state, desired tra
 
 Represent an operation with explicit states such as planned, submitted, monitoring, completed, failed and outcome-unknown. Store the target identity, request hash, submission time, relevant response headers and task identifiers in a durable operation journal.
 
+<figure class="lab-figure"><img src="/assets/diagrams/redfish-automation-state-machines-tasks-etags.svg" alt="State diagram of one Redfish mutation moving through planned, submitted, monitoring, completed and failed, with a separate outcome-unknown state reached by a timeout or an expired task record." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>The operation journal as a state machine.</strong> Follow the gray arrows for the normal path; the orange arrows are the two ways an operation becomes outcome-unknown, and the only exit from that state is reconciliation.</figcaption></figure>
+
 An HTTP request completing is one observation. The requested host state becoming true is another. A subsequent workload health check is a third. Keep those outcomes separate in the record.
 
 For power management, define what counts as successful recovery: a fresh boot identifier, operating-system connectivity, required mounts, fabric state and scheduler admission. A successful reset action alone does not establish any of those postconditions.
@@ -100,5 +102,22 @@ Test session expiry and cleanup. An automation service that leaks sessions can e
 After a successful operation, reread the relevant state and run the independent health checks appropriate to the change. For a boot override, confirm both the configured override and the subsequent boot outcome. For a power action, verify the operating system's recovery before releasing the node.
 
 Leave an unresolved operation visible in the journal until task state or an independent check settles it. During a network failure, that record helps the next operator decide whether to wait, investigate or safely retry.
+
+## Try it
+
+Five read-only requests show how much of this article applies to a BMC you manage. Set `BMC` to its base URL and reuse the read-only curl configuration from the first example. The script needs `jq`.
+
+```bash
+BMC='https://bmc.example.invalid'
+get() { curl --config "$REDFISH_READ_CONFIG" -sS --connect-timeout 5 --max-time 20 "$@"; }
+
+get "$BMC/redfish/v1/" | jq '{RedfishVersion, Systems: .Systems["@odata.id"], Tasks: .Tasks["@odata.id"]}'
+SYSTEMS=$(get "$BMC/redfish/v1/" | jq -r '.Systems["@odata.id"]')
+get "$BMC$SYSTEMS" | jq -r '.Members[]["@odata.id"], (.["Members@odata.nextLink"] // empty)'
+FIRST=$(get "$BMC$SYSTEMS" | jq -r '.Members[0]["@odata.id"]')
+get -D - -o /dev/null "$BMC$FIRST" | grep -iE '^(etag|allow):'
+```
+
+Look at three things. The member path may not end in `/1`. A null `Tasks` value means the service advertises no task service to follow. The last line prints the resource's `ETag` and `Allow` headers. The specification only says services should return an ETag header for single-resource responses, so a missing one means conditional updates are unavailable there, and `Allow` tells you whether the resource accepts `PATCH` at all.
 
 Read next: [Redfish firmware rollouts for HPC: from inventory to verified readmission](/writing/redfish-firmware-rollout-slurm-admission-gates/), [Management networks: isolate the systems that can rebuild everything](/writing/management-network-bmc-isolation/).

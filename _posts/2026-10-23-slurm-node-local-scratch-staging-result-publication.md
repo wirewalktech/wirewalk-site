@@ -14,6 +14,8 @@ Give the job separate states for staged inputs, completed computation and valida
 
 The paths and sizes below are examples. Test the publication procedure against the actual filesystem guarantees and the failures it needs to survive.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-node-local-scratch-staging-result-publication.svg" alt="Two lanes, node-local NVMe and the project filesystem, with six numbered steps: stage and verify inputs, compute locally, transfer across, validate in a temporary directory, publish atomically, then clean up the local copy; the transfer between filesystems is highlighted." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Stage, compute, publish, clean up.</strong> Read the numbers in order; the highlighted arrow is the only step that crosses filesystems, and it is a copy.</figcaption></figure>
+
 ## Define the lifetime of each copy
 
 Treat the original input, staged working copy, temporary output and published result as different objects. Assign an owner and retention policy to each. A successful stage-in does not authorize deletion of the source, and a successful computation does not authorize deletion of the local result before publication is verified.
@@ -76,6 +78,25 @@ Write each result generation into a new destination rather than overwriting the 
 A same-filesystem rename can provide atomic namespace replacement, as described in [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html). Moving between local NVMe and a shared filesystem is not that operation; it requires a transfer first. Tools may implement cross-filesystem moves as copy-and-delete.
 
 For a custom publication protocol, transfer into a temporary directory on the destination filesystem, validate it, then publish a small manifest or pointer using the supported atomic mechanism. A multi-file result requires all participants to agree on what the published pointer means.
+
+### Try it on your own system
+
+`rename(2)` refuses to cross filesystems, and the refusal is easy to see. The first command prints the device number behind each path. If the two numbers differ, the rename fails and creates nothing at the destination. If they match on your host, pick another pair of paths before running the rest.
+
+```bash
+stat -c '%d  %n' /tmp /dev/shm
+touch /tmp/result.partial
+perl -e 'rename("/tmp/result.partial", "/dev/shm/result.final") or die "rename: $!\n"'
+rm /tmp/result.partial
+```
+
+```text
+65024  /tmp
+28  /dev/shm
+rename: Invalid cross-device link
+```
+
+That error is `EXDEV`. Run the `stat` line against your scratch root and your project directory: different numbers mean any "move" between them is a copy that can be interrupted halfway.
 
 ## Distinguish visibility from durability
 

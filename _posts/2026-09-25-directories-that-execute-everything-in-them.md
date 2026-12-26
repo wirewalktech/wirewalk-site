@@ -84,6 +84,16 @@ uncommented version is still sitting in the directory, the job continues on sche
 file you are reading says it should not. That is a genuinely difficult thing to diagnose from
 the current configuration, because the current configuration is correct.
 
+**The same directory name, two contracts.** How strict `/etc/cron.d` is depends on whose cron
+the host runs. Debian's cron, which Ubuntu also ships, reads a file there only if its name is
+made up of letters, digits, underscores and hyphens. Its
+[cron(8) manual page](https://manpages.debian.org/unstable/cron/cron.8.en.html) gives the
+reason for refusing dots: the package manager leaves `.dpkg-old`, `.dpkg-new`, `.dpkg-dist` and
+`.dpkg-orig` copies beside configuration files, and cron must not run those. So on those
+systems `replication.bak` is skipped and `replication-bak` is live. The rule was written for
+the package manager's suffixes, not for yours. Do not assume another distribution's cron
+filters the same way; read cron(8) on the host in front of you.
+
 ## Where backups should go
 
 Three options, in order of preference:
@@ -144,6 +154,40 @@ grep -rhE '^[^#]' /etc/cron.d/ | sort
 And when you are checking whether an edit took effect, be careful that the probe itself does not
 select the backup. Resolving "the newest version in this directory" by `ls | tail -1` is exactly
 how a `.bak-` suffix gets tested instead of the real file.
+
+## Try it
+
+The table above says logrotate takes every file unless `tabooext` excludes it. This builds a
+scratch drop-in directory under `/tmp` with one config and four backup-style copies of it, then
+asks logrotate in debug mode (`-d`, which rotates nothing) which ones it reads.
+
+```bash
+D=$(mktemp -d /tmp/lr.XXXXXX); mkdir "$D/d"
+printf '%s/app.log {\n  weekly\n}\n' "$D" > "$D/d/app"
+for s in .bak .bak-20261017 .orig '~'; do cp "$D/d/app" "$D/d/app$s"; done
+printf 'include %s/d\n' "$D" > "$D/main.conf"
+logrotate -d -s "$D/state" "$D/main.conf" 2>&1 \
+  | grep -E '^(reading config file|Ignoring|error: .*duplicate)' | sed "s|$D/||"
+rm -rf "$D"
+```
+
+From logrotate 3.21.0:
+
+```
+reading config file main.conf
+Ignoring app~, because of *~ pattern match
+Ignoring app.bak, because of *.bak pattern match
+reading config file app
+reading config file app.bak-20261017
+error: app.bak-20261017:1 duplicate log entry for app.log
+reading config file app.orig
+error: app.orig:1 duplicate log entry for app.log
+```
+
+`~` and a bare `.bak` are on this build's taboo list. A dated `.bak-20261017` and `.orig` are
+not: both were parsed as configuration, and were thrown out only because they named a log the
+first file had already claimed. The taboo list matches endings, so a date after `.bak` walks
+straight past it.
 
 ## Symptom against cause
 

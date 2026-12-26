@@ -110,11 +110,15 @@ another, that first uplink is oversubscribed by a factor of ten and the other is
 idle. The aggregate number you measure is set by the busiest uplink, not by the
 total capacity.
 
+<figure class="lab-figure"><img src="/assets/diagrams/mpi-fanout-collective-scaling.svg" alt="Eight leaf uplinks carrying 20, 9, 8, 7, 7, 6, 5 and 2 of 64 concurrent flows, against a dashed line at the even share of 8." width="960" height="450" loading="lazy" decoding="async"><figcaption><strong>An uneven spread, drawn.</strong> Compare each bar with the dashed even-share line; the accent bar is the uplink that sets the aggregate number.</figcaption></figure>
+
 This is not hypothetical and it is not rare. It is the normal consequence of a
 routing engine that declined the topology and fell back to something simpler, of
 a `updn` configuration with no root GUID list, or of a fabric whose leaf uplink
 counts are not uniform. The article on OpenSM routing engines in this series
 covers how to confirm which engine is actually running.
+
+**This was quantified in 2008.** Torsten Hoefler, Timo Schneider and Andrew Lumsdaine took the topologies and routing tables of large production InfiniBand clusters, read out with `ibnetdiscover` and `ibdiagnet`, and simulated random pairings of nodes across them. In [their Cluster 2008 paper](https://htor.inf.ethz.ch/publications/img/hoefler-ib-congestion.pdf), TACC's Ranger and Lawrence Livermore's Atlas, both built for full bisection bandwidth, delivered 57.6 and 55.6 percent of it on average. Sandia's Thunderbird, built with half bisection, delivered 40.6 percent. No fault was involved; the simulation used only the cabling and the static routes. The capacity was there, and an arbitrary pattern could not use it.
 
 ### Measuring the distribution directly
 

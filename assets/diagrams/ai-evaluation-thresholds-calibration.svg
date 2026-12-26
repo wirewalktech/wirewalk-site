@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>How a 1% false-positive rate swamps 90% sensitivity at low prevalence</title>
+<desc>100,000 decision opportunities split into 100 real positives and 99,900 negatives. 90 positives and 999 negatives are flagged, so 1,089 alerts contain 90 real cases, a precision of about 8.3 percent, against a review capacity of 200 cases.</desc>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<rect x="300" y="24" width="360" height="52" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="56" text-anchor="middle" fill="#1F1E1D" font-weight="600">100,000 decision opportunities</text>
+<path d="M400 76 L250 122 M560 76 L710 122" stroke="#8A8781" stroke-width="1.5" fill="none"/>
+<rect x="90" y="122" width="320" height="52" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="250" y="154" text-anchor="middle" fill="#1F1E1D">100 real positives</text>
+<rect x="550" y="122" width="320" height="52" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="710" y="154" text-anchor="middle" fill="#1F1E1D">99,900 negatives</text>
+<path d="M250 174 V214 M710 174 V214" stroke="#8A8781" stroke-width="1.5"/>
+<text x="262" y="200" fill="#5C5A54" font-size="15">90% sensitivity</text>
+<text x="722" y="200" fill="#5C5A54" font-size="15">1% false-positive rate</text>
+<rect x="90" y="214" width="320" height="52" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="250" y="246" text-anchor="middle" fill="#1F1E1D">90 flagged, 10 missed</text>
+<rect x="550" y="214" width="320" height="52" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="710" y="246" text-anchor="middle" fill="#C2603F" font-weight="600">999 flagged</text>
+<text x="80" y="310" fill="#1F1E1D" font-weight="600">1,089 alerts, drawn to scale</text>
+<rect x="80" y="324" width="66" height="34" fill="#8A8781"/>
+<rect x="146" y="324" width="734" height="34" fill="#C2603F"/>
+<text x="513" y="346" text-anchor="middle" fill="#FAF9F5" font-weight="600">999 false</text>
+<text x="80" y="384" fill="#1F1E1D" font-size="15">90 real</text>
+<line x1="227" y1="316" x2="227" y2="372" stroke="#1F1E1D" stroke-width="2"/>
+<text x="237" y="384" fill="#1F1E1D" font-size="15">review capacity: 200 cases</text>
+<text x="880" y="384" text-anchor="end" fill="#1F1E1D" font-size="15">precision 90 / 1,089 = 8.3%</text>
+</svg>

@@ -22,6 +22,8 @@ In a [December 4 Google Cloud post](https://cloud.google.com/blog/products/conta
 
 Record the interruption time, the time all required workers are scheduled and ready, volume readiness, checkpoint load completion, process-group initialization, and completion of the first synchronized training step from the recovered state. Record the last durable checkpoint’s step and the step reached before interruption. Together they show elapsed downtime and the amount of work that must be replayed. A successful read is only part of an application-level restore. Validate model and optimizer state, step and sampler position, and expected loss behavior.
 
+<figure class="lab-figure"><img src="/assets/diagrams/time-the-first-recovered-step.svg" alt="Two timelines for one recovery: training steps between the last durable checkpoint and the interruption that must be replayed, and wall time from interruption to the first useful step." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Two clocks on one recovery.</strong> Read the top line as work lost and the bottom line as time lost; segment lengths are illustrative, not measured.</figcaption></figure>
+
 Run the same job with shared storage and with durable remote checkpoints plus local dataset staging. Hold GPU type, training configuration, checkpoint cadence, and the requested worker count steady. Where the environment permits, run one test with replacement capacity ready and one under realistic queue pressure. In a staging environment, also test a multi-worker interruption and a restart while another job checkpoints. Capture p50 and p95 only with enough repetitions to make them meaningful, and publish the slowest run and the number of samples.
 
 ## Price finished work

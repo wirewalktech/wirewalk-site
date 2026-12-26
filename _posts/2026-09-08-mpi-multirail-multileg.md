@@ -152,6 +152,8 @@ two-rail node is that ranks on socket 0 use `mlx5_0` and ranks on socket 1 use
 `mlx5_1`, with no striping at all. That is not multi-rail in the striping sense;
 it is rail affinity, and it usually outperforms naive striping.
 
+<figure class="lab-figure"><img src="/assets/diagrams/mpi-multirail-multileg.svg" alt="Two panels of a two-socket node with adapters mlx5_0 and mlx5_1: with every rank on both rails the paths cross between sockets, and with rail affinity each socket uses only its own adapter." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>Striping versus rail affinity.</strong> The accent paths on the left are the ones that cross the inter-socket link; the right panel has none.</figcaption></figure>
+
 A small wrapper does it, driven by the local rank the launcher exports:
 
 ```bash

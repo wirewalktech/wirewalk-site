@@ -14,6 +14,8 @@ If a Lustre job stalls despite available capacity, find out which operation is w
 
 The sequence below follows metadata, target distribution and client behavior against the application's timing. These are proposed diagnostic checks, not an account of a production incident.
 
+<figure class="lab-figure"><img src="/assets/diagrams/lustre-metadata-capacity-performance-operations.svg" alt="A Lustre client sending open, create, stat, list and unlink to the metadata servers and targets, and read and write to the object storage targets, with one of six OSTs highlighted." width="960" height="456" loading="lazy" decoding="async"><figcaption><strong>Two kinds of server, two kinds of wait.</strong> Start from the operation the job is stuck on and follow its arrow; the highlighted OST shows how one target can hold up some files while the total looks healthy.</figcaption></figure>
+
 ## Start with the affected operation and time window
 
 Ask whether the job is delayed opening files, listing directories, reading samples, writing checkpoints or closing output. Record the job allocation, affected clients and a precise interval.
@@ -65,6 +67,19 @@ In distributed AI jobs, record loader wait and step duration by rank. A single d
 Use interval counter changes and aligned timestamps. A large historical error total is less useful than evidence that errors increased while the job stalled. Likewise, healthy cluster-wide throughput does not rule out one client's delayed requests.
 
 Test a prepared batch to separate model execution from input delivery. If the model remains slow without storage reads, pursue compute, communication or software configuration before tuning the filesystem.
+
+## Try it
+
+On an affected client, during the slow interval, take two snapshots of the client's own operation counters a minute apart. `lctl get_param llite.*.stats` is the client-side view described in the Lustre wiki's [I/O monitoring page](https://wiki.lustre.org/Lustre_IO_Monitoring); reading it changes nothing.
+
+```bash
+lctl get_param llite.*.stats > /tmp/llite.before
+sleep 60
+lctl get_param llite.*.stats > /tmp/llite.after
+diff /tmp/llite.before /tmp/llite.after
+```
+
+Look at which sample counts moved. A minute dominated by `open`, `close` and `getattr` with little change in `read_bytes` points at metadata; the reverse points at the data path. Repeat on an unaffected client for the control.
 
 ## Hand off an actionable operational record
 

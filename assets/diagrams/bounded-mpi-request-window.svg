@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Request lifetimes in the deterministic fixture</title>
+<desc>Two lanes on a 0 to 60 nanosecond axis. Rank 0 posts request a at 0 and completes it at 20, and posts request b at 5 and completes it at 35, so two requests are outstanding between 5 and 20. Rank 1 posts request x at 0, completes it at 12, then reuses x from 40 to 56, so it never has more than one outstanding. A cap of 2 passes both ranks; a cap of 1 fails rank 0.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="40" fill="#1F1E1D" font-size="20" font-weight="600">The fixture as a timeline: each bar is one request, post to complete</text>
+<text x="40" y="64" fill="#5C5A54">Fixture timestamps are constructed, not measured.</text>
+<!-- x = 150 + 12.5*t -->
+<g stroke="#D5D0C0" stroke-width="1">
+<line x1="150" y1="90" x2="150" y2="300"/><line x1="275" y1="90" x2="275" y2="300"/><line x1="400" y1="90" x2="400" y2="300"/><line x1="525" y1="90" x2="525" y2="300"/><line x1="650" y1="90" x2="650" y2="300"/><line x1="775" y1="90" x2="775" y2="300"/><line x1="900" y1="90" x2="900" y2="300"/>
+</g>
+<line x1="150" y1="300" x2="900" y2="300" stroke="#8A8781" stroke-width="1.5"/>
+<g fill="#5C5A54" text-anchor="middle">
+<text x="150" y="322">0</text><text x="275" y="322">10</text><text x="400" y="322">20</text><text x="525" y="322">30</text><text x="650" y="322">40</text><text x="775" y="322">50</text><text x="900" y="322">60 ns</text>
+</g>
+<text x="40" y="150" fill="#1F1E1D" font-weight="600">rank 0</text>
+<text x="40" y="258" fill="#1F1E1D" font-weight="600">rank 1</text>
+<!-- overlap band rank 0: t=5..20 => 212.5..400 -->
+<rect x="212.5" y="98" width="187.5" height="92" fill="#C2603F" fill-opacity="0.14"/>
+<!-- rank 0 bars -->
+<rect x="150" y="108" width="250" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="160" y="129" fill="#1F1E1D">a</text>
+<rect x="212.5" y="150" width="375" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="596" y="171" fill="#1F1E1D">b</text>
+<text x="306" y="171" fill="#C2603F" text-anchor="middle" font-weight="600">2 outstanding</text>
+<text x="620" y="129" fill="#C2603F" font-weight="600">peak=2 from 5 to 20 ns</text>
+<!-- rank 1 bars: 0..12 => 150..300 ; 40..56 => 650..850 -->
+<rect x="150" y="238" width="150" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="160" y="259" fill="#1F1E1D">x</text>
+<rect x="650" y="238" width="200" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="660" y="259" fill="#1F1E1D">x (reused)</text>
+<text x="330" y="259" fill="#5C5A54">never more than 1 outstanding</text>
+<text x="40" y="362" fill="#1F1E1D">--cap 2: both ranks PASS.   --cap 1: rank 0 FAIL, rank 1 PASS.   Both ranks end with outstanding=0.</text>
+</svg>

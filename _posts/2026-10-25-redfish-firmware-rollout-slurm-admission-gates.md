@@ -14,6 +14,8 @@ Firmware maintenance on HPC and GPU systems needs checks for CPU topology, PCIe 
 
 Use the platform's documentation for package dependencies, application timing and recovery. The procedure below outlines a generic rollout using supported Redfish capabilities; it contains no power or flash commands.
 
+<figure class="lab-figure"><img src="/assets/diagrams/redfish-firmware-rollout-slurm-admission-gates.svg" alt="Five gates in sequence, from the update task reporting success through activation, operating-system inventory and the controller view to a scheduled acceptance job, ending in resuming the node in Slurm; the first gate is highlighted as the point where nodes are resumed too early." width="960" height="360" loading="lazy" decoding="async"><figcaption><strong>From update task to readmission.</strong> Read left to right; a node is resumed only after the fifth gate, and the highlighted first gate is where a rollout that trusts the task status stops checking.</figcaption></figure>
+
 ## Build a compatibility inventory
 
 Collect model, hardware revision, installed components, current firmware, boot mode and relevant operating-system stack. Include adapters and accelerators rather than treating the server as one versioned object.
@@ -69,6 +71,22 @@ Compare the running firmware with the approved target. Then check the host's boo
 For an NVIDIA GPU node, compare GPU UUIDs, driver health and PCIe topology with the pre-change record. For an RDMA node, confirm expected adapters, active links, addresses and supported communication tests. A host reachable by SSH can still be missing the device that makes it useful.
 
 Verify that required filesystems are mounted from their intended sources. A missing shared mount can leave an ordinary local directory underneath it. A simple write test without mount identity can therefore certify the wrong storage path.
+
+### Try it on your own system
+
+A write test passes on any directory. These two commands ask what is actually mounted at a path. Here they are run against `/tmp` on a small Linux host where `/tmp` is not a separate mount:
+
+```bash
+findmnt -n -o TARGET,SOURCE,FSTYPE -T /tmp
+mountpoint /tmp
+```
+
+```text
+/      /dev/vda ext4
+/tmp is not a mountpoint
+```
+
+`findmnt -T` reports the filesystem that really holds the path, which here is the root disk. Substitute a shared mount such as the project filesystem path. After a firmware reboot, the target should be that path itself and the source the intended server or device. If the target comes back as `/`, a write test would have certified the local disk. `mountpoint` also exits nonzero in that case, so it can gate a script.
 
 ## Readmit through the scheduler, not around it
 

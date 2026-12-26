@@ -38,11 +38,35 @@ The [LoRA paper was first submitted in June 2021](https://arxiv.org/abs/2106.096
 
 QLoRA, [submitted in May 2023](https://arxiv.org/abs/2305.14314), combines a frozen quantized base with trainable low-rank adapters. The paper describes NF4, double quantization, and paged optimizers. A four-bit base representation does not imply that every intermediate, adapter, gradient, or optimizer state is stored in four bits.
 
+**What the two papers actually claimed.** The numbers that made adapters popular are narrower than the way they are usually repeated. The [LoRA abstract](https://arxiv.org/abs/2106.09685) reports that, against GPT-3 175B fine-tuned with Adam, the method cut trainable parameters by a factor of 10,000 and the GPU memory requirement by a factor of 3: a very large drop in what is trained, a much smaller one in what the device must hold. The [QLoRA abstract](https://arxiv.org/abs/2305.14314) reports fine-tuning a 65B-parameter model on a single 48GB GPU, with its best model family needing 24 hours on one GPU. Each is a statement about a named model, method and device, which is the form a sizing claim should take.
+
 ## Build a memory ledger
 
 List persistent and transient allocations separately. The persistent portion includes base weights, quantization metadata, adapters, adapter gradients, and optimizer state. The transient portion includes activations, attention workspaces, temporary dequantized values, communication buffers where applicable, and framework overhead.
 
 As an illustrative lower-bound calculation, seven billion parameters at four bits occupy 3.5 billion bytes before metadata and other allocations. That is about 3.26 GiB. It is not a complete estimate of whether a seven-billion-parameter training job fits on a particular device.
+
+### Try it on your own system
+
+Both pieces of arithmetic above take a few lines to reproduce. Replace `d` and `k` with the dimensions of a matrix you plan to adapt.
+
+```bash
+python3 - <<'EOF'
+d = k = 4096
+for r in (8, 16, 64):
+    print(f"rank {r:>2}: {r * (d + k):>7,} trainable vs {d * k:,} full ({r * (d + k) / (d * k):.2%})")
+print(f"7e9 parameters at 4 bits: {7e9 * 4 / 8 / 2**30:.2f} GiB")
+EOF
+```
+
+```text
+rank  8:  65,536 trainable vs 16,777,216 full (0.39%)
+rank 16: 131,072 trainable vs 16,777,216 full (0.78%)
+rank 64: 524,288 trainable vs 16,777,216 full (3.12%)
+7e9 parameters at 4 bits: 3.26 GiB
+```
+
+Neither number includes activations, which the next paragraph covers and which only a measured run on the intended device will give you.
 
 Sequence length and microbatch size can change the activation budget dramatically. Measure representative long sequences, not just a batch of short examples. Keep memory headroom for evaluation and checkpoint operations, which may follow different allocation paths from steady-state training.
 

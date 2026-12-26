@@ -22,6 +22,8 @@ For a PyTorch 2.16 stack, consult the [versioned reproducibility notes](https://
 
 Choose seeds before running. Each seed is a separate, independently launched training job on each configuration, not another GPU rank or checkpoint of one job. Retain actual source run IDs, evaluation manifests and logs separately. Failed or aborted jobs must be accounted for as failures or rerun under a predeclared rule; do not drop poor results from a comparison.
 
+**How far a seed alone can move the number.** David Picard's 2021 paper [Torch.manual_seed(3407) is all you need](https://arxiv.org/abs/2109.08203) measured it directly. Training the same ResNet9 on CIFAR-10 under 10,000 different seeds gave a mean accuracy of 90.02% with a standard deviation of 0.23 points, yet the best and worst seeds were 1.82 points apart. On ImageNet, with pretrained models and 50 seeds each, the gap between best and worst was about 0.5 points. The seed was the variable in those runs. One candidate run set against one baseline run can land anywhere in a range like that, which is why the gates below are defined over matched pairs.
+
 ## 2. Choose the gates before collecting results
 
 A gate is an explicit agreement, not a statistical significance test.

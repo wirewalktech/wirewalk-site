@@ -12,6 +12,8 @@ GPUs are allocated and processes are alive, but the distributed job has stopped 
 
 Check task launch, process-manager initialization, rendezvous, transport setup and the first collective in order. The last completed stage narrows the investigation without changing several parts of the stack at once.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-distributed-job-hangs-launch-ranks-fabric.svg" alt="Six stages in order, task launch, rank identity, rendezvous, transport setup, first collective and application progress, each with the evidence that shows it completed; in the example the first two have evidence and rendezvous is highlighted as the first stage without it." width="960" height="530" loading="lazy" decoding="async"><figcaption><strong>Find the last stage with evidence.</strong> Read top to bottom; the highlighted row is an example of where an investigation would start, and the rows under it cannot be judged yet.</figcaption></figure>
+
 This sequence applies to generic Slurm-managed MPI and NVIDIA GPU workloads. The exact launcher and diagnostics depend on the installed MPI, PMIx, framework and NCCL versions. All job IDs and node descriptions are illustrative.
 
 ## Define progress in application terms
@@ -57,6 +59,22 @@ A missing rank is a launch or early-exit investigation. Duplicate ranks suggest 
 Distributed frameworks may use a TCP rendezvous endpoint before using another transport for bulk collectives. A reachable rendezvous port therefore does not establish a working RDMA path. Equally, healthy RDMA hardware cannot compensate for ranks resolving different rendezvous addresses.
 
 Record the selected rendezvous name, resolved address, port, world size and per-process rank assignment. Check address resolution from each participating node using the same environment as the workload. Avoid selecting the first interface returned by a hostname command on a multihomed machine.
+
+### Try it on your own system
+
+Two commands show whether a node's own name resolves to an address other nodes can reach:
+
+```bash
+getent hosts "$(hostname)"
+hostname -I
+```
+
+```text
+127.0.0.1       vm
+192.0.2.2
+```
+
+This output is from a single test VM, and it shows the failure: the name resolves to loopback while the interface address is something else. A rank that advertised the first answer as its rendezvous address would be reachable only from itself. Run both on every node in the allocation and compare. On a multihomed node `hostname -I` prints several addresses, and the one the name resolves to should be on the network the framework is meant to use.
 
 If the endpoint is chosen dynamically, confirm that every rank receives the same value and that another job is not using it. Keep credentials and tokens out of the diagnostic log. A minimal initialization-only application is more useful here than immediately loading a large model and dataset.
 

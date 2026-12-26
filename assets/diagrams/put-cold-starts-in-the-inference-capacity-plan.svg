@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Cold-start phases from replica request to useful capacity</title>
+<desc>A timeline with five phases: waiting for allocation, loading weights, initializing collectives, warmup, and serving a representative request inside the latency targets. The replica counts as capacity only at the end of the last phase.</desc>
+<rect width="960" height="360" fill="#FAF9F5"/>
+<text x="60" y="44" font-size="21" font-weight="600" fill="#1F1E1D">A replica is capacity at the last mark, not the second</text>
+<g font-size="16" text-anchor="middle" fill="#1F1E1D">
+<rect x="60" y="140" width="168" height="56" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="228" y="140" width="168" height="56" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="396" y="140" width="168" height="56" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="564" y="140" width="168" height="56" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="732" y="140" width="168" height="56" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="144" y="174">Wait for allocation</text>
+<text x="312" y="174">Load weights</text>
+<text x="480" y="174">Initialize collectives</text>
+<text x="648" y="174">Warm up</text>
+<text x="816" y="174">Serve a test request</text>
+</g>
+<g stroke="#8A8781" stroke-width="1.5">
+<line x1="60" y1="196" x2="60" y2="212"/><line x1="228" y1="196" x2="228" y2="212"/><line x1="396" y1="196" x2="396" y2="212"/><line x1="564" y1="196" x2="564" y2="212"/><line x1="732" y1="196" x2="732" y2="212"/>
+</g>
+<line x1="900" y1="196" x2="900" y2="212" stroke="#C2603F" stroke-width="2.5"/>
+<g font-size="15" fill="#5C5A54" text-anchor="middle">
+<text x="60" y="232" text-anchor="start">requested</text>
+<text x="228" y="232">allocated</text>
+<text x="396" y="232">weights loaded</text>
+<text x="564" y="232">collectives up</text>
+<text x="732" y="232">warmup done</text>
+<text x="900" y="232" text-anchor="end" fill="#C2603F" font-weight="600">in deadline</text>
+</g>
+<line x1="228" y1="96" x2="228" y2="134" stroke="#8A8781" stroke-width="1.5"/>
+<path d="M222 126 L228 138 L234 126 Z" fill="#8A8781"/>
+<text x="228" y="86" font-size="16" fill="#5C5A54" text-anchor="middle">Serving process can start here</text>
+<line x1="900" y1="96" x2="900" y2="134" stroke="#C2603F" stroke-width="2.5"/>
+<path d="M894 126 L900 138 L906 126 Z" fill="#C2603F"/>
+<text x="900" y="86" font-size="16" fill="#C2603F" font-weight="600" text-anchor="end">Capacity starts here</text>
+<path d="M60 262 L60 276 L900 276 L900 262" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="480" y="304" font-size="16" fill="#1F1E1D" text-anchor="middle">The remaining replicas carry the traffic for this whole interval</text>
+<text x="480" y="336" font-size="15" fill="#5C5A54" text-anchor="middle">Phase widths are illustrative. Measure each one on your own stack.</text>
+</svg>

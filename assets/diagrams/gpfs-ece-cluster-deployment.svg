@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Strip placement for 8+2p and 4+2p on eight servers</title>
+<desc>Ten strips of an 8+2p stripe on eight servers force two servers to hold two strips each, giving node fault tolerance 1. Six strips of a 4+2p stripe fit one per server, giving node fault tolerance 2.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="470" fill="#FAF9F5"/>
+<text x="40" y="42" fill="#1F1E1D" font-size="20" font-weight="600" text-anchor="start">Where the strips of one stripe land on eight servers</text>
+<text x="40" y="84" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">8+2p: 10 strips</text>
+<rect x="40" y="100" width="70" height="96" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="75" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s01</text>
+<rect x="57" y="112" width="36" height="32" rx="3" fill="#C2603F" stroke="#C2603F" stroke-width="1"/>
+<rect x="57" y="152" width="36" height="32" rx="3" fill="#C2603F" stroke="#C2603F" stroke-width="1"/>
+<rect x="122" y="100" width="70" height="96" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="157" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s02</text>
+<rect x="139" y="112" width="36" height="32" rx="3" fill="#C2603F" stroke="#C2603F" stroke-width="1"/>
+<rect x="139" y="152" width="36" height="32" rx="3" fill="#C2603F" stroke="#C2603F" stroke-width="1"/>
+<rect x="204" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="239" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s03</text>
+<rect x="221" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="286" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="321" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s04</text>
+<rect x="303" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="368" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="403" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s05</text>
+<rect x="385" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="450" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="485" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s06</text>
+<rect x="467" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="532" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="567" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s07</text>
+<rect x="549" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="614" y="100" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="649" y="214" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s08</text>
+<rect x="631" y="112" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<text x="712" y="128" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">Two servers carry</text>
+<text x="712" y="152" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">two strips each.</text>
+<text x="712" y="184" fill="#C2603F" font-size="16" font-weight="600" text-anchor="start">Node fault tolerance 1</text>
+<text x="40" y="262" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">4+2p: 6 strips</text>
+<rect x="40" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="75" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s01</text>
+<rect x="57" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="122" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="157" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s02</text>
+<rect x="139" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="204" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="239" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s03</text>
+<rect x="221" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="286" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="321" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s04</text>
+<rect x="303" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="368" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="403" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s05</text>
+<rect x="385" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="450" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="485" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s06</text>
+<rect x="467" y="290" width="36" height="32" rx="3" fill="#D5D0C0" stroke="#8A8781" stroke-width="1"/>
+<rect x="532" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="567" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s07</text>
+<rect x="614" y="278" width="70" height="96" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="649" y="392" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s08</text>
+<text x="712" y="306" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">No server carries</text>
+<text x="712" y="330" fill="#1F1E1D" font-size="16" font-weight="normal" text-anchor="start">more than one strip.</text>
+<text x="712" y="362" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Node fault tolerance 2</text>
+<line x1="40" y1="418" x2="920" y2="418" stroke="#D5D0C0" stroke-width="1"/>
+<text x="40" y="446" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">A code survives losing as many strips as it has parity strips. Losing a two-strip server spends both at once.</text>
+</svg>

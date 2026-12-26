@@ -82,6 +82,62 @@ Use the optimized executable's symbols, assembly view and surrounding instructio
 
 If a numerical difference appears, examine the language and floating-point contract as well as code generation. Preserve compiler diagnostics and the relevant optimization report when available. Reducing an optimization level is a useful experiment; it does not by itself establish a compiler defect.
 
+### Try it on your own system
+
+The effect is not specific to one compiler. This example was run with GCC 13.3.0 and GDB 15.1; save it as `sum.c`:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+__attribute__((noinline)) double scaled_sum(const double *x, int n, double scale)
+{
+    double total = 0.0;
+    for (int i = 0; i < n; i++) {
+        double term = x[i] * scale;
+        total += term;
+    }
+    return total;
+}
+
+int main(int argc, char **argv)
+{
+    int n = argc > 1 ? atoi(argv[1]) : 8;
+    double *x = malloc(n * sizeof *x);
+    for (int i = 0; i < n; i++)
+        x[i] = i + 1;
+    printf("%f\n", scaled_sum(x, n, 0.5));
+    free(x);
+    return 0;
+}
+```
+
+```bash
+gcc -O0 -g -o sum-debug sum.c
+gcc -O2 -g -o sum-opt sum.c
+gdb -q -batch -ex 'break sum.c:11' -ex run -ex 'info locals' ./sum-debug
+gdb -q -batch -ex 'break sum.c:11' -ex run -ex 'info locals' ./sum-opt
+```
+
+The `-O0` build stops at `return total;` as expected:
+
+```text
+Breakpoint 1, scaled_sum (x=0x5555555592a0, n=8, scale=0.5) at sum.c:11
+11	    return total;
+total = 18
+```
+
+The `-O2` build accepts the same breakpoint and then runs straight past it:
+
+```text
+Breakpoint 1 at 0x129c: file sum.c, line 11.
+18.000000
+[Inferior 1 (process 19841) exited normally]
+No frame selected.
+```
+
+`gdb -q -batch -ex 'disassemble /s scaled_sum' ./sum-opt` shows why. The only instructions attributed to line 11 sit on the path taken when `n` is zero or negative; the normal loop exit returns through instructions attributed to line 12. Run `./sum-opt 0` under the same breakpoint and it stops. Repeat the comparison with `icpx` or `ifx` and `gdb-oneapi` on your own code; the line table will differ by compiler and release.
+
 ## Keep thread placement and runtime state reproducible
 
 For OpenMP applications, record thread count, affinity policy and the runtime library loaded by the process. The same executable can behave differently when a batch system grants a different CPU set or another module adds a different runtime to the library path.

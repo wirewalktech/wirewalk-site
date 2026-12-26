@@ -40,9 +40,21 @@ Use the installed `gdscheck` tool according to that release's help and [installa
 
 The [GDS O_DIRECT guide](https://docs.nvidia.com/gpudirect-storage/o-direct-guide/index.html) documents conditions relevant to direct I/O and compatibility behavior. Record whether fallback is allowed and how the installed tools report actual path use.
 
+<figure class="lab-figure"><img src="/assets/diagrams/gpudirect-storage-direct-path-validation.svg" alt="Two panels showing a cuFile read: on the direct path data goes from storage straight into GPU memory, and in compatibility mode it is read into host memory with POSIX pread and then copied to GPU memory." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Two paths, one return code.</strong> Both panels end with a successful cuFileRead; the accent hop through host memory is the only difference, and it is the thing your evidence has to show or rule out.</figcaption></figure>
+
 Use cuFile statistics, supported logs or the relevant tool's documented mode reporting to distinguish direct transfers from fallback. Compare the same file and mount under controlled conditions. Do not disable a safety fallback on a production workload simply to force a benchmark label to change.
 
 A diagnostic can intentionally test an unsupported target to confirm that the monitoring distinguishes it. Keep that negative test separate from the performance comparison. If both the known direct case and known fallback case produce indistinguishable telemetry, the evidence pipeline is not ready to support a path claim.
+
+### Try it on your own system
+
+On a host with GDS installed, one read-only command shows what the platform reports before any benchmark runs. Substitute the installed CUDA version for `<x>.<y>`:
+
+```bash
+/usr/local/cuda-<x>.<y>/gds/tools/gdscheck.py -p
+```
+
+Look at two parts of the output: the per-filesystem support lines, where an entry that shows only `compat` lists no direct mode, and the cuFile configuration section, which prints the compatibility-mode properties in effect. For a single diagnostic run, NVIDIA's [troubleshooting guide](https://docs.nvidia.com/gpudirect-storage/troubleshooting-guide/advanced-troubleshooting.html) notes that `cufile.log` records `cufile IO mode: POSIX` for compatibility-mode I/O only when the log level is `TRACE`, because the message sits in the hot I/O path. That level is for a short test, not for production.
 
 ## Control the benchmark's other moving parts
 

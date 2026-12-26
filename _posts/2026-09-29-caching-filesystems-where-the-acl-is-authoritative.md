@@ -43,6 +43,8 @@ Nothing failed. The revalidation interval elapsed, the cache asked home what the
 should be, and home said something different. The grant you applied was overwritten by the
 design of the system.
 
+<figure class="lab-figure"><img src="/assets/diagrams/caching-filesystems-where-the-acl-is-authoritative.svg" alt="Timeline with a cache lane and a home lane: an ACL set on the cache is visible until the revalidation interval ends, then home's ACL without the grant replaces it." width="960" height="370" loading="lazy" decoding="async"><figcaption><strong>The grant lasts until the next revalidation.</strong> Follow the top lane left to right; the highlighted arrow is home's copy of the ACL arriving and replacing the one set locally.</figcaption></figure>
+
 The fix is structural, not a different command: **apply the ACL on the home filesystem.** Set it
 on the NAS, let it propagate into the cache, and verify on the cache side that it arrived. If
 your access to the NAS is through a different team, that is the real dependency in the task, and
@@ -75,6 +77,8 @@ nfs4_getfacl ./data | wc -l     # 3 entries. The grant is gone.
 ```
 
 `chown` is safe: it changes the owner, and the ACL survives.
+
+**On GPFS, this is a documented default, and it is a setting.** IBM's [`mmchfileset` reference](https://www.ibm.com/support/knowledgecenter/STXKQY_5.0.4/com.ibm.spectrum.scale.v5r04.doc/bl1adm_mmchfileset.htm) describes four modes for `--allow-permission-change`: `chmod` only, ACL operations only, both with `chmod` replacing an NFSv4 ACL by the mode bits, and both with `chmod` updating the ACL from the mode bits instead. The replacing mode is the default for a new fileset. So the behavior above is not an accident of one tool. It also means a fileset can be set to refuse `chmod` outright, which turns a silent revocation into a visible error.
 
 The practical consequence is about ordering and about other people's scripts. Set ownership
 first, ACLs second, and never let a cleanup script run `chmod -R` over a tree whose access

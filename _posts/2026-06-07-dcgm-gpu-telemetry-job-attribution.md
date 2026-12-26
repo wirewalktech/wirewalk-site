@@ -40,6 +40,8 @@ Build a timeline of which job owned each device and when. Use scheduler allocati
 
 At a job boundary, a monitoring interval can overlap two owners. Decide how the pipeline handles that interval: exclude it from per-job summaries, mark it as mixed, or use a documented attribution method. A precise-looking decimal does not fix an ambiguous boundary.
 
+<figure class="lab-figure"><img src="/assets/diagrams/dcgm-gpu-telemetry-job-attribution.svg" alt="Timeline of one GPU owned by job A and then job B, with evenly spaced monitoring intervals; one interval straddles the handover and contains activity from both jobs." width="960" height="340" loading="lazy" decoding="async"><figcaption><strong>The interval that belongs to two jobs.</strong> Every box is one monitoring interval; the highlighted one needs an explicit rule before it enters any per-job summary.</figcaption></figure>
+
 For shared GPUs, distinguish physical-device measurements from measurements that can actually be attributed to an instance or process. Assigning a whole-device power reading independently to every sharing job double-counts the same observation. A model for distributing shared cost is an accounting policy and should be labeled as such.
 
 ## Keep sampling and aggregation explicit

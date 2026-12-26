@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Four places a write can be refused while the filesystem total shows free space</title>
+<desc>A bar for the filesystem-wide free space reported by df, above four rows that can each refuse a write independently: mount identity, fileset inode space, quota scope and storage pool headroom, each with the command the article uses to inspect it.</desc>
+<rect x="0" y="0" width="960" height="470" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">Four checks the filesystem total does not make</text>
+<rect x="40" y="58" width="880" height="50" fill="#FFFFFF" stroke="#C2603F" stroke-width="3"/>
+<text x="60" y="89" fill="#C2603F" font-weight="600">df -h on the path: plenty of free space</text>
+<text x="900" y="89" text-anchor="end" fill="#5C5A54">true, and not the number that refused the write</text>
+
+<text x="60" y="142" fill="#5C5A54">Check</text>
+<text x="330" y="142" fill="#5C5A54">How it refuses the write</text>
+<text x="670" y="142" fill="#5C5A54">Inspect with</text>
+<line x1="40" y1="154" x2="920" y2="154" stroke="#8A8781"/>
+
+<text x="60" y="190" font-weight="600">1  Mount identity</text>
+<text x="330" y="190">Path is not on the expected filesystem;</text>
+<text x="330" y="212">a local directory sits under the mount</text>
+<text x="670" y="190" font-family="ui-monospace, Menlo, Consolas, monospace">findmnt -T &lt;path&gt;</text>
+<line x1="40" y1="230" x2="920" y2="230" stroke="#D5D0C0"/>
+
+<text x="60" y="266" font-weight="600">2  Fileset inode space</text>
+<text x="330" y="266">No inodes left for new files in</text>
+<text x="330" y="288">the inode space this fileset uses</text>
+<text x="670" y="266" font-family="ui-monospace, Menlo, Consolas, monospace">mmlsfileset &lt;fs&gt; -L</text>
+<line x1="40" y1="306" x2="920" y2="306" stroke="#D5D0C0"/>
+
+<text x="60" y="342" font-weight="600">3  Quota scope</text>
+<text x="330" y="342">A user, group or fileset limit binds:</text>
+<text x="330" y="364">blocks or inodes, soft, hard or grace</text>
+<text x="670" y="342" font-family="ui-monospace, Menlo, Consolas, monospace">mmlsquota -u | -g | -j</text>
+<line x1="40" y1="382" x2="920" y2="382" stroke="#D5D0C0"/>
+
+<text x="60" y="418" font-weight="600">4  Storage pool</text>
+<text x="330" y="418">The pool this file must use lacks</text>
+<text x="330" y="440">headroom while the total looks fine</text>
+<text x="670" y="418" font-family="ui-monospace, Menlo, Consolas, monospace">mmdf &lt;fs&gt;</text>
+</svg>

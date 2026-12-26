@@ -16,6 +16,8 @@ An S3 object can disappear from a normal listing while a protected version remai
 
 Amazon S3 Object Lock applies to object versions. AWS documents governance and compliance retention modes, along with legal holds. A new version or a delete marker can exist above a protected version. Governance bypass requires specific authority and a bypass request; compliance retention has a different boundary. See [AWS Object Lock documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html).
 
+<figure class="lab-figure"><img src="/assets/diagrams/s3-object-lock-version-aware-recovery.svg" alt="Three versions of one S3 key stacked newest first: a delete marker, a version under compliance retention that cannot be deleted, and an unprotected version that can." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>One key, three versions.</strong> Read each row as a separate object: the delete request that hides the name is not the one that is refused.</figcaption></figure>
+
 These are Amazon S3 semantics. An S3-compatible product needs its own compatibility review. Do not assume identical retention behavior because both systems accept an S3 client.
 
 ## Inspect a known test object

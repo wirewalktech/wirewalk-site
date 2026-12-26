@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Repeatable and correct are separate questions</title>
+<desc>A two-by-two grid. Columns: the answer is correct or wrong. Rows: the result is bitwise repeatable or varies run to run. The highlighted cell is repeatable and wrong, which repeat execution cannot detect.</desc>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600" fill="#1F1E1D">Repeatable and correct are separate questions</text>
+<g font-size="17" font-weight="600" fill="#1F1E1D" text-anchor="middle">
+<text x="390" y="92">Answer is correct</text>
+<text x="750" y="92">Answer is wrong</text>
+</g>
+<g font-size="17" font-weight="600" fill="#1F1E1D">
+<text x="40" y="170">Bitwise</text><text x="40" y="193">repeatable</text>
+<text x="40" y="320">Varies from</text><text x="40" y="343">run to run</text>
+</g>
+<rect x="220" y="108" width="340" height="140" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="580" y="108" width="340" height="140" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<rect x="220" y="262" width="340" height="140" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="580" y="262" width="340" height="140" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<g font-size="16" fill="#1F1E1D">
+<text x="238" y="142" font-weight="600">Passes both checks</text>
+<text x="238" y="172" fill="#5C5A54">Qualify it again when the</text>
+<text x="238" y="194" fill="#5C5A54">arithmetic or platform changes.</text>
+<text x="238" y="226" fill="#5C5A54">Gate 3</text>
+<text x="598" y="142" font-weight="600" fill="#C2603F">Same defect, same wrong answer</text>
+<text x="598" y="172" fill="#5C5A54">Repeating the run cannot see it.</text>
+<text x="598" y="194" fill="#5C5A54">Compare with an independent path.</text>
+<text x="598" y="226" fill="#5C5A54">Gate 1</text>
+<text x="238" y="296" font-weight="600">Ordinary training variation</text>
+<text x="238" y="326" fill="#5C5A54">Record the run-level distribution</text>
+<text x="238" y="348" fill="#5C5A54">against a floor set in advance.</text>
+<text x="238" y="380" fill="#5C5A54">Gate 2</text>
+<text x="598" y="296" font-weight="600">A discrepancy to explain</text>
+<text x="598" y="326" fill="#5C5A54">Compare with the archived</text>
+<text x="598" y="348" fill="#5C5A54">accepted configuration.</text>
+<text x="598" y="380" fill="#5C5A54">Gates 1 and 2</text>
+</g>
+</svg>

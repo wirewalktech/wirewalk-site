@@ -16,6 +16,8 @@ tags: ["GPU","Kubernetes","Operations"]
 
 [NVIDIA’s Mokka walkthrough](https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/), covered in [Wirewalk Signal](/signal/2026-11-30/#hpc-ai-news-nvidia-documents-pre-delivery-gpu-cluster-testing-with-mokka), shows how Kubernetes components can discover and react to simulated GPUs on CPU hosts. NVIDIA describes simulated device and topology interfaces. Actual GPU execution and data movement require physical hardware.
 
+<figure class="lab-figure"><img src="/assets/diagrams/rehearse-gpu-cluster-operations-before-delivery.svg" alt="Timeline split by the rack arrival date, with a control-plane milestone on simulated GPUs before it and an on-hardware milestone after it, each listing what it can prove." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Two milestones, two kinds of evidence.</strong> Everything left of the dashed line can be signed off before delivery; the orange text is what has to wait for the physical run.</figcaption></figure>
+
 ## Make the first milestone a test of operator behavior
 
 Use the intended device plugin, admission policies and observability rules in an isolated cluster. Check what happens when a node reports fewer devices than expected, a replacement node advertises the wrong topology, or a tenant asks for an allocation that spans an unsupported boundary. Keep a record of which jobs were admitted, which alerts fired, and which operator action was needed. Use the same tests in CI when changing placement or health policy.

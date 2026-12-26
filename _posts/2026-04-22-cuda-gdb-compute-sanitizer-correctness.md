@@ -16,6 +16,8 @@ description: Diagnose CUDA memory, synchronization and execution failures with C
 
 An illegal device access often becomes visible at a later synchronization call. The host stack then points to where the application noticed the problem, which may be far from the kernel that caused it. Editing that last visible line can waste hours while leaving the original defect intact.
 
+<figure class="lab-figure"><img src="/assets/diagrams/cuda-gdb-compute-sanitizer-correctness.svg" alt="Two lanes over time: the host launches kernels A and B and carries on, kernel A makes an illegal access on the GPU, and the error is first reported at a later synchronization call on the host." width="960" height="380" loading="lazy" decoding="async"><figcaption><strong>Where it broke and where you hear about it.</strong> Follow the dashed line from the fault in kernel A to the host call that reports it.</figcaption></figure>
+
 A useful CUDA investigation preserves the failing input and execution environment, establishes an observation boundary, and uses the smallest tool that can answer the next question. A debugger helps inspect state. A sanitizer detects particular classes of incorrect behavior. Neither makes a debug build equivalent to the production executable.
 
 ## Preserve a failure that another person can reproduce

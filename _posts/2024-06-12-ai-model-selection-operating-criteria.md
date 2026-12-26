@@ -20,6 +20,27 @@ Compare actual server configurations rather than GPU family names. A100 and H100
 
 The [CUDA 12.4.1 Ampere](https://docs.nvidia.com/cuda/archive/12.4.1/ampere-tuning-guide/index.html) and [Hopper tuning guides](https://docs.nvidia.com/cuda/archive/12.4.1/hopper-tuning-guide/index.html) document architecture-specific behavior. Use them to identify compatibility and optimization questions, then measure the application. Architecture capability is not a guarantee that a particular framework invokes an efficient kernel.
 
+### Try it on your own system
+
+The key/value cache is the line most often left off the capacity sheet. For a decoder that keeps unquantized keys and values for every layer, each cached token costs 2 x layers x KV heads x head dimension x bytes per element, for every concurrent sequence. The shape below is illustrative (32 layers, 32 KV heads of dimension 128, 16-bit values). Substitute the numbers from your candidate's configuration file; a model with grouped-query attention has fewer KV heads than attention heads.
+
+```bash
+python3 - <<'EOF'
+layers, kv_heads, head_dim, bytes_per = 32, 32, 128, 2
+per_token = 2 * layers * kv_heads * head_dim * bytes_per
+for ctx, conc in [(4096, 1), (4096, 16), (32768, 16)]:
+    print(f"{ctx:>6} tokens x {conc:>2} sequences: {per_token * ctx * conc / 2**30:6.1f} GiB")
+EOF
+```
+
+```text
+  4096 tokens x  1 sequences:    2.0 GiB
+  4096 tokens x 16 sequences:   32.0 GiB
+ 32768 tokens x 16 sequences:  256.0 GiB
+```
+
+That is half a mebibyte per token before weights or workspace. Treat it as arithmetic to compare against the measured figure, since a serving runtime may preallocate or compress its cache differently.
+
 ## Choose the NVIDIA serving path before procurement
 
 For supported workloads, evaluate TensorRT as an inference optimization path and Triton Inference Server as the service layer. TensorRT, Triton, and the language-specific runtime have different roles; installing one does not make an unsupported model graph deployable. Preserve a working framework baseline and validate exported or compiled candidates against it.

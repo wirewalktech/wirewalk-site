@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The two paths a cuFile read can take</title>
+<desc>Top: on the direct path data moves from storage into GPU memory without passing through host memory. Bottom: in compatibility mode cuFile reads into host memory with POSIX pread and then copies to GPU memory. Both return success to the caller.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<rect x="30" y="20" width="900" height="190" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="50" y="52" font-size="18" fill="#1F1E1D" font-weight="600">Direct path</text>
+<text x="50" y="76" font-size="15" fill="#5C5A54">cuFileRead returns success</text>
+<rect x="60" y="110" width="200" height="70" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="160" y="140" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Storage</text>
+<text x="160" y="163" font-size="15" fill="#5C5A54" text-anchor="middle">file on a mount</text>
+<rect x="700" y="110" width="200" height="70" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="140" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">GPU memory</text>
+<text x="800" y="163" font-size="15" fill="#5C5A54" text-anchor="middle">application buffer</text>
+<rect x="380" y="110" width="200" height="70" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="480" y="140" font-size="17" fill="#5C5A54" text-anchor="middle">Host memory</text>
+<text x="480" y="163" font-size="15" fill="#5C5A54" text-anchor="middle">not in the data path</text>
+<path d="M260 130 C 400 80, 560 80, 698 130" fill="none" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="480" y="82" font-size="15" fill="#1F1E1D" text-anchor="middle">direct transfer into GPU memory</text>
+<rect x="30" y="230" width="900" height="190" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="50" y="262" font-size="18" fill="#1F1E1D" font-weight="600">Compatibility mode</text>
+<text x="50" y="286" font-size="15" fill="#5C5A54">cuFileRead returns success here too</text>
+<rect x="60" y="320" width="200" height="70" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="160" y="350" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Storage</text>
+<text x="160" y="373" font-size="15" fill="#5C5A54" text-anchor="middle">file on a mount</text>
+<rect x="700" y="320" width="200" height="70" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="350" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">GPU memory</text>
+<text x="800" y="373" font-size="15" fill="#5C5A54" text-anchor="middle">application buffer</text>
+<rect x="380" y="320" width="200" height="70" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="480" y="350" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Host memory</text>
+<text x="480" y="373" font-size="15" fill="#5C5A54" text-anchor="middle">CPU-side buffer</text>
+<line x1="260" y1="355" x2="378" y2="355" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<line x1="580" y1="355" x2="698" y2="355" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<text x="319" y="312" font-size="15" fill="#C2603F" text-anchor="middle">POSIX pread</text>
+<text x="639" y="312" font-size="15" fill="#C2603F" text-anchor="middle">copy</text>
+</svg>

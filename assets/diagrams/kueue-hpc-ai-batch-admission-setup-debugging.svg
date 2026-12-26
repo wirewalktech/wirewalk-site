@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+<title>The five stages between submitting a Kueue-managed Job and useful training</title>
+<desc>Five boxes left to right: Workload created, quota admitted, pod placed, container running, training begins. Kueue decides only the first two; the kube-scheduler, the kubelet and the application decide the rest. The Job stays suspended until admission.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="36" y="42" font-size="18" font-weight="600" fill="#1F1E1D">Five stages, four different owners</text>
+<text x="36" y="66" fill="#5C5A54">Find the first stage that has not happened, then read that owner's evidence.</text>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="36" y="110" width="168" height="150" rx="6"/>
+<rect x="216" y="110" width="168" height="150" rx="6" stroke="#C2603F" stroke-width="2.5"/>
+<rect x="396" y="110" width="168" height="150" rx="6"/>
+<rect x="576" y="110" width="168" height="150" rx="6"/>
+<rect x="756" y="110" width="168" height="150" rx="6"/>
+</g>
+<g text-anchor="middle" font-weight="600" fill="#1F1E1D">
+<text x="120" y="140">1 Workload created</text>
+<text x="300" y="140">2 Quota admitted</text>
+<text x="480" y="140">3 Pod placed</text>
+<text x="660" y="140">4 Container running</text>
+<text x="840" y="140">5 Training begins</text>
+</g>
+<g text-anchor="middle" fill="#5C5A54">
+<text x="120" y="168">decided by</text><text x="300" y="168">decided by</text><text x="480" y="168">decided by</text><text x="660" y="168">decided by</text><text x="840" y="168">decided by</text>
+</g>
+<g text-anchor="middle" fill="#1F1E1D">
+<text x="120" y="190">Kueue</text><text x="300" y="190">Kueue</text><text x="480" y="190">kube-scheduler</text><text x="660" y="190">kubelet, runtime</text><text x="840" y="190">the application</text>
+</g>
+<g text-anchor="middle" fill="#5C5A54">
+<text x="120" y="222">Queue label,</text><text x="120" y="242">Workload exists</text>
+<text x="300" y="222">Workload</text><text x="300" y="242">conditions, quota</text>
+<text x="480" y="222">Pod scheduling</text><text x="480" y="242">events</text>
+<text x="660" y="222">Image and</text><text x="660" y="242">volume events</text>
+<text x="840" y="222">Rendezvous,</text><text x="840" y="242">rank count</text>
+</g>
+<line x1="390" y1="96" x2="390" y2="330" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="36" y1="290" x2="380" y2="290" stroke="#8A8781" stroke-width="2"/>
+<line x1="400" y1="290" x2="924" y2="290" stroke="#8A8781" stroke-width="2"/>
+<text x="208" y="316" text-anchor="middle" fill="#1F1E1D">Job is suspended; no pods yet</text>
+<text x="662" y="316" text-anchor="middle" fill="#1F1E1D">Job is unsuspended; pods exist</text>
+<text x="390" y="362" text-anchor="middle" font-weight="600" fill="#C2603F">Kueue's decision ends at the dashed line</text>
+</svg>

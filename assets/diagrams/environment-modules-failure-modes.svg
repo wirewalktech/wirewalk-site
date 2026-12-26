@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Where a module load lands: the current shell or a forked child</title>
+  <desc>On the left, the module function runs the module command as a child, captures the shell code it prints, and evaluates it in the current shell, which changes PATH there. On the right, the same call inside a pipeline stage is evaluated in a forked subshell that exits, leaving the parent shell unchanged.</desc>
+  <rect x="0" y="0" width="960" height="480" fill="#FAF9F5"/>
+
+  <line x1="480" y1="30" x2="480" y2="450" stroke="#D5D0C0" stroke-width="1.5"/>
+
+  <!-- LEFT -->
+  <text x="240" y="42" font-size="18" font-weight="600" fill="#1F1E1D" text-anchor="middle">module load gcc/12.3.0</text>
+  <text x="240" y="66" font-size="15" fill="#5C5A54" text-anchor="middle">typed at the prompt</text>
+
+  <rect x="30" y="90" width="420" height="340" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+  <text x="50" y="118" font-size="16" font-weight="600" fill="#1F1E1D">Your shell</text>
+
+  <rect x="60" y="134" width="360" height="52" rx="5" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.2"/>
+  <text x="240" y="166" font-size="15" fill="#1F1E1D" text-anchor="middle">module() shell function runs $LMOD_CMD</text>
+
+  <line x1="240" y1="186" x2="240" y2="208" stroke="#8A8781" stroke-width="2"/>
+  <polygon points="240,218 233,205 247,205" fill="#8A8781"/>
+
+  <rect x="60" y="220" width="360" height="74" rx="5" fill="#FAF9F5" stroke="#D5D0C0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="240" y="248" font-size="15" fill="#1F1E1D" text-anchor="middle">child process: prints shell code on stdout</text>
+  <text x="240" y="274" font-size="15" fill="#5C5A54" text-anchor="middle">PATH=/opt/apps/gcc/...; export PATH;</text>
+
+  <line x1="240" y1="294" x2="240" y2="316" stroke="#8A8781" stroke-width="2"/>
+  <polygon points="240,326 233,313 247,313" fill="#8A8781"/>
+
+  <rect x="60" y="328" width="360" height="80" rx="5" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.2"/>
+  <text x="240" y="358" font-size="15" fill="#1F1E1D" text-anchor="middle">eval of that text, in your shell</text>
+  <text x="240" y="386" font-size="15" font-weight="600" fill="#1F1E1D" text-anchor="middle">PATH and LOADEDMODULES change here</text>
+
+  <!-- RIGHT -->
+  <text x="720" y="42" font-size="18" font-weight="600" fill="#1F1E1D" text-anchor="middle">cat list | while read m; do module load</text>
+  <text x="720" y="66" font-size="15" fill="#5C5A54" text-anchor="middle">same call, inside a pipeline stage</text>
+
+  <rect x="510" y="90" width="420" height="340" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+  <text x="530" y="118" font-size="16" font-weight="600" fill="#1F1E1D">Your shell</text>
+
+  <rect x="540" y="134" width="360" height="52" rx="5" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.2"/>
+  <text x="720" y="166" font-size="15" fill="#1F1E1D" text-anchor="middle">forks a subshell for the while loop</text>
+
+  <line x1="720" y1="186" x2="720" y2="208" stroke="#8A8781" stroke-width="2"/>
+  <polygon points="720,218 713,205 727,205" fill="#8A8781"/>
+
+  <rect x="540" y="220" width="360" height="100" rx="5" fill="#FAF9F5" stroke="#D5D0C0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="720" y="246" font-size="15" fill="#1F1E1D" text-anchor="middle">subshell: module() runs and evals here</text>
+  <text x="720" y="272" font-size="15" fill="#5C5A54" text-anchor="middle">PATH changes in the subshell</text>
+  <text x="720" y="298" font-size="15" fill="#5C5A54" text-anchor="middle">loop ends, subshell exits, changes gone</text>
+
+  <rect x="540" y="340" width="360" height="68" rx="5" fill="#FFFFFF" stroke="#C2603F" stroke-width="2"/>
+  <text x="720" y="368" font-size="15" font-weight="600" fill="#C2603F" text-anchor="middle">Your shell: nothing changed, no error</text>
+  <text x="720" y="392" font-size="15" fill="#1F1E1D" text-anchor="middle">LOADEDMODULES is as it was before</text>
+
+  <text x="480" y="466" font-size="15" fill="#5C5A54" text-anchor="middle">Dashed boxes are separate processes. Their environment ends when they exit.</text>
+</svg>

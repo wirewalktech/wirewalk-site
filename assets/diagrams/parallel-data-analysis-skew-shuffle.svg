@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>A hot partition sets the stage time at 4 GPUs and at 8</title>
+<desc>Two task timelines. With 4 GPUs and with 8 GPUs the seven ordinary partitions finish early, while the one oversized partition runs on a single GPU for the same time, so the stage ends at the same point.</desc>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="19" fill="#1F1E1D" text-anchor="start" font-weight="600">4 GPUs</text>
+<text x="40" y="93" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 1</text>
+<rect x="110" y="78" width="300" height="20" rx="3" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="260" y="93" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">hot partition</text>
+<text x="40" y="123" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 2</text>
+<rect x="110" y="108" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<rect x="150" y="108" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<rect x="190" y="108" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="40" y="153" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 3</text>
+<rect x="110" y="138" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<rect x="150" y="138" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="40" y="183" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 4</text>
+<rect x="110" y="168" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<rect x="150" y="168" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<line x1="110" y1="324" x2="440" y2="324" stroke="#8A8781" stroke-width="1.5" />
+<line x1="410" y1="66" x2="410" y2="332" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="410" y="354" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">stage ends</text>
+<text x="110" y="354" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">time</text>
+<text x="510" y="44" font-size="19" fill="#1F1E1D" text-anchor="start" font-weight="600">8 GPUs</text>
+<text x="510" y="93" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 1</text>
+<rect x="580" y="78" width="300" height="20" rx="3" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="730" y="93" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">hot partition</text>
+<text x="510" y="123" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 2</text>
+<rect x="580" y="108" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="153" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 3</text>
+<rect x="580" y="138" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="183" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 4</text>
+<rect x="580" y="168" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="213" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 5</text>
+<rect x="580" y="198" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="243" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 6</text>
+<rect x="580" y="228" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="273" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 7</text>
+<rect x="580" y="258" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<text x="510" y="303" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">GPU 8</text>
+<rect x="580" y="288" width="36" height="20" rx="3" fill="#D5D0C0" fill-opacity="0.45" stroke="#8A8781" stroke-width="1.5" />
+<line x1="580" y1="324" x2="910" y2="324" stroke="#8A8781" stroke-width="1.5" />
+<line x1="880" y1="66" x2="880" y2="332" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="880" y="354" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">stage ends</text>
+<text x="580" y="354" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">time</text>
+<text x="110" y="230" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">7 ordinary partitions share</text>
+<text x="110" y="252" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">3 GPUs, then those GPUs idle</text>
+<line x1="40" y1="378" x2="920" y2="378" stroke="#D5D0C0" stroke-width="1" />
+<text x="40" y="408" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">One task processes one partition. Doubling the GPUs shortens the ordinary work;</text>
+<text x="40" y="428" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">the stage still waits for the hot partition until the plan or the data layout splits it.</text>
+</svg>

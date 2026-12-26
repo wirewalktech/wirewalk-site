@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>The four routes to test around an SSH bastion</title>
+<desc>Four numbered access cases: an approved administrator reaching managed hosts through the bastion is allowed, an unrelated user is stopped at the bastion, direct SSH from an ordinary client network to the managed hosts is refused, and a separate emergency console route still works.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="520" fill="#FAF9F5"/>
+<text x="40" y="40" font-size="18" font-weight="600">Four routes to test once the bastion is in place</text>
+
+<rect x="40" y="80" width="240" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="160" y="116" text-anchor="middle">Approved administrator</text>
+<rect x="40" y="160" width="240" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="160" y="196" text-anchor="middle">Unrelated user</text>
+<rect x="40" y="280" width="240" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="160" y="316" text-anchor="middle">Ordinary client network</text>
+<rect x="40" y="380" width="240" height="60" fill="#FFFFFF" stroke="#8A8781" stroke-dasharray="6 5"/>
+<text x="160" y="416" text-anchor="middle">Emergency console access</text>
+
+<rect x="400" y="80" width="160" height="140" fill="#FFFFFF" stroke="#8A8781" stroke-width="2"/>
+<text x="480" y="146" text-anchor="middle" font-weight="600">Bastion</text>
+<text x="480" y="168" text-anchor="middle" fill="#5C5A54">sessions logged</text>
+
+<rect x="720" y="80" width="200" height="360" fill="#FFFFFF" stroke="#8A8781" stroke-width="2"/>
+<text x="820" y="254" text-anchor="middle" font-weight="600">Managed hosts</text>
+<text x="820" y="276" text-anchor="middle" fill="#5C5A54">sshd and network policy</text>
+
+<line x1="280" y1="110" x2="400" y2="110" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="560" y1="110" x2="720" y2="110" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<text x="640" y="100" text-anchor="middle">1 allowed</text>
+
+<line x1="280" y1="190" x2="400" y2="190" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="560" y1="190" x2="630" y2="190" stroke="#8A8781" stroke-width="2"/>
+<line x1="630" y1="176" x2="630" y2="204" stroke="#8A8781" stroke-width="3"/>
+<text x="640" y="180" fill="#5C5A54">2 denied</text>
+
+<line x1="280" y1="310" x2="676" y2="310" stroke="#C2603F" stroke-width="2.5"/>
+<line x1="676" y1="294" x2="676" y2="326" stroke="#C2603F" stroke-width="4"/>
+<text x="478" y="298" text-anchor="middle" fill="#C2603F" font-weight="600">3 direct SSH, skipping the bastion: must be refused</text>
+
+<line x1="280" y1="410" x2="720" y2="410" stroke="#8A8781" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="500" y="398" text-anchor="middle">4 emergency route: works, owned and audited</text>
+
+<text x="40" y="490" fill="#5C5A54">Define the expected result for each case, then test it. If case 3 still connects, the bastion and its logging are optional.</text>
+</svg>

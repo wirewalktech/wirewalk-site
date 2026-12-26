@@ -51,6 +51,8 @@ For rolling features, also enforce the lower bound of the chosen lookback window
 
 The simple pair of predicates is a design sketch, not a complete temporal database implementation. If a source row can be corrected, select the latest version available at the cutoff rather than the latest version today. A correction that moves a payment or sensor reading backward in event time can otherwise contaminate an entire historical dataset.
 
+<figure class="lab-figure"><img src="/assets/diagrams/training-data-point-in-time-leakage.svg" alt="Timeline showing three source records against the prediction cutoff: one that happened and arrived before it, one that happened before but arrived after, and a repair code recorded after." width="960" height="380" loading="lazy" decoding="async"><figcaption><strong>Event time and knowledge time.</strong> Read each row left to right: the hollow dot is when the event happened, the filled dot is when the system knew about it, and only a row that ends before the dashed cutoff is a legitimate input.</figcaption></figure>
+
 ## Join aggregates at the correct grain
 
 A common leak appears in group-level features: average customer spend, neighborhood failure rate, or supplier reliability is calculated across the complete dataset and then joined onto earlier rows. The aggregate includes later outcomes, sometimes including the row's own target.
@@ -74,6 +76,8 @@ Imputation values, scaling parameters, selected features, encodings, and dimensi
 Target encodings require extra care because the transform itself uses labels. A training row's encoded value should not simply reveal its own label through a small group average. Use an appropriate out-of-fold construction within the training set and preserve the distinction between training-time and serving-time lookup behavior.
 
 Inspect less obvious inputs too: filenames containing diagnosis codes, document templates introduced after an outcome, and identifiers assigned in chronological order. A high feature importance can be a clue to a broken dataset rather than an insight into the domain.
+
+**The patient ID that predicted cancer.** The KDD Cup 2008 task was detecting breast cancer from mammography data. As [Kaufman, Rosset and Perlich recount in their KDD 2011 paper on leakage](https://doi.org/10.1145/2020408.2020496), the patient ID, a field most competitors ignored, turned out to carry strong predictive power. Their hypothesis is that records from several sources were merged with consecutive IDs per source, so the identifier revealed where a patient came from and, indirectly, the diagnosis. The same paper covers the INFORMS 2010 challenge on stock movements, where about 30 groups passed 0.9 AUC and the best passed 0.99 by drawing on data from after the prediction point. Neither score measured skill at the task.
 
 ## Treat labels as versioned data
 

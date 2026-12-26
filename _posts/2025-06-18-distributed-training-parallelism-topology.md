@@ -20,11 +20,25 @@ For inter-node communication, verify the installed ConnectX adapters, InfiniBand
 
 Place tensor-parallel groups on fast suitable paths because their intra-layer communication can be frequent. Choose data-parallel and pipeline boundaries using measured communication volume and stage balance. These are starting hypotheses to test, not an assumption that every model should use one fixed mapping.
 
+<figure class="lab-figure"><img src="/assets/diagrams/distributed-training-parallelism-topology.svg" alt="Two four-GPU servers, each forming one NVLink-connected tensor-parallel group and one data replica, joined through ConnectX adapters and an InfiniBand fabric." width="960" height="460" loading="lazy" decoding="async"><figcaption><strong>One starting layout.</strong> The accent marks the path that carries traffic inside every layer; the fabric between nodes carries the gradient synchronization between replicas, and both placements are hypotheses to measure.</figcaption></figure>
+
 ## Prove the NCCL path before interpreting scale
 
 [NCCL's archived 2.20 overview](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2205/user-guide/docs/overview.html) describes topology-aware GPU communication across NVLink, PCIe, InfiniBand, and sockets. NCCL is a communication library; it does not configure a healthy fabric or guarantee that the application selects the intended transport.
 
 Capture library versions and a small diagnostic log from an isolated allocation. Confirm the selected interfaces and transport, then run a collective workload matching the application's participating devices and relevant message sizes. Compare single-node and multi-node behavior before changing model hyperparameters. Test one communication path at a time and preserve the logs rather than enabling verbose output indefinitely on a large run.
+
+### Try it on your own system
+
+On a GPU node inside an allocation, two read-only commands show the paths, and two environment variables make NCCL report what it selected:
+
+```bash
+nvidia-smi topo -m
+nvidia-smi nvlink -s
+NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET <your short multi-GPU test command>
+```
+
+In the matrix, check that the GPUs you plan to put in one tensor-parallel group reach each other over NVLink and note which NIC sits closest to each GPU. In the link status, check that every expected link is up. In the NCCL log, read the network lines for the transport and device actually chosen.
 
 Finally, profile the actual training step. Good isolated collective bandwidth does not establish that communication is overlapped, that one rank is not starved by input, or that a pipeline stage is balanced. Qualify checkpoint writes and restart reads over the same fabric and storage system under representative concurrent load. The design must carry training and recovery traffic, not merely pass a standalone network benchmark.
 

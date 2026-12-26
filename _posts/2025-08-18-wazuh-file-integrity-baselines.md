@@ -37,6 +37,8 @@ Do not claim attribution unless the configured platform feature actually supplie
 
 Inspect the event on the manager and in the analyst view. Confirm hostname, path, timestamp, and the distinction between the original event and ingestion time. A correctly collected event assigned to no one is not an operational detection.
 
+**Alerts that reached no one who acted.** The Senate Commerce Committee majority staff's [analysis of the 2013 Target breach](https://commerce.senate.gov/services/files/6E528123-41FC-4C22-A696-A224BBADB6B5), dated March 26, 2014, counts unanswered tooling among its key findings: warnings generated automatically by Target's anti-intrusion software appear to have gone without a response while the attackers were installing their malware. Citing press reporting, the staff report says the intrusion detection product alerted on each installation and the security team did not react. About 40 million card accounts were exposed between November 27 and December 18, 2013. It was a different tool from file integrity monitoring, but the gap is the one this section tests: collection worked and the response path did not.
+
 Write a response note for each monitored path family. An unexpected SSH configuration change may require reviewing a deployment record and testing effective settings. An application template change may belong to the application team. Different changes should not all trigger the same emergency response.
 
 ## Handle legitimate deployments

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>BeeGFS reports reachability and consistency as two separate states</title>
+<desc>Two columns. Reachability has the states Online, Probably offline and Offline. Consistency has the states Good, Needs resync, Resyncing and Bad. A returning target is highlighted as Online together with Needs resync: reachable, but not yet a current copy.</desc>
+<defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker><marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect x="0" y="0" width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">One target, two answers</text>
+
+<text x="40" y="78" font-weight="600">Reachability: is the target answering?</text>
+<rect x="40" y="96" width="330" height="48" fill="#FFFFFF" stroke="#C2603F" stroke-width="3"/>
+<text x="58" y="125" font-weight="600">Online</text>
+<rect x="40" y="160" width="330" height="48" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="58" y="189">Probably offline</text>
+<rect x="40" y="224" width="330" height="48" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="58" y="253">Offline</text>
+
+<text x="590" y="78" font-weight="600">Consistency: is its data current?</text>
+<rect x="590" y="96" width="330" height="48" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="608" y="125">Good</text>
+<rect x="590" y="160" width="330" height="48" fill="#FFFFFF" stroke="#C2603F" stroke-width="3"/>
+<text x="608" y="189" font-weight="600">Needs resync</text>
+<rect x="590" y="224" width="330" height="48" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="608" y="253">Resyncing</text>
+<rect x="590" y="288" width="330" height="48" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="608" y="317">Bad  (a resync attempt failed)</text>
+
+<path d="M370,120 C470,120 490,184 588,184" fill="none" stroke="#C2603F" stroke-width="2" marker-end="url(#aa)"/>
+<text x="40" y="318" fill="#C2603F" font-weight="600">A returning target can be Online</text>
+<text x="40" y="342" fill="#C2603F" font-weight="600">and Needs resync at the same time</text>
+<text x="40" y="376" fill="#5C5A54">A single green host indicator can hide the right column.</text>
+</svg>

@@ -254,6 +254,8 @@ graph shows, which is why an aggregate fabric graph cannot find this. The unit o
 scarcity is a cable, and averaging over cables destroys the information you
 need.
 
+<figure class="lab-figure"><img src="/assets/diagrams/when-storage-is-actually-the-fabric.svg" alt="Two bar charts of per-link throughput on ISL ports 25 to 32: the write run is even at about 11 GiB/s per link, and the read run has ports 25 and 26 at 21.6 and 21.3, just under the 22.6 GiB/s ceiling, port 27 at 7.4 and the other five at zero." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>The same eight cables, two directions.</strong> Each bar is one inter-switch link from the table above, drawn against the 22.6 GiB/s payload ceiling; the accent bars are the two links that are full during the read run.</figcaption></figure>
+
 ### The row that makes it certain
 
 Port 27 is the most useful row in the table. One client is routed over it, and it

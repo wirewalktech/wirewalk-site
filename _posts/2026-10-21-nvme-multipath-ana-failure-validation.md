@@ -16,6 +16,8 @@ description: Validate Linux NVMe multipath and ANA using namespace identity, pat
 
 Two NVMe paths in an inventory can still share the component whose failure stops the application. They may traverse one adapter, switch, controller or power domain. The path count alone says little about the failure the storage service can tolerate.
 
+<figure class="lab-figure"><img src="/assets/diagrams/nvme-multipath-ana-failure-validation.svg" alt="Two layouts with two live NVMe paths from one host to one namespace: in one both paths cross a single switch, in the other each path has its own switch and controller." width="960" height="460" loading="lazy" decoding="async"><figcaption><strong>Same path count, different failure boundary.</strong> Both layouts report two paths; trace each one down and look for a box that both lines pass through.</figcaption></figure>
+
 Build the dependency map first, then test the intended failure boundary in an agreed maintenance experiment. Linux native NVMe multipath, controller state, ANA information and the application's completion behavior all contribute evidence. None is a substitute for the others.
 
 The examples use Linux and `nvme-cli` 2.11-style read-only commands. Transport support, policies and recovery behavior depend on the deployed kernel, distribution and storage product.
@@ -70,6 +72,8 @@ nvme ana-log /dev/nvme0 -o json
 ```
 
 The [ANA-log reference](https://github.com/linux-nvme/nvme-cli/blob/v2.11/Documentation/nvme-ana-log.txt) requires a controller character device. Record state and collection time for the relevant paths. Not every device supports the same capability set, and a static snapshot does not describe how quickly a transition becomes visible during failure.
+
+**How the host finds out that a path changed.** ANA reached Linux through a nine-patch series that Christoph Hellwig posted in July 2018, [implementing NVMe 1.3 TP 4004](https://lore.kernel.org/all/20180726153505.4153-1-hch@lst.de/t/). The main patch names three occasions on which the host reads the ANA log: once while the controller initializes, when the controller sends an ANA change notice, and when a command comes back with an ANA-specific status code. The definitions patch in the same series lists five states, not two: optimized, non-optimized, inaccessible, persistent loss and change. A snapshot shows the result of the last read. The pause the application sees in a failure test depends on how quickly the storage system raises that notice or fails that command, and only a timed test measures it.
 
 For NVMe over Fabrics, retain transport endpoints and the network path. For a supported dual-port local configuration, retain PCIe and platform relationships. In both cases, map the shared subsystem that can affect every path at once.
 

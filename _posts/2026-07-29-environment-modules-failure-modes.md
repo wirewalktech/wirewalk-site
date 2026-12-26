@@ -48,6 +48,8 @@ LOADEDMODULES=gcc/12.3.0; export LOADEDMODULES;
 That is the shape of it, abridged: a real Lmod run also emits `_LMFILES_`, reference counts and
 its serialized module table, which is noise for this purpose but worth seeing once.
 
+<figure class="lab-figure"><img src="/assets/diagrams/environment-modules-failure-modes.svg" alt="Side by side: a module load typed at the prompt is evaluated in the current shell, while the same load inside a pipeline stage is evaluated in a forked subshell that exits." width="960" height="480" loading="lazy" decoding="async"><figcaption><strong>Where the eval lands.</strong> Read each column top to bottom: the left ends with the change in your shell, the right ends with the change in a process that no longer exists.</figcaption></figure>
+
 Two consequences follow. First, the effect of `module load` is confined to the shell that ran the
 `eval`; put it anywhere the shell forks and it lands in a child that exits immediately. Second,
 the shell code has to have stdout to itself, so diagnostics go somewhere else — and where they go
@@ -594,6 +596,8 @@ file itself as a shell script, so a Python entry point fails with shell syntax e
 source instead of `bad interpreter`. Check the constant on the kernel in front of you rather than
 quoting either number. The fix is the same in both cases: a shorter install prefix, or a small
 POSIX `sh` wrapper that `exec`s the real interpreter.
+
+**Why the kernel refuses the path but still cuts the arguments.** The first attempt to stop executing a cut-off shebang rejected any over-long line. Linus Torvalds [reverted it on February 14, 2019](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=cb5b020a8d38f77209d0472a0fea755299a8ec78) after a report from Samuel Dionne-Riel: people depended on the truncation, because an interpreter such as perl re-reads the line itself to recover its full argument list. Four days later Kees Cook's [narrower version](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b5372fe5dc84235dbe04998efdede3c4daa866a9) restored the protection for the interpreter path and left arguments truncated as before. The buffer itself went from 128 to 256 the following month, in [a commit by Oleg Nesterov](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6eb3c3d0a52dca337e327ae8868ca1f44a712e02) whose stated reason was applications run from networked file systems, where IT-mandated project volume layouts push paths past 128 characters.
 
 The rule that prevents all five: never validate a build on the node that produced it. Build
 anywhere; test on a node that has never had the toolchain loaded.

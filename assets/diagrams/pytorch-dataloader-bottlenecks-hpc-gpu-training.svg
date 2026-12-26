@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three diagnostic runs, each adding one part of the input path</title>
+<desc>Run 1 reuses a batch already on the GPU and exercises only model execution. Run 2 reuses batches in host memory and adds the host-to-device transfer. Run 3 reads the real dataset and adds filesystem access, decoding, augmentation and worker coordination.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#1F1E1D">Three runs, each adding one part of the path</text>
+<g font-size="16" font-weight="600" fill="#1F1E1D">
+<text x="40" y="104">Run 1</text><text x="40" y="194">Run 2</text><text x="40" y="284">Run 3</text>
+</g>
+<g font-size="15" fill="#5C5A54">
+<text x="40" y="126">batch on GPU</text><text x="40" y="216">batch in host RAM</text><text x="40" y="306">real dataset</text>
+</g>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="2">
+<rect x="700" y="76" width="220" height="60" rx="6"/>
+<rect x="700" y="166" width="220" height="60" rx="6"/>
+<rect x="700" y="256" width="220" height="60" rx="6"/>
+<rect x="500" y="256" width="180" height="60" rx="6"/>
+</g>
+<rect x="500" y="166" width="180" height="60" rx="6" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2.5"/>
+<rect x="200" y="256" width="280" height="60" rx="6" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2.5"/>
+<g font-size="15" fill="#1F1E1D" text-anchor="middle">
+<text x="810" y="111">model execution</text><text x="810" y="201">model execution</text><text x="810" y="291">model execution</text>
+<text x="590" y="201">host-to-device copy</text><text x="590" y="291">host-to-device copy</text>
+<text x="340" y="281">filesystem, decode, augment,</text><text x="340" y="302">worker coordination</text>
+</g>
+<text x="590" y="156" font-size="15" font-weight="600" fill="#C2603F" text-anchor="middle">added in run 2</text>
+<text x="340" y="246" font-size="15" font-weight="600" fill="#C2603F" text-anchor="middle">added in run 3</text>
+<text x="480" y="356" font-size="15" fill="#5C5A54" text-anchor="middle">Same model, batch size, precision and device placement in all three.</text>
+<text x="480" y="378" font-size="15" fill="#5C5A54" text-anchor="middle">Box widths are not durations: stages overlap, so the gaps say where to look, not what each stage costs.</text>
+</svg>

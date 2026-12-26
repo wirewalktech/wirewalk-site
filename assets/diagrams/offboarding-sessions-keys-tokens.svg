@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>What disabling the directory account does and does not cover</title>
+<desc>A disabled directory account connects directly to one of five access forms, new SSO logins. Existing browser sessions, API tokens, SSH keys or certificates and active server sessions each have their own control and need their own test.</desc>
+<defs>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+<text x="40" y="40" font-size="18" font-weight="600">One directory change, five forms of access</text>
+
+<rect x="40" y="196" width="230" height="76" fill="#FFFFFF" stroke="#8A8781" stroke-width="2"/>
+<text x="155" y="230" text-anchor="middle" font-weight="600">Directory account</text>
+<text x="155" y="252" text-anchor="middle" font-weight="600">disabled</text>
+
+<line x1="270" y1="216" x2="400" y2="100" stroke="#C2603F" stroke-width="2.5" marker-end="url(#aa)"/>
+<line x1="270" y1="226" x2="400" y2="170" stroke="#D5D0C0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="270" y1="236" x2="400" y2="240" stroke="#D5D0C0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="270" y1="246" x2="400" y2="310" stroke="#D5D0C0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="270" y1="256" x2="400" y2="380" stroke="#D5D0C0" stroke-width="2" stroke-dasharray="6 5"/>
+
+<rect x="400" y="72" width="520" height="56" fill="#C2603F" fill-opacity="0.12" stroke="#C2603F" stroke-width="2"/>
+<text x="416" y="96" font-weight="600">New SSO login</text>
+<text x="416" y="116" fill="#5C5A54">Denied after the intended control takes effect</text>
+
+<rect x="400" y="142" width="520" height="56" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="416" y="166" font-weight="600">Existing browser session</text>
+<text x="416" y="186" fill="#5C5A54">Ends within the documented interval or workflow</text>
+
+<rect x="400" y="212" width="520" height="56" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="416" y="236" font-weight="600">API token</text>
+<text x="416" y="256" fill="#5C5A54">Revoked or replaced at its issuing system</text>
+
+<rect x="400" y="282" width="520" height="56" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="416" y="306" font-weight="600">SSH key or certificate</text>
+<text x="416" y="326" fill="#5C5A54">Removed at every source that authorizes a new session</text>
+
+<rect x="400" y="352" width="520" height="56" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="416" y="376" font-weight="600">Active server session</text>
+<text x="416" y="396" fill="#5C5A54">Handled by the approved session procedure</text>
+
+<text x="40" y="448" fill="#5C5A54">Only the first row is the directory change itself. The dashed rows may keep working until their own</text>
+<text x="40" y="470" fill="#5C5A54">control is applied, so each one gets its own access attempt and timestamp in the record.</text>
+</svg>

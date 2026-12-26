@@ -42,6 +42,8 @@ Keep raw retention, curated analytical storage, and temporary query output disti
 
 Partition pruning excludes whole directory or object groups based on partition values. Column pruning reads only requested columns from a suitable columnar representation. Row-group or page-level statistics may allow the engine to skip additional data inside files.
 
+<figure class="lab-figure"><img src="/assets/diagrams/big-data-partitioning-columnar-small-files.svg" alt="Three panels showing partition pruning skipping whole date directories, column pruning skipping unrequested columns, and row-group statistics skipping row groups whose minimum and maximum exclude the filter value." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Three levels of not reading.</strong> Each panel shows one query clause and the part of the dataset it lets the engine leave untouched; the highlighted pieces are the only ones read.</figcaption></figure>
+
 These mechanisms operate at different levels. A date partition is valuable when queries commonly restrict dates. It does little for a query that always reads all dates and filters only on an unrelated key. A columnar file helps a narrow projection even when no partition can be eliminated.
 
 The [Apache Parquet format documentation](https://github.com/apache/parquet-format/tree/apache-parquet-format-2.10.0) describes row groups, column chunks, and pages. A format's ability to carry statistics does not guarantee that every writer produces useful statistics or that every query engine uses them for every predicate.
@@ -62,9 +64,22 @@ Avoid encoding sensitive values into object names without considering where name
 
 Tiny files create work before useful data processing begins: listing, metadata lookup, task scheduling, opens, and footer reads. In object storage, request latency and request counts can matter even when total bytes are modest. On a shared filesystem, metadata operations can become the limiting resource.
 
+**Where the listing cost comes from.** Amazon S3's [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) call hands back at most 1,000 keys per request, and each further page needs the continuation token from the page before it. A prefix holding one million objects therefore costs at least 1,000 list requests, and a single lister has to make them one after another, before the first footer is opened. Four thousand files under the same prefix list in four.
+
 Use an illustrative comparison: one terabyte split into one million files presents a very different planning and opening workload from the same bytes split into several thousand files. That observation does not establish a universal ideal size. Large files can reduce parallelism for some readers or make small updates more expensive.
 
 Measure planning time separately from scan time. Count files opened, tasks launched, bytes read, and useful rows returned. A result that improves only after caching the file listing points toward metadata or planning work rather than raw sequential bandwidth.
+
+### Try it on your own system
+
+Before benchmarking a scan, count what the planner has to list. On a POSIX or mounted filesystem with GNU `find`, point this at one table or one partition directory:
+
+```bash
+find /path/to/table -type f -name '*.parquet' -printf '%s\n' | sort -n |
+  awk '{a[NR]=$1} END {printf "files %d  median %.1f MiB  largest %.1f MiB\n", NR, a[int((NR+1)/2)]/2^20, a[NR]/2^20}'
+```
+
+Look for a file count far out of proportion to the bytes: hundreds of thousands of files with a median of a few MiB or less. The walk is itself a metadata workload, so start with a single partition and note how long it takes.
 
 ## Size files and row groups together with concurrency
 

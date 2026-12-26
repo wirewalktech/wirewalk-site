@@ -51,6 +51,19 @@ For each excluded or accepted finding, record the rule, affected systems, operat
 
 A score without these states hides the information an auditor or operator needs most.
 
+### Try it on your own system
+
+This evaluates one profile without remediating, writes results only under `/tmp`, and counts rules by result state. Use a profile ID from the first command, and run it with the same privileges your real scans use.
+
+```bash
+oscap info --profiles /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+oscap xccdf eval --profile <profile-id> --results /tmp/scan-results.xml --report /tmp/scan-report.html /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+echo "exit=$?"
+grep -o '<result>[a-z]*</result>' /tmp/scan-results.xml | sort | uniq -c
+```
+
+Per the [oscap man page](https://manpages.ubuntu.com/manpages/noble/man8/oscap.8.html), exit 0 means every rule passed, 1 means an evaluation error, and 2 means at least one rule failed or came back unknown. The last command is the part the score hides: how many rules were `pass`, `fail`, `notapplicable`, `notselected` or `error`.
+
 ## Test remediation as a service change
 
 Do not enable automatic remediation across an estate as the first experiment. Review proposed changes, apply a small subset to a pilot, and test application behavior and recovery access.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1F1E1D">
+<title>Cumulative totals against a measured window</title>
+<desc>Illustrative sketch of two port counters over time. Port A has a very large total that has not moved for years. Port B has a small total that is rising inside a fifteen minute sampling window. Only the change inside the window identifies the link that is degrading now.</desc>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600">The total is history. The delta is the present.</text>
+<text x="40" y="70" font-size="15" fill="#5C5A54">Illustrative values, vertical axis not to scale</text>
+<line x1="80" y1="100" x2="80" y2="360" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="80" y1="360" x2="920" y2="360" stroke="#8A8781" stroke-width="1.5"/>
+<text x="80" y="390" font-size="15" fill="#5C5A54">last reset, years ago</text>
+<text x="48" y="236" font-size="15" fill="#5C5A54" text-anchor="middle" transform="rotate(-90 48 236)">cumulative symbol errors</text>
+<rect x="700" y="100" width="150" height="260" fill="#C2603F" fill-opacity="0.10"/>
+<line x1="700" y1="100" x2="700" y2="360" stroke="#C2603F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="850" y1="100" x2="850" y2="360" stroke="#C2603F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="700" y="390" font-size="15" fill="#C2603F" text-anchor="middle">t0</text>
+<text x="850" y="390" font-size="15" fill="#C2603F" text-anchor="middle">t1</text>
+<text x="775" y="416" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">15 minutes under load</text>
+<path d="M80,360 L150,300 L210,180 L250,140 L920,140" fill="none" stroke="#8A8781" stroke-width="2.5"/>
+<path d="M80,358 L700,352 L850,300 L920,276" fill="none" stroke="#1F1E1D" stroke-width="2.5"/>
+<text x="290" y="126" font-weight="600">Port A</text>
+<text x="350" y="126" font-size="15" fill="#5C5A54">total 2,140,000, delta 0: old history</text>
+<text x="290" y="336" font-weight="600">Port B</text>
+<text x="350" y="336" font-size="15" fill="#5C5A54">total 310, delta +290: failing now</text>
+<circle cx="700" cy="352" r="5" fill="#C2603F"/><circle cx="850" cy="300" r="5" fill="#C2603F"/>
+<circle cx="700" cy="140" r="5" fill="#C2603F"/><circle cx="850" cy="140" r="5" fill="#C2603F"/>
+</svg>

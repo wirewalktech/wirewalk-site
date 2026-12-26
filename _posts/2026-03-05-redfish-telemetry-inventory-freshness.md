@@ -44,6 +44,8 @@ The [DMTF Telemetry white paper](https://www.dmtf.org/sites/default/files/standa
 
 For a hypothetical report, the collector might receive data at 12:05 while a metric's observation timestamp is 12:01. A four-minute age may be acceptable for inventory trending and unsuitable for a rapid thermal alert. Freshness policy should follow the operational use, with clock uncertainty considered explicitly.
 
+<figure class="lab-figure"><img src="/assets/diagrams/redfish-telemetry-inventory-freshness.svg" alt="Timeline of a hypothetical Redfish report: the metric is observed at 12:01, the report is generated later, and the collector receives it at 12:05, four minutes after the observation." width="960" height="340" loading="lazy" decoding="async"><figcaption><strong>Three clocks on one reading.</strong> Read left to right; the bracket is the age the value already has when the collector first sees it.</figcaption></figure>
+
 ## Carry units and scope through every transformation
 
 Normalize units only with a documented conversion. Retain the original value and unit in troubleshooting evidence when practical. A number copied into a generic `power` series without identifying watts, aggregation scope and interval is difficult to interpret later.

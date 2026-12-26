@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Stages between a transfer request and data a remote job can read</title>
+<desc>Six stages in a row: source storage read, source transfer host, WAN path, destination transfer host, destination storage write, and verification plus metadata. A short bracket shows that the announced link rate describes only the WAN path. A long accent bracket shows the interval to accept against: transfer request until files are verified and readable by the job. Queue wait is measured separately.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="40" fill="#1F1E1D" font-size="20" font-weight="600">Where the time goes between "transfer requested" and "job can read it"</text>
+<text x="40" y="64" fill="#5C5A54">Record a rate or a duration for every stage, under daytime load.</text>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="130" width="130" height="80" rx="4"/>
+<rect x="190" y="130" width="130" height="80" rx="4"/>
+<rect x="340" y="130" width="130" height="80" rx="4"/>
+<rect x="490" y="130" width="130" height="80" rx="4"/>
+<rect x="640" y="130" width="130" height="80" rx="4"/>
+<rect x="790" y="130" width="130" height="80" rx="4"/>
+</g>
+<g stroke="#8A8781" stroke-width="1.5">
+<line x1="170" y1="170" x2="190" y2="170"/><line x1="320" y1="170" x2="340" y2="170"/><line x1="470" y1="170" x2="490" y2="170"/><line x1="620" y1="170" x2="640" y2="170"/><line x1="770" y1="170" x2="790" y2="170"/>
+</g>
+<g fill="#1F1E1D" text-anchor="middle">
+<text x="105" y="165">Source</text><text x="105" y="187">storage read</text>
+<text x="255" y="165">Transfer</text><text x="255" y="187">host</text>
+<text x="405" y="165">WAN</text><text x="405" y="187">path</text>
+<text x="555" y="165">Transfer</text><text x="555" y="187">host</text>
+<text x="705" y="165">Destination</text><text x="705" y="187">storage write</text>
+<text x="855" y="165">Verify and</text><text x="855" y="187">metadata</text>
+</g>
+<path d="M340 118 v-10 h130 v10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="405" y="96" fill="#5C5A54" text-anchor="middle">what the link rate describes</text>
+<path d="M40 232 v12 h880 v-12" fill="none" stroke="#C2603F" stroke-width="2.5"/>
+<text x="480" y="274" fill="#C2603F" text-anchor="middle" font-weight="600">what to accept against: request until files are verified and readable by the job</text>
+<line x1="40" y1="310" x2="920" y2="310" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="40" y="340" fill="#1F1E1D">Measured separately: queue wait at the remote cluster.</text>
+<text x="40" y="366" fill="#5C5A54">Add it when comparing the whole workflow with a local run. Repeat after interrupting a transfer.</text>
+</svg>

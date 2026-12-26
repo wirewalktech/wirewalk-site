@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>What happens as a cgroup's charged memory crosses memory.high and reaches memory.max</title>
+<desc>A horizontal bar of charged memory with two boundaries. Below memory.high nothing is enforced. Above memory.high tasks are throttled into reclaim and the high counter grows while nothing is killed. At memory.max the max counter grows and a failed reclaim leads to oom and oom_kill events.</desc>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600" fill="#1F1E1D">Two boundaries, two different failures</text>
+<text x="40" y="72" font-size="15" fill="#5C5A54">memory.current grows to the right</text>
+<rect x="40" y="130" width="300" height="46" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="340" y="130" width="300" height="46" fill="#C2603F" fill-opacity="0.18" stroke="#C2603F" stroke-width="2.5"/>
+<rect x="640" y="130" width="280" height="46" fill="none" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="340" y1="104" x2="340" y2="190" stroke="#C2603F" stroke-width="2.5"/>
+<line x1="640" y1="104" x2="640" y2="190" stroke="#1F1E1D" stroke-width="2.5"/>
+<text x="340" y="96" font-size="16" font-weight="600" fill="#C2603F" text-anchor="middle">memory.high</text>
+<text x="640" y="96" font-size="16" font-weight="600" fill="#1F1E1D" text-anchor="middle">memory.max</text>
+<text x="780" y="159" font-size="15" fill="#5C5A54" text-anchor="middle">cannot be charged</text>
+<g font-size="16" fill="#1F1E1D">
+<text x="40" y="226" font-weight="600">Below memory.high</text>
+<text x="40" y="256" fill="#5C5A54">Neither boundary is enforced.</text>
+<text x="40" y="278" fill="#5C5A54">A large file cache here is</text>
+<text x="40" y="300" fill="#5C5A54">not a problem by itself.</text>
+<text x="350" y="226" font-weight="600" fill="#C2603F">Above memory.high</text>
+<text x="350" y="256" fill="#5C5A54">Tasks are throttled and sent</text>
+<text x="350" y="278" fill="#5C5A54">into reclaim. The high counter</text>
+<text x="350" y="300" fill="#5C5A54">grows and PSI stall time can</text>
+<text x="350" y="322" fill="#5C5A54">rise. Nothing is killed.</text>
+<text x="660" y="226" font-weight="600">At memory.max</text>
+<text x="660" y="256" fill="#5C5A54">The max counter grows. If</text>
+<text x="660" y="278" fill="#5C5A54">reclaim cannot get back under,</text>
+<text x="660" y="300" fill="#5C5A54">oom and then oom_kill grow.</text>
+</g>
+<text x="40" y="372" font-size="15" fill="#5C5A54">Counters are the keys in memory.events and memory.events.local.</text>
+</svg>

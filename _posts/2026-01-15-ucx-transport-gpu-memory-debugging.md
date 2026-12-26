@@ -18,6 +18,8 @@ Seeing an RDMA adapter in `ucx_info` proves that the installed tool can discover
 
 Those distinctions are especially useful when a CPU-buffer benchmark works but a GPU-buffer job fails, or when a host test performs well while the same executable inside a container takes a different path.
 
+<figure class="lab-figure"><img src="/assets/diagrams/ucx-transport-gpu-memory-debugging.svg" alt="Four stacked stages, from the libraries a rank loads through the MPI component and the UCX transport and device to the memory type moved, each paired with the evidence that proves it." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>Four selections, each proved separately.</strong> Read top to bottom: a pass at one stage says nothing about the stage below it, and the right column is the evidence to collect inside the job.</figcaption></figure>
+
 The reference stack here is **UCX 1.18.0**, released in January 2025, with **Open MPI 5.0.x** examples. Pin the actual build, providers and application image. Another MPI implementation can use UCX through a different integration and should be inspected through its own supported controls.
 
 ## Inventory the build the ranks will load

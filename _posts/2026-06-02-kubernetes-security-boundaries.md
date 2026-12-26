@@ -18,6 +18,8 @@ Record whether the application needs privilege, host access, outbound network de
 
 Kubernetes documents the Privileged, Baseline, and Restricted [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/). Choose and enforce an appropriate policy for the target release, with reviewed exceptions for infrastructure components that need additional privileges.
 
+**Why "for the target release" matters.** Admission control is the boundary that has changed most between releases. The [Kubernetes v1.25 announcement](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/) of August 2022 records that PodSecurityPolicy, deprecated in v1.21, was removed in that release, and that Pod Security Admission graduated to stable as its replacement. Manifests and runbooks written for the older API describe a control that a current cluster no longer has.
+
 ## Inspect the deployed objects
 
 Using an authorized read-only Kubernetes context:
@@ -56,6 +58,19 @@ Test a synthetic file through the application's actual container identity. Confi
 ## Exercise rejected workloads
 
 Use a disposable manifest that requests a prohibited capability and confirm admission rejects it. Then deploy a compliant workload and run its business transaction. Both results are necessary: a policy that rejects all work is not an acceptable application platform.
+
+### Try it on your own system
+
+Two checks that change nothing. The first asks the API server how a stricter level would treat the pods already running; the Kubernetes [namespace-label guide](https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/) documents this server-side dry run. The second lists what the namespace's default service account may do, and needs permission to impersonate it; the first needs permission to update the namespace.
+
+```bash
+kubectl label --dry-run=server --overwrite ns example-app \
+  pod-security.kubernetes.io/enforce=restricted
+kubectl auth can-i --list -n example-app \
+  --as=system:serviceaccount:example-app:default
+```
+
+Warnings from the first command name the existing pods that would violate `restricted`. In the second, look for verbs on secrets or wildcard resources that the workload never needed.
 
 ## Keep the evidence tied to the release
 

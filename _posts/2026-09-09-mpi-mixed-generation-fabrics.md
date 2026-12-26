@@ -71,6 +71,8 @@ at a quarter rate. Nothing logs an error, because from the fabric's point of vie
 nothing is wrong — the two ends negotiated the best width they could agree on,
 and that is what negotiation is for.
 
+<figure class="lab-figure"><img src="/assets/diagrams/mpi-mixed-generation-fabrics.svg" alt="One NDR link drawn with four trained lanes and again with two, beside the rate each of ibstat, ibstatus and iblinkinfo prints for it." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Same link, two widths.</strong> Compare the two iblinkinfo lines: the per-lane figure is identical and only the width prefix shows the lost half.</figcaption></figure>
+
 Causes: a damaged or partially seated cable, a transceiver with a failed lane, a
 splitter cable in a port that is not configured to split, or a port configured to
 split that has a straight cable in it.

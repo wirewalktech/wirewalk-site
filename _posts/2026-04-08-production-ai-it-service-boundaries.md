@@ -52,6 +52,16 @@ These are operating recommendations. They should be implemented with the identit
 
 Model releases can contain executable code, custom operators, serialized objects, and dependency requirements. Review the loading path and artifact origin. A filename ending in “weights” is not an integrity guarantee.
 
+**PyTorch changed its own default over this.** `torch.load` is built on Python's pickle, and
+unpickling a file can run code chosen by whoever wrote it. PyTorch began warning about the
+coming change in version 2.4, and
+[starting in version 2.6](https://docs.pytorch.org/docs/2.6/_sources/notes/serialization.rst.txt)
+`torch.load` uses `weights_only=True` unless a `pickle_module` argument is passed. The
+[developer announcement](https://dev-discuss.pytorch.org/t/bc-breaking-change-torch-load-is-being-flipped-to-use-weights-only-true-by-default-in-the-nightlies-after-137602/2573)
+from November 2024 gives arbitrary code execution as the reason. A loading script that sets
+`weights_only=False` to get an old checkpoint working has put the old behavior back, so search
+for that flag when reviewing a loading path.
+
 Pin artifact revisions, preserve checksums, and limit who can publish to the location serving processes trust. Where available, use an appropriate signed-artifact or provenance workflow and verify it during promotion. A checksum detects a change only when the expected checksum comes from a trusted record.
 
 Build an inventory of runtime, tokenizer, preprocessing, model, and custom-code versions. The [scikit-learn 1.4 persistence guidance](https://scikit-learn.org/1.4/model_persistence.html) discusses risks and compatibility concerns for persisted models; apply the same scrutiny to the actual serialization and loading mechanism in your stack.

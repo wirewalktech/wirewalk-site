@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>OpenSM routing engine fallback chain</title>
+<desc>Three boxes in a row, ftree then updn then minhop, joined by arrows; the arrow from ftree to updn is highlighted as the fallback that is logged but does not fail.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="380" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">routing_engine ftree,updn,minhop is a fallback chain</text>
+<text x="40" y="66" fill="#5C5A54">OpenSM tries each engine in order and keeps the first one that accepts the fabric.</text>
+<rect x="40" y="96" width="250" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1"/>
+<text x="56" y="126" font-size="20" font-weight="600">ftree</text>
+<text x="274" y="126" text-anchor="end" fill="#5C5A54">tried first</text>
+<text x="56" y="160">Needs a compliant fat tree:</text>
+<text x="56" y="184">matching port groups per</text>
+<text x="56" y="208">rank, CAs at one level.</text>
+<rect x="355" y="96" width="250" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1"/>
+<text x="371" y="126" font-size="20" font-weight="600">updn</text>
+<text x="589" y="126" text-anchor="end" fill="#5C5A54">tried second</text>
+<text x="371" y="160">Routes any topology.</text>
+<text x="371" y="184">Roots are guessed unless</text>
+<text x="371" y="208">root_guid_file names them.</text>
+<rect x="670" y="96" width="250" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1"/>
+<text x="686" y="126" font-size="20" font-weight="600">minhop</text>
+<text x="904" y="126" text-anchor="end" fill="#5C5A54">last resort</text>
+<text x="686" y="160">Shortest path only.</text>
+<text x="686" y="184">No protection against</text>
+<text x="686" y="208">credit loops.</text>
+<line x1="292" y1="171" x2="351" y2="171" stroke="#C2603F" stroke-width="3" marker-end="url(#aa)"/>
+<line x1="607" y1="171" x2="666" y2="171" stroke="#8A8781" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="322" y1="181" x2="322" y2="286" stroke="#C2603F" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="322" y="308" text-anchor="middle" fill="#C2603F" font-weight="600">ftree declines: logged, not a failure, and the subnet still comes up</text>
+<text x="40" y="350" fill="#5C5A54">The config file shows the whole chain. Only opensm.log says which box the sweep stopped in.</text>
+
+</svg>

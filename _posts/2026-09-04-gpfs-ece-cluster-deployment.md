@@ -58,6 +58,8 @@ losing that one server costs you two strips.
 | 4+2p | 6 | 8 | 1 | **2** |
 | 4+3p | 7 | 8 | 1 | 2 (3 needs 9 or more servers) |
 
+<figure class="lab-figure"><img src="/assets/diagrams/gpfs-ece-cluster-deployment.svg" alt="Strips of one stripe on eight servers: an 8+2p stripe puts two strips on two of the servers, while a 4+2p stripe puts at most one strip on any server." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>Ten strips do not fit one per server on eight servers.</strong> Count the strips in each server box; losing a highlighted server removes two strips of the same stripe, which is all the parity an 8+2p code has.</figcaption></figure>
+
 An 8+2p array on eight servers gives you **node fault tolerance of 1**. That is not
 a theoretical concern:
 

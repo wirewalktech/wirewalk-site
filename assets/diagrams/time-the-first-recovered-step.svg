@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Two clocks on one recovery</title>
+<desc>The first clock is training steps: the work between the last durable checkpoint and the step reached at interruption must be replayed. The second clock is wall time, from interruption through workers ready, volume ready, checkpoint loaded and process group initialized to the first useful step. Segment lengths are illustrative.</desc>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="22" font-weight="600">Two clocks on one recovery</text>
+
+<text x="40" y="88" font-weight="600">Clock 1: training steps</text>
+<line x1="60" y1="130" x2="900" y2="130" stroke="#8A8781" stroke-width="2"/>
+<line x1="420" y1="130" x2="640" y2="130" stroke="#C2603F" stroke-width="7"/>
+<line x1="420" y1="118" x2="420" y2="142" stroke="#1F1E1D" stroke-width="2"/>
+<line x1="640" y1="118" x2="640" y2="142" stroke="#1F1E1D" stroke-width="2"/>
+<text x="530" y="112" text-anchor="middle" fill="#C2603F" font-weight="600">work to replay</text>
+<text x="420" y="164" text-anchor="middle" fill="#5C5A54">last durable checkpoint</text>
+<text x="650" y="164" text-anchor="middle" fill="#5C5A54">step reached at interruption</text>
+
+<text x="40" y="226" font-weight="600">Clock 2: wall time</text>
+<line x1="100" y1="254" x2="860" y2="254" stroke="#C2603F" stroke-width="2"/>
+<line x1="100" y1="247" x2="100" y2="261" stroke="#C2603F" stroke-width="2"/>
+<line x1="860" y1="247" x2="860" y2="261" stroke="#C2603F" stroke-width="2"/>
+<text x="480" y="244" text-anchor="middle" fill="#C2603F" font-weight="600">elapsed downtime: measure the whole span</text>
+<line x1="60" y1="290" x2="900" y2="290" stroke="#8A8781" stroke-width="2"/>
+<g stroke="#1F1E1D" stroke-width="2">
+<line x1="100" y1="278" x2="100" y2="302"/><line x1="260" y1="278" x2="260" y2="302"/><line x1="400" y1="278" x2="400" y2="302"/>
+<line x1="540" y1="278" x2="540" y2="302"/><line x1="700" y1="278" x2="700" y2="302"/><line x1="860" y1="278" x2="860" y2="302"/>
+</g>
+<g text-anchor="middle" fill="#5C5A54">
+<text x="100" y="324">interruption</text>
+<text x="260" y="324">all workers</text><text x="260" y="344">ready</text>
+<text x="400" y="324">volume</text><text x="400" y="344">ready</text>
+<text x="540" y="324">checkpoint</text><text x="540" y="344">loaded</text>
+<text x="700" y="324">process group</text><text x="700" y="344">initialized</text>
+</g>
+<text x="860" y="324" text-anchor="middle" fill="#C2603F" font-weight="600">first useful</text>
+<text x="860" y="344" text-anchor="middle" fill="#C2603F" font-weight="600">step</text>
+<text x="40" y="394" fill="#5C5A54">Segment lengths are illustrative. A fast checkpoint load shortens one segment of one clock.</text>
+</svg>

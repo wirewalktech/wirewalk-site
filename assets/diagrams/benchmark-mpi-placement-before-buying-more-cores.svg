@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Two benchmark tracks: placement alone, then decomposition allowed to change</title>
+<desc>Track 1 fixes mesh, solver build, convergence criterion and decomposition and varies only rank count and binding; it shows what the existing application delivers on day one. Track 2 lets each platform use a supported decomposition; it shows what extra engineering work buys. Both are scored the same way.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="40" y="40" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Keep the two decisions in separate tracks</text>
+<rect x="40" y="65" width="570" height="110" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="60" y="97" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Track 1: placement only</text>
+<text x="60" y="127" font-size="15" fill="#5C5A54" text-anchor="start">Fixed: mesh, solver build, convergence criterion, decomposition</text>
+<text x="60" y="151" font-size="15" fill="#5C5A54" text-anchor="start">Varied: ranks per node and where they are bound</text>
+<line x1="612" y1="120" x2="676" y2="120" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="680" y="65" width="240" height="110" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="105" font-size="16" fill="#1F1E1D" text-anchor="middle">What the existing</text>
+<text x="800" y="127" font-size="16" fill="#1F1E1D" text-anchor="middle">application delivers</text>
+<text x="800" y="149" font-size="16" fill="#1F1E1D" text-anchor="middle">on day one</text>
+<rect x="40" y="205" width="570" height="110" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="60" y="237" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Track 2: decomposition may change</text>
+<text x="60" y="267" font-size="15" fill="#5C5A54" text-anchor="start">Each platform uses a supported decomposition strategy</text>
+<text x="60" y="291" font-size="15" fill="#5C5A54" text-anchor="start">Recorded: partition imbalance, communication, convergence</text>
+<line x1="612" y1="260" x2="676" y2="260" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="680" y="205" width="240" height="110" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="245" font-size="16" fill="#1F1E1D" text-anchor="middle">What additional</text>
+<text x="800" y="267" font-size="16" fill="#1F1E1D" text-anchor="middle">engineering work</text>
+<text x="800" y="289" font-size="16" fill="#1F1E1D" text-anchor="middle">buys</text>
+<text x="480" y="356" font-size="16" fill="#C2603F" text-anchor="middle">Report both, scored the same way: time to the same convergence target, iterations, node-hours.</text>
+</svg>

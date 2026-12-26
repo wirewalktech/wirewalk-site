@@ -32,6 +32,8 @@ dig +short TXT deliberately-unused-label.example.com
 
 The last query helps identify a wildcard response. An answer identical to the apex TXT content at an unrelated name deserves investigation. Confirm against authoritative nameservers and parse the actual policy rather than accepting any nonempty answer.
 
+**Why everything here is a TXT record.** SPF once had a DNS record type of its own, type 99. [RFC 7208](https://www.rfc-editor.org/rfc/rfc7208#section-3.1) withdrew it in April 2014: the working group judged the two-type transition model flawed, saw no substantial use of type 99, and required SPF to be published as TXT only. The RFC adds that this use of TXT for structured data should not be taken "as precedent for future protocol designers." The practical result is that mail policy shares a general-purpose record type with every other string published at the name, so an answer has to be parsed before it counts. The same RFC makes two `v=spf1` records at one name a `permerror` result, not a merged policy.
+
 ## Separate the mechanisms
 
 SPF authorizes sending infrastructure for the envelope identity. DKIM associates a cryptographic signature with a signing domain. DMARC evaluates alignment with the visible From domain and publishes handling/reporting policy. The primary specifications are [SPF, RFC 7208](https://www.rfc-editor.org/rfc/rfc7208), [DKIM, RFC 6376](https://www.rfc-editor.org/rfc/rfc6376), and [DMARC, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989).

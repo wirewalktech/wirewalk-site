@@ -51,6 +51,29 @@ The shell reports its inherited context. For a long-running application, inspect
 
 Do not make every user's locked-memory allowance unlimited as an unexamined fleet-wide workaround. Establish the requirement and the site's resource policy. Administrators may need to change service, PAM, scheduler or container settings at the point that actually controls inheritance.
 
+### Try it on your own system
+
+Three read-only commands show the limit, its units and what the process has pinned so far:
+
+```bash
+ulimit -l
+grep 'locked memory' /proc/self/limits
+grep -E 'VmLck|VmPin' /proc/self/status
+```
+
+From an ordinary Linux shell with no RDMA hardware:
+
+```text
+8192
+Max locked memory         8388608              8388608              bytes
+VmLck:	       0 kB
+VmPin:	       0 kB
+```
+
+That is one limit printed two ways: bash reports 1024-byte units, `/proc` reports bytes. `VmPin` is the figure to watch for RDMA. The kernel's userspace-verbs documentation, linked above, says registered memory is accounted in the process's `pinned_vm` and that unprivileged processes are checked against `RLIMIT_MEMLOCK`, which is one reason a root test can pass where a user's batch task fails. It also notes that a page pinned more than once is counted each time, so the value can overstate real usage.
+
+Inside a job, read `/proc/<pid>/limits` and `/proc/<pid>/status` for a running rank and compare `VmPin` with the limit in the same units. The [proc_pid_status manual page](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html) defines both fields.
+
 ## Distinguish RAM pressure from registration limits
 
 Available system memory and permission to lock or register memory are separate constraints. A node can show free RAM while a process reaches a limit relevant to registration. Conversely, raising a limit does not create memory or eliminate a driver resource ceiling.

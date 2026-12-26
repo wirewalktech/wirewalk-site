@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>SyncIQ replication between SmartLock directory types</title>
+<desc>A three by three matrix of source and target directory types showing which SyncIQ pairs replicate, which allow failback, and that enterprise to non-WORM replicates without enforcing retention.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="500" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">SyncIQ and SmartLock: what each source and target pair allows</text>
+<text x="40" y="70" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Rows are the source directory type, columns the target. From Dell's SmartLock best-practices table.</text>
+<text x="328.0" y="112" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Target: non-WORM</text>
+<text x="572.0" y="112" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Target: enterprise</text>
+<text x="816.0" y="112" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Target: compliance</text>
+<text x="40" y="174" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Source:</text>
+<text x="40" y="196" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">non-WORM</text>
+<rect x="210" y="128" width="236" height="104" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="226" y="162" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Replicates</text>
+<text x="226" y="188" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Failback: yes</text>
+<rect x="454" y="128" width="236" height="104" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="470" y="162" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Replicates</text>
+<text x="470" y="188" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Failback: yes, unless files</text>
+<text x="470" y="210" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">were committed on target</text>
+<rect x="698" y="128" width="236" height="104" rx="6" fill="#F3F1EA" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="816.0" y="186" font-size="16" fill="#5C5A54" text-anchor="middle" font-weight="400">Not allowed</text>
+<text x="40" y="286" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Source:</text>
+<text x="40" y="308" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">enterprise</text>
+<rect x="210" y="240" width="236" height="104" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="226" y="274" font-size="16" fill="#C2603F" text-anchor="start" font-weight="600">Replicates, job succeeds</text>
+<text x="226" y="300" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Retention not enforced;</text>
+<text x="226" y="322" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">failback drops WORM status</text>
+<rect x="454" y="240" width="236" height="104" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="470" y="274" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Replicates</text>
+<text x="470" y="300" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Failback: yes</text>
+<rect x="698" y="240" width="236" height="104" rx="6" fill="#F3F1EA" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="816.0" y="298" font-size="16" fill="#5C5A54" text-anchor="middle" font-weight="400">Not allowed</text>
+<text x="40" y="398" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Source:</text>
+<text x="40" y="420" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">compliance</text>
+<rect x="210" y="352" width="236" height="104" rx="6" fill="#F3F1EA" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="328.0" y="410" font-size="16" fill="#5C5A54" text-anchor="middle" font-weight="400">Not allowed</text>
+<rect x="454" y="352" width="236" height="104" rx="6" fill="#F3F1EA" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="572.0" y="410" font-size="16" fill="#5C5A54" text-anchor="middle" font-weight="400">Not allowed</text>
+<rect x="698" y="352" width="236" height="104" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="714" y="386" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Replicates</text>
+<text x="714" y="412" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Failback: yes</text>
+<text x="40" y="486" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">The highlighted cell is the trap: data arrives and the job reports success, with no retention on the target.</text>
+</svg>

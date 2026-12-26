@@ -209,6 +209,8 @@ decays, and then three consecutive points agree within one percent while
 concurrency quadruples. That flat tail is what licenses the sentence "this tier
 saturates at 82 GiB/s". Without it you have a lower bound and nothing more.
 
+<figure class="lab-figure"><img src="/assets/diagrams/benchmarks-that-lie.svg" alt="Line chart of aggregate read bandwidth against outstanding I/Os from the sweep table: 44.0, 68.1, 81.5, 82.0 and 81.7 GiB/s as outstanding I/Os double from 384 to 6,144." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>The sweep as a curve.</strong> The first point repeats perfectly and proves nothing; the three highlighted points are the evidence of a ceiling.</figcaption></figure>
+
 Cross-check the knee against Little's law. Here is the per-node fio output at
 `numjobs=4`:
 
@@ -347,6 +349,28 @@ greps for one of them will come back empty on the other. A device with `%util=10
 `aqu-sz=180` with `r_await` climbing run over run is the constraint. Judge NVMe
 by queue depth and latency, never by `%util`.
 </div>
+
+### Try it on your own system
+
+The counter mistake reproduces on any Linux host, with no storage hardware involved. This reads one interface's cumulative receive-byte counter from `/proc/net/dev` and reports it both ways:
+
+```bash
+iface=lo
+rx() { awk -v i="$iface:" '$1 == i {print $2}' /proc/net/dev; }
+up=$(cut -d' ' -f1 /proc/uptime)
+a=$(rx); sleep 5; b=$(rx)
+awk -v a="$a" -v b="$b" -v up="$up" \
+  'BEGIN{printf "counter / uptime: %.0f B/s\ndelta / 5 s:      %.0f B/s\n", b/up, (b-a)/5}'
+```
+
+On a small test VM this printed:
+
+```
+counter / uptime: 296029 B/s
+delta / 5 s:      208452 B/s
+```
+
+Both lines come from the same counter. The first is an average since boot and is dominated by whatever the host did earlier; only the second describes the five seconds that were measured. Set `iface` to a real interface and run it during a transfer, then again after it stops, to watch the two diverge.
 
 ## 4. Aggregate CPU idle proves nothing on a many-core machine
 

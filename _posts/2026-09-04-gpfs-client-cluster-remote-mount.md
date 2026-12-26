@@ -125,6 +125,8 @@ Local Name  Remote Name  Cluster name              Mount Point
 gpfs0       fs1          storage-cluster.example   /gpfs/gpfs0
 ```
 
+<figure class="lab-figure"><img src="/assets/diagrams/gpfs-client-cluster-remote-mount.svg" alt="A client cluster's local device name gpfs0 and mount point /gpfs/gpfs0 mapped by mmremotefs to the filesystem fs1 owned by a separate storage cluster." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Two names for one filesystem.</strong> The left side is what jobs and scripts see and it never changes; only the highlighted remote name moves when the storage side rebuilds.</figcaption></figure>
+
 The practical consequence: **the storage cluster can rebuild and rename its
 filesystem without any client-side path changing.** Build the replacement
 filesystem under a new name, migrate, then repoint the remote name. Clients keep
@@ -219,6 +221,30 @@ The rules that follow from this:
 4. If a fleet-wide change genuinely cannot wait for an empty cluster, the honest
    options are a maintenance reservation or announcing the job losses. A silent
    rolling loop is neither.
+
+### Try it on your own system
+
+You can watch a working directory go stale without touching a real mount. This
+runs in a private mount namespace as an unprivileged user, binds one scratch
+directory in `/tmp` onto another, and re-establishes the bind underneath a shell
+that is sitting in it. `umount -l` stands in for the teardown.
+
+```bash
+mkdir -p /tmp/bt/a /tmp/bt/b
+unshare -rm sh -c 'mount --bind /tmp/bt/a /tmp/bt/b; cd /tmp/bt/b; /bin/pwd
+                   umount -l /tmp/bt/b; mount --bind /tmp/bt/a /tmp/bt/b; /bin/pwd'
+rmdir /tmp/bt/b /tmp/bt/a /tmp/bt
+```
+
+```
+/tmp/bt/b
+/bin/pwd: couldn't find directory entry in '..' with matching i-node
+```
+
+The path is mounted again and the shell never moved, but its working directory
+belongs to the old mount. Nothing outside the namespace is affected. On hosts
+that disable unprivileged user namespaces, `unshare` will refuse; try a
+workstation instead.
 
 ## Validate the client side
 

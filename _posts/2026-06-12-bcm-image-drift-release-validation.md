@@ -22,6 +22,8 @@ Base Command Manager gives you mechanisms for managing images and updating nodes
 
 Record the assigned software image, the contents of that image, and the running node state separately. An image name is an administrative reference, not a content digest. Editing an image in place can leave two nodes with the same assigned name and different packages, kernels or configuration.
 
+<figure class="lab-figure"><img src="/assets/diagrams/bcm-image-drift-release-validation.svg" alt="Three boxes for the assigned image name, the image contents and the running node, with drift marked in the two gaps between them." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Three inventories, two gaps.</strong> Read left to right: each dashed link is a comparison to make per release, and each box below it names the drift that comparison finds.</figcaption></figure>
+
 For each release, retain a package manifest, a short list of critical configuration hashes and the intended boot kernel. Include GPU driver packages, RDMA components, filesystem clients and scheduler plugins. Keep secrets out of the manifest. For generated configuration, record the generator and its inputs rather than storing credentials in a checksum report.
 
 A small read-only inventory on an RPM-based node might begin with:
@@ -59,6 +61,27 @@ The [BCM 10 provisioning chapter](https://docs.nvidia.com/base-command-manager/p
 Use a disposable directory containing a harmless sentinel to check the treatment of a local exception. Do this on a canary with no research data at risk. A policy saying that a path is excluded is weaker evidence than a preview showing it untouched and a subsequent test confirming that outcome.
 
 Pay attention to files that require a service restart or reboot. Replacing a library on disk does not replace the copy already mapped into a process. Kernel, initramfs, driver and userspace changes can produce a mixed state that never exists after a clean boot. Document whether the release supports live synchronization, reboot provisioning or both.
+
+### Try it on your own system
+
+The mapped-library point takes a minute to see with a throwaway binary in `/tmp`. Start a copy of `sleep`, replace the file the way a package update does (write a new file, rename it over the old one), then ask the kernel what the running process has mapped:
+
+```
+$ cp /bin/sleep /tmp/drift-demo
+$ /tmp/drift-demo 60 &
+$ cp /bin/sleep /tmp/drift-demo.new && mv /tmp/drift-demo.new /tmp/drift-demo
+$ grep -m1 drift-demo /proc/$!/maps
+55ec2d0da000-55ec2d0dc000 r--p 00000000 fe:00 1238587                    /tmp/drift-demo (deleted)
+$ kill $!; rm /tmp/drift-demo
+```
+
+The path exists on disk again, and the process is still running the old inode, which the kernel labels `(deleted)`. The same marker finds real cases after a live synchronization:
+
+```
+$ grep -l '\.so.* (deleted)$' /proc/[0-9]*/maps 2>/dev/null
+```
+
+Every file it lists belongs to a process still using a library that has since been replaced. Without root it covers only your own processes.
 
 ## Qualify the booted release
 

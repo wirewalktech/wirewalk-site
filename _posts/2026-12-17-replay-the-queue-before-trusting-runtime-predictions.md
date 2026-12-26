@@ -20,6 +20,8 @@ A [preprint by Davide Leone and colleagues](https://arxiv.org/abs/2612.27045), c
 
 Replay the same submission stream with current requested walltimes and with the proposed predictor. Use chronological holdouts so the predictor only sees information available at each submission. Keep job limits, priorities, reservations and node eligibility fixed. Include busy periods, reservations, scarce GPU types and jobs that require a contiguous fabric allocation. Record which jobs start in a different order, which backfill windows they use and how often an estimate would have caused a job to run beyond an expected gap.
 
+<figure class="lab-figure"><img src="/assets/diagrams/replay-the-queue-before-trusting-runtime-predictions.svg" alt="Two node-by-time charts of a four-node queue: on the left a backfilled job is predicted to finish before the top-priority job's reserved start, and on the right it overruns, leaving two nodes idle and starting the top-priority job late." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>One underestimate, seen as a dispatch decision.</strong> Compare the dashed reserved start in both panels: the highlighted overrun is time the top-priority job waits while two freed nodes sit idle, which no average-error score shows.</figcaption></figure>
+
 Review p95 wait and slowdown by job size and queue alongside utilization. Inspect the worst cases individually. A replay with good averages can hide a small class of multi-node jobs that repeatedly waits longer, or a short-job queue that loses most of the openings it relies on.
 
 ## Give predictions a narrow role first

@@ -58,6 +58,41 @@ A related subtlety: `set -e` plus a pipeline means the exit status is the **last
 so `mmsomething | tee log` exits zero when the first element fails. `set -o pipefail` or
 explicit status checks, or the `||` above never fires.
 
+### Try it on your own system
+
+cron mails whatever a job writes to stdout and stderr, so capturing that output in a variable
+shows what cron would have to send. The script fails, and logs the failure to its own file.
+
+```bash
+cat > /tmp/demo-job.sh <<'EOF'
+#!/bin/bash
+exec >> /tmp/demo-job.log 2>&1
+echo "replication FAILED: target unreachable"
+exit 1
+EOF
+
+out=$(bash /tmp/demo-job.sh 2>&1); echo "rc=$? cron would mail: [$out]"
+out=$(bash /tmp/demo-job.sh 2>&1 || echo "demo-job.sh FAILED rc=$?"); echo "cron would mail: [$out]"
+rm -f /tmp/demo-job.sh /tmp/demo-job.log
+```
+
+```
+rc=1 cron would mail: []
+cron would mail: [demo-job.sh FAILED rc=1]
+```
+
+The first line is the whole problem: exit status 1 and nothing to mail.
+
+**GitLab, January 31, 2017.** During a database recovery, GitLab.com engineers went looking
+for their `pg_dump` backups and found the S3 bucket empty. The
+[postmortem](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/) gives
+two stacked causes. The backup ran `pg_dump` 9.2 against a PostgreSQL 9.6 database, and that
+version mismatch ended every run with an error. Cron did send failure notices by email, but
+DMARC was not enabled for those messages and the receiving server rejected them. So the job
+was reporting, into a channel that discarded the report. Recovery fell back to an LVM snapshot
+someone had taken by hand about six hours earlier, and roughly 5,000 projects, 5,000 comments
+and 700 new user accounts were lost.
+
 ## 2. The configuration you are reading is not the configuration in force
 
 `/etc/cron.d` is a drop-in directory and cron reads **every** file in it. Which means a

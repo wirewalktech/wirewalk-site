@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Gates between a firmware update task and scheduler readmission</title>
+<desc>Five gates in order: the update task reports success, the running firmware matches the approved target after activation, the operating system sees the expected hardware and mounts, the Slurm controller's view matches the host, and a scheduled acceptance job passes. Only then is the node resumed. The first gate is highlighted because task success alone is not a readmission signal. A node failing any gate stays drained.</desc>
+<defs><marker id="g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker></defs>
+<rect x="0" y="0" width="960" height="360" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="18" font-weight="600">Task success is the first of five gates, not the last</text>
+<rect x="30" y="70" width="160" height="110" fill="#C2603F" fill-opacity="0.16" stroke="#C2603F" stroke-width="2"/>
+<text x="44" y="100" font-weight="600">1. Update task</text>
+<text x="44" y="128" fill="#5C5A54">reports success</text>
+<line x1="190" y1="125" x2="213" y2="125" stroke="#8A8781" marker-end="url(#g)"/>
+<rect x="215" y="70" width="160" height="110" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="229" y="100" font-weight="600">2. Activation</text>
+<text x="229" y="128" fill="#5C5A54">running version</text>
+<text x="229" y="149" fill="#5C5A54">matches the target</text>
+<line x1="375" y1="125" x2="398" y2="125" stroke="#8A8781" marker-end="url(#g)"/>
+<rect x="400" y="70" width="160" height="110" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="414" y="100" font-weight="600">3. OS inventory</text>
+<text x="414" y="128" fill="#5C5A54">CPUs, PCIe, GPUs,</text>
+<text x="414" y="149" fill="#5C5A54">links and mounts</text>
+<line x1="560" y1="125" x2="583" y2="125" stroke="#8A8781" marker-end="url(#g)"/>
+<rect x="585" y="70" width="160" height="110" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="599" y="100" font-weight="600">4. Controller view</text>
+<text x="599" y="128" fill="#5C5A54">node definition</text>
+<text x="599" y="149" fill="#5C5A54">and GRES agree</text>
+<line x1="745" y1="125" x2="768" y2="125" stroke="#8A8781" marker-end="url(#g)"/>
+<rect x="770" y="70" width="160" height="110" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="784" y="100" font-weight="600">5. Scheduled job</text>
+<text x="784" y="128" fill="#5C5A54">acceptance test</text>
+<text x="784" y="149" fill="#5C5A54">passes; cleanup ok</text>
+<line x1="850" y1="180" x2="850" y2="218" stroke="#8A8781" marker-end="url(#g)"/>
+<rect x="770" y="220" width="160" height="44" fill="#D5D0C0" fill-opacity="0.55" stroke="#8A8781"/>
+<text x="850" y="247" text-anchor="middle">Resume in Slurm</text>
+<text x="30" y="212" fill="#C2603F" font-weight="600">Resuming here admits a node whose</text>
+<text x="30" y="233" fill="#C2603F" font-weight="600">boot result nobody has checked</text>
+<line x1="30" y1="290" x2="930" y2="290" stroke="#D5D0C0"/>
+<text x="30" y="318" fill="#5C5A54">A node that fails any gate stays drained, with the failed test as its reason and a path to the evidence.</text>
+<text x="30" y="340" fill="#5C5A54">After activation, rediscover the inventory first: device identifiers and paths may have changed.</text>
+</svg>

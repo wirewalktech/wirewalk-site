@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Event time and knowledge time against the prediction cutoff</title>
+<desc>Three source records on a timeline. A record that happened and arrived before prediction time is a usable feature. A record that happened before but arrived after is not usable. A repair code recorded after prediction time belongs to the label.</desc>
+<rect width="960" height="380" fill="#FAF9F5"/>
+<text x="640" y="38" text-anchor="middle" fill="#C2603F" font-weight="600">prediction_time</text>
+<line x1="640" y1="50" x2="640" y2="300" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="#1F1E1D" font-weight="600">
+<text x="30" y="96">Sensor reading</text>
+<text x="30" y="176">Late-arriving record</text>
+<text x="30" y="256">Repair code</text>
+</g>
+<g fill="#5C5A54" font-size="15">
+<text x="30" y="118">happened and arrived before the cutoff</text>
+<text x="30" y="198">happened before, arrived after</text>
+<text x="30" y="278">recorded three days after the cutoff</text>
+</g>
+<line x1="390" y1="100" x2="500" y2="100" stroke="#8A8781" stroke-width="3"/>
+<circle cx="390" cy="100" r="8" fill="#FAF9F5" stroke="#8A8781" stroke-width="3"/>
+<circle cx="500" cy="100" r="8" fill="#8A8781"/>
+<text x="518" y="105" fill="#1F1E1D">usable</text>
+<line x1="540" y1="180" x2="740" y2="180" stroke="#C2603F" stroke-width="3"/>
+<circle cx="540" cy="180" r="8" fill="#FAF9F5" stroke="#C2603F" stroke-width="3"/>
+<circle cx="740" cy="180" r="8" fill="#C2603F"/>
+<text x="758" y="185" fill="#C2603F" font-weight="600">not usable</text>
+<circle cx="780" cy="260" r="8" fill="#8A8781"/>
+<text x="798" y="265" fill="#1F1E1D">label only</text>
+<line x1="370" y1="300" x2="920" y2="300" stroke="#8A8781" stroke-width="2"/>
+<path d="M920 300 l-10 -6 v12 z" fill="#8A8781"/>
+<text x="930" y="305" fill="#5C5A54" font-size="15">time</text>
+<line x1="640" y1="318" x2="900" y2="318" stroke="#D5D0C0" stroke-width="6"/>
+<text x="770" y="342" text-anchor="middle" fill="#5C5A54" font-size="15">seven-day label window</text>
+<circle cx="40" cy="338" r="7" fill="#FAF9F5" stroke="#8A8781" stroke-width="3"/>
+<text x="56" y="343" fill="#5C5A54" font-size="15">event_time</text>
+<circle cx="170" cy="338" r="7" fill="#8A8781"/>
+<text x="186" y="343" fill="#5C5A54" font-size="15">available_at</text>
+</svg>

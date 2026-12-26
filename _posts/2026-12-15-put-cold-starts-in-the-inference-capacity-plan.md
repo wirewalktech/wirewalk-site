@@ -20,6 +20,8 @@ tags: [HPC, GPU Clusters, Benchmarking]
 
 Record when a replica is requested, when it receives an allocation, when weight loading completes, when collectives initialize and when warmup ends. Close the measurement only after it serves a representative request within both the first-token and per-token latency targets. Keep the image, weights, parallel layout, filesystem and cache settings in the test record.
 
+<figure class="lab-figure"><img src="/assets/diagrams/put-cold-starts-in-the-inference-capacity-plan.svg" alt="A timeline of five cold-start phases from replica requested to a representative request answered inside the latency targets, with capacity counted only at the end." width="960" height="360" loading="lazy" decoding="async"><figcaption><strong>Cold-start phases.</strong> Read left to right; the replica counts as capacity at the last mark, and the bracket is the interval the remaining replicas have to cover.</figcaption></figure>
+
 Repeat with a warm node, an empty node-local cache and a replacement in a different fault domain. Run several replacements together while existing replicas serve load. A shared filesystem or registry that handles one cold start can contend with itself when an entire rack restarts. Record aggregate read throughput and the slowest replica. Bound initialization time and surface the failing stage in readiness telemetry.
 
 ## Reserve enough ready capacity to cover the gap

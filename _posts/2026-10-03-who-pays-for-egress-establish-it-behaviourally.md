@@ -66,6 +66,10 @@ Run it the other way for completeness and the result is uninformative: adding
 `--request-payer requester` to a bucket that does not require it is simply accepted, so success
 with the header tells you nothing. The informative case is the bare request.
 
+<figure class="lab-figure"><img src="/assets/diagrams/who-pays-for-egress-establish-it-behaviourally.svg" alt="A two by two grid of request outcomes: without the payer header a request succeeds only when Requester Pays is off and gets 403 when it is on; with the header it succeeds either way." width="960" height="376" loading="lazy" decoding="async"><figcaption><strong>Only one cell proves anything.</strong> Read across the top row: a bare request that succeeds can only be in the highlighted cell, while the bottom row looks the same whichever way the bucket is set.</figcaption></figure>
+
+**What AWS documents about each cell.** The [Requester Pays download page](https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html) states that a request without the header gets a 403 and that the bucket owner is charged for that request, so a failed probe costs you nothing. It also gives a second, after-the-fact signal: when a request succeeds and the requester is billed, the response carries `x-amz-request-charged: requester`. If a transfer tool has been adding the payer header for you, that response header is where it shows.
+
 Use `head-object`, not `get-object`, and use the smallest object you can find. You want the
 cheapest possible probe, and you do not want the probe itself to be a meaningful transfer.
 

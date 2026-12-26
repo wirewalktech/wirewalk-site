@@ -26,6 +26,8 @@ Tie each scenario to an observable acceptance target. A utility loss test might 
 
 During commissioning, run a safe subset of the modeled events and capture the same variables. Compare predicted and measured values, record the error and update the model. Do not silently tune it until the graph looks right. Preserve the original prediction, the observed result and the reason for each change.
 
+<figure class="lab-figure"><img src="/assets/diagrams/make-the-digital-twin-an-acceptance-artifact.svg" alt="Four steps in a row, freeze inputs, predict, measure and reconcile, with a return path for changes after handover." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>The twin as a loop.</strong> Follow the four steps left to right, then the return arrow for every change proposed after handover.</figcaption></figure>
+
 The acceptance package should include scenario definitions, input data, model version, measured evidence, residual differences and an owner-run procedure. Require exports in durable formats and document any proprietary solver or data dependency. The operations team should be able to repeat a capacity or failure study without buying a new consulting engagement.
 
 ## Use it to control change after handover

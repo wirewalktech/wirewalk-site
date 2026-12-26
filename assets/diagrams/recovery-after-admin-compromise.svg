@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Two ways a recovery chain breaks while the backup data is intact</title>
+<desc>Top row: backup copies depend on a backup console that authenticates only against the compromised directory, so nobody can log in to restore. Bottom row: an encrypted backup needs a key server that runs only on the failed storage, which can only be rebuilt from that backup, a circular dependency.</desc>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#1F1E1D">The backup is intact. Recovery still fails.</text>
+
+<text x="40" y="84" font-size="16" font-weight="600" fill="#1F1E1D">1. Access depends on the thing that was compromised</text>
+<g font-size="16" fill="#1F1E1D" text-anchor="middle">
+<rect x="40" y="102" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="140" y="140">Backup copies</text>
+<rect x="380" y="102" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="480" y="140">Backup console</text>
+<rect x="720" y="102" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="3"/>
+<text x="820" y="130" font-weight="600">Production directory</text>
+<text x="820" y="152" font-size="15" fill="#C2603F">compromised</text>
+</g>
+<line x1="240" y1="134" x2="372" y2="134" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="134" x2="712" y2="134" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<g font-size="15" fill="#5C5A54" text-anchor="middle">
+<text x="308" y="120">restored by</text>
+<text x="648" y="120">logs in via</text>
+</g>
+<text x="40" y="196" font-size="15" fill="#5C5A54">The only login path to the restore button runs through the attacker's directory.</text>
+
+<line x1="40" y1="222" x2="920" y2="222" stroke="#D5D0C0" stroke-width="1"/>
+
+<text x="40" y="258" font-size="16" font-weight="600" fill="#1F1E1D">2. The recovery order is circular</text>
+<g font-size="16" fill="#1F1E1D" text-anchor="middle">
+<rect x="40" y="276" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="140" y="314">Encrypted backup</text>
+<rect x="380" y="276" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="480" y="314">Key server</text>
+<rect x="720" y="276" width="200" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="820" y="304">Storage</text>
+<text x="820" y="326" font-size="15" fill="#5C5A54">failed</text>
+</g>
+<line x1="240" y1="308" x2="372" y2="308" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="308" x2="712" y2="308" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<g font-size="15" fill="#5C5A54" text-anchor="middle">
+<text x="308" y="294">needs keys from</text>
+<text x="648" y="294">runs only on</text>
+</g>
+<path d="M820,340 L820,380 L140,380 L140,348" fill="none" stroke="#C2603F" stroke-width="2" marker-end="url(#b)"/>
+<text x="480" y="404" font-size="15" font-weight="600" fill="#C2603F" text-anchor="middle">can only be rebuilt from</text>
+<text x="480" y="426" font-size="15" fill="#5C5A54" text-anchor="middle">Each arrow reads "depends on". A loop means there is no first step.</text>
+</svg>

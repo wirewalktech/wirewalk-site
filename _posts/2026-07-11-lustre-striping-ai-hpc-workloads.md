@@ -19,6 +19,8 @@ Use disposable data and separate test directories for the experiments below. The
 
 Lustre separates metadata service from file data stored on object storage targets, or OSTs. A file layout describes how its data is distributed. Stripe count and stripe size govern different aspects of that distribution; neither is equivalent to the number of disks in the storage system.
 
+<figure class="lab-figure"><img src="/assets/diagrams/lustre-striping-ai-hpc-workloads.svg" alt="A file drawn as eight stripe-size chunks: with stripe count 1 all eight are stored on one OST, and with stripe count 4 they are dealt in turn to four OSTs so that chunks 0 and 4 share an OST." width="960" height="460" loading="lazy" decoding="async"><figcaption><strong>What stripe count changes.</strong> Each numbered box is one stripe-size piece of the file; follow the accent chunks to see that a count of 4 puts every fourth piece on the same OST. The OST numbers are the order within the layout of this file, not filesystem OST indices.</figcaption></figure>
+
 The project's [file striping guide](https://wiki.lustre.org/Configuring_Lustre_File_Striping) documents inspecting layouts and setting directory defaults. Use your installed manual pages for the exact supported options and layout features.
 
 Start with read-only inspection of a representative file and its parent:

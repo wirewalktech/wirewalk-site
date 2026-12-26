@@ -49,6 +49,8 @@ A host can be contained and still be unsafe to reconnect. Establish the criteria
 
 Use a tabletop scenario that includes loss of the normal directory and backup console. It reveals whether the procedure depends on the same authority that may be compromised.
 
+**The domain controller a blackout saved.** Andy Greenberg's [Wired account of NotPetya](https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/) describes this exact dependency at Maersk in June 2017. The company had backups of almost all of its individual servers but could not find one for its domain controllers. There were about 150 of them, set up to sync with one another, and they were wiped together. The one surviving copy was in an office in Ghana, where a power outage had taken the machine offline before the malware arrived. The office link was too thin to send several hundred gigabytes, so the drive was carried by hand through Nigeria to the recovery site in England. The rebuild started from a directory copy that survived only because it was unreachable.
+
 ## Record outcomes, not just button clicks
 
 Keep the requested action, observed network effect, remaining access, evidence preserved, and restoration result. Test the allowed and denied connections after isolation, rather than relying on the console label.

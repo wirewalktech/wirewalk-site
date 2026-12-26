@@ -51,6 +51,8 @@ put it. Above the threshold they switch to rendezvous, where the sender first
 exchanges control messages and then the data moves by RDMA directly into the
 destination buffer.
 
+<figure class="lab-figure"><img src="/assets/diagrams/osu-micro-benchmarks.svg" alt="Two sequence sketches: an eager send that pushes header and payload in one step, and a rendezvous send that exchanges two control messages before the payload moves by RDMA." width="960" height="460" loading="lazy" decoding="async"><figcaption><strong>Eager against rendezvous.</strong> Left is the one-step path used below the threshold; right is the handshake used above it, with the payload transfer highlighted.</figcaption></figure>
+
 You can see the switch in the `osu_bw` table as a visible discontinuity in the
 bandwidth curve. Knowing where it sits on your system is genuinely useful,
 because an application whose typical message size lands just above the threshold

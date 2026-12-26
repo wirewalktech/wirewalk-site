@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+<title>Signal timeline at the end of a Slurm job submitted with --signal=USR1@180</title>
+<desc>A time axis, not to scale. The USR1 warning can arrive anywhere between 240 and 180 seconds before the time limit. At the time limit every task in every step receives SIGTERM, and SIGKILL follows after KillWait, 30 seconds by default.</desc>
+<rect width="960" height="340" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="18" font-weight="600" fill="#1F1E1D">What the job receives near its time limit with --signal=USR1@180</text>
+<text x="40" y="66" fill="#5C5A54">Time runs left to right. Not to scale.</text>
+<line x1="60" y1="200" x2="900" y2="200" stroke="#8A8781" stroke-width="2"/>
+<path d="M900 200 l-12 -6 v12 z" fill="#8A8781"/>
+<rect x="200" y="188" width="220" height="24" fill="#C2603F"/>
+<text x="310" y="150" text-anchor="middle" font-weight="600" fill="#C2603F">USR1 arrives somewhere in here</text>
+<line x1="310" y1="158" x2="310" y2="186" stroke="#C2603F" stroke-width="2"/>
+<line x1="200" y1="180" x2="200" y2="220" stroke="#8A8781" stroke-width="2"/>
+<line x1="420" y1="180" x2="420" y2="220" stroke="#8A8781" stroke-width="2"/>
+<line x1="690" y1="130" x2="690" y2="220" stroke="#1F1E1D" stroke-width="2"/>
+<line x1="830" y1="130" x2="830" y2="220" stroke="#1F1E1D" stroke-width="2"/>
+<text x="200" y="244" text-anchor="middle" fill="#1F1E1D">limit − 240 s</text>
+<text x="200" y="264" text-anchor="middle" fill="#5C5A54">earliest</text>
+<text x="420" y="244" text-anchor="middle" fill="#1F1E1D">limit − 180 s</text>
+<text x="420" y="264" text-anchor="middle" fill="#5C5A54">requested</text>
+<text x="690" y="244" text-anchor="middle" fill="#1F1E1D">time limit</text>
+<text x="830" y="244" text-anchor="middle" fill="#1F1E1D">+ KillWait</text>
+<text x="830" y="264" text-anchor="middle" fill="#5C5A54">default 30 s</text>
+<text x="680" y="110" text-anchor="end" fill="#1F1E1D">SIGTERM to every task</text>
+<text x="680" y="130" text-anchor="end" fill="#1F1E1D">in every step</text>
+<text x="842" y="120" fill="#1F1E1D">SIGKILL</text>
+<text x="120" y="182" text-anchor="middle" fill="#5C5A54">job running</text>
+<text x="40" y="312" fill="#5C5A54">Anything not written and published before SIGKILL is lost with the allocation.</text>
+</svg>

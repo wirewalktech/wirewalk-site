@@ -31,6 +31,8 @@ Use this playbook when an MPI job is already failing and you need a check that d
 
 Everything below expands one row.
 
+<figure class="lab-figure"><img src="/assets/diagrams/mpi-troubleshooting-playbook.svg" alt="Four stages of an MPI job from launch to scaling up, each with its typical symptom, the layer to check and the first command from the index." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Stage, layer, first check.</strong> Find the stage where the job stops or slows, then read down that column before opening any other layer.</figcaption></figure>
+
 ## Hangs at startup
 
 A job that never reaches the application is a launcher problem, not a fabric

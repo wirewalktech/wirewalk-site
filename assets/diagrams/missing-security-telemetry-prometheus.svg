@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Which check fires for each of the three failure states</title>
+<desc>A grid of three failure states against three checks. A down target fires the up equals zero check and the absent_over_time check. A stale producer behind a healthy exporter fires only the freshness expression. A source removed from discovery fires neither up equals zero nor the freshness expression, and absent_over_time fires only if a rule already names that source, which is why an independent inventory is needed.</desc>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#1F1E1D">Three failure states, three checks: which one speaks up</text>
+
+<g font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">
+<text x="430" y="92">Target-down check</text>
+<text x="640" y="92">Freshness check</text>
+<text x="840" y="92">absent_over_time</text>
+</g>
+<g font-size="15" fill="#5C5A54" text-anchor="middle">
+<text x="430" y="114">up == 0</text>
+<text x="640" y="114">time() - last event &gt; 900</text>
+<text x="840" y="114">one named source, 15m</text>
+</g>
+<line x1="40" y1="130" x2="920" y2="130" stroke="#8A8781" stroke-width="2"/>
+<line x1="40" y1="210" x2="920" y2="210" stroke="#D5D0C0" stroke-width="1"/>
+<line x1="40" y1="290" x2="920" y2="290" stroke="#D5D0C0" stroke-width="1"/>
+<line x1="40" y1="370" x2="920" y2="370" stroke="#8A8781" stroke-width="2"/>
+
+<g font-size="16" fill="#1F1E1D">
+<text x="40" y="164" font-weight="600">Target is down</text>
+<text x="40" y="186" font-size="15" fill="#5C5A54">scrape fails</text>
+<text x="40" y="244" font-weight="600">Reachable but stale</text>
+<text x="40" y="266" font-size="15" fill="#5C5A54">exporter up, producer stopped</text>
+<text x="40" y="324" font-weight="600">Missing from discovery</text>
+<text x="40" y="346" font-size="15" fill="#5C5A54">no series exist for it</text>
+</g>
+
+<g font-size="16" text-anchor="middle">
+<text x="430" y="176" font-weight="600" fill="#C2603F">fires</text>
+<text x="640" y="176" fill="#5C5A54">silent</text>
+<text x="840" y="176" font-weight="600" fill="#C2603F">fires</text>
+
+<text x="430" y="256" fill="#5C5A54">silent</text>
+<text x="640" y="256" font-weight="600" fill="#C2603F">fires</text>
+<text x="840" y="256" fill="#5C5A54">silent</text>
+
+<text x="430" y="336" fill="#5C5A54">silent</text>
+<text x="640" y="336" fill="#5C5A54">silent</text>
+<text x="840" y="326" font-weight="600" fill="#C2603F">fires only if a</text>
+<text x="840" y="348" font-weight="600" fill="#C2603F">rule names it</text>
+</g>
+<text x="40" y="398" font-size="15" fill="#5C5A54">A comparison over a series that no longer exists returns nothing,</text>
+<text x="40" y="420" font-size="15" fill="#5C5A54">so the bottom row needs an inventory of expected sources kept outside Prometheus.</text>
+</svg>

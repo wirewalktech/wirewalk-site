@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>What a WEKA Snap-To-Object recovery needs when the source cluster is gone</title>
+<desc>The source cluster uploads a snapshot to an object store bucket and a separate recovery cluster on the same or a higher WEKA version recovers from it, provided the locator, bucket credentials, encryption keys and an expected manifest were kept outside the source cluster.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="410" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">Recovery without the source cluster: what has to exist somewhere else</text>
+<rect x="40" y="84" width="230" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="155" y="122" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Source WEKA cluster</text>
+<text x="155" y="150" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">assumed unavailable</text>
+<text x="155" y="174" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">its snapshot list is gone too</text>
+<line x1="274" y1="144" x2="360" y2="144" stroke="#8A8781" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="317" y="130" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">upload</text>
+<rect x="364" y="84" width="232" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="122" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Object store bucket</text>
+<text x="480" y="150" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">snapshot data and</text>
+<text x="480" y="174" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">filesystem metadata</text>
+<line x1="600" y1="144" x2="686" y2="144" stroke="#8A8781" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="643" y="130" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">recover</text>
+<rect x="690" y="84" width="230" height="120" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="805" y="122" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Recovery cluster</text>
+<text x="805" y="150" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">same or higher</text>
+<text x="805" y="174" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">WEKA version</text>
+<text x="40" y="250" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Held outside the source cluster before the outage</text>
+<rect x="40" y="268" width="208" height="84" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="144" y="302" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Snapshot locator</text>
+<text x="144" y="330" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">identifies the upload</text>
+<rect x="264" y="268" width="208" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="368" y="302" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Bucket credentials</text>
+<text x="368" y="330" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">for the recovery identity</text>
+<rect x="488" y="268" width="208" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="592" y="302" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Encryption keys</text>
+<text x="592" y="330" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">if the data is encrypted</text>
+<rect x="712" y="268" width="208" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="816" y="302" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Expected manifest</text>
+<text x="816" y="330" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">paths and checksums</text>
+<text x="40" y="386" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">If any of the four exists only on the failed cluster, the upload completed but the recovery path did not.</text>
+</svg>

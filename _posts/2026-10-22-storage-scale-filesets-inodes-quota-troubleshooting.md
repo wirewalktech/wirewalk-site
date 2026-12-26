@@ -12,6 +12,8 @@ description: "Debug GPFS and IBM Storage Scale write failures involving fileset 
 
 Capture the failed operation, identity and path, then follow the allocation checks below. Filesystem and project names are illustrative; the commands inspect state without changing quota policy or storage layout.
 
+<figure class="lab-figure"><img src="/assets/diagrams/storage-scale-filesets-inodes-quota-troubleshooting.svg" alt="A bar for the filesystem-wide free space reported by df above four rows that can each refuse a write: mount identity, fileset inode space, quota scope and storage pool, with the command that inspects each." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>Four checks the total does not make.</strong> Work down the rows in order; each one can refuse a write while the bar at the top still shows free space.</figcaption></figure>
+
 ## Preserve the exact failure
 
 Capture the failing path, time, job ID, user identity and application message. If possible, preserve the underlying system error rather than only a wrapper's summary. Permission denied, quota exceeded, no space left and I/O error suggest different branches, though applications may translate them poorly.
@@ -57,6 +59,30 @@ mmdf researchfs
 `researchfs` is a placeholder. The [mmdf reference](https://www.ibm.com/docs/en/storage-scale/5.2.3?topic=reference-mmdf-command) explains the filesystem's disk and inode-space reporting. Interpret the actual fields for the installed release rather than treating `df -i` as a complete description of every fileset's state.
 
 An increase in data capacity does not necessarily address an exhausted file-count budget. Conversely, available inodes do not help if the required data or metadata pool cannot allocate space.
+
+### Try it on your own system
+
+The same error with space still free can be reproduced on any Linux host that allows unprivileged user namespaces, without GPFS and without root. This mounts a 16 MB tmpfs limited to eight inodes inside a private mount namespace. Other processes never see the mount, and it is gone when the command exits; only an empty `/tmp/inode-demo` directory is left behind.
+
+```bash
+unshare -rm sh -c '
+  mkdir -p /tmp/inode-demo
+  mount -t tmpfs -o size=16m,nr_inodes=8 tmpfs /tmp/inode-demo
+  cd /tmp/inode-demo
+  for i in 1 2 3 4 5 6 7 8 9; do touch f$i || break; done
+  df -h .
+  df -i .'
+```
+
+```text
+touch: cannot touch 'f8': No space left on device
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M     0   16M   0% /tmp/inode-demo
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+tmpfs               8     8     0  100% /tmp/inode-demo
+```
+
+Seven files fit because the root directory takes one inode. The eighth fails with the message a job would print, while `df -h` reports 0% used. On Storage Scale the count that runs out can belong to one fileset's inode space, so use `mmlsfileset` for it; do not rely on `df -i` alone.
 
 ## Identify the quota domain that rejected the work
 

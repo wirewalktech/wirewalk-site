@@ -19,6 +19,8 @@ A distributed GPU job can have enough quota and still fail to start. The eligibl
 
 Kueue is useful for deciding when supported batch workloads should be admitted against managed quotas. Kubernetes placement and application startup still need their own evidence. Keeping those stages separate makes both setup and troubleshooting much clearer.
 
+<figure class="lab-figure"><img src="/assets/diagrams/kueue-hpc-ai-batch-admission-setup-debugging.svg" alt="Five stages from Workload creation to the first training step, with Kueue deciding the first two and the kube-scheduler, the kubelet and the application deciding the rest." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Where Kueue stops.</strong> Read left to right and stop at the first stage that has not happened; the name under "decided by" is the component whose events explain the wait.</figcaption></figure>
+
 This guide uses **Kueue v0.10.2** as a fixed baseline, with `kueue.x-k8s.io/v1beta1` queue APIs. Later documentation can describe different APIs and capabilities. Use the tagged release's manifests and documentation when reproducing this design, and qualify a currently supported release before adopting it for a new production service.
 
 ## Define admission policy before queue objects
@@ -145,6 +147,18 @@ kubectl -n research get events --sort-by=.metadata.creationTimestamp
 </details>
 
 Use the discovered Workload name for a detailed inspection. The [tagged troubleshooting guide](https://github.com/kubernetes-sigs/kueue/blob/v0.10.2/site/content/en/docs/tasks/troubleshooting/troubleshooting_jobs.md) explains following workload state and conditions. Do not assume the Workload name is identical to the Job name.
+
+### Try it on your own system
+
+The tagged guide gives a lookup that does not depend on guessing the name: Kueue labels each Workload with the UID of its Job.
+
+```bash
+JOB_UID=$(kubectl -n research get job gpu-canary -o jsonpath='{.metadata.uid}')
+kubectl -n research get workloads -l "kueue.x-k8s.io/job-uid=$JOB_UID"
+kubectl -n research get job gpu-canary -o jsonpath='{.spec.suspend}{"\n"}'
+```
+
+Read the `RESERVED IN` and `ADMITTED` columns of the Workload against the Job's `suspend` value. An admitted Workload with a Job that is no longer suspended puts the problem to the right of the dashed line in the diagram, where Kueue has no more to say.
 
 | Observation | Investigate next |
 |---|---|

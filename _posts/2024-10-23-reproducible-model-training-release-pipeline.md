@@ -68,6 +68,8 @@ For a resumable training run, weights alone are often insufficient. Depending on
 
 Write checkpoints through a completion protocol. For example, write objects to a unique checkpoint location, verify expected components and checksums, then publish a small manifest declaring the checkpoint complete. Readers should not interpret a directory's existence as proof that every worker finished writing.
 
+<figure class="lab-figure"><img src="/assets/diagrams/reproducible-model-training-release-pipeline.svg" alt="Three steps, write, verify and publish manifest, above two example checkpoint directories: one with a manifest that is safe to resume from and one without that readers skip." width="960" height="430" loading="lazy" decoding="async"><figcaption><strong>Checkpoint completion protocol.</strong> The manifest is written last, so its presence, and not the directory's, is what tells a reader every rank finished; the file names are illustrative.</figcaption></figure>
+
 Test recovery by interrupting a nonproduction run and resuming it from a completed checkpoint. Check that the learning-rate schedule continues from the expected position and that data is neither silently skipped nor repeated contrary to the defined policy. Exact bitwise equivalence may be impractical on some hardware; specify whether the requirement is identical state restoration or statistically comparable final quality.
 
 ## Evaluate an immutable candidate

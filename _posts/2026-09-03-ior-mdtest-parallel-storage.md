@@ -56,6 +56,32 @@ do both, and on some filesystems they perform very differently.
 `-t` is the transfer size, the size of each individual read or write call.
 Sweeping it is how you find where the client stops being able to fill the pipe.
 
+### Try it on your own system
+
+You do not need a cluster to watch a benchmark stop its clock early. Write 2 GiB twice on any Linux host, once buffered and once with an fsync before `dd` reports, and check how much is still dirty in RAM after each. If `/tmp` is tmpfs on your host, point it at a scratch directory on a disk-backed filesystem.
+
+```bash
+dd if=/dev/zero of=/tmp/cache-demo bs=1M count=2048 2>&1 | tail -1
+grep -E '^(Dirty|Writeback):' /proc/meminfo
+rm -f /tmp/cache-demo; sync
+dd if=/dev/zero of=/tmp/cache-demo bs=1M count=2048 conv=fsync 2>&1 | tail -1
+grep -E '^(Dirty|Writeback):' /proc/meminfo
+rm -f /tmp/cache-demo
+```
+
+On an 8 GB virtual machine with ext4:
+
+```text
+2147483648 bytes (2.1 GB, 2.0 GiB) copied, 1.13341 s, 1.9 GB/s
+Dirty:            745592 kB
+Writeback:         65860 kB
+2147483648 bytes (2.1 GB, 2.0 GiB) copied, 1.03106 s, 2.1 GB/s
+Dirty:               960 kB
+Writeback:             0 kB
+```
+
+The first `dd` printed its rate while about 800 MB had not reached the disk. On this fast virtual disk the two rates landed close together; the dirty-page line is what shows the first one was not a storage measurement. `conv=fsync` plays the role of IOR's `-e`.
+
 ## The metadata problem
 
 Now the part that usually explains the complaint you were called about.
@@ -110,5 +136,7 @@ client count, the ranks per client, the transfer and block sizes, the filesystem
 version and the mount options alongside the result. Run against a directory with
 the same striping or placement policy the real workload will use, because a
 default-policy test directory can behave nothing like a production dataset.
+
+**Why IO500 write phases run for at least five minutes.** The cache problem is old enough to be written into the community's ranked list. The [paper that established the IO-500](https://www.vi4io.org/_media/io500/about/io500-establishing.pdf), by Kunkel, Bent, Lofstead and Markomanolis, requires the creation and write phases to run for at least five minutes, the approach the community settled on for dealing with cache flushing while keeping the test realistic. It also runs IOR and mdtest in two configurations: a "hard" one with preset parameters, and an "easy" one that submitters may tune as they like, provided they disclose how. If a list designed by storage researchers needs both rules, a single IOR figure with no flags attached deserves the same questions.
 
 Repeat the same configuration on a suitable schedule and retain the results. When someone reports that storage has become slower, compare equivalent runs before changing the system.

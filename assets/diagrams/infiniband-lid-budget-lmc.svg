@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>LID space and LMC consumption</title>
+<desc>A bar showing the 16-bit LID space split into 49,151 unicast addresses and the multicast range, with five bars underneath showing LID consumption for 4,000 adapter ports and 200 switches at LMC 0 through 4; LMC 4 exceeds the unicast range.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="480" fill="#FAF9F5"/>
+<text x="130" y="36" font-size="18" font-weight="600">The 16-bit LID space, and what LMC does to one fabric</text>
+<rect x="130" y="56" width="577.5" height="44" fill="#FFFFFF" stroke="#8A8781"/>
+<rect x="707.5" y="56" width="192.5" height="44" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="418.7" y="84" text-anchor="middle">Unicast 0x0001 to 0xBFFF: 49,151 LIDs</text>
+<text x="803.7" y="84" text-anchor="middle">Multicast</text>
+<text x="130" y="122" fill="#5C5A54">0x0001</text>
+<text x="713.5" y="122" fill="#5C5A54">0xC000</text>
+<text x="900" y="122" text-anchor="end" fill="#5C5A54">0xFFFF</text>
+<text x="130" y="166" font-weight="600">Example: 4,000 adapter ports + 200 switches, as a share of the unicast range</text>
+<text x="118" y="204" text-anchor="end">LMC 0</text>
+<rect x="130" y="184" width="49.3" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="189.3" y="204">4,200 LIDs, 8.5%</text>
+<text x="118" y="248" text-anchor="end">LMC 1</text>
+<rect x="130" y="228" width="96.3" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="236.3" y="248">8,200 LIDs, 16.7%</text>
+<text x="118" y="292" text-anchor="end">LMC 2</text>
+<rect x="130" y="272" width="190.3" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="330.3" y="292">16,200 LIDs, 33.0%</text>
+<text x="118" y="336" text-anchor="end">LMC 3</text>
+<rect x="130" y="316" width="378.3" height="30" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="518.3" y="336">32,200 LIDs, 65.5%</text>
+<text x="118" y="380" text-anchor="end">LMC 4</text>
+<rect x="130" y="360" width="754.3" height="30" fill="#C2603F" fill-opacity="0.18" stroke="#C2603F" stroke-width="2"/>
+<text x="142" y="380">64,200 LIDs: more than the unicast range holds</text>
+<line x1="707.5" y1="100" x2="707.5" y2="400" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="699.5" y="420" text-anchor="end" fill="#5C5A54">unicast limit: 49,151</text>
+<text x="130" y="456" fill="#5C5A54">Each step up in LMC doubles the adapter-port term. Switch forwarding tables can fill before the LID space does.</text>
+
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Three inventories and the two places drift hides between them</title>
+  <desc>The assigned image name, the contents of that image, and the running node state are three separate records. Drift appears between the name and the contents when an image is edited in place, and between the contents and the running node when a node is fixed by hand or has not yet received the image.</desc>
+  <rect x="0" y="0" width="960" height="400" fill="#FAF9F5"/>
+
+  <rect x="30" y="60" width="240" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+  <text x="150" y="92" font-size="18" font-weight="600" fill="#1F1E1D" text-anchor="middle">1. Assigned image</text>
+  <text x="150" y="122" font-size="15" fill="#5C5A54" text-anchor="middle">a name on the node record</text>
+  <text x="150" y="146" font-size="15" fill="#5C5A54" text-anchor="middle">an administrative reference,</text>
+  <text x="150" y="168" font-size="15" fill="#5C5A54" text-anchor="middle">not a content digest</text>
+
+  <rect x="360" y="60" width="240" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+  <text x="480" y="92" font-size="18" font-weight="600" fill="#1F1E1D" text-anchor="middle">2. Image contents</text>
+  <text x="480" y="122" font-size="15" fill="#5C5A54" text-anchor="middle">package manifest</text>
+  <text x="480" y="146" font-size="15" fill="#5C5A54" text-anchor="middle">critical config hashes</text>
+  <text x="480" y="168" font-size="15" fill="#5C5A54" text-anchor="middle">intended boot kernel</text>
+
+  <rect x="690" y="60" width="240" height="150" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+  <text x="810" y="92" font-size="18" font-weight="600" fill="#1F1E1D" text-anchor="middle">3. Running node</text>
+  <text x="810" y="122" font-size="15" fill="#5C5A54" text-anchor="middle">booted kernel, loaded modules</text>
+  <text x="810" y="146" font-size="15" fill="#5C5A54" text-anchor="middle">installed packages, mounts</text>
+  <text x="810" y="168" font-size="15" fill="#5C5A54" text-anchor="middle">libraries mapped in processes</text>
+
+  <!-- gap 1 -->
+  <line x1="270" y1="135" x2="360" y2="135" stroke="#C2603F" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="315" y1="135" x2="315" y2="262" stroke="#C2603F" stroke-width="2"/>
+  <rect x="150" y="262" width="330" height="84" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2"/>
+  <text x="315" y="290" font-size="16" font-weight="600" fill="#C2603F" text-anchor="middle">Drift A: image edited in place</text>
+  <text x="315" y="314" font-size="15" fill="#1F1E1D" text-anchor="middle">same name, different packages</text>
+  <text x="315" y="336" font-size="15" fill="#1F1E1D" text-anchor="middle">or kernel than last release</text>
+
+  <!-- gap 2 -->
+  <line x1="600" y1="135" x2="690" y2="135" stroke="#C2603F" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="645" y1="135" x2="645" y2="262" stroke="#C2603F" stroke-width="2"/>
+  <rect x="510" y="262" width="420" height="84" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2"/>
+  <text x="720" y="290" font-size="16" font-weight="600" fill="#C2603F" text-anchor="middle">Drift B: node and image disagree</text>
+  <text x="720" y="314" font-size="15" fill="#1F1E1D" text-anchor="middle">a fix made on the node only, or an image fix</text>
+  <text x="720" y="336" font-size="15" fill="#1F1E1D" text-anchor="middle">not yet synchronized or booted</text>
+
+  <text x="480" y="34" font-size="16" fill="#1F1E1D" text-anchor="middle">Record all three per release. Compare neighbors, not labels.</text>
+</svg>

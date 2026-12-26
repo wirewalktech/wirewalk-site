@@ -48,6 +48,8 @@ Do not accept “one or more alerts” as proof. Assert the intended rule identi
 
 For suppression and threshold rules, define the expected count or range explicitly. Replay timing matters: an accelerated fixture may not behave like the original traffic window. Record the timing method and engine options.
 
+**A fixture that could not fail.** CrowdStrike's [root cause analysis](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf) of the July 19, 2024 Windows crashes is a detection-content testing story. A template type introduced with sensor 7.11 in February 2024 defined 21 input fields, while the sensor code supplied 20. The test content used a wildcard match in the 21st field, so nothing ever read that input, and the content validator also checked new instances against 21. Of the two instances released on July 19, one was the first with a specific value in that field. The interpreter read past the end of a 20-element array and the hosts crashed. That is a different product from Suricata or Snort, but the lesson transfers: a wildcard fixture shows that a rule loads, and only a fixture with a specific value in the field shows that the comparison runs.
+
 ## Separate detection from delivery
 
 An offline fixture proves engine behavior. A live benign event proves the collection and routing path. A ticket or notification received by the intended responder proves delivery. Maintain all three where the control depends on all three.

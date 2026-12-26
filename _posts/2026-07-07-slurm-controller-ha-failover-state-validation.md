@@ -24,6 +24,8 @@ The configuration baseline here is **Slurm 25.05**, using its tagged administrat
 
 Separate the active controller, backup controller, shared state filesystem, authentication service, name resolution and accounting stack. Record which of those depend on the same power, network or storage infrastructure.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-controller-ha-failover-state-validation.svg" alt="Two Slurm controllers both pointing at one shared StateSaveLocation, with a marked case where the mount is missing on the backup and the path is an empty local directory." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>Two daemons, one copy of the state.</strong> Follow the arrows down from each controller: both must land on the same filesystem, and the highlighted box is what the backup reads when they do not.</figcaption></figure>
+
 Place controllers on distinct hosts and account for their supporting failure domains. Two virtual machines on one hypervisor can protect against a process failure while sharing the same host outage. The same distinction applies to two hosts using a single storage gateway.
 
 Write down the expected recovery interval and the state-loss assumptions. The [Slurm 25.05 administrator guide](https://raw.githubusercontent.com/SchedMD/slurm/slurm-25-05-0-1/doc/html/quickstart_admin.shtml) notes that recent state can be lost when a controller fails before it is durably written. A backup controller does not turn every acknowledged operation into a zero-loss transaction.
@@ -72,6 +74,29 @@ A directory existing at that pathname is weak evidence. If the remote mount is a
 
 During an approved test, verify actual writes and cross-host reads in a reserved test area on that filesystem, using the service identity. An access-permission check alone does not demonstrate successful durable I/O. Do not place improvised test files among active Slurm state files or copy state while competing controllers are writing it.
 
+### Try it on your own system
+
+`findmnt -T` answers for the filesystem that contains a path, so it succeeds on a plain directory too. On a host with nothing mounted at the path, it reports the parent filesystem:
+
+```
+$ mkdir -p /tmp/ha-demo/state
+$ findmnt -T /tmp/ha-demo/state
+TARGET SOURCE   FSTYPE OPTIONS
+/      /dev/vda ext4   rw,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534
+$ findmnt -M /tmp/ha-demo/state; echo "rc=$?"
+rc=1
+```
+
+A `TARGET` shorter than the path you asked about is the warning. `findmnt -M` matches only an actual mount point, so its exit status is the one to script against. Then, on each controller in turn:
+
+```
+$ findmnt -M /srv/slurm/state -o TARGET,SOURCE,FSTYPE
+$ scontrol show config | grep -E 'SlurmctldHost|StateSaveLocation|SlurmctldTimeout'
+$ scontrol ping
+```
+
+`SOURCE` should be identical on both hosts, and `scontrol ping` should report both the primary and the backup as responding. `SlurmctldTimeout` is how long a backup waits for the primary before taking control; the documented default is 120 seconds.
+
 Record storage interruption behavior separately from controller process failure. A hanging or read-only state filesystem needs its own tested response; a host reboot may simply move the same dependency failure to the other controller.
 
 ## Exercise failover with jobs whose expected state is known
@@ -91,6 +116,8 @@ The tagged guide describes the preferred controller returning, the active backup
 Watch for repeated transitions or recurring client outages. Check configuration consistency, connectivity, time, authentication and storage latency before shortening timers. More aggressive detection can increase sensitivity to transient delays without fixing their cause.
 
 If the observed network state makes controller ownership uncertain, stop improvising promotions. Preserve logs from both hosts and follow the site's isolation and recovery procedure. Starting another controller against an unverified state path can turn an availability problem into a state-recovery problem.
+
+**What two active controllers did to one site's jobs.** In June 2014 DownUnder GeoSolutions filed [SchedMD ticket 860](https://support.schedmd.com/show_bug.cgi?id=860) against Slurm 14.03.0, titled "backup controller deleted a heap of job scripts". SchedMD's reading was split brain: the primary's log showed it unresponsive for more than ten minutes, long enough for the backup to start acting as primary while the primary was still running. The backup purged job files it considered defunct. The primary later aborted a job because its batch script was missing. The state directory was an NFS export from a third machine, which the site afterward judged too slow. The fix, listed for 14.03.4, makes a newly promoted backup exit if the primary is still writing the job state file, and stops it purging job scripts on takeover.
 
 Re-run the job-state checks after failback. Confirm that a completed test job has the expected final state and output, and that the queued job has not silently disappeared or changed identity.
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Lustre eviction after a missed blocking callback or missed pings</title>
+<desc>Client B requests a lock that conflicts with one held by client A. The server sends A a blocking callback. If A does not reply within ldlm_timeout the server evicts A and grants the lock to B. Separately, a client that stops pinging is evicted after one and a half times the timeout.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="510" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">Two ways a server decides to evict a client</text>
+<rect x="40" y="60" width="220" height="58" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="150" y="84" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Client A</text>
+<text x="150" y="106" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">holds a lock</text>
+<line x1="150" y1="118" x2="150" y2="430" stroke="#D5D0C0" stroke-width="1.5"/>
+<rect x="370" y="60" width="220" height="58" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="84" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Server (MDS or OSS)</text>
+<text x="480" y="106" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">lock manager</text>
+<line x1="480" y1="118" x2="480" y2="430" stroke="#D5D0C0" stroke-width="1.5"/>
+<rect x="700" y="60" width="220" height="58" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="810" y="84" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Client B</text>
+<text x="810" y="106" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">wants a conflicting lock</text>
+<line x1="810" y1="118" x2="810" y2="430" stroke="#D5D0C0" stroke-width="1.5"/>
+<line x1="810" y1="162" x2="482" y2="162" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="646.0" y="153" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="400">1 lock request</text>
+<line x1="480" y1="208" x2="152" y2="208" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="316.0" y="199" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="400">2 blocking callback</text>
+<line x1="150" y1="254" x2="478" y2="254" stroke="#C2603F" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="314.0" y="245" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">3 reply due within ldlm_timeout</text>
+<text x="162" y="282" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">static default: 20 s OST, 6 s MDS</text>
+<line x1="480" y1="330" x2="808" y2="330" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="644.0" y="321" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="400">4 no reply: evict A, grant lock to B</text>
+<rect x="24" y="356" width="912" height="64" rx="6" fill="#FAF9F5" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="480" y="382" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="400">Second path, no lock involved: a client that stops pinging is evicted as stale</text>
+<text x="480" y="406" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="400">after 1.5 x timeout (150 s at the static default of 100 s).</text>
+<text x="40" y="462" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Either way client A must drop its locks and cached state, and its in-progress writes fail.</text>
+<text x="40" y="484" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Adaptive timeouts are on by default and change the actual waits; the figures are the manual's static values.</text>
+</svg>

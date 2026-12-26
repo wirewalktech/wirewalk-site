@@ -206,6 +206,8 @@ job-mean is dominated by twelve thousand five-minute array tasks that together a
 of the machine. The core-weighted figure is the one that answers "how much of the cluster's
 capacity turned into computation", which is the question that was asked.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-efficiency-accounting-traps.svg" alt="Two bars for the constructed month: by job count the array tasks are 98.5 percent of rows, and by allocated core-hours the wide jobs are 99.6 percent." width="960" height="380" loading="lazy" decoding="async"><figcaption><strong>The same two populations, weighted twice.</strong> Compare how much of each bar the accent color fills: the wide jobs are a sliver of the rows and nearly all of the machine.</figcaption></figure>
+
 Use core-weighted for any capacity or spend conversation. Job-mean is useful for exactly one
 thing: finding which *users* have a habit of over-requesting, where you want each job to count
 once regardless of size. Label whichever you publish.

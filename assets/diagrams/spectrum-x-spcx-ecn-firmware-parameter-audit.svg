@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Where an applied Spectrum-X profile can diverge from the intended one</title>
+<desc>Five states in a row: intended profile, firmware next boot, firmware current, runtime state, observed traffic. Three gaps are marked: a setting queued but not activated, a service alive with the wrong configuration, and a counter moving on a priority the job does not use.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="400" fill="#FAF9F5"/>
+<text x="30" y="40" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Five states to read back, and where they drift apart</text>
+<rect x="30" y="75" width="160" height="80" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="110" y="110" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Intended</text>
+<text x="110" y="134" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">profile</text>
+<text x="110" y="182" font-size="15" fill="#5C5A54" text-anchor="middle">template and</text>
+<text x="110" y="203" font-size="15" fill="#5C5A54" text-anchor="middle">RA version</text>
+<line x1="192" y1="115" x2="213" y2="115" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="215" y="75" width="160" height="80" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="295" y="110" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Firmware,</text>
+<text x="295" y="134" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">next boot</text>
+<text x="295" y="182" font-size="15" fill="#5C5A54" text-anchor="middle">mlxconfig -e q,</text>
+<text x="295" y="203" font-size="15" fill="#5C5A54" text-anchor="middle">Next Boot column</text>
+<line x1="377" y1="115" x2="398" y2="115" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="400" y="75" width="160" height="80" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="110" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Firmware,</text>
+<text x="480" y="134" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">current</text>
+<text x="480" y="182" font-size="15" fill="#5C5A54" text-anchor="middle">after the required</text>
+<text x="480" y="203" font-size="15" fill="#5C5A54" text-anchor="middle">reset or reboot</text>
+<line x1="562" y1="115" x2="583" y2="115" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="585" y="75" width="160" height="80" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="665" y="110" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Runtime</text>
+<text x="665" y="134" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">state</text>
+<text x="665" y="182" font-size="15" fill="#5C5A54" text-anchor="middle">mlnx_qos, service,</text>
+<text x="665" y="203" font-size="15" fill="#5C5A54" text-anchor="middle">algorithm slot</text>
+<line x1="747" y1="115" x2="768" y2="115" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="770" y="75" width="160" height="80" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="850" y="110" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Observed</text>
+<text x="850" y="134" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">traffic</text>
+<text x="850" y="182" font-size="15" fill="#5C5A54" text-anchor="middle">counter deltas</text>
+<text x="850" y="203" font-size="15" fill="#5C5A54" text-anchor="middle">per priority</text>
+<line x1="387.5" y1="222" x2="387.5" y2="262" stroke="#C2603F" stroke-width="2"/>
+<text x="387.5" y="286" font-size="15" fill="#C2603F" text-anchor="middle">Queued for the next</text>
+<text x="387.5" y="308" font-size="15" fill="#C2603F" text-anchor="middle">activation, not applied</text>
+<line x1="665" y1="222" x2="665" y2="262" stroke="#C2603F" stroke-width="2"/>
+<text x="665" y="286" font-size="15" fill="#C2603F" text-anchor="middle">Service alive, wrong</text>
+<text x="665" y="308" font-size="15" fill="#C2603F" text-anchor="middle">algorithm or priority</text>
+<line x1="850" y1="222" x2="850" y2="262" stroke="#C2603F" stroke-width="2"/>
+<text x="850" y="286" font-size="15" fill="#C2603F" text-anchor="middle">Counter moves on a</text>
+<text x="850" y="308" font-size="15" fill="#C2603F" text-anchor="middle">priority the job</text>
+<text x="850" y="330" font-size="15" fill="#C2603F" text-anchor="middle">does not use</text>
+<line x1="387.5" y1="222" x2="387.5" y2="224" stroke="#C2603F" stroke-width="1.5"/>
+<text x="30" y="380" font-size="16" fill="#5C5A54" text-anchor="start">A liveness check passes in all three cases. Read back each state, not just the first.</text>
+</svg>

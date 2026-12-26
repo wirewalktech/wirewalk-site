@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1F1E1D">
+<title>Four separate selections between a launched rank and the wire</title>
+<desc>Four stacked stages from top to bottom: the libraries the rank loads, the MPI component, the UCX transport and device, and the memory type that moves. Each stage is paired with the evidence that proves it. Passing one stage does not prove the next.</desc>
+<defs>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+</defs>
+<rect width="960" height="500" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600">Four selections, each proved separately</text>
+<text x="40" y="82" font-size="15" fill="#5C5A54">What gets chosen</text>
+<text x="470" y="82" font-size="15" fill="#5C5A54">Evidence, collected inside the job</text>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="96" width="390" height="70" rx="6"/>
+<rect x="40" y="196" width="390" height="70" rx="6"/>
+<rect x="40" y="296" width="390" height="70" rx="6"/>
+</g>
+<rect x="40" y="396" width="390" height="70" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<g stroke="#8A8781" stroke-width="2">
+<line x1="235" y1="168" x2="235" y2="192" marker-end="url(#g)"/>
+<line x1="235" y1="268" x2="235" y2="292" marker-end="url(#g)"/>
+<line x1="235" y1="368" x2="235" y2="392" marker-end="url(#g)"/>
+</g>
+<g font-weight="600">
+<text x="60" y="126">1  Libraries the rank loads</text>
+<text x="60" y="226">2  MPI component</text>
+<text x="60" y="326">3  UCX transport and device</text>
+<text x="60" y="426" fill="#C2603F">4  Memory type that moves</text>
+</g>
+<g font-size="15" fill="#5C5A54">
+<text x="60" y="150">Host module tree or container image</text>
+<text x="60" y="250">Open MPI 5.0.x: the UCX PML</text>
+<text x="60" y="350">Which rail, which protocol per message size</text>
+<text x="60" y="450">Host buffers or CUDA buffers</text>
+</g>
+<g font-size="15">
+<text x="470" y="126">ucx_info -v</text>
+<text x="470" y="150" fill="#5C5A54">plus loader paths and image digest</text>
+<text x="470" y="226">ompi_info --param pml all</text>
+<text x="470" y="250" fill="#5C5A54">launch with --mca pml ucx</text>
+<text x="470" y="326">ucx_info -d, UCX_LOG_LEVEL=info</text>
+<text x="470" y="350" fill="#5C5A54">UCX_PROTO_INFO=y for protocol choice</text>
+<text x="470" y="426">A benchmark that allocates GPU memory</text>
+<text x="470" y="450" fill="#5C5A54">CUDA transports kept in any UCX_TLS list</text>
+</g>
+</svg>

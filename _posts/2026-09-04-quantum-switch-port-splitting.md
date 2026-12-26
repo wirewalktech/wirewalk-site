@@ -31,6 +31,8 @@ This is why the aggregate switch bandwidth does not change when you split, and
 why "we doubled the ports" and "we doubled the capacity" are different claims.
 You have the same total, divided more finely.
 
+<figure class="lab-figure"><img src="/assets/diagrams/quantum-switch-port-splitting.svg" alt="The eight lanes of one Quantum-2 OSFP cage drawn twice: grouped as two four-lane NDR400 ports, and as four two-lane NDR200 ports." width="960" height="380" loading="lazy" decoding="async"><figcaption><strong>One cage, two groupings.</strong> Count the lanes in each panel: the brackets move and the lane count stays at eight, which is why the total through the cage is unchanged.</figcaption></figure>
+
 ## The renumbering
 
 Split ports get a new naming scheme, and every piece of tooling that referenced

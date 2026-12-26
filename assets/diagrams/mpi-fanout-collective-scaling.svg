@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Uneven spread of 64 flows across 8 uplinks</title>
+<desc>Horizontal bars for eight leaf uplinks carrying 20, 9, 8, 7, 7, 6, 5 and 2 of 64 concurrent flows, against a dashed line marking the even share of 8 flows per uplink.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="450" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">64 concurrent flows over 8 leaf uplinks, static routing</text>
+<text x="40" y="62" fill="#5C5A54">An example of an uneven destination-LID assignment. Each flow leaves on the uplink its destination maps to.</text>
+<text x="138" y="103" text-anchor="end">uplink 1</text>
+<rect x="150" y="84" width="440" height="26" fill="#C2603F" fill-opacity="0.22" stroke-width="2" stroke="#C2603F"/>
+<text x="606" y="103">20 flows: sets the aggregate result</text>
+<text x="138" y="139" text-anchor="end">uplink 2</text>
+<rect x="150" y="120" width="198" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="139">9 flows</text>
+<text x="138" y="175" text-anchor="end">uplink 3</text>
+<rect x="150" y="156" width="176" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="175">8 flows</text>
+<text x="138" y="211" text-anchor="end">uplink 4</text>
+<rect x="150" y="192" width="154" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="211">7 flows</text>
+<text x="138" y="247" text-anchor="end">uplink 5</text>
+<rect x="150" y="228" width="154" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="247">7 flows</text>
+<text x="138" y="283" text-anchor="end">uplink 6</text>
+<rect x="150" y="264" width="132" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="283">6 flows</text>
+<text x="138" y="319" text-anchor="end">uplink 7</text>
+<rect x="150" y="300" width="110" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="319">5 flows</text>
+<text x="138" y="355" text-anchor="end">uplink 8</text>
+<rect x="150" y="336" width="44" height="26" fill="#D5D0C0"  stroke="#8A8781"/>
+<text x="606" y="355">2 flows: nearly idle</text>
+<line x1="326" y1="78" x2="326" y2="374" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="334" y="394" fill="#5C5A54">even share: 8 flows per uplink</text>
+<text x="40" y="428" fill="#5C5A54">A single-pair test uses one of these uplinks alone and reports full rate on every one of them.</text>
+
+</svg>

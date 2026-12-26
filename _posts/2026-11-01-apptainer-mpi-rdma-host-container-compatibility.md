@@ -20,7 +20,11 @@ Apptainer describes two common approaches in its [MPI guide](https://apptainer.o
 
 Choose one deliberately. The hybrid model gives the image a defined MPI userspace but requires compatibility with the launcher and process-management path. The bind model can align more closely with a site's stack, while introducing host-library dependencies that must be exposed consistently.
 
+<figure class="lab-figure"><img src="/assets/diagrams/apptainer-mpi-rdma-host-container-compatibility.svg" alt="Two stacks showing which side supplies each layer: in the hybrid model the image carries the application, MPI library, PMIx client and fabric userspace, and in the bind model the image carries only the application while MPI and its dependencies are bind-mounted from the host." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>Where the host-container line falls in each model.</strong> White boxes come from the image and shaded boxes from the host; the highlighted line is the interface that has to be compatible for the job to start and use the fabric.</figcaption></figure>
+
 Neither model eliminates compatibility work. A shared library resolving successfully is only the first step. Initialization, rank launch, communicator formation, device access and termination all need evidence.
+
+**Why swapping the MPI library can work at all.** Binding a host MPI under an application built somewhere else only works when both sides share an ABI. For the MPICH family that is a deliberate agreement rather than luck. At SC13 the producers of several MPICH-derived implementations announced the [MPICH ABI Compatibility Initiative](https://www.mpich.org/abi/). Its listed releases are MPICH v3.1 (February 2014), then Intel MPI Library v5.0, Cray MPICH v7.0.0 and MVAPICH2 2.0 (all June 2014), with ParaStation MPI 5.1.7-1 following in December 2016. The stated aim was to agree on a schedule for necessary ABI changes. Open MPI is not on that list, so an image built against Open MPI cannot borrow a host MPICH-family library on the strength of this agreement, or the reverse.
 
 ## Build a dependency map before mounting libraries
 
@@ -37,6 +41,17 @@ Create a small manifest identifying the application binary, MPI implementation a
 Avoid binding an entire system library directory to make one missing library disappear. That can replace unrelated image dependencies and produce a container that works only by accident on one node image.
 
 A targeted bind still needs its transitive dependencies. Document them and their ownership rather than relying on whatever happens to be installed on the current test machine.
+
+### Try it on your own system
+
+Ask the image which file each critical library resolves to, using the same bind options as the real job:
+
+```bash
+apptainer exec mpi-validated.sif ldd /opt/tests/mpi_hello \
+  | grep -E 'libmpi|libpmix|libucp|libfabric|libibverbs'
+```
+
+Each line should point to the side your chosen model says supplies that layer. A `not found`, or a path from the side you did not intend, is the boundary problem to fix before any multi-node test.
 
 ## Verify launcher compatibility separately
 

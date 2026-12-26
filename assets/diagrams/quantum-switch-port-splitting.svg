@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Lane grouping in one OSFP cage before and after a split</title>
+<desc>Two panels each showing the eight lanes of one Quantum-2 OSFP cage: grouped as two four-lane NDR400 ports by default, and as four two-lane NDR200 ports when split, with the same 800 Gb/s total.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="380" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="18" font-weight="600">One Quantum-2 OSFP cage: eight lanes, grouped two ways</text>
+<text x="40" y="62" fill="#5C5A54">Splitting regroups the lanes. It does not add any.</text>
+<text x="250" y="92" text-anchor="middle" font-weight="600">Default: 2 ports × 4 lanes</text>
+<rect x="40" y="110" width="420" height="96" rx="8" fill="#FFFFFF" stroke="#8A8781"/>
+<rect x="69" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="89" y="164" text-anchor="middle" fill="#5C5A54">1</text>
+<rect x="115" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="135" y="164" text-anchor="middle" fill="#5C5A54">2</text>
+<rect x="161" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="181" y="164" text-anchor="middle" fill="#5C5A54">3</text>
+<rect x="207" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="227" y="164" text-anchor="middle" fill="#5C5A54">4</text>
+<rect x="253" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="273" y="164" text-anchor="middle" fill="#5C5A54">5</text>
+<rect x="299" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="319" y="164" text-anchor="middle" fill="#5C5A54">6</text>
+<rect x="345" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="365" y="164" text-anchor="middle" fill="#5C5A54">7</text>
+<rect x="391" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="411" y="164" text-anchor="middle" fill="#5C5A54">8</text>
+<path d="M69,218 v10 h178 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="158.0" y="252" text-anchor="middle">NDR400 port</text>
+<path d="M253,218 v10 h178 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="342.0" y="252" text-anchor="middle">NDR400 port</text>
+<text x="710" y="92" text-anchor="middle" font-weight="600">Split: 4 ports × 2 lanes</text>
+<rect x="500" y="110" width="420" height="96" rx="8" fill="#FFFFFF" stroke="#8A8781"/>
+<rect x="529" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="549" y="164" text-anchor="middle" fill="#5C5A54">1</text>
+<rect x="575" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="595" y="164" text-anchor="middle" fill="#5C5A54">2</text>
+<rect x="621" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="641" y="164" text-anchor="middle" fill="#5C5A54">3</text>
+<rect x="667" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="687" y="164" text-anchor="middle" fill="#5C5A54">4</text>
+<rect x="713" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="733" y="164" text-anchor="middle" fill="#5C5A54">5</text>
+<rect x="759" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="779" y="164" text-anchor="middle" fill="#5C5A54">6</text>
+<rect x="805" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="825" y="164" text-anchor="middle" fill="#5C5A54">7</text>
+<rect x="851" y="130" width="40" height="56" fill="#D5D0C0" stroke="#8A8781"/>
+<text x="871" y="164" text-anchor="middle" fill="#5C5A54">8</text>
+<path d="M529,218 v10 h86 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="572.0" y="252" text-anchor="middle">NDR200</text>
+<path d="M621,218 v10 h86 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="664.0" y="252" text-anchor="middle">NDR200</text>
+<path d="M713,218 v10 h86 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="756.0" y="252" text-anchor="middle">NDR200</text>
+<path d="M805,218 v10 h86 v-10" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="848.0" y="252" text-anchor="middle">NDR200</text>
+<text x="250" y="290" text-anchor="middle" fill="#5C5A54">2 × 400 Gb/s</text>
+<text x="710" y="290" text-anchor="middle" fill="#5C5A54">4 × 200 Gb/s</text>
+<line x1="250" y1="302" x2="250" y2="322" stroke="#C2603F" stroke-width="2"/>
+<line x1="710" y1="302" x2="710" y2="322" stroke="#C2603F" stroke-width="2"/>
+<line x1="250" y1="322" x2="710" y2="322" stroke="#C2603F" stroke-width="2"/>
+<text x="480" y="352" text-anchor="middle" fill="#C2603F" font-weight="600" font-size="17">800 Gb/s through the cage either way</text>
+
+</svg>

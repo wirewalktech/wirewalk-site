@@ -23,6 +23,8 @@ Separate the dataset's retained capacity from its active working set. A large re
 
 Give each stage an acceptance metric: ingest completed within its collection window, preprocessing samples per second, training batch-wait latency, or checkpoint restore time. These are more useful design inputs than an isolated sequential read target.
 
+<figure class="lab-figure"><img src="/assets/diagrams/powerscale-isilon-ai-hpc-storage-design.svg" alt="Diagram of eight pipeline stages from acquisition to retained results on one namespace, with landing, preprocessing, training and checkpoints highlighted and labeled with their acceptance metrics." width="960" height="410" loading="lazy" decoding="async"><figcaption><strong>The pipeline as a sizing worksheet.</strong> Read left to right, then the second row; accent boxes show the acceptance metric for that stage, gray boxes still need their workload facts recorded.</figcaption></figure>
+
 ## Treat the client connection path as part of the system
 
 Dell documents [SmartConnect client distribution](https://infohub.delltechnologies.com/en-us/l/dell-powerscale-onefs-nfs-design-considerations-and-best-practices/smartconnect-154/) as part of its NFS design guidance. Design and validate DNS, client access networks and connection distribution together. Do not assume that pointing every client at one hostname proves balanced use of all available nodes.

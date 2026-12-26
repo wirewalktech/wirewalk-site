@@ -30,6 +30,8 @@ Docker also supports [rootless mode](https://docs.docker.com/engine/security/roo
 
 Apptainer commonly fits a shared-cluster workflow in which the invoking research identity remains central. Its exact privilege path depends on installation and configuration. Do not market any container runtime as a complete boundary against hostile code merely because a job runs without an obvious root process.
 
+**When the runtime itself was the hole.** In February 2019 runc maintainer Aleksa Sarai [announced CVE-2019-5736](https://www.openwall.com/lists/oss-security/2019/02/11/2), reported by Adam Iwaniuk and Borys Popławski. A malicious container could overwrite the host's runc binary and gain root-level code execution on the host. All it needed was a command run as root inside the container, either from an attacker-controlled image or through `docker exec` into a container the attacker could already write to. The default AppArmor policy did not block it, and neither did the default SELinux policy for Fedora's `moby-engine` package, though the announcement notes that Fedora's `docker` package and podman were protected. Correct use of user namespaces, with host root not mapped into the container, did. The identity mapping decided the outcome, which is why it comes before image format in this comparison.
+
 ## Make filesystem visibility part of the interface
 
 A program can succeed on a workstation because its home directory contains undeclared configuration or packages. If the same directory is exposed inside the research container, the result may still appear reproducible while depending on that hidden state.
@@ -53,6 +55,18 @@ apptainer exec --cleanenv \
 These paths are illustrative and must exist with appropriate permissions. `--cleanenv` changes environment propagation; it does not by itself remove default filesystem mounts. If the workflow requires stronger containment, select and test the relevant options separately.
 
 The application should fail clearly when required data is absent. Creating an empty host directory that happens to satisfy a mount command can turn a missing dataset into a misleading empty result.
+
+### Try it on your own system
+
+See what the image can read from your home directory before you call a result reproducible. Run these from a directory outside `$HOME`, with any SIF you already have:
+
+```bash
+apptainer exec analysis.sif ls -A "$HOME" | head
+apptainer exec --cleanenv analysis.sif ls -A "$HOME" | head
+apptainer exec --containall analysis.sif ls -A "$HOME" | head
+```
+
+On a default configuration, expect the first two to list your host dotfiles and the third to show an empty temporary directory. If the application only works in the first two, it depends on host state the image does not carry.
 
 ## Use a comparison table tied to site requirements
 
@@ -87,6 +101,8 @@ Test a real compute operation after checking visibility. A successful `nvidia-sm
 ## Preserve the scheduler's resource boundary
 
 Use the site's supported Slurm launch path. Confirm CPU binding, memory enforcement, device constraints and cancellation behavior through the chosen runtime. The container should not create an alternate process tree that escapes the expected accounting and cleanup path.
+
+<figure class="lab-figure"><img src="/assets/diagrams/docker-apptainer-research-container-operating-models.svg" alt="Two process trees on a compute node: under a rootful Docker daemon the container process is a child of the root daemon outside the Slurm job cgroup, while under Apptainer the application stays inside the job's process tree as the submitting user." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>Who owns the workload process.</strong> Follow the arrows from slurmstepd: the highlighted box is the research workload, and the dashed outline is what Slurm can limit, account for and cancel. Rootless Docker and site-specific cgroup settings change the left side, so test the configuration you actually run.</figcaption></figure>
 
 Do not launch a privileged daemon on every compute node merely to preserve a familiar workstation command. First test whether the application can execute through Apptainer, Enroot/Pyxis or another supported integration. Conversely, do not assume changing the runtime leaves an MPI or GPU application unaffected.
 

@@ -21,6 +21,8 @@ window is wasted.
 Error counters on InfiniBand ports are **cumulative since last reset**. A total is close to
 uninterpretable on its own.
 
+<figure class="lab-figure"><img src="/assets/diagrams/infiniband-error-counters-deltas-not-totals.svg" alt="Two cumulative counter lines over time: one with a very large total that is flat, one with a small total that rises inside a shaded fifteen minute window." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Total against delta.</strong> Compare each line only between t0 and t1: the port with the large total has not moved, and the port with the small total is the one failing now.</figcaption></figure>
+
 ## The only reading that means anything is a delta
 
 Take two samples with a known interval between them and subtract.

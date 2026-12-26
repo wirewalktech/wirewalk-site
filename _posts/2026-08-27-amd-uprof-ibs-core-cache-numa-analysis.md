@@ -66,6 +66,18 @@ Retain tool and event-definition versions with the results. A friendly label in 
 
 For interval monitoring on supported AMD processors, `AMDuProfPcm` provides selected core and memory-system measurements. Preserve its model-specific configuration, sampling interval and processor coverage. Treat platform-level output as shared-system evidence until the experiment establishes which workload produced the activity.
 
+**Why IBS exists.** Paul Drongowski's [AMD paper of November 2007](https://www.amd.com/content/dam/amd/en/documents/archived-tech-docs/white-papers/AMD_IBS_paper_EN.pdf) introduced IBS with the Family 10h "Barcelona" Opterons to fix one problem with counter sampling: skid. The address a counter interrupt reports is often not the instruction that caused the event, and the paper puts the error at up to 72 instructions, because that many operations can be in flight at once. Its matrix-multiply example shows DTLB misses smeared across the neighbors of the one instruction responsible. IBS instead tags an operation and reports what happened to it, including, for a load, whether it missed the data cache, the miss latency in cycles, and the virtual and physical address.
+
+### Try it on your own system
+
+The [perf-amd-ibs manual](https://man7.org/linux/man-pages/man1/perf-amd-ibs.1.html) gives the read-only check for whether the hardware and kernel expose IBS:
+
+```bash
+ls /sys/bus/event_source/devices/ibs_op/ /sys/bus/event_source/devices/ibs_fetch/
+```
+
+Both directories exist when IBS is available; `ibs_op` is the one behind load and store analysis. The same manual notes that IBS needs `CAP_SYS_ADMIN` or `CAP_PERFMON`, and that per-process IBS profiling arrived in kernel 6.2. Check both before blaming the tool for an empty profile.
+
 ## Use IBS to narrow an expensive access pattern
 
 Find the hot code and the relevant load or instruction region, then inspect the supported IBS evidence about its behavior. Keep sample counts and confidence in view. A few expensive samples may identify a lead but are not a reliable distribution of all accesses.

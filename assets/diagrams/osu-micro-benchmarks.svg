@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1F1E1D">
+<title>Eager and rendezvous message paths</title>
+<desc>Two sequence sketches. Eager: the sender pushes header and payload in one step and the receiver typically copies the payload out of a library buffer. Rendezvous: the sender announces the message, the receiver answers when a buffer is matched, and the payload then moves by RDMA straight into the user buffer.</desc>
+<defs>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="460" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600">Eager</text>
+<text x="110" y="44" font-size="16" fill="#5C5A54">below the threshold</text>
+<text x="520" y="44" font-size="21" font-weight="600">Rendezvous</text>
+<text x="664" y="44" font-size="16" fill="#5C5A54">above the threshold</text>
+<line x1="480" y1="24" x2="480" y2="436" stroke="#D5D0C0" stroke-width="1"/>
+<g text-anchor="middle" font-weight="600">
+<text x="100" y="88">Sender</text><text x="380" y="88">Receiver</text>
+<text x="580" y="88">Sender</text><text x="860" y="88">Receiver</text>
+</g>
+<g stroke="#D5D0C0" stroke-width="2">
+<line x1="100" y1="100" x2="100" y2="330"/><line x1="380" y1="100" x2="380" y2="330"/>
+<line x1="580" y1="100" x2="580" y2="330"/><line x1="860" y1="100" x2="860" y2="330"/>
+</g>
+<g text-anchor="middle" font-size="15">
+<text x="240" y="150">header + payload, sent at once</text>
+<text x="720" y="140">1  request to send (header only)</text>
+<text x="720" y="210">2  receive matched, buffer ready</text>
+<text x="720" y="276" fill="#C2603F" font-weight="600">3  payload moves by RDMA</text>
+</g>
+<line x1="102" y1="162" x2="376" y2="162" stroke="#8A8781" stroke-width="2" marker-end="url(#g)"/>
+<line x1="582" y1="152" x2="856" y2="152" stroke="#8A8781" stroke-width="2" marker-end="url(#g)"/>
+<line x1="858" y1="222" x2="584" y2="222" stroke="#8A8781" stroke-width="2" marker-end="url(#g)"/>
+<line x1="582" y1="294" x2="857" y2="294" stroke="#C2603F" stroke-width="4" marker-end="url(#a)"/>
+<g font-size="15" fill="#5C5A54">
+<text x="40" y="372">One step, no handshake. The payload typically lands</text>
+<text x="40" y="396">in a library buffer and is copied to the user buffer.</text>
+<text x="40" y="420">Cost: fixed overhead, usually plus a copy.</text>
+<text x="520" y="372">A handshake first, then no intermediate copy.</text>
+<text x="520" y="396">The exact control messages vary by MPI library</text>
+<text x="520" y="420">and transport. Cost: setup, then link rate.</text>
+</g>
+</svg>

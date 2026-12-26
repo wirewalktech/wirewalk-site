@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1F1E1D">
+<title>Three ConnectX states and the commands that read them</title>
+<desc>Three boxes: the firmware image in flash, the stored device configuration, and the running firmware. A burn changes only the image in flash and mlxconfig set changes only the stored configuration. Both reach the running firmware only through a reset or power cycle. Each state is read by different commands.</desc>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="450" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="21" font-weight="600">A burn changes flash. Only a reset changes what runs.</text>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="80" width="330" height="130" rx="6"/>
+<rect x="40" y="250" width="330" height="130" rx="6"/>
+</g>
+<rect x="590" y="150" width="330" height="160" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="60" y="112" font-weight="600">Image in flash</text>
+<text x="60" y="144" font-size="15" fill="#5C5A54">Written by</text>
+<text x="150" y="144" font-size="15">mlxfwmanager -u</text>
+<text x="60" y="172" font-size="15" fill="#5C5A54">Read by</text>
+<text x="150" y="172" font-size="15">mlxfwmanager --query</text>
+<text x="60" y="196" font-size="15" fill="#5C5A54">Bound to the card by PSID</text>
+<text x="60" y="282" font-weight="600">Stored device configuration</text>
+<text x="60" y="314" font-size="15" fill="#5C5A54">Written by</text>
+<text x="150" y="314" font-size="15">mlxconfig set</text>
+<text x="60" y="342" font-size="15" fill="#5C5A54">Read by</text>
+<text x="150" y="342" font-size="15">mlxconfig query</text>
+<text x="60" y="366" font-size="15" fill="#5C5A54">Survives firmware updates</text>
+<text x="610" y="182" font-weight="600">Running firmware</text>
+<text x="610" y="214" font-size="15" fill="#5C5A54">Seen by the driver:</text>
+<text x="610" y="238" font-size="15">ethtool -i &lt;netdev&gt;</text>
+<text x="610" y="268" font-size="15" fill="#5C5A54">Seen by the verbs layer:</text>
+<text x="610" y="292" font-size="15">ibv_devinfo -d &lt;rdma-dev&gt;</text>
+<path d="M370,145 H480 V215 H584" fill="none" stroke="#C2603F" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M370,315 H480 V245 H584" fill="none" stroke="#C2603F" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="480" y="120" font-size="15" fill="#C2603F" font-weight="600" text-anchor="middle">mlxfwreset</text>
+<text x="480" y="346" font-size="15" fill="#C2603F" font-weight="600" text-anchor="middle">or power cycle</text>
+<text x="40" y="420" font-size="15" fill="#5C5A54">Until the reset happens, the left side holds the new values and the right side still reports the old ones.</text>
+</svg>

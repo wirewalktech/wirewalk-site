@@ -173,6 +173,8 @@ drops spanning-deletion `*` alleles. A `*` is not a new allele: it marks a posit
 deletion called at an earlier position, so there is no consequence to compute for it. Drop them
 deliberately rather than letting the annotator decide.
 
+<figure class="lab-figure"><img src="/assets/diagrams/ninety-seven-percent-of-the-work-was-unnecessary.svg" alt="Three passes over a gVCF: the first drops placeholder-only records, the second splits a variant record into one record per allele, and the third drops the standalone placeholder so only the real allele is annotated." width="960" height="450" loading="lazy" decoding="async"><figcaption><strong>Three passes, and what each one removes.</strong> Follow one variant record left to right; dashed boxes are records a pass discards.</figcaption></figure>
+
 Then annotate the small file:
 
 ```bash

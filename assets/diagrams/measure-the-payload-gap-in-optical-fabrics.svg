@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Timeline of one optical path change</title>
+<desc>A schematic timeline, not to scale. The switch acknowledges the path change early, but valid application payload resumes later, after the receiver is ready. Two intervals are marked for reporting: command to first valid payload, and the interruption at the application boundary from last valid payload on the old path to first valid payload on the new path.</desc>
+<rect width="960" height="430" fill="#FAF9F5"/>
+<text x="40" y="40" fill="#1F1E1D" font-size="20" font-weight="600">One path change, seen from the application</text>
+<text x="40" y="64" fill="#5C5A54">Schematic, not to scale. Timestamp every marked event.</text>
+<!-- payload bars -->
+<rect x="40" y="170" width="270" height="34" fill="#D5D0C0"/>
+<text x="52" y="193" fill="#1F1E1D">old path</text>
+<rect x="310" y="170" width="430" height="34" fill="none" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="530" y="193" fill="#C2603F" text-anchor="middle" font-weight="600">no usable payload</text>
+<rect x="740" y="170" width="180" height="34" fill="#D5D0C0"/>
+<text x="752" y="193" fill="#1F1E1D">new path</text>
+<!-- event ticks above -->
+<g stroke="#8A8781" stroke-width="1.5">
+<line x1="200" y1="128" x2="200" y2="212"/>
+<line x1="310" y1="150" x2="310" y2="212"/>
+<line x1="440" y1="128" x2="440" y2="212"/>
+<line x1="620" y1="150" x2="620" y2="212"/>
+<line x1="740" y1="128" x2="740" y2="212"/>
+</g>
+<g fill="#1F1E1D" text-anchor="middle">
+<text x="200" y="100">path-change</text><text x="200" y="120">command</text>
+<text x="310" y="142" fill="#5C5A54">last valid payload</text>
+<text x="440" y="100">switch reports</text><text x="440" y="120">path changed</text>
+<text x="620" y="142" fill="#5C5A54">receiver ready</text>
+<text x="740" y="100">first valid</text><text x="740" y="120">payload</text>
+</g>
+<!-- brackets below -->
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<path d="M200 236 v10 h240 v-10"/>
+<path d="M200 296 v10 h540 v-10"/>
+</g>
+<text x="320" y="270" fill="#5C5A54" text-anchor="middle">what the switch reports</text>
+<text x="470" y="330" fill="#1F1E1D" text-anchor="middle">command-to-payload</text>
+<path d="M310 356 v10 h430 v-10" fill="none" stroke="#C2603F" stroke-width="2.5"/>
+<text x="525" y="392" fill="#C2603F" text-anchor="middle" font-weight="600">interruption at the application boundary: the number to budget</text>
+</svg>

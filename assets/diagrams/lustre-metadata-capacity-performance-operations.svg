@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Lustre client operations split between metadata and object storage targets</title>
+<desc>A Lustre client sends open, create, stat, list and unlink to the metadata servers and targets, and read and write to the object storage targets. One full or busy OST affects only files striped onto it.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="456" fill="#FAF9F5"/>
+<text x="40" y="42" fill="#1F1E1D" font-size="20" font-weight="600" text-anchor="start">Which server a stalled operation is waiting on</text>
+<rect x="40" y="150" width="200" height="110" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="140" y="186" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="middle">Client</text>
+<text x="140" y="210" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">training rank or</text>
+<text x="140" y="230" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">preprocessing job</text>
+<rect x="470" y="70" width="450" height="110" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="490" y="100" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Metadata servers and targets (MDS / MDT)</text>
+<text x="490" y="126" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Holds names, directories, permissions, layouts.</text>
+<text x="490" y="150" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Check inodes per target:</text>
+<text x="668" y="150" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lfs df -i</text>
+<rect x="470" y="230" width="450" height="150" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="490" y="260" fill="#1F1E1D" font-size="16" font-weight="600" text-anchor="start">Object storage servers and targets (OSS / OST)</text>
+<text x="490" y="284" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="start">Holds file contents. Check bytes per target:</text>
+<text x="806" y="284" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lfs df -h</text>
+<rect x="490" y="304" width="56" height="56" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="518" y="338" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">OST0</text>
+<rect x="560" y="304" width="56" height="56" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="588" y="338" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">OST1</text>
+<rect x="630" y="304" width="56" height="56" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="658" y="338" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">OST2</text>
+<rect x="700" y="304" width="56" height="56" rx="4" fill="#C2603F" stroke="#C2603F" stroke-width="1.5"/>
+<text x="728" y="338" fill="#FAF9F5" font-size="15" font-weight="normal" text-anchor="middle">OST3</text>
+<rect x="770" y="304" width="56" height="56" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="798" y="338" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">OST4</text>
+<rect x="840" y="304" width="56" height="56" rx="4" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="868" y="338" fill="#5C5A54" font-size="15" font-weight="normal" text-anchor="middle">OST5</text>
+<line x1="240" y1="180" x2="466" y2="125" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="250" y="128" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start">open, create, stat,</text>
+<text x="250" y="148" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start">list, unlink</text>
+<line x1="240" y1="230" x2="466" y2="305" stroke="#8A8781" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="250" y="292" fill="#1F1E1D" font-size="15" font-weight="normal" text-anchor="start">read, write</text>
+<line x1="40" y1="404" x2="920" y2="404" stroke="#D5D0C0" stroke-width="1"/>
+<text x="40" y="432" fill="#C2603F" font-size="16" font-weight="normal" text-anchor="start">One full or busy OST slows or fails only the files striped onto it, while the filesystem total looks fine.</text>
+</svg>

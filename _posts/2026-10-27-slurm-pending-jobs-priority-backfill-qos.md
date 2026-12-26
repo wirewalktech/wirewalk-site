@@ -96,6 +96,10 @@ Explain the result in language tied to the job: it is eligible, but other eligib
 
 Backfill looks for work that can use otherwise idle capacity without delaying protected higher-priority work. A short request may fit an available interval when a long request cannot. That does not mean users should understate runtime. A job killed at its time limit has exchanged queue delay for lost computation.
 
+<figure class="lab-figure"><img src="/assets/diagrams/slurm-pending-jobs-priority-backfill-qos.svg" alt="A four-node timeline in which a running job holds two nodes for four hours, the highest-priority pending job is planned onto all four nodes after that, a three-hour job is backfilled onto the two idle nodes, and a six-hour job asking for the same nodes stays pending." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Why the idle nodes are not free.</strong> Time runs left to right; the highlighted job fits in front of the planned start of the higher-priority job, and the dashed job below does not.</figcaption></figure>
+
+**Where backfill came from.** The technique was developed for the IBM SP1 at Argonne National Laboratory, in a scheduler called EASY, the Extensible Argonne Scheduling sYstem, and was later integrated with IBM's LoadLeveler. In EASY only the job at the head of the queue held a reservation; anything that would not delay it could jump ahead. Mu'alem and Feitelson's [2001 study of SP2 workloads](https://www.cse.huji.ac.il/~feit/papers/SP2backfil01TPDS.pdf) looked at the runtime estimates the scheme depends on and found them poor: most jobs that used exactly their estimate had been killed at it. Slurm's [scheduling guide](https://slurm.schedmd.com/sched_config.html) still makes the same point, that backfill is hard to do well without reasonable time limits.
+
 Use a defensible time estimate from representative runs. If the application can checkpoint and resume, consider smaller meaningful work units. If it cannot, request the time it needs and explain the placement consequence.
 
 A predicted start can be inspected with:
@@ -107,6 +111,16 @@ squeue --start -j 123456
 To see which jobs and nodes stand between the job and that start, and whether priority or resources account for the wait, the open [`wwslurm explain`](/lab/slurm-tools/) tool builds the same plan and prints the chain.
 
 Treat the result as a scheduling estimate. New submissions, job completion times, reservations and policy can change it. The [scheduling guide](https://slurm.schedmd.com/sched_config.html) explains why event-driven scheduling and backfill can produce different observations during the same investigation.
+
+### Try it on your own system
+
+```bash
+scontrol show config | grep -E 'SchedulerType|SchedulerParameters'
+squeue --me --start
+sdiag
+```
+
+The first line shows whether backfill is loaded and how it is tuned. If `SchedulerParameters` does not set `bf_window`, backfill plans 1440 minutes ahead, and the scheduling guide says the window should be at least as long as the longest allowed time limit. The second lists your pending jobs with their expected start times. In the backfill section of `sdiag`, compare "Last depth cycle", the number of jobs processed in the last cycle, with the number of jobs pending.
 
 ## Use a smaller diagnostic request carefully
 

@@ -67,6 +67,8 @@ Create representative small files, larger sequential files and an application ch
 
 BeeGFS [target states](https://doc.beegfs.io/7.4.5/reference/target_states.html) separate whether a target is reachable from whether its data is considered consistent. Online status therefore needs to be read alongside Good, Needs resync, Resyncing or Bad state.
 
+<figure class="lab-figure"><img src="/assets/diagrams/beegfs-buddy-mirroring-resync-recovery.svg" alt="BeeGFS reachability states Online, Probably offline and Offline beside consistency states Good, Needs resync, Resyncing and Bad, with Online and Needs resync highlighted together." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>One target, two answers.</strong> Read one state from each column; the highlighted pair is the returning target from the opening paragraph.</figcaption></figure>
+
 Preserve the state of both buddies and the timing of changes. A dashboard that collapses these into a single green host indicator can conceal a degraded group or a returning target that still needs data.
 
 When a target is missing, establish whether the service stopped, the network path failed, the underlying mount disappeared or the backing storage was lost. Those findings lead to different recovery actions. Repeatedly restarting a daemon does not distinguish them.

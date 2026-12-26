@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Illustrative two-plane map: one NIC, two PCI functions, two planes</title>
+<desc>Two nodes each have one NIC with two PCI functions. Function 0 on each node connects to plane A and function 1 to plane B. Both planes still share the NIC, its PCIe slot and the node&#x27;s power.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="40" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Illustrative two-plane map</text>
+<text x="40" y="64" font-size="15" fill="#5C5A54" text-anchor="start">An example to validate against the selected hardware mode, not a rule</text>
+<rect x="40" y="100" width="260" height="250" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="170" y="128" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Node 1</text>
+<rect x="70" y="145" width="200" height="185" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="170" y="170" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">NIC</text>
+<rect x="85" y="185" width="170" height="50" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="170" y="216" font-size="16" fill="#1F1E1D" text-anchor="middle">PCI function 0</text>
+<rect x="85" y="260" width="170" height="50" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="170" y="291" font-size="16" fill="#1F1E1D" text-anchor="middle">PCI function 1</text>
+<rect x="660" y="100" width="260" height="250" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="790" y="128" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Node 2</text>
+<rect x="690" y="145" width="200" height="185" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<text x="790" y="170" font-size="16" fill="#C2603F" text-anchor="middle" font-weight="600">NIC</text>
+<rect x="705" y="185" width="170" height="50" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="790" y="216" font-size="16" fill="#1F1E1D" text-anchor="middle">PCI function 0</text>
+<rect x="705" y="260" width="170" height="50" rx="6" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<text x="790" y="291" font-size="16" fill="#1F1E1D" text-anchor="middle">PCI function 1</text>
+<rect x="400" y="130" width="160" height="60" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="166" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Plane A</text>
+<rect x="400" y="290" width="160" height="60" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="326" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Plane B</text>
+<line x1="255" y1="210" x2="400" y2="165" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="705" y1="210" x2="560" y2="165" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="255" y1="285" x2="400" y2="315" stroke="#8A8781" stroke-width="1.5"/>
+<line x1="705" y1="285" x2="560" y2="315" stroke="#8A8781" stroke-width="1.5"/>
+<text x="480" y="400" font-size="16" fill="#C2603F" text-anchor="middle">Both planes still share each NIC, its PCIe slot and the node&#x27;s power.</text>
+</svg>

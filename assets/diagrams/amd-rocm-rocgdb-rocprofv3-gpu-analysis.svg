@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Stages of an AMD GPU investigation</title><desc>Table of five investigation stages with the tool used at each, what it tells you and what it cannot tell you.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">Five stages, and where each one stops</text>
+<text x="70" y="76" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="600">Stage</text>
+<text x="225" y="76" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="600">Tool</text>
+<text x="430" y="76" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="600">Tells you</text>
+<text x="700" y="76" font-size="15" fill="#C2603F" text-anchor="start" font-weight="600">Cannot tell you</text>
+<line x1="30" y1="88" x2="930" y2="88" stroke="#8A8781" stroke-width="1.5"/>
+<circle cx="46" cy="118" r="14" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="123.5" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">1</text>
+<text x="70" y="123" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Environment</text>
+<text x="225" y="123" font-size="16" fill="#1F1E1D" text-anchor="start">amd-smi</text>
+<text x="430" y="123" font-size="15" fill="#5C5A54" text-anchor="start">device identity, operating state</text>
+<text x="700" y="123" font-size="15" fill="#C2603F" text-anchor="start">which kernel or access stalled</text>
+<line x1="30" y1="148" x2="930" y2="148" stroke="#D5D0C0" stroke-width="1"/>
+<circle cx="46" cy="178" r="14" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="183.5" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">2</text>
+<text x="70" y="183" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Correctness</text>
+<text x="225" y="183" font-size="16" fill="#1F1E1D" text-anchor="start">ROCgdb at -O0</text>
+<text x="430" y="183" font-size="15" fill="#5C5A54" text-anchor="start">bad index, bounds, buffer lifetime</text>
+<text x="700" y="183" font-size="15" fill="#C2603F" text-anchor="start">that the optimized build is right</text>
+<line x1="30" y1="208" x2="930" y2="208" stroke="#D5D0C0" stroke-width="1"/>
+<circle cx="46" cy="238" r="14" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="243.5" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">3</text>
+<text x="70" y="243" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Timeline</text>
+<text x="225" y="243" font-size="16" fill="#1F1E1D" text-anchor="start">rocprofv3 traces</text>
+<text x="430" y="243" font-size="15" fill="#5C5A54" text-anchor="start">launch gaps, copies, kernel time</text>
+<text x="700" y="243" font-size="15" fill="#C2603F" text-anchor="start">why one kernel is slow</text>
+<line x1="30" y1="268" x2="930" y2="268" stroke="#D5D0C0" stroke-width="1"/>
+<circle cx="46" cy="298" r="14" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="303.5" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">4</text>
+<text x="70" y="303" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">One kernel</text>
+<text x="225" y="303" font-size="16" fill="#1F1E1D" text-anchor="start">counter collection</text>
+<text x="430" y="303" font-size="15" fill="#5C5A54" text-anchor="start">cache, LDS and wavefront behavior</text>
+<text x="700" y="303" font-size="15" fill="#C2603F" text-anchor="start">contention in a normal run</text>
+<line x1="30" y1="328" x2="930" y2="328" stroke="#D5D0C0" stroke-width="1"/>
+<circle cx="46" cy="358" r="14" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="46" y="363.5" font-size="15" fill="#1F1E1D" text-anchor="middle" font-weight="600">5</text>
+<text x="70" y="363" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Full run</text>
+<text x="225" y="363" font-size="16" fill="#1F1E1D" text-anchor="start">no tools attached</text>
+<text x="430" y="363" font-size="15" fill="#5C5A54" text-anchor="start">whether the application got faster</text>
+<text x="700" y="363" font-size="15" fill="#5C5A54" text-anchor="start">(this is the answer)</text>
+<line x1="30" y1="388" x2="930" y2="388" stroke="#D5D0C0" stroke-width="1"/>
+</svg>

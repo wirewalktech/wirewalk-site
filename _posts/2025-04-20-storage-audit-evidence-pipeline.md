@@ -46,6 +46,8 @@ Schedule a harmless recurring validation event where practical and monitor its f
 
 Choose a delay threshold from expected traffic and operating hours. A quiet archive should not generate an alert merely because no user accessed it overnight.
 
+**When the producer kept logging and nothing arrived.** Microsoft's preliminary post-incident review for tracking ID 1K8W-HF8 ([a copy of the customer notice](https://m365admin.handsontek.net/multiple-services-partially-incomplete-log-data-due-to-monitoring-agent-issue/)) describes this failure at cloud scale. A change rolled out on 2 September 2024 exposed a deadlock in an internal monitoring agent. The agent went on collecting and caching logs locally but stopped uploading them. An incident was not opened until 5 September, after partial telemetry loss was noticed in Entra in one region, and data past the local cache limit was overwritten and could not be recovered. Microsoft Sentinel customers may have had gaps in security logs and alerts until 3 October. The producer was healthy the whole time. The stage that failed sat after the local log, which is the stage a freshness check at the far end watches.
+
 ## Protect the evidence itself
 
 Restrict access to raw logs, define retention, and record who may alter collector configuration. Audit logs can expose paths, usernames, and business activity. Forward them to a boundary that a routine storage administrator cannot silently erase.

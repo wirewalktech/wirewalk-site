@@ -19,6 +19,8 @@ When a web portal, package mirror, API, cluster login node or object-storage end
 
 Do not replace resolvers or change a zone to make a single probe turn green. Separate the layers and preserve the evidence that tells you which one failed. This procedure uses read-only commands on an approved diagnostic host, no production configuration changes and no authenticated requests or form submissions. Substitute names and addresses of services you are permitted to test; the placeholder `example.test` names and documentation addresses below are intentionally not live services. The command patterns are documented and the offline comparator has been executed against controlled fixtures; no live cluster or customer service was examined for this article.
 
+**When "DNS is down" was the symptom.** On October 4, 2021, public resolvers including 1.1.1.1 and 8.8.8.8 began returning SERVFAIL for facebook.com, and [Cloudflare's account](https://blog.cloudflare.com/october-2021-facebook-outage) describes resolvers worldwide handling 30 times their usual query load as clients retried. From outside, it looked like a DNS failure. [Facebook's own write-up](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) puts the cause elsewhere: a command issued during routine backbone maintenance took down every backbone connection, and a bug in the audit tool meant to block such a command let it through. The authoritative DNS servers are built to withdraw their BGP advertisements when they cannot reach the data centers, so they did, and "became unreachable even though they were still operational." Every DNS probe failed. The fault was in the backbone.
+
 ## 1. Identify what actually failed
 
 | Observation | Evidence it establishes | What it does not establish |
@@ -31,6 +33,8 @@ Do not replace resolvers or change a zone to make a single probe turn green. Sep
 | TLS and HTTP work for one address | That request succeeded along the path used | Every DNS address, region or user path is healthy |
 
 Start with an incident record: exact wall-clock UTC time, fully qualified host name, port, application and version, error string, address family and network context (VPN, proxy, namespace, resolver). Record the expected result: perhaps a particular CNAME, a managed endpoint, a documented redirect, or an authenticated service accessible only through an internal network. Use only approved sample names and omit tokens, cookies, internal topology and confidential resolver addresses from an externally shared report.
+
+<figure class="lab-figure"><img src="/assets/diagrams/diagnose-dns-resolver-versus-service-failure.svg" alt="Six read-only probes listed from the host name-service path down to a named HTTPS request pinned to one address, with the section that covers each." width="960" height="520" loading="lazy" decoding="async"><figcaption><strong>Which probe tests what.</strong> Work down the rows and stop at the first one that fails; the accent line marks where a correct address stops being evidence about the service.</figcaption></figure>
 
 ## 2. Check the application name-service path
 
@@ -59,6 +63,24 @@ fi
 ```
 
 Retain errors as errors: a missing executable, network policy refusal or timeout is **not** an empty DNS record. `getent ahosts` can print several rows for one address due to different socket types. The returned address families can depend on local network configuration and the application's address-selection behavior; do not use this command alone to declare an AAAA record absent.
+
+### Try it on your own system
+
+`localhost` is a quick way to see that the name-service path and DNS are separate sources. The `-s` option of `getent` overrides `nsswitch.conf` for one lookup, so the same name can be asked of the hosts file and of DNS alone:
+
+```console
+$ grep '^hosts:' /etc/nsswitch.conf
+hosts:          files dns
+$ getent -s files ahosts localhost; echo "exit=$?"
+127.0.0.1       STREAM localhost
+127.0.0.1       DGRAM  
+127.0.0.1       RAW    
+exit=0
+$ getent -s dns ahosts localhost; echo "exit=$?"
+exit=2
+```
+
+This ran in an editorial workspace on glibc 2.39. Its recursive resolver returned NXDOMAIN for `localhost`, so DNS alone failed with exit 2 while the hosts file answered. Some resolvers answer `localhost` themselves, so your last command may return an address. Either way, with `files` listed first, an application calling `getaddrinfo()` gets the hosts-file answer and never asks DNS.
 
 On a system using systemd-resolved, a per-link route-only DNS domain can steer a name to different upstream servers than the default path. In [systemd 257's resolvectl documentation](https://www.freedesktop.org/software/systemd/man/257/resolvectl.html), `status` reports resolver state and `query` issues a resolution request. Check that the daemon and client are present and use only read operations:
 

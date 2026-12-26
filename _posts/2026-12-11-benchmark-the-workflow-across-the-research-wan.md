@@ -20,6 +20,8 @@ tags: [HPC, Networking, Storage, Benchmarking]
 
 For a remote job, have the data owner pick a representative dataset, including its real mix of small and large files. Measure time from transfer request until the files are verified and readable by the job. Record WAN throughput, source read rate, destination write rate and metadata time. Measure queue wait separately and include it when comparing the full workflow with a local run. Repeat under daytime load and after interrupting a transfer. Operators should know which stage consumed the time and how much work resumption repeated.
 
+<figure class="lab-figure"><img src="/assets/diagrams/benchmark-the-workflow-across-the-research-wan.svg" alt="Six stages from source storage read to verification, with the link rate covering only the WAN path and the acceptance interval covering all six." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Request to readable data.</strong> The short bracket is the stage a link rating describes; the accent bracket is the interval the acceptance test times, with a rate or duration recorded for each box inside it.</figcaption></figure>
+
 ## Keep cross-site training acceptance separate
 
 A [four-A100 study](https://arxiv.org/abs/2612.17020), covered in [Research Frontiers](/signal/2026-12-07/#research-frontiers-a-physical-wan-study-tests-time-to-training-accuracy), found that LocalSGD with periodic synchronization reached 70% test accuracy 3.87 times faster than standard distributed data parallelism on the authors’ Nancy–Lille path. That result applies to their ResNet-50 runs. The same study found that nominal bandwidth and round-trip time failed to predict the training times in its physical and shaped-network tests.

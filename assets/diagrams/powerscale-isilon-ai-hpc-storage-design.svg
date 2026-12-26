@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Pipeline stages on a shared namespace with an acceptance metric for four of them</title>
+<desc>Eight pipeline stages from acquisition to retained results. Landing, preprocessing, training and checkpoints are highlighted with their acceptance metrics: ingest within the collection window, samples per second, batch-wait latency and checkpoint restore time.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="410" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">One namespace, eight stages, four numbers to accept it by</text>
+<rect x="40" y="70" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="138.0" y="102" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Acquisition</text>
+<text x="138.0" y="132" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">record sizes, counts,</text>
+<text x="138.0" y="152" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">concurrency, mix</text>
+<line x1="236" y1="125" x2="266" y2="125" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="268" y="70" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="366.0" y="102" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Landing area</text>
+<text x="366.0" y="132" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">ingest done inside the</text>
+<text x="366.0" y="152" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">collection window</text>
+<line x1="464" y1="125" x2="494" y2="125" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="496" y="70" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="594.0" y="102" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Validation</text>
+<text x="594.0" y="132" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">record sizes, counts,</text>
+<text x="594.0" y="152" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">concurrency, mix</text>
+<line x1="692" y1="125" x2="722" y2="125" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="724" y="70" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="822.0" y="102" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Preprocessing</text>
+<text x="822.0" y="132" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">samples per second</text>
+<rect x="40" y="220" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="138.0" y="252" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Training</text>
+<text x="138.0" y="282" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">batch-wait latency</text>
+<line x1="236" y1="275" x2="266" y2="275" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="268" y="220" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="366.0" y="252" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Checkpoints</text>
+<text x="366.0" y="282" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">checkpoint restore time</text>
+<line x1="464" y1="275" x2="494" y2="275" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="496" y="220" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="594.0" y="252" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Analysis</text>
+<text x="594.0" y="282" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">record sizes, counts,</text>
+<text x="594.0" y="302" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">concurrency, mix</text>
+<line x1="692" y1="275" x2="722" y2="275" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="724" y="220" width="196" height="110" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="822.0" y="252" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Retained results</text>
+<text x="822.0" y="282" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">record sizes, counts,</text>
+<text x="822.0" y="302" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">concurrency, mix</text>
+<path d="M822.0,180 L822.0,200 L138.0,200 L138.0,218" fill="none" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="40" y="368" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">Accent boxes carry the acceptance metrics named in the text. Every stage still needs its file sizes,</text>
+<text x="40" y="390" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">file counts, concurrency, read/write mix and time window written down before sizing.</text>
+</svg>

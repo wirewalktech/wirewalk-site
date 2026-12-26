@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>SmartConnect name lookup and the resulting NFS connection</title>
+<desc>A Linux client looks up the SmartConnect zone name in site DNS, which queries the SmartConnect service IP on a OneFS node. SmartConnect returns one node IP chosen by the pool's connection policy, site DNS passes that answer to the client, and the client mounts that node, where the connection stays.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="440" fill="#FAF9F5"/>
+<text x="40" y="38" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">How a client ends up on one OneFS node</text>
+<rect x="40" y="150" width="170" height="80" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="125" y="184" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Linux client</text>
+<text x="125" y="208" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">mount zone name</text>
+<rect x="330" y="70" width="190" height="70" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="425" y="100" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">Site DNS</text>
+<text x="425" y="123" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">delegates the zone</text>
+<rect x="330" y="262" width="190" height="90" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="425" y="292" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">SmartConnect</text>
+<text x="425" y="315" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">service IP on a node</text>
+<text x="425" y="337" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="400">applies pool policy</text>
+<line x1="210" y1="158" x2="328" y2="96" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="262" y="112" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="400">1 lookup</text>
+<line x1="400" y1="140" x2="400" y2="260" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="390" y="244" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="400">2 query</text>
+<line x1="450" y1="262" x2="450" y2="142" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="460" y="244" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">3 one node IP</text>
+<line x1="330" y1="126" x2="212" y2="188" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="286" y="180" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">4 answer</text>
+<rect x="700" y="70" width="200" height="56" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="104" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="400">OneFS node 1</text>
+<rect x="700" y="150" width="200" height="56" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="2.5"/>
+<text x="800" y="184" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="600">OneFS node 2</text>
+<rect x="700" y="230" width="200" height="56" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="264" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="400">OneFS node 3</text>
+<rect x="700" y="310" width="200" height="56" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5"/>
+<text x="800" y="344" font-size="16" fill="#1F1E1D" text-anchor="middle" font-weight="400">OneFS node 4</text>
+<path d="M210,212 C 420,212 520,178 698,178" fill="none" stroke="#C2603F" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="608" y="166" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">NFS mount</text>
+<text x="40" y="394" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">The policy (round-robin by default) acts once, at lookup. The mount then stays on that node:</text>
+<text x="40" y="416" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">existing connections are not rebalanced, so check addr= on the client, not the DNS answer.</text>
+</svg>

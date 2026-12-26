@@ -54,8 +54,27 @@ After maintenance, record the installed package version and the process or kerne
 
 If the canary fails, stop the rollout. Do not mark a host recovered merely because a second package command returned success. Use the established rollback or repair path and repeat the original service checks.
 
+### Try it on your own system
+
+A process that loaded a shared library before the update keeps the old copy mapped after the package manager replaces the file. The kernel marks that mapping `(deleted)`. Run this as root to see every process; without root it shows only your own.
+
+```bash
+grep -l '\.so.* (deleted)$' /proc/[0-9]*/maps 2>/dev/null | cut -d/ -f3 | xargs -r ps -o pid,comm -p
+```
+
+Run on a test box against a Python process that had loaded a copy of `libz.so.1` from `/tmp` before the copy was removed, it printed:
+
+```console
+  PID COMMAND
+ 5511 python3
+```
+
+No output means no running process is holding a replaced library. Any PID listed is still running the pre-update code until it restarts.
+
 ## Account for incomplete hosts
 
 Report unreachable hosts, skipped tasks, deferred reboots, and accepted exceptions separately. An inventory of 200 targets with 190 successful transactions is not a fully patched fleet. Preserve the original target list so disappearing machines cannot improve the success percentage.
+
+**Seven of eight.** The SEC's findings against Knight Capital ([press release](https://www.sec.gov/news/press-release/2013-222), [order text](https://contracts.justia.com/companies/kcg-holdings-inc-18985/contract/555902)) describe a rollout that reached most of its targets. Starting July 27, 2012 a technician copied new order-router code to the firm's eight SMARS servers and missed the eighth. No second technician reviewed the deployment, and no written procedure required one. On August 1 a flag that the new code had repurposed reached the eighth server, which still ran old, defective code that the flag used to activate. In 45 minutes the router sent more than 4 million orders while trying to fill 212 customer orders, and Knight lost more than $460 million.
 
 For each target, record the change, the running-service check and any work still outstanding. Repeat the same acceptance checks after the next image rebuild so the patched state survives replacement as well as reboot.

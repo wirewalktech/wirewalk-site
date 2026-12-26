@@ -594,6 +594,16 @@ This is the same argument as the one for restore drills and for fire alarms with
 a test button. A detector that has never been triggered under controlled
 conditions is decoration until proven otherwise.
 
+**A validator that shared the bug's assumption.** On July 19, 2024, CrowdStrike delivered a
+content update that crashed Windows hosts running its Falcon sensor. The company's
+[root cause analysis](https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf)
+describes a template type defined with 21 input fields and sensor code that supplied only 20.
+The Content Validator judged new content against the 21-field definition, so it carried the
+same wrong assumption and passed it. Automated tests and the earlier releases had used a
+wildcard for the 21st field, which did not expose the latent out-of-bounds read. The first
+release with a real matching criterion on that field did. Every gate was green, and none of
+them had ever been shown a fault of that shape.
+
 The fix is negative controls: for every check, construct the fault it claims to
 detect, run the check, and require that it fails. Keep those injections in the
 repository next to the suite, and run them on a schedule.

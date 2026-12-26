@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F1E1D">
+<title>Staging and publication across the local and shared filesystems</title>
+<desc>Two lanes. On node-local NVMe: stage and verify inputs, compute and write results locally, and clean up last. On the project filesystem: receive the transfer into a temporary directory, validate it, then publish with one atomic step. The transfer between the two filesystems is highlighted because it is a copy, not a rename.</desc>
+<defs>
+<marker id="g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#8A8781"/></marker>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#C2603F"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="440" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="18" font-weight="600">Six steps, two filesystems, one step that cannot be atomic</text>
+
+<rect x="30" y="56" width="380" height="330" fill="none" stroke="#D5D0C0" stroke-width="2"/>
+<text x="46" y="80" font-weight="600">Node-local NVMe</text>
+<text x="46" y="101" fill="#5C5A54">can be lost to a reboot, reimage or cleanup</text>
+<rect x="550" y="56" width="380" height="330" fill="none" stroke="#D5D0C0" stroke-width="2"/>
+<text x="566" y="80" font-weight="600">Project filesystem</text>
+<text x="566" y="101" fill="#5C5A54">where the result has to survive</text>
+
+<rect x="46" y="118" width="348" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="60" y="143">1. Stage inputs into a temporary dir,</text>
+<text x="60" y="164">verify them, then mark the copy ready</text>
+<rect x="46" y="206" width="348" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="60" y="231">2. Compute, writing results to the</text>
+<text x="60" y="252">job's own local directory</text>
+<rect x="46" y="310" width="348" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="60" y="335">6. Delete the local copy, only after</text>
+<text x="60" y="356">step 5 has been verified</text>
+
+<rect x="566" y="206" width="348" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="580" y="231">4. Land in a temporary directory here;</text>
+<text x="580" y="252">validate files and manifest</text>
+<rect x="566" y="310" width="348" height="60" fill="#FFFFFF" stroke="#8A8781"/>
+<text x="580" y="335">5. Publish in one atomic step: a rename</text>
+<text x="580" y="356">on this filesystem, or a pointer</text>
+
+<line x1="220" y1="178" x2="220" y2="204" stroke="#8A8781" marker-end="url(#g)"/>
+<line x1="740" y1="266" x2="740" y2="308" stroke="#8A8781" marker-end="url(#g)"/>
+<line x1="566" y1="340" x2="396" y2="340" stroke="#8A8781" marker-end="url(#g)"/>
+<line x1="394" y1="236" x2="564" y2="236" stroke="#C2603F" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="480" y="222" text-anchor="middle" fill="#C2603F" font-weight="600">3. Transfer</text>
+<text x="480" y="260" text-anchor="middle" fill="#5C5A54">a copy, not</text>
+<text x="480" y="280" text-anchor="middle" fill="#5C5A54">a rename</text>
+
+<text x="30" y="418" fill="#5C5A54">A job interrupted anywhere before step 5 leaves no published result, and the record should say which step it reached.</text>
+</svg>

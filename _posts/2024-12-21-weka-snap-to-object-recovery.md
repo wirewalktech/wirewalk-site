@@ -18,6 +18,8 @@ WEKA documents Snap-To-Object as storing snapshot data and filesystem metadata i
 
 Record the snapshot identity, successful upload state, locator, destination bucket, source release, and intended recovery release. Keep recovery credentials and encryption material in their approved secret-management systems, not in the inventory document.
 
+<figure class="lab-figure"><img src="/assets/diagrams/weka-snap-to-object-recovery.svg" alt="A source WEKA cluster uploads a snapshot to an object store bucket and a separate recovery cluster recovers from it using a locator, bucket credentials, encryption keys and a manifest kept outside the source cluster." width="960" height="410" loading="lazy" decoding="async"><figcaption><strong>Recovery without the source cluster.</strong> The top row is the data path; the bottom row is what must already exist somewhere other than the failed cluster.</figcaption></figure>
+
 The [snapshot documentation](https://docs.weka.io/weka-filesystems-and-object-stores/snapshots) distinguishes local history from external backup. Use that distinction in monitoring labels so operators do not mistake snapshot creation for off-cluster completion.
 
 ## Rehearse with an independent destination

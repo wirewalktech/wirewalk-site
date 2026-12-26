@@ -13,6 +13,8 @@ description: "Plan NVIDIA ConnectX firmware maintenance with PSID checks, compat
 
 After a ConnectX update, compare the image in flash, stored device configuration and running firmware. They can disagree if activation is incomplete. A reported new image version is therefore a reason to check the reset and running state before troubleshooting its behavior.
 
+<figure class="lab-figure"><img src="/assets/diagrams/connectx-firmware-management-mft.svg" alt="Three boxes for the image in flash, the stored device configuration and the running firmware, with the commands that write and read each and arrows showing that a reset or power cycle carries changes to the running state." width="960" height="450" loading="lazy" decoding="async"><figcaption><strong>Three states, one activation step.</strong> The two boxes on the left change when you burn or set; the box on the right changes only after the reset or power cycle on the arrows.</figcaption></figure>
+
 ## Start the driver, find the device
 
 Nothing in the MFT toolset works until the MST kernel module is loaded and the

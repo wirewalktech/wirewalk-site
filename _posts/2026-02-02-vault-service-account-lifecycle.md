@@ -12,6 +12,8 @@ description: "Test Vault service-account credentials through issuance, applicati
 
 Credential rotation is unfinished if the application keeps using the old secret from a configuration file or connection pool. Test the consumer through a refresh, a restart and revocation, so the rotation procedure covers what the application actually does.
 
+**Four credentials out of thousands.** After the October 2023 Okta compromise, Cloudflare set out to rotate every credential that had leaked. [Its own account of what followed](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) says it missed one service token and three service accounts out of thousands, because they were believed to be unused. That belief was wrong. On November 15 an attacker used the missed Moveworks token and a Smartsheet service account to get into Cloudflare's Jira and Confluence, and the intrusion was not detected until November 23. The count of credentials replaced said nothing about the four that still worked. An inventory entry that says "unused" is a claim to test like any other.
+
 ## Start with one service identity
 
 Choose a noncritical application and record which database or API it accesses, the required privileges, how it receives credentials, and how it refreshes them. Separate deployment credentials from runtime credentials. A build system should not automatically inherit the application's production data access.

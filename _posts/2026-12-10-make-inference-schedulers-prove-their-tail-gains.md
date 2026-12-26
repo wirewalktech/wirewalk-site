@@ -14,6 +14,8 @@ tags: [HPC, Inference, Scheduling, Benchmarking]
 
 **Opinion.** Treat a new inference scheduling policy like a production software release. Use offline replay to screen candidates, live shadow traffic to test whether the model tracks production, and a controlled canary to decide whether to ship. Put explicit acceptance limits on the latency tail and on each service class.
 
+<figure class="lab-figure"><img src="/assets/diagrams/make-inference-schedulers-prove-their-tail-gains.svg" alt="A three-stage release gate for an inference scheduling policy: offline replay screens candidates, live shadow traffic tests whether the simulation tracks production, and a controlled canary against the incumbent decides whether to ship." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>Three stages, three different jobs.</strong> Read left to right: each stage answers the question in its box and passes only what clears the gate beneath it, and only the highlighted canary makes the shipping decision.</figcaption></figure>
+
 ## Verify the simulator on the traffic that hurts
 
 In [today’s Signal coverage](/signal/2026-12-07/#research-frontiers-shadowsched-tests-inference-policies-against-live-traffic), the [ShadowSched preprint](https://arxiv.org/abs/2612.14428) describes replay and production shadow simulation at Alibaba Bailian. The authors report that one deployed Qwen-Plus policy reduced mean and p90 time to first token by 13% and 27%. They also report about 18% p99 simulation error for Qwen3.8-Max on a bursty day before recalibration. These measurements concern different workloads. Put both kinds of evidence on the release dashboard.

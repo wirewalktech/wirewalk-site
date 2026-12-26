@@ -98,6 +98,10 @@ band; large, heavily engineered pretraining runs reach higher. A job at 35% MFU 
 problem, and the utilization field cannot distinguish them — which is the entire argument for
 computing MFU.
 
+<figure class="lab-figure"><img src="/assets/diagrams/reading-gpu-utilization-mfu-honestly.svg" alt="A four-row comparison of nvidia-smi utilization, DCGM SM activity, DCGM tensor activity and MFU, giving the question each metric answers and what it still cannot see." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>Four numbers, four questions.</strong> Read down the rows: each metric sees more than the one above it, and only the last one measures model arithmetic delivered.</figcaption></figure>
+
+**Where MFU came from.** The metric was introduced in Google's 2022 [PaLM paper](https://arxiv.org/pdf/2204.02311) (section 4.1 and Table 3). Its authors argued that hardware FLOPs utilization is not a consistent measure, because the count depends on the implementation and includes rematerialization, arithmetic repeated to save memory. They counted only the forward and backward pass the model requires. PaLM 540B came out at 46.2% MFU against 57.8% hardware FLOPs utilization, and the same table estimates GPT-3 at 21.3%, Gopher at 32.5% and Megatron-Turing NLG at 30.2%. Those are flagship pretraining runs, and none reached half of peak. The gap between PaLM's two figures is the "MFU low, power high" row below, measured.
+
 ## What low MFU actually points to
 
 | Observation | Bottleneck | Direction |

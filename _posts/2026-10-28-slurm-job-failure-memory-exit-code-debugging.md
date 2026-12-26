@@ -101,6 +101,25 @@ This is a template requiring a real reviewed program. More complex workflows nee
 
 When several steps run concurrently, explicitly wait for each and record their statuses. Capturing only the last background process leaves failures invisible. Shell strict mode helps with some mistakes, but it is not a substitute for designing the workflow's success conditions.
 
+### Try it on your own system
+
+Three one-liners show how a status gets lost or encoded. They run anywhere with bash and touch nothing.
+
+```bash
+bash -c 'false | tee /dev/null; echo "pipeline status: $?"'
+bash -c 'set -o pipefail; false | tee /dev/null; echo "pipeline status: $?"'
+bash -c 'sleep 30 & kill -9 $!; wait $!; echo "status after SIGKILL: $?"'
+```
+
+```text
+pipeline status: 0
+pipeline status: 1
+bash: line 1:  5413 Killed                  sleep 30
+status after SIGKILL: 137
+```
+
+In the first line `false` failed and the pipeline still reported success, because a pipeline returns the status of its last command. `pipefail` restores the failure. The third shows the shell's encoding of a signal death: 137 is 128 plus signal 9. A wrapper that passes 137 along makes the job look like it exited with a large code. Slurm's own `ExitCode` field keeps the two apart and prints the signal after the colon.
+
 ## Reduce the reproduction along useful dimensions
 
 Hold the input and software identity constant, then reduce scale. Try one task, one node and a small representative input before repeating the full job. If the failure requires concurrency, increase that dimension in controlled steps.

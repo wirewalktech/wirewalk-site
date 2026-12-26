@@ -30,6 +30,8 @@ what you have to do to make it durable.
 | Shared filesystem (parallel FS, NFS-mounted app tree) | Yes | nothing — one edit reaches every node |
 | Provisioning system's own database (node records, roles, kernel params) | Yes | commit it there, not on the node |
 
+<figure class="lab-figure"><img src="/assets/diagrams/node-local-state-and-the-reimage-that-erases-it.svg" alt="A reimage copies the provisioning image over the node-local disk and erases a fix made only on the running node, while the shared filesystem and provisioning database are untouched." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>What a reimage overwrites.</strong> Follow the reimage arrow: only the node-local box is rewritten, and it is rewritten from the image.</figcaption></figure>
+
 The practical test is a single command. If the path is a mount from shared storage, the change
 is global and already durable:
 
@@ -57,6 +59,32 @@ collectors in `/var/lib`, and anything written into `/etc/profile.d`.
 
 Things that are usually shared: the application and module trees on a parallel filesystem, which
 is why a module fix is a one-time edit and a PAM fix is a fleet operation.
+
+### Try it on your own system
+
+Run the classification over the usual suspects in one pass:
+
+```bash
+for p in /etc/motd.d /etc/ssh /etc/security/limits.d /etc/profile.d /etc/systemd/system /var/lib /opt /home; do
+  [ -e "$p" ] && printf '%-24s %s\n' "$p" "$(findmnt -n --target "$p" -o FSTYPE,SOURCE,TARGET | head -1)"
+done
+```
+
+On the single-disk VM this was written on, every path is local:
+
+```
+/etc/ssh                 ext4   /dev/vda /
+/etc/security/limits.d   ext4   /dev/vda /
+/etc/profile.d           ext4   /dev/vda /
+/etc/systemd/system      ext4   /dev/vda /
+/var/lib                 ext4   /dev/vda /
+/opt                     ext4   /dev/vda /
+/home                    ext4   /dev/vda /
+```
+
+On a cluster node, add your application and module tree to the list and read the filesystem
+type after each path. A network or parallel filesystem type there means one edit reaches every node. Every
+row with a local filesystem is a path the next reimage will reset.
 
 ## Per-node overrides defeat the category default
 

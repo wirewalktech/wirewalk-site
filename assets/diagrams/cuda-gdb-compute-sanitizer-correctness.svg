@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Where a CUDA fault happens and where it is reported</title>
+<desc>Two lanes over time. The host launches kernel A and kernel B and continues. Kernel A performs an illegal access on the GPU, but the host only sees the error at a later synchronization call.</desc>
+<rect width="960" height="380" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#1F1E1D">The fault and the report are in different places</text>
+<text x="40" y="118" font-size="16" font-weight="600" fill="#1F1E1D">Host</text>
+<text x="40" y="138" font-size="15" fill="#5C5A54">thread</text>
+<text x="40" y="238" font-size="16" font-weight="600" fill="#1F1E1D">GPU</text>
+<line x1="120" y1="180" x2="920" y2="180" stroke="#D5D0C0" stroke-width="2" stroke-dasharray="6 6"/>
+<g font-size="15" fill="#1F1E1D" text-anchor="middle">
+<rect x="130" y="96" width="130" height="52" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/><text x="195" y="128">launch A</text>
+<rect x="280" y="96" width="130" height="52" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/><text x="345" y="128">launch B</text>
+<rect x="430" y="96" width="200" height="52" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/><text x="530" y="128">other host work</text>
+<rect x="650" y="96" width="260" height="52" rx="6" fill="#FAF9F5" stroke="#C2603F" stroke-width="3"/><text x="780" y="128">synchronization call</text>
+<rect x="200" y="206" width="250" height="52" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/><text x="290" y="238">kernel A runs</text>
+<rect x="470" y="206" width="200" height="52" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/><text x="570" y="238">kernel B runs</text>
+</g>
+<circle cx="410" cy="232" r="10" fill="#C2603F"/>
+<path d="M410 258 L410 312 L780 312 L780 158" fill="none" stroke="#C2603F" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M780 150 L773 164 L787 164 Z" fill="#C2603F"/>
+<text x="130" y="296" font-size="16" font-weight="600" fill="#C2603F">Illegal access happens here</text>
+<text x="130" y="318" font-size="15" fill="#5C5A54">inside kernel A, on the device</text>
+<text x="780" y="78" font-size="16" font-weight="600" fill="#C2603F" text-anchor="middle">Error is first reported here</text>
+<text x="480" y="356" font-size="15" fill="#5C5A54" text-anchor="middle">Launches return before the kernels finish, so the host stack names the call that noticed, not the kernel that failed.</text>
+<text x="900" y="172" font-size="15" fill="#5C5A54" text-anchor="end">time</text>
+</svg>

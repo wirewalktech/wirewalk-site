@@ -35,6 +35,8 @@ Storage API completion does not by itself prove survival of every storage-system
 
 For asynchronous saving, record when the operation starts and when its completion result is observed. A short foreground call can hide substantial background I/O. Watch training step time while the write continues, because the checkpoint can compete for CPU, host memory, network and storage bandwidth.
 
+<figure class="lab-figure"><img src="/assets/diagrams/distributed-ai-checkpoint-storage-restart-testing.svg" alt="A timeline of one asynchronous checkpoint: a short training stall when the save call starts, a longer save completion interval that runs on after training resumes, and after a later job failure a restart interval from a fresh allocation to training resuming." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>One checkpoint, three clocks.</strong> For an asynchronous save, the accent bar runs past the end of the stall; until its right edge, the newest checkpoint is not one a restart can use.</figcaption></figure>
+
 ## Treat asynchronous saves as bounded work
 
 PyTorch's [asynchronous checkpoint recipe](https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html) describes the memory overhead of staging and demonstrates waiting for the previous save before starting another. Use a bounded number of outstanding saves appropriate to the installed API and memory budget.
@@ -62,6 +64,8 @@ Use a disposable training run and separate checkpoint namespace. Never interrupt
 5. Interrupt a later save and confirm that recovery selects the last complete checkpoint or reports a clear failure.
 
 If recovery after a changed world size is a requirement, test that exact configuration. Do not infer support for a new sharding layout from success with the original rank count. Preserve the runtime and dependency information needed to read retained checkpoints; portability across software versions needs its own test.
+
+**Backups that had never been restored.** GitLab's [postmortem of its January 31, 2017 database outage](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/) shows what the untested version of this looks like. The scheduled `pg_dump` backups had been failing because the job ran version 9.2 against a PostgreSQL 9.6 database, and the failure emails were rejected because DMARC had not been set up for cron mail, so nobody saw them. Recovery came from an LVM snapshot an engineer had taken by hand about six hours earlier. Copying it back took roughly 18 hours, and about six hours of database changes were lost. That was a database, not a training run, but the gap is the same one: a save path that raised no alarm and a restore path nobody had exercised.
 
 ## Choose an interval from measured costs
 

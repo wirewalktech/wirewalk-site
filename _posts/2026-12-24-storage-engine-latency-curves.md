@@ -28,6 +28,8 @@ There are important limits: the experiment used replicated RBD, four OSDs, a 25 
 
 For a transactional service or AI data pipeline, the useful independent variable is the offered workload. Run matched, bounded tests over a series of load levels, not merely the concurrency setting that produces the largest IOPS. Record achieved throughput, offered rate, error/retry counts, latency distributions and queue behavior together. Distinguish a closed-loop generator that issues the next operation after completion from an arrival-rate generator that keeps submitting requests as the system slows. Keep the measurement boundary and client counts explicit.
 
+<figure class="lab-figure"><img src="/assets/diagrams/storage-engine-latency-curves.svg" alt="Two illustrative latency-versus-load curves for engines A and B crossed by a horizontal latency objective, marking the highest load each engine carries within the objective." width="960" height="460" loading="lazy" decoding="async"><figcaption><strong>Read the curve at the objective.</strong> The shapes are illustrative, not measured: the two dots are the loads to compare, and the engine with lower latency at light load is not the one that carries more within the objective.</figcaption></figure>
+
 | Acceptance question | Required evidence |
 | --- | --- |
 | Can the storage sustain the intended application load? | Achieved throughput and latency distributions at representative request sizes, read/write mixes and offered rates. |

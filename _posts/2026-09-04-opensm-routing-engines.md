@@ -43,6 +43,8 @@ That file holds one spine switch GUID per line. Getting it right is the
 difference between up/down performing acceptably and performing badly, and it is
 the most common thing left undone.
 
+**Where up/down came from.** The rule is older than InfiniBand. Michael Schroeder and colleagues at DEC's Systems Research Center described it in April 1990 in the [Autonet report](https://bitsavers.org/pdf/dec/tech_reports/SRC-RR-59.pdf), for a LAN of 12-port switches joined by 100 Mbit/s point-to-point links that had to configure itself on whatever cabling it found. Autonet built a spanning tree, called the end of each link nearer the root "up," and allowed only routes that climb zero or more up links and then descend zero or more down links. That ordering is what excludes deadlock. OpenSM's `updn` ranks switches outward from the roots for the same purpose, which is why the root list matters so much: every legal path is defined relative to it.
+
 **`ftree`** is optimized for fat trees, and on a fabric that genuinely is one it
 produces materially better link utilization than up/down. It also has strict
 requirements about what counts as a fat tree: the topology must be regular,
@@ -70,6 +72,8 @@ OpenSM tries `ftree`. If the fabric does not satisfy its requirements, it logs
 the reason and moves to `updn`. The subnet comes up. Traffic flows. Nothing
 appears to be wrong. You are simply not running the engine you configured, and
 the performance you were expecting from the change does not arrive.
+
+<figure class="lab-figure"><img src="/assets/diagrams/opensm-routing-engines.svg" alt="Three boxes in a row for ftree, updn and minhop, joined by arrows, with the step from ftree to updn highlighted as the fallback that is logged but does not fail." width="960" height="380" loading="lazy" decoding="async"><figcaption><strong>The chain, left to right.</strong> OpenSM stops at the first engine that accepts the fabric; the accent arrow is the step that happens without any visible failure.</figcaption></figure>
 
 This happens more often than it should, for mundane reasons: one node cabled to
 a spine instead of a leaf, a leaf with a different uplink count from its

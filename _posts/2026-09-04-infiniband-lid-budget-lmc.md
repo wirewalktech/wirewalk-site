@@ -57,6 +57,8 @@ your routing engine will use it. Raising it is a fabric-wide cost paid to solve 
 problem many fabrics do not have.
 </div>
 
+<figure class="lab-figure"><img src="/assets/diagrams/infiniband-lid-budget-lmc.svg" alt="The 16-bit LID space split into unicast and multicast ranges, with bars showing LID consumption for one example fabric at LMC 0 through 4." width="960" height="480" loading="lazy" decoding="async"><figcaption><strong>LMC against the address space.</strong> Each bar is the same fabric at the next LMC value; the dashed accent line is the end of the unicast range, and the accent bar is the setting that no longer fits.</figcaption></figure>
+
 ## The constraint that actually bites
 
 Switch forwarding tables are the real limit. A linear forwarding table holds one
@@ -111,6 +113,25 @@ recorded as a change to addressing.
 
 Multiply the two together and a fabric that was comfortable becomes a fabric that
 is not, without anyone having made a decision about addressing.
+
+### Try it on your own system
+
+The arithmetic runs anywhere. Put in your own adapter port and switch counts:
+
+```bash
+python3 -c 'ports,sw=4000,200
+for lmc in range(5): n=ports*2**lmc+sw; print(f"LMC {lmc}: {n:>6} LIDs  {n/0xBFFF:6.1%} of unicast space")'
+```
+
+```
+LMC 0:   4200 LIDs    8.5% of unicast space
+LMC 1:   8200 LIDs   16.7% of unicast space
+LMC 2:  16200 LIDs   33.0% of unicast space
+LMC 3:  32200 LIDs   65.5% of unicast space
+LMC 4:  64200 LIDs  130.6% of unicast space
+```
+
+On the fabric, `smpquery switchinfo <lid>` prints `LinearFdbCap`, the number of entries that switch can hold, next to `LinearFdbTop`, the highest LID it is currently programmed for. Read both on your oldest switch and compare them with the total above.
 
 ## What exhaustion looks like
 

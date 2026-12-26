@@ -41,6 +41,8 @@ A recovery worksheet should include the filesystem, KMS endpoint, key identifier
 
 Decide which copies of configuration can be held in an emergency package and which secrets require separate custodians. An offline document that says “log into the vault” is incomplete if the vault is what failed.
 
+**A circular dependency at full scale.** On October 4, 2021, a maintenance command at Facebook took down every connection in its backbone network. The company's [own account](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) says its DNS servers then withdrew their BGP advertisements and became unreachable while still running, which broke many of the internal tools engineers would normally use to investigate. Normal and out-of-band network access did not work, so people were sent to the data centers, where physical and system security slowed them further. No key manager was involved, but the shape is the one to look for here: the recovery tools depended on the thing being recovered.
+
 ## Use a lab to test key-service loss
 
 Create a disposable encrypted filesystem with a test key and representative data. Establish a baseline read and recovery operation. Under the vendor's supported test procedure, simulate KMS unavailability in the lab and observe existing access, new mounts, and recovery behavior separately.

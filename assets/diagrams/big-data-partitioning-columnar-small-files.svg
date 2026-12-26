@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three levels at which a Parquet scan can avoid reading</title>
+<desc>Three panels: partition pruning skips whole directories, column pruning skips unrequested columns inside a file, and row-group statistics skip row groups whose min and max exclude the predicate.</desc>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="30" y="44" font-size="19" fill="#1F1E1D" text-anchor="start" font-weight="600">1. Partition pruning</text>
+<text x="30" y="72" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">WHERE date = '2025-08-27'</text>
+<text x="30" y="352" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Skips whole directories</text>
+<text x="340" y="44" font-size="19" fill="#1F1E1D" text-anchor="start" font-weight="600">2. Column pruning</text>
+<text x="340" y="72" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">SELECT b, d</text>
+<text x="340" y="352" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Skips columns inside a file</text>
+<text x="650" y="44" font-size="19" fill="#1F1E1D" text-anchor="start" font-weight="600">3. Row-group statistics</text>
+<text x="650" y="72" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">WHERE x = 55</text>
+<text x="650" y="352" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Skips row groups inside a file</text>
+<rect x="30" y="96" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="46" y="124" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">date=2025-08-25/</text>
+<text x="294" y="124" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<rect x="30" y="152" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="46" y="180" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">date=2025-08-26/</text>
+<text x="294" y="180" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<rect x="30" y="208" width="280" height="44" rx="4" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="46" y="236" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="normal">date=2025-08-27/</text>
+<text x="294" y="236" font-size="15" fill="#C2603F" text-anchor="end" font-weight="600">read</text>
+<rect x="30" y="264" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="46" y="292" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">date=2025-08-28/</text>
+<text x="294" y="292" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<rect x="340" y="96" width="48" height="212" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="364" y="124" font-size="18" fill="#5C5A54" text-anchor="middle" font-weight="600">a</text>
+<text x="364" y="292" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">skip</text>
+<rect x="396" y="96" width="48" height="212" rx="4" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="420" y="124" font-size="18" fill="#1F1E1D" text-anchor="middle" font-weight="600">b</text>
+<text x="420" y="292" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">read</text>
+<rect x="452" y="96" width="48" height="212" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="476" y="124" font-size="18" fill="#5C5A54" text-anchor="middle" font-weight="600">c</text>
+<text x="476" y="292" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">skip</text>
+<rect x="508" y="96" width="48" height="212" rx="4" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="532" y="124" font-size="18" fill="#1F1E1D" text-anchor="middle" font-weight="600">d</text>
+<text x="532" y="292" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">read</text>
+<rect x="564" y="96" width="48" height="212" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="588" y="124" font-size="18" fill="#5C5A54" text-anchor="middle" font-weight="600">e</text>
+<text x="588" y="292" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">skip</text>
+<rect x="650" y="96" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="666" y="124" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">x: min 1, max 20</text>
+<text x="914" y="124" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<rect x="650" y="152" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="666" y="180" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">x: min 21, max 48</text>
+<text x="914" y="180" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<rect x="650" y="208" width="280" height="44" rx="4" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="2" />
+<text x="666" y="236" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="normal">x: min 50, max 70</text>
+<text x="914" y="236" font-size="15" fill="#C2603F" text-anchor="end" font-weight="600">read</text>
+<rect x="650" y="264" width="280" height="44" rx="4" fill="none" stroke="#D5D0C0" stroke-width="1.5" />
+<text x="666" y="292" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="normal">x: min 71, max 99</text>
+<text x="914" y="292" font-size="15" fill="#5C5A54" text-anchor="end" font-weight="normal">skipped</text>
+<line x1="30" y1="376" x2="930" y2="376" stroke="#D5D0C0" stroke-width="1" />
+<text x="30" y="404" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">Each level works only if the writer produced it and the engine applies it to this predicate.</text>
+<text x="30" y="426" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">Confirm with the physical plan and the bytes actually read.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Label maturity cutoff for a thirty-day outcome</title>
+<desc>A sixty-day timeline of prediction dates ending today. Records older than thirty days have complete outcomes and form the mature cohort. Records from the last thirty days are still awaiting outcomes, and a missing label there is not a negative.</desc>
+<rect width="960" height="320" fill="#FAF9F5"/>
+<text x="480" y="40" text-anchor="middle" fill="#C2603F" font-weight="600">label maturity cutoff</text>
+<line x1="480" y1="52" x2="480" y2="232" stroke="#C2603F" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="60" y="92" width="420" height="96" fill="none" stroke="#8A8781" stroke-width="1.5"/>
+<rect x="480" y="92" width="420" height="96" fill="#C2603F" fill-opacity="0.12" stroke="#C2603F" stroke-width="1.5"/>
+<text x="270" y="132" text-anchor="middle" fill="#1F1E1D" font-weight="600">Mature cohort</text>
+<text x="270" y="158" text-anchor="middle" fill="#5C5A54" font-size="15">full thirty-day outcome window has elapsed</text>
+<text x="690" y="132" text-anchor="middle" fill="#1F1E1D" font-weight="600">Still awaiting outcomes</text>
+<text x="690" y="158" text-anchor="middle" fill="#5C5A54" font-size="15">a missing label here is not a negative</text>
+<line x1="60" y1="232" x2="900" y2="232" stroke="#8A8781" stroke-width="2"/>
+<path d="M60 224 V240 M480 224 V240 M900 224 V240" stroke="#8A8781" stroke-width="2"/>
+<g fill="#5C5A54" font-size="15">
+<text x="60" y="264">60 days ago</text>
+<text x="480" y="264" text-anchor="middle">30 days ago</text>
+<text x="900" y="264" text-anchor="end">today</text>
+<text x="480" y="298" text-anchor="middle">date the prediction was made</text>
+</g>
+</svg>

@@ -18,6 +18,8 @@ A driver package can install successfully while the next boot has no usable GPU.
 
 Treat the kernel, GPU driver and its dependent workload path as a release unit. The package transaction is one step. The acceptance result comes from a booted canary running the jobs the service is expected to support.
 
+**When one kernel release broke the compute path.** On October 16, 2020, NVIDIA [advised Linux users to hold off on kernel 5.9](https://forums.developer.nvidia.com/t/nvidia-driver-not-yet-supported-for-linux-kernel-5-9/157263) until a driver update expected in mid-November, saying 5.9 was incompatible with its current and earlier Linux drivers. Arch Linux had already shipped that kernel, and five days later [posted its own notice](https://archlinux.org/news/nvidia-45528-is-incompatible-with-linux-59/): with driver 455.28, basic graphics should still work, but CUDA and OpenCL would not, and anyone who needed them should boot the LTS kernel. The packages installed and the machines booted. The way out Arch pointed to was an older kernel line that still worked with the driver.
+
 ## Capture the old release before changing it
 
 Record the running kernel, installed kernel packages, GPU driver, firmware inventory where relevant, CUDA toolkit, container runtime and scheduler integration. Preserve the known-good image or package set through the site's supported release process.
@@ -41,6 +43,20 @@ cat /proc/driver/nvidia/version
 `modinfo` reports the module found through its lookup path; `/proc` provides information about the loaded driver when available. A difference between installed and loaded state deserves explanation before the upgrade proceeds.
 
 Save a short representative workload's output and timing as the comparison point. Avoid treating a single benchmark number as a complete baseline. Include correctness, peak memory and the time spent initializing the application.
+
+### Try it on your own system
+
+Before the reboot, check that a driver module exists for the kernel the node will boot next, not only for the one it is running:
+
+```bash
+uname -r
+modinfo -F vermagic nvidia
+ls /lib/modules
+modinfo -k KERNEL_VERSION -F vermagic nvidia
+mokutil --sb-state
+```
+
+Replace `KERNEL_VERSION` with the next-boot entry from the `/lib/modules` listing. The first field of each `vermagic` line should match the kernel it was queried for. If the `-k` query reports that the module cannot be found, the next boot has no GPU driver, whatever the package manager said. `mokutil --sb-state` tells you whether Secure Boot is enabled, and so whether the module also has to be signed with a trusted key.
 
 ## Choose a supported combination
 

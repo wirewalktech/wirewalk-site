@@ -20,6 +20,8 @@ For distributed training and MPI, the useful unit of validation is a pair of app
 
 This guide uses the NVIDIA Network Operator 26.1.2 documentation as its networking baseline. It describes shared RDMA and secondary networks; SR-IOV and hardware-specific Spectrum-X modes need their own qualification. Treat the examples as a canary design to adapt to the installed CRDs and hardware.
 
+<figure class="lab-figure"><img src="/assets/diagrams/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.svg" alt="A pod with a training process and three paths to its peer: the primary network on eth0, highlighted as the unintended one, and two rail attachments each tied to an RDMA device, a host NIC and a fabric rail, with the evidence to collect at each layer." width="960" height="520" loading="lazy" decoding="async"><figcaption><strong>Three ways out of one pod.</strong> Follow each column down from the process to the fabric; the checks on the right say what shows which column the job is really using.</figcaption></figure>
+
 ## Establish the host baseline before installing a network recipe
 
 Record GPU model, NIC model and PCI address, firmware, kernel, driver, container runtime and network-operator versions for each canary node. Check that the intended net devices and RDMA devices exist on the host and that both ends use compatible MTU and addressing.
@@ -91,6 +93,19 @@ Next run a small collective workload with temporary diagnostic logging. NVIDIA d
 Capture `NCCL_DEBUG=INFO` and, where supported by the installed NCCL release, `NCCL_DEBUG_SUBSYS=INIT,NET` for the bounded test. Review the chosen transport and devices. Remove diagnostic overrides after resolving the issue; a workaround left in a global environment can become the next performance problem.
 
 Do not hardcode a GID index or device prefix solely because it worked on another node. Confirm discovery in the actual pod. Test host-memory RDMA and GPU-memory communication separately so that a GPUDirect-specific problem does not get confused with basic network reachability.
+
+### Try it on your own system
+
+These three read-only commands show the allocation and the attachment separately for one running pod. The pod name is a placeholder.
+
+```bash
+pod=rdma-canary-0
+node=$(kubectl get pod "$pod" -o jsonpath='{.spec.nodeName}')
+kubectl get node "$node" -o jsonpath='{.status.allocatable}{"\n"}'
+kubectl describe pod "$pod"
+```
+
+In the node output, look for the `rdma/` keys and their counts. In the pod description, the same keys should appear under Limits, and the Multus status annotation should list one entry per attachment with its interface name and addresses. Older Multus releases spell that annotation [`networks-status`](https://github.com/k8snetworkplumbingwg/multus-cni/blob/ec7851cf770bf59a77b94c70ca9ce18c44657f65/docs/quickstart.md). Neither output says which path the application chose; that comes from the transport log.
 
 ## Diagnose the first layer that fails
 

@@ -18,6 +18,8 @@ A known target can be down. A known target can be reachable but stale. A target 
 
 Use an inventory of required sensors and log producers. Include ownership, expected event cadence, and maintenance rules. Compare observed sources against that inventory rather than deriving the entire expectation from whatever happened to report today.
 
+**A sensor that was up and saw nothing.** The U.S. Government Accountability Office's [report on the 2017 Equifax breach](https://www.gao.gov/assets/700/694347.pdf) (GAO-18-559) describes a device that inspected network traffic for malicious activity. Its digital certificate had expired about 10 months before the breach, and while it stayed expired, encrypted traffic passed through uninspected. The attackers began extracting data on May 13, 2017, and ran approximately 9,000 queries over an encrypted connection. The attack lasted about 76 days. It was discovered on July 29, after an administrator replaced the certificate, inspection resumed, and signs of the intrusion showed up. The device was not down. It had stopped producing the evidence it was there to produce, and nothing was watching for that.
+
 ## Express freshness explicitly
 
 Prometheus documents `absent_over_time` and time functions in its [query reference](https://prometheus.io/docs/prometheus/latest/querying/functions/). For an exporter that you implement to publish the most recent event time, illustrative expressions are:
@@ -38,6 +40,8 @@ absent_over_time(security_last_event_timestamp_seconds{source="storage-audit"}[1
 ```
 
 `security_last_event_timestamp_seconds` is an example metric, not a built-in metric supplied by a storage vendor or Prometheus. The first expression detects old values; the second detects no samples for the explicitly named source. Neither automatically enumerates every missing source in a changing fleet.
+
+<figure class="lab-figure"><img src="/assets/diagrams/missing-security-telemetry-prometheus.svg" alt="A grid of three failure states against a target-down check, a freshness expression and absent_over_time, showing which check fires for each state." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>Which check fires.</strong> Read across each row; a source missing from discovery is caught only by a rule that already names it, which is why the inventory has to live outside Prometheus.</figcaption></figure>
 
 The 15-minute window is illustrative. Select the threshold from the system's real event behavior and response requirement. A genuinely idle source needs a heartbeat or controlled validation event rather than an assumption that user activity is continuous.
 

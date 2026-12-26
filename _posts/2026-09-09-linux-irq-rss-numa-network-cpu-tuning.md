@@ -59,6 +59,26 @@ Replace `example0` with the verified interface. A driver may not implement every
 
 Collect the whole mapping before selecting a few counters. Queue names and interrupt labels can change after a driver reload or channel-count change. A hardcoded IRQ number from last week's image can refer to different work today.
 
+### Try it on your own system
+
+`/proc/softirqs` is cumulative since boot, so take two snapshots and subtract. This prints the CPUs that did the most receive softirq work over ten seconds:
+
+```bash
+snap() { awk '/NET_RX/ {for (i = 2; i <= NF; i++) print i - 2, $i}' /proc/softirqs; }
+snap > /tmp/netrx.a; sleep 10; snap > /tmp/netrx.b
+paste /tmp/netrx.a /tmp/netrx.b | awk '{print "cpu" $1, $4 - $2}' | sort -k2 -nr | head -8
+```
+
+On an idle two-CPU test VM it printed:
+
+```
+cpu0 1140
+cpu1 1134
+```
+
+Run it while the workload is active. One CPU holding most of the delta while its neighbors stay near zero is the concentrated-queue case discussed below. Compare that CPU number with the job's binding before moving anything.
+
+
 ## Give each scaling mechanism a specific job
 
 The [kernel 6.12 networking-scaling guide](https://www.kernel.org/doc/html/v6.12/networking/scaling.html) describes RSS, RPS, RFS and XPS. Keep their roles distinct:
@@ -74,6 +94,9 @@ The [kernel 6.12 networking-scaling guide](https://www.kernel.org/doc/html/v6.12
 A receive flow may remain concentrated on one queue even when many queues exist. Queue count does not imply that a single connection will use all of them. Compare single-flow and multi-flow behavior before deciding that an uneven distribution is a configuration fault.
 
 Increasing software steering also introduces work. Test whether an additional handoff helps the specific workload instead of enabling every mechanism because each promises scaling in isolation.
+
+**Where RPS came from, and what it cost.** Tom Herbert, then at Google, wrote receive packet steering so that any NIC could spread receive work the way multi-queue hardware does. His [v7 patch posting](https://lore.kernel.ime.usp.br/netdev/4BA16AB8.3090800@google.com/t/) of March 2010 ran 500 netperf TCP_RR instances. On an 8-core Intel host with an e1000e NIC, RPS took the rate from 108K to 311K transactions per second, and system CPU from 33% to 64%. On a 16-core AMD host with a bnx2x NIC, eight hardware queues alone reached 738K at 96% CPU; four queues plus RPS reached 854K at 76%. The gain and its CPU bill were printed on the same line, which is the form a canary result should take.
+
 
 ## Choose an owner for CPU and interrupt placement
 

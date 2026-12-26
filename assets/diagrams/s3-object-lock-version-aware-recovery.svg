@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>S3 Object Lock applies per object version</title>
+<desc>A stack of three versions of one S3 key: a delete marker on top, a version under compliance retention that cannot be deleted, and an unprotected older version that can.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker>
+</defs>
+<rect width="960" height="430" fill="#FAF9F5"/>
+<text x="40" y="44" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">One key, three versions: what each delete request does</text>
+<text x="40" y="70" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Key test.txt in a versioned bucket with Object Lock enabled</text>
+<rect x="40" y="96" width="380" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="60" y="131" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Delete marker</text>
+<text x="60" y="158" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">current version</text>
+<line x1="436" y1="138" x2="476" y2="138" stroke="#8A8781" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="490" y="131" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="400">Added by a DELETE with no version ID.</text>
+<text x="490" y="156" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">S3 answers 200 OK and the name leaves normal listings.</text>
+<rect x="40" y="196" width="380" height="84" rx="6" fill="#FFFFFF" stroke="#C2603F" stroke-width="2.5"/>
+<text x="60" y="231" font-size="18" fill="#C2603F" text-anchor="start" font-weight="600">Version B</text>
+<text x="60" y="258" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">COMPLIANCE retention, date not yet reached</text>
+<line x1="436" y1="238" x2="476" y2="238" stroke="#C2603F" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="490" y="231" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="400">DELETE naming this version ID is refused:</text>
+<text x="490" y="256" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">403 Access Denied, for every user including root.</text>
+<rect x="40" y="296" width="380" height="84" rx="6" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="60" y="331" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Version A</text>
+<text x="60" y="358" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="400">no retention, no legal hold</text>
+<line x1="436" y1="338" x2="476" y2="338" stroke="#8A8781" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="490" y="331" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="400">DELETE naming this version ID succeeds.</text>
+<text x="490" y="356" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Bucket-level Object Lock alone did not protect it.</text>
+<text x="40" y="414" font-size="16" fill="#5C5A54" text-anchor="start" font-weight="400">Newest on top. Retention and legal holds belong to a version, never to the key name.</text>
+</svg>

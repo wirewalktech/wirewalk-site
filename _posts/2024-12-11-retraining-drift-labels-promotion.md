@@ -38,6 +38,8 @@ A new customer population can shift inputs while the model continues to work wel
 
 Monitor source freshness, schema, missingness, and units before interpreting a statistical drift alert. Operational data defects should be repaired at the source or contained, rather than taught to the model as a new normal.
 
+**Google Flu Trends and the input that changed underneath it.** Google Flu Trends estimated flu activity from search queries. A [2014 Science analysis by Lazer, Kennedy, King and Vespignani](https://gking.harvard.edu/publication/the-parable-of-google-flu-traps-in-big-data-analysis/) found it had run high in 100 of 108 weeks starting in August 2011; a February 2013 Nature report had it predicting more than double the share of doctor visits for influenza-like illness that the CDC estimated. Part of the authors' proposed explanation is that the search product itself kept changing: related-term suggestions arrived in June 2011, and symptom searches began returning possible diagnoses in February 2012. The inputs moved because the system producing them was modified.
+
 ## Define triggers and investigation paths
 
 A calendar trigger is useful when there is a known reason to refresh, such as a regular arrival of mature labels. An event trigger may respond to a sustained quality decline, a documented change in the task, or a substantial addition of relevant data. Keep the reason in the candidate manifest.
@@ -51,6 +53,8 @@ A practical policy can separate “investigate,” “produce a challenger,” a
 Suppose an illustrative service predicts a thirty-day outcome. Today's records cannot yet provide complete thirty-day labels. A nightly rebuild that treats those records as negative trains on an outcome that has not had time to occur.
 
 Define a label maturity cutoff. Record the cohort eligible for scoring, the cohort still awaiting outcomes, and the rate of later corrections. If some outcomes arrive sooner than others, evaluating only the available labels can bias the apparent result.
+
+<figure class="lab-figure"><img src="/assets/diagrams/retraining-drift-labels-promotion.svg" alt="Sixty-day timeline split at thirty days ago into a mature cohort with complete outcomes and a recent cohort still awaiting outcomes." width="960" height="320" loading="lazy" decoding="async"><figcaption><strong>Label maturity for a thirty-day outcome.</strong> Everything right of the dashed cutoff has not had thirty days to produce its outcome, so a nightly rebuild must hold those records out instead of counting them as negatives.</figcaption></figure>
 
 Report recent service behavior separately from mature quality measurements. Operators still need immediate signals such as input failures and output distribution changes, but those are provisional diagnostics rather than demonstrated changes in accuracy.
 

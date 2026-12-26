@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Checkpoint completion protocol</title>
+<desc>Ranks write shards to a unique location, components and checksums are verified, then a small manifest is published. A reader loads a checkpoint directory that has a manifest and skips one that does not, even though its directory exists.</desc>
+<rect width="960" height="430" fill="#FAF9F5"/>
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="30" width="260" height="84" rx="6"/>
+<rect x="350" y="30" width="260" height="84" rx="6"/>
+<path d="M300 72 H342 M610 72 H652"/>
+</g>
+<path d="M350 72 l-10 -6 v12 z M660 72 l-10 -6 v12 z" fill="#8A8781"/>
+<rect x="660" y="30" width="260" height="84" rx="6" fill="none" stroke="#C2603F" stroke-width="2"/>
+<g text-anchor="middle" fill="#1F1E1D">
+<text x="170" y="66" font-weight="600">1. Write</text>
+<text x="170" y="92" font-size="15" fill="#5C5A54">every rank, to a unique location</text>
+<text x="480" y="66" font-weight="600">2. Verify</text>
+<text x="480" y="92" font-size="15" fill="#5C5A54">components and checksums</text>
+<text x="790" y="66" font-weight="600" fill="#C2603F">3. Publish manifest</text>
+<text x="790" y="92" font-size="15" fill="#5C5A54">declares the checkpoint complete</text>
+</g>
+<text x="40" y="164" fill="#1F1E1D" font-weight="600">What a reader sees on disk (illustrative names)</text>
+<g fill="none" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="184" width="420" height="216" rx="6"/>
+<rect x="500" y="184" width="420" height="216" rx="6"/>
+</g>
+<g font-size="15" fill="#1F1E1D">
+<text x="64" y="218" font-weight="600">run-7f3a/step-4000/</text>
+<text x="88" y="246">shard-rank0</text>
+<text x="88" y="272">shard-rank1</text>
+<text x="88" y="298">shard-rank2</text>
+<text x="88" y="324" fill="#C2603F" font-weight="600">MANIFEST</text>
+<text x="524" y="218" font-weight="600">run-7f3a/step-5000/</text>
+<text x="548" y="246">shard-rank0</text>
+<text x="548" y="272">shard-rank1</text>
+<text x="548" y="298" fill="#5C5A54">shard-rank2  (still writing)</text>
+<text x="548" y="324" fill="#5C5A54">no manifest yet</text>
+</g>
+<line x1="64" y1="344" x2="436" y2="344" stroke="#D5D0C0" stroke-width="1.5"/>
+<line x1="524" y1="344" x2="896" y2="344" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="64" y="374" fill="#1F1E1D">Complete: safe to resume from</text>
+<text x="524" y="374" fill="#1F1E1D">Directory exists, but readers skip it</text>
+</svg>

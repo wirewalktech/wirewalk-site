@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>A SPAN port on the internet uplink does not see traffic between servers on the same VLAN</title>
+<desc>A switch connects an internet uplink and two servers on one VLAN. The uplink is mirrored to a Suricata sensor. Client traffic entering through the uplink is copied to the sensor. Traffic between server A and server B stays inside the switch and never reaches the mirror port.</desc>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker>
+</defs>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#1F1E1D">What an uplink mirror covers, and what it does not</text>
+
+<g font-size="16" fill="#1F1E1D" text-anchor="middle">
+<rect x="40" y="150" width="170" height="64" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="125" y="178">Internet uplink</text>
+<text x="125" y="200" font-size="15" fill="#5C5A54">remote clients</text>
+<rect x="360" y="120" width="200" height="124" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="440" y="176" font-weight="600">Switch</text>
+<text x="440" y="198" font-size="15" fill="#5C5A54">one server VLAN</text>
+<rect x="740" y="90" width="180" height="60" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="830" y="126">Server A</text>
+<rect x="740" y="214" width="180" height="60" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="830" y="250">Server B</text>
+<rect x="360" y="322" width="200" height="60" rx="6" fill="#FAF9F5" stroke="#8A8781" stroke-width="2"/>
+<text x="460" y="358">Suricata sensor</text>
+</g>
+<line x1="210" y1="182" x2="352" y2="182" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<text x="281" y="170" font-size="15" fill="#5C5A54" text-anchor="middle">mirrored port</text>
+<line x1="560" y1="126" x2="732" y2="100" stroke="#8A8781" stroke-width="2" marker-end="url(#a)"/>
+<text x="640" y="92" font-size="15" fill="#5C5A54" text-anchor="middle">client traffic</text>
+<line x1="460" y1="244" x2="460" y2="314" stroke="#8A8781" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="344" y="286" font-size="15" fill="#5C5A54" text-anchor="end">copy of uplink traffic only</text>
+
+<path d="M740,140 L548,140 Q520,140 520,164 L520,206 Q520,230 548,230 L740,230" fill="none" stroke="#C2603F" stroke-width="3"/>
+<path d="M728,132 L742,140 L728,148 z" fill="#C2603F"/>
+<path d="M728,222 L742,230 L728,238 z" fill="#C2603F"/>
+<text x="600" y="322" font-size="16" font-weight="600" fill="#C2603F">Server A to server B</text>
+<text x="600" y="344" font-size="15" fill="#5C5A54">switched inside the VLAN,</text>
+<text x="600" y="364" font-size="15" fill="#5C5A54">never crosses the mirrored port</text>
+</svg>

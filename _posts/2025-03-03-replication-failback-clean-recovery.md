@@ -39,6 +39,8 @@ In an isolated environment, create a baseline dataset, replicate it, and record 
 
 Now rehearse the return. Preserve the destination's new data, re-establish the intended relationship, and confirm which copy wins. A test ending immediately after promotion misses the part that can overwrite valid recovery-site work.
 
+**Forty-three seconds, then a day of failback.** On October 21, 2018, replacing failing 100G optical equipment cut GitHub's primary US East Coast data center off from its East Coast network hub for 43 seconds. [GitHub's analysis](https://github.blog/2018-10-30-oct21-post-incident-analysis/) describes what followed. Orchestrator moved database writes to the US West Coast data center while the East Coast clusters still held several seconds of writes that had never replicated west. The West Coast side then took writes for nearly 40 minutes, so neither copy could simply be declared the winner. GitHub put data integrity ahead of recovery time, and service was degraded for 24 hours and 11 minutes.
+
 ## Measure application consequences
 
 Time the last accepted source write, recovery-point availability, promotion, application readiness, and return to steady operation. Record any accepted data loss against the service's agreed recovery-point objective. Measure user-visible downtime against the recovery-time objective.

@@ -44,6 +44,8 @@ reports the operation count of the **equivalent double-precision HPL
 algorithm**, `(2/3)N³ + (3/2)N²`, divided by the time the mixed-precision run
 actually took.
 
+<figure class="lab-figure"><img src="/assets/diagrams/hpl-mxp-mixed-precision.svg" alt="Three steps of an HPL-MxP run in sequence, reduced-precision LU factorization, preconditioner and GMRES refinement, with the reported rate shown as the double-precision HPL operation count divided by the wall time of all three." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>What runs versus what is counted.</strong> Read the top row as the work performed and the bottom box as the score: the numerator is fixed by N, so only the wall time of the three steps moves the result.</figcaption></figure>
+
 So the metric answers a specific question: *if you needed an HPL-accurate
 solution to this system, how fast did you get one?* That is a fair and useful
 question. It is not the same question as "how many double-precision floating
@@ -56,6 +58,8 @@ the ratio between them is not an efficiency. It is a measure of how much the
 low-precision units outrun the double-precision units on that hardware, filtered
 through how well the refinement converged.
 </div>
+
+**The first exaflop on any list was this metric.** In June 2020, [RIKEN reported](https://www.riken.jp/en/news_pubs/news/2020/20200623_1/index.html) Fugaku at 415.53 petaflops on HPL and 1.421 exaflops on HPL-AI, and described the second figure as the first exascale rating a computer had earned on any list. Both numbers are correct for the same machine in the same month. The HPL run used 152,064 nodes and the HPL-AI run 126,720, so the mixed-precision figure is about 3.4 times the HPL figure in total and about 4.1 times per node. Nobody would say Fugaku became an exascale double-precision machine that day, and that is the distinction to keep when the two numbers share a slide.
 
 ## What actually determines the result
 

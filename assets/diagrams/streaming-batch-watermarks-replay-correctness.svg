@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Event time against ingestion time for one late-uploading device</title>
+<desc>Two timelines from 08:00 to 13:00. Most events are ingested minutes after they occur. Three events that occurred between 09:00 and 10:00 are ingested just after 12:00, so the count of events that occurred in that hour changes after the hour closed.</desc>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="40" y="48" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Event time: when the source says it happened</text>
+<text x="40" y="372" font-size="17" fill="#1F1E1D" text-anchor="start" font-weight="600">Ingestion time: when the platform received it</text>
+<rect x="260.0" y="96" width="140" height="46" rx="3" fill="#C2603F" fill-opacity="0.14" stroke="#C2603F" stroke-width="1.5" />
+<text x="330.0" y="88" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">occurred 09:00-10:00</text>
+<line x1="100" y1="130" x2="860" y2="130" stroke="#8A8781" stroke-width="1.5" />
+<line x1="120.0" y1="124" x2="120.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="260.0" y1="124" x2="260.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="400.0" y1="124" x2="400.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="540.0" y1="124" x2="540.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="680.0" y1="124" x2="680.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="820.0" y1="124" x2="820.0" y2="136" stroke="#8A8781" stroke-width="1.5" />
+<line x1="100" y1="290" x2="860" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<line x1="120.0" y1="284" x2="120.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<line x1="260.0" y1="284" x2="260.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<line x1="400.0" y1="284" x2="400.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<line x1="540.0" y1="284" x2="540.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<line x1="680.0" y1="284" x2="680.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<line x1="820.0" y1="284" x2="820.0" y2="296" stroke="#8A8781" stroke-width="1.5" />
+<text x="120.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">08:00</text>
+<text x="260.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">09:00</text>
+<text x="400.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">10:00</text>
+<text x="540.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">11:00</text>
+<text x="680.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">12:00</text>
+<text x="820.0" y="320" font-size="15" fill="#5C5A54" text-anchor="middle" font-weight="normal">13:00</text>
+<line x1="166.66666666666666" y1="130" x2="173.66666666666666" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="166.66666666666666" cy="130" r="5" fill="#8A8781"/>
+<circle cx="173.66666666666666" cy="290" r="5" fill="#8A8781"/>
+<line x1="236.66666666666669" y1="130" x2="246.0" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="236.66666666666669" cy="130" r="5" fill="#8A8781"/>
+<circle cx="246.0" cy="290" r="5" fill="#8A8781"/>
+<line x1="493.3333333333333" y1="130" x2="500.3333333333333" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="493.3333333333333" cy="130" r="5" fill="#8A8781"/>
+<circle cx="500.3333333333333" cy="290" r="5" fill="#8A8781"/>
+<line x1="575.0" y1="130" x2="584.3333333333334" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="575.0" cy="130" r="5" fill="#8A8781"/>
+<circle cx="584.3333333333334" cy="290" r="5" fill="#8A8781"/>
+<line x1="645.0" y1="130" x2="652.0" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="645.0" cy="130" r="5" fill="#8A8781"/>
+<circle cx="652.0" cy="290" r="5" fill="#8A8781"/>
+<line x1="761.6666666666666" y1="130" x2="768.6666666666666" y2="290" stroke="#8A8781" stroke-width="1.5" />
+<circle cx="761.6666666666666" cy="130" r="5" fill="#8A8781"/>
+<circle cx="768.6666666666666" cy="290" r="5" fill="#8A8781"/>
+<line x1="283.3333333333333" y1="130" x2="694.0" y2="290" stroke="#C2603F" stroke-width="2" />
+<circle cx="283.3333333333333" cy="130" r="6" fill="#C2603F"/>
+<circle cx="694.0" cy="290" r="6" fill="#C2603F"/>
+<line x1="330.0" y1="130" x2="703.3333333333334" y2="290" stroke="#C2603F" stroke-width="2" />
+<circle cx="330.0" cy="130" r="6" fill="#C2603F"/>
+<circle cx="703.3333333333334" cy="290" r="6" fill="#C2603F"/>
+<line x1="376.6666666666667" y1="130" x2="712.6666666666666" y2="290" stroke="#C2603F" stroke-width="2" />
+<circle cx="376.6666666666667" cy="130" r="6" fill="#C2603F"/>
+<circle cx="712.6666666666666" cy="290" r="6" fill="#C2603F"/>
+<text x="262" y="222" font-size="15" fill="#C2603F" text-anchor="start" font-weight="600">one device uploads its</text>
+<text x="262" y="244" font-size="15" fill="#C2603F" text-anchor="start" font-weight="600">morning readings at noon</text>
+<text x="40" y="402" font-size="15" fill="#5C5A54" text-anchor="start" font-weight="normal">The 09:00-10:00 count by event time changes more than two hours after that hour closed; the count by ingestion time does not.</text>
+</svg>

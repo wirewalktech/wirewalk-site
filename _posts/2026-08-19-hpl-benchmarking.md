@@ -15,6 +15,8 @@ High Performance Linpack solves a dense system of linear equations using LU fact
 
 Use HPL to exercise dense compute and look for regressions. Use application runs and complementary benchmarks to assess workloads that depend more heavily on memory, communication or I/O.
 
+**Where the benchmark came from.** Linpack did not start out as a ranking. According to [Jack Dongarra's Linpack FAQ](https://netlib.org/utk/people/JackDongarra/faq-linpack.html), the first report was an appendix to the 1979 LINPACK Users' Guide: timings for one matrix problem of size 100 on 23 widely used computers, published so that people using the library could estimate how long their own solve would take. Estimating how long a dense solve takes on a given machine is still the job it does best.
+
 ## Why it flatters hardware
 
 The work HPL does is `(2/3)N³ + 2N²` floating point operations, and almost all of
@@ -74,6 +76,26 @@ at a small `N` where a run takes minutes, find the shape of the answer, then do
 one or two large runs to get the real number. People routinely burn a week
 tuning at full size.
 </div>
+
+### Try it on your own system
+
+This reads `MemTotal`, applies the 0.8 utilization above, and prints the resulting `N`, the operation count, and how long that many operations take at a rate you supply. Set `NODES` to the node count and `GFLOPS` to a rate you expect from the whole job.
+
+```bash
+NODES=1 GFLOPS=100
+awk -v nodes=$NODES -v r=$GFLOPS '/MemTotal/ {
+  n = int(sqrt($2 * 1024 * nodes * 0.8 / 8))
+  ops = (2/3) * n^3 + 2 * n^2
+  printf "N = %d, %.3g flops, about %.1f minutes at %d GFLOP/s\n", n, ops, ops / (r * 1e9) / 60, r }' /proc/meminfo
+```
+
+On a small 8 GB test VM it printed:
+
+```
+N = 29005, 1.63e+13 flops, about 2.7 minutes at 100 GFLOP/s
+```
+
+Double the memory and `N` grows by about 1.4 times, but the work grows by about 2.8 times. That cube is why sweeps belong at small `N`.
 
 ## Where it earns its keep
 

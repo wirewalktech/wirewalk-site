@@ -32,9 +32,13 @@ Write down how packets are marked and classified at every boundary. A sender's t
 
 ECN marking provides congestion information. In a RoCE congestion-control path, receiver-generated CNP traffic helps notify the sender. PFC pauses a priority on a link when its configured condition is reached. The mechanisms act at different points and have different consequences for neighboring traffic.
 
+<figure class="lab-figure"><img src="/assets/diagrams/roce-congestion-ecn-pfc-investigation.svg" alt="A sender, switch and receiver with data flowing left to right, an ECN mark at the switch, a CNP returning from receiver to sender, and a PFC pause sent one hop back from the switch." width="960" height="470" loading="lazy" decoding="async"><figcaption><strong>Two signals with different reach.</strong> Follow the numbers for the ECN and CNP loop, which runs end to end; the dashed PFC pause acts on one priority across one link.</figcaption></figure>
+
 The useful diagnostic question is how the system responds as offered load rises. Do marked packets and notifications appear? Does the sender's behavior change? Does a queue remain persistently pressured? Are pause intervals short and localized, or does their impact spread?
 
 A pause-frame count alone cannot answer those questions. Interpret the vendor counter: frames, duration, transitions and per-priority accounting tell different stories. Record counter resets and support limitations. Missing telemetry on one hop is a gap in the evidence, not proof that the hop was quiet.
+
+**What a pause storm looked like in production.** Microsoft's SIGCOMM 2016 paper [RDMA over Commodity Ethernet at Scale](https://www.microsoft.com/en-us/research/publication/rdma-commodity-ethernet-scale/) describes a NIC whose receive pipeline stopped handling packets because of a bug. Its buffer filled and it kept sending pause frames. In the worst case the top-of-rack switch pauses its other ports, uplinks included, and the pauses travel through leaf and spine switches and back down to unrelated servers. One such incident affected half of a customer's servers. The authors describe storms as rare, with single-digit occurrences across hundreds of thousands of servers, and they added watchdogs on both the NIC and the server-facing switch port that stop the pausing when the receive path is stuck. Duration and spread were the signal; a frame count would not have shown either.
 
 ## Capture deltas over the same interval
 

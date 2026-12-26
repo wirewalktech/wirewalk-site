@@ -36,6 +36,8 @@ Freshness measures how quickly available data becomes visible. Completeness asks
 
 For an illustrative hourly production dashboard, distinguish “events received in the last hour” from “events that occurred during that hour.” A device that uploads its morning measurements at noon changes the second result but not the first.
 
+<figure class="lab-figure"><img src="/assets/diagrams/streaming-batch-watermarks-replay-correctness.svg" alt="Two timelines from 08:00 to 13:00 in which most events are ingested minutes after they occur, while three events from between 09:00 and 10:00 are ingested just after 12:00." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>One late device, two different counts.</strong> Each line joins the moment an event occurred (top) to the moment it was ingested (bottom); the highlighted lines are the morning readings uploaded at noon.</figcaption></figure>
+
 State the allowed lateness, when results are provisional, when they become final, and how corrections are communicated. If the business requires historical revisions, the storage and consumer interfaces must support them.
 
 ## Preserve multiple clocks
@@ -49,6 +51,8 @@ Retain enough raw information to diagnose those decisions. Dropping the original
 ## Use watermarks as state-management policies
 
 A watermark helps an engine decide when event-time state can be retired or results advanced. It is not proof that no older event will ever arrive.
+
+**Where that caution comes from.** Google's 2015 [Dataflow Model paper](https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf), which builds on the earlier FlumeJava and MillWheel systems, treats a watermark as a lower bound on the event times the pipeline has processed, often set by heuristic. The authors name both failure directions: a watermark that advances too fast leaves late data behind it, and one that advances too slowly lets a single delayed record hold back the whole pipeline. One of their design principles is never to depend on any notion of completeness, and to plan for revising results instead.
 
 The [Spark 3.5.1 Structured Streaming guide](https://raw.githubusercontent.com/apache/spark/v3.5.1/docs/structured-streaming-programming-guide.md) explains event-time windows, watermarks, and guarantees around late data. Behavior depends on the operator, output mode, and query structure. Avoid reducing those conditions to “all data later than the delay is always dropped” or “nothing is ever lost.”
 

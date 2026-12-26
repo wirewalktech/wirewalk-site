@@ -70,6 +70,18 @@ For example, R555 describes Xid 79 as a GPU becoming inaccessible through PCIe, 
 
 Avoid grouping every ECC counter under one alarm. Corrected errors, uncorrectable events, retired pages, pending retirement and row-remapping state describe different conditions. A total count without device generation, reset history and recent change is a poor basis for deciding whether to return a node to research work.
 
+### Try it on your own system
+
+Read the memory-error state in the separate pieces the driver reports, instead of as one number:
+
+```bash
+nvidia-smi -q -d ROW_REMAPPER
+nvidia-smi -q -d PAGE_RETIREMENT
+journalctl -k -b --grep 'NVRM: Xid' --no-pager
+```
+
+NVIDIA's [row-remapping documentation](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/row-remapping.html) says the mechanism starts with the Ampere architecture and replaces the page retirement used on earlier GPUs, so only one of the first two commands applies to a given card. In the row-remapper output, read the pending and failure flags separately from the correctable and uncorrectable remap counts. The last command shows Xid lines from the current boot only; an empty result says nothing about earlier boots.
+
 ## Stop new allocations while protecting recoverable work
 
 Prevent additional jobs from landing on a suspect resource while the investigation is active. In Slurm, that may mean draining the node under the site's maintenance procedure. In Kubernetes, cordoning affects new placement but does not, by itself, stop existing workloads.
@@ -95,6 +107,8 @@ Application-level investigation can continue with [CUDA-GDB and Compute Sanitize
 Track events per physical GPU and per boot, then join them to allocation history. Separate first occurrence, repeated events during one failure and recurrence after a recovery. Otherwise a noisy retry loop can look like many independent hardware incidents.
 
 Keep counter resets and device replacements visible. A replaced GPU in the same slot is a new device; a rebooted node with counters back at zero is not automatically a repaired node. Preserve the previous incident record alongside the new baseline.
+
+**What per-GPU history showed on Titan.** Oak Ridge's Titan supercomputer ran 18,688 GPUs for nearly seven years. At SC20 the lab published a [survival analysis of those GPU lifetimes](https://www.ornl.gov/publication/gpu-lifetimes-titan-supercomputer-survival-analysis-and-reliability), covering more than 100,000 GPU-years. The fleet went through three rework cycles, two on the GPU mechanical assembly and one on the circuit boards. The analysis tied reliability to heat dissipation, which followed the details of the cooling architecture and of job scheduling. A per-node error total cannot show a pattern like that. It takes records that follow each unit through its location, its workload and its replacement.
 
 Monitor useful work after recovery: computation completion, transfer results, collective progress and checkpoint recovery. A GPU appearing in inventory or returning a temperature reading does not establish that the path which failed now works.
 

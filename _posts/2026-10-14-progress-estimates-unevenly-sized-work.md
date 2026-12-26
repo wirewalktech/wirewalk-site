@@ -41,6 +41,8 @@ Two consequences, in opposite directions, depending on what you divide by:
 The 17x error above is the second kind: twenty-four multi-terabyte objects were being read
 concurrently, and none had completed, so none of their bytes were in the numerator.
 
+<figure class="lab-figure"><img src="/assets/diagrams/progress-estimates-unevenly-sized-work.svg" alt="Six worker timelines at an early sample time: small items are finished and counted, while the bytes already read from large unfinished items are not counted." width="960" height="400" loading="lazy" decoding="async"><figcaption><strong>What an early sample counts.</strong> At the vertical line, the solid accent bars are work already done that appears in neither the item count nor the bytes-done total.</figcaption></figure>
+
 ## Count the work in the unit the work is actually in
 
 The fix is not a better estimator. It is a better denominator.
@@ -66,6 +68,47 @@ If the tool can report in-progress bytes per item — many can, via a temp-file 
 progress output — count them. If it cannot, acknowledge the floor explicitly: with N large items
 in flight and no partial accounting, your byte counter is a lower bound and your rate is a lower
 bound, and you should present them as such rather than as an estimate.
+
+### Try it on your own system
+
+A simulation is enough to see both errors at once. Twenty-four workers each read a steady
+100 MB/s from a shuffled queue of 4,000 small items and 40 large ones, so the true aggregate
+rate while all workers are busy is 2,400 MB/s.
+
+```python
+import heapq, random
+random.seed(1)
+W, RATE = 24, 100e6                       # 24 workers, each reading 100 MB/s
+sizes = [random.uniform(1e9, 2e11) for _ in range(40)] + \
+        [random.uniform(1e6, 5e8) for _ in range(4000)]   # 40 big, 4000 small
+random.shuffle(sizes)
+free = [0.0] * W; heapq.heapify(free); spans = []
+for s in sizes:                            # each worker takes the next item when free
+    t0 = heapq.heappop(free); spans.append((t0, t0 + s / RATE, s))
+    heapq.heappush(free, t0 + s / RATE)
+end = max(t1 for _, t1, _ in spans)
+print(f"actual: {end/60:.0f} min, {sum(sizes)/end/1e6:.0f} MB/s over the whole run")
+for now in (120, 600, 1800):
+    done = [s for _, t1, s in spans if t1 <= now]
+    inflight = sum((now - t0) * RATE for t0, t1, _ in spans if t0 < now < t1)
+    print(f"t={now/60:3.0f} min  items {len(done):4d}/{len(sizes)}"
+          f"  ETA by items {now*len(sizes)/len(done)/60:4.0f} min"
+          f"  rate, completed bytes only {sum(done)/now/1e6:5.0f} MB/s"
+          f"  rate, with in-flight bytes {(sum(done)+inflight)/now/1e6:5.0f} MB/s")
+```
+
+```
+actual: 47 min, 1579 MB/s over the whole run
+t=  2 min  items  891/4040  ETA by items    9 min  rate, completed bytes only  1812 MB/s  rate, with in-flight bytes  2400 MB/s
+t= 10 min  items 2428/4040  ETA by items   17 min  rate, completed bytes only  1323 MB/s  rate, with in-flight bytes  2400 MB/s
+t= 30 min  items 4027/4040  ETA by items   30 min  rate, completed bytes only  1411 MB/s  rate, with in-flight bytes  2181 MB/s
+```
+
+Two minutes in, the item count promises a 9-minute job that takes 47. The completed-bytes rate
+reads low the whole way, and gets worse between minute 2 and minute 10 as more workers pick up
+large items. At minute 30 the item counter says 99.7% done with 17 minutes still to run. The
+whole-run rate is below 2,400 MB/s because the last large items finish on a few workers while
+the rest sit idle.
 
 ## Counters are not rates
 

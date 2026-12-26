@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Flattened load test versus dependency-preserving replay</title><desc>Two timelines of the same three model calls. Flattened, all three arrive together. Replayed with dependencies, each call arrives after the previous one returns, and the workflow finish is compared with a deadline.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="420" fill="#FAF9F5"/>
+<text x="30" y="36" font-size="20" fill="#1F1E1D" text-anchor="start" font-weight="600">The same three calls, tested two ways</text>
+<text x="30" y="78" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Flattened</text>
+<text x="112" y="78" font-size="15" fill="#5C5A54" text-anchor="start">every call is an independent arrival</text>
+<rect x="150" y="92" width="150" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="225.0" y="110.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 1</text>
+<rect x="150" y="126" width="210" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="255.0" y="144.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 2</text>
+<rect x="150" y="160" width="120" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="210.0" y="178.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 3</text>
+<line x1="150" y1="86" x2="150" y2="196" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="140" y="146" font-size="15" fill="#5C5A54" text-anchor="end">all arrive</text>
+<text x="140" y="164" font-size="15" fill="#5C5A54" text-anchor="end">at once</text>
+<text x="560" y="128" font-size="15" fill="#5C5A54" text-anchor="start">Scores each call on its own.</text>
+<text x="560" y="148" font-size="15" fill="#5C5A54" text-anchor="start">Work reaches the queue earlier</text>
+<text x="560" y="168" font-size="15" fill="#5C5A54" text-anchor="start">than it would in production.</text>
+<line x1="30" y1="214" x2="930" y2="214" stroke="#D5D0C0" stroke-width="1"/>
+<text x="30" y="246" font-size="16" fill="#1F1E1D" text-anchor="start" font-weight="600">Replayed</text>
+<text x="110" y="246" font-size="15" fill="#5C5A54" text-anchor="start">the next call waits for the last one and for its tool</text>
+<rect x="150" y="266" width="150" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="225.0" y="284.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 1</text>
+<rect x="360" y="266" width="210" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="465.0" y="284.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 2</text>
+<rect x="630" y="266" width="120" height="26" rx="4" fill="#FFFFFF" stroke="#8A8781" stroke-width="1.5"/>
+<text x="690.0" y="284.2" font-size="15" fill="#1F1E1D" text-anchor="middle">call 3</text>
+<line x1="302" y1="279" x2="357" y2="279" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="3 4" marker-end="url(#a)"/>
+<text x="330.0" y="312" font-size="15" fill="#5C5A54" text-anchor="middle">tool</text>
+<line x1="572" y1="279" x2="627" y2="279" stroke="#8A8781" stroke-width="1.5" stroke-dasharray="3 4" marker-end="url(#a)"/>
+<text x="600.0" y="312" font-size="15" fill="#5C5A54" text-anchor="middle">tool</text>
+<line x1="650" y1="256" x2="650" y2="330" stroke="#C2603F" stroke-width="2.5"/>
+<text x="650" y="350" font-size="15" fill="#C2603F" text-anchor="middle" font-weight="600">deadline</text>
+<circle cx="750" cy="279" r="6" fill="#C2603F"/>
+<text x="764" y="312" font-size="15" fill="#C2603F" text-anchor="start">workflow finishes late</text>
+<line x1="150" y1="378" x2="900" y2="378" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="150" y="400" font-size="15" fill="#5C5A54" text-anchor="start">time</text>
+<text x="930" y="400" font-size="15" fill="#5C5A54" text-anchor="end">Scores workflows completed within the deadline.</text>
+</svg>

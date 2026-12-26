@@ -36,6 +36,8 @@ Run these in an isolated lab first. Use a harmless synthetic signature rather th
 
 Record the exact rule set and configuration. Start production rollout with a small, justified set of blocking rules after observing them in alerting mode. Retain an explicit rollback version rather than editing rules under pressure.
 
+**A rule that was not supposed to block anything.** On July 2, 2019, Cloudflare deployed one new cross-site-scripting rule to its web application firewall. The change went out in simulate mode, where a match is logged and nothing is dropped. Its regular expression backtracked so heavily that it exhausted CPU on the machines handling HTTP traffic worldwide, and the service was down for 27 minutes until the WAF was switched off globally. [Cloudflare's postmortem](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019) records two process gaps: WAF rules, unlike its software releases, were allowed to deploy everywhere at once, and the rule test suite did not check for runaway CPU use. An inline engine is in the availability path whatever action the rule carries.
+
 ## Exercise operational failures
 
 In the lab, stop the process, remove one test link, and simulate loss of management access one at a time. Inspect client behavior for each condition. Repeat with a long-lived connection as well as new connections; the outcomes may differ.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Where in a job&#x27;s life each MPI failure shows up, and which layer to check</title>
+<desc>Four stages left to right: launch and MPI_Init, first collective, running, scaling up. Each lists the symptom, the layer responsible and the first check from the playbook index.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8781"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2603F"/></marker></defs>
+<rect width="960" height="440" fill="#FAF9F5"/>
+<text x="30" y="40" font-size="18" fill="#1F1E1D" text-anchor="start" font-weight="600">Where the job stops tells you which layer to open</text>
+<line x1="30" y1="66" x2="925" y2="66" stroke="#8A8781" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="30" y="86" width="210" height="46" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="135" y="115" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Launch, MPI_Init</text>
+<rect x="30" y="142" width="210" height="220" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="135" y="172" font-size="15" fill="#5C5A54" text-anchor="middle">Symptom</text>
+<text x="135" y="196" font-size="16" fill="#1F1E1D" text-anchor="middle">Hangs before the</text>
+<text x="135" y="218" font-size="16" fill="#1F1E1D" text-anchor="middle">application starts</text>
+<text x="135" y="256" font-size="15" fill="#5C5A54" text-anchor="middle">Layer to check</text>
+<text x="135" y="280" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Launcher, PMIx</text>
+<text x="135" y="318" font-size="15" fill="#5C5A54" text-anchor="middle">First check</text>
+<text x="135" y="342" font-size="15" fill="#1F1E1D" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">plm_base_verbose 10</text>
+<rect x="260" y="86" width="210" height="46" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="365" y="115" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">First collective</text>
+<rect x="260" y="142" width="210" height="220" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="365" y="172" font-size="15" fill="#5C5A54" text-anchor="middle">Symptom</text>
+<text x="365" y="196" font-size="16" fill="#1F1E1D" text-anchor="middle">Ranks exist; stops</text>
+<text x="365" y="218" font-size="16" fill="#1F1E1D" text-anchor="middle">when they first talk</text>
+<text x="365" y="256" font-size="15" fill="#5C5A54" text-anchor="middle">Layer to check</text>
+<text x="365" y="280" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Connection setup</text>
+<text x="365" y="318" font-size="15" fill="#5C5A54" text-anchor="middle">First check</text>
+<text x="365" y="342" font-size="15" fill="#1F1E1D" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ulimit -l in the job</text>
+<rect x="490" y="86" width="210" height="46" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="595" y="115" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Running</text>
+<rect x="490" y="142" width="210" height="220" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="595" y="172" font-size="15" fill="#5C5A54" text-anchor="middle">Symptom</text>
+<text x="595" y="196" font-size="16" fill="#1F1E1D" text-anchor="middle">Completes, but</text>
+<text x="595" y="218" font-size="16" fill="#1F1E1D" text-anchor="middle">about 10x slow</text>
+<text x="595" y="256" font-size="15" fill="#5C5A54" text-anchor="middle">Layer to check</text>
+<text x="595" y="280" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Transport selection</text>
+<text x="595" y="318" font-size="15" fill="#5C5A54" text-anchor="middle">First check</text>
+<text x="595" y="342" font-size="15" fill="#1F1E1D" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">UCX_TLS=rc_x,sm,self</text>
+<rect x="720" y="86" width="210" height="46" rx="6" fill="#F0EEE6" stroke="#8A8781" stroke-width="1.5"/>
+<text x="825" y="115" font-size="17" fill="#1F1E1D" text-anchor="middle" font-weight="600">Scaling up</text>
+<rect x="720" y="142" width="210" height="220" rx="6" fill="none" stroke="#D5D0C0" stroke-width="1.5"/>
+<text x="825" y="172" font-size="15" fill="#5C5A54" text-anchor="middle">Symptom</text>
+<text x="825" y="196" font-size="16" fill="#1F1E1D" text-anchor="middle">Works at 8 nodes,</text>
+<text x="825" y="218" font-size="16" fill="#1F1E1D" text-anchor="middle">fails at 64</text>
+<text x="825" y="256" font-size="15" fill="#5C5A54" text-anchor="middle">Layer to check</text>
+<text x="825" y="280" font-size="17" fill="#C2603F" text-anchor="middle" font-weight="600">Per-peer resources</text>
+<text x="825" y="318" font-size="15" fill="#5C5A54" text-anchor="middle">First check</text>
+<text x="825" y="342" font-size="15" fill="#1F1E1D" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">UCX_TLS=dc_x,sm,self</text>
+<text x="480" y="400" font-size="16" fill="#5C5A54" text-anchor="middle">At any stage: bandwidth at a clean half or quarter points at link or PCIe width first.</text>
+</svg>

@@ -190,6 +190,32 @@ LC_ALL=C comm -23 a.s b.s            # deterministic
 
 Pin `LC_ALL=C` for any comparison, and re-sort locally rather than trusting remote sort order.
 
+## Try it
+
+Four of the six fit in a script that touches nothing. Save this as `/tmp/idioms.sh` and run `bash /tmp/idioms.sh`:
+
+```bash
+a=$(printf '\n'); b=$'\n'
+printf 'substituted IFS: %d chars, literal: %d chars\n' "${#a}" "${#b}"
+n=$(printf 'x\n' | grep -c nomatch || echo 0)
+printf 'count is: [%s]\n' "$n"
+n=0; printf '1\n2\n3\n' | while read -r l; do n=$((n+1)); done
+printf 'lines counted after the pipe: %s\n' "$n"
+false | cat; printf 'pipeline status: %s\n' "$?"
+```
+
+Output from bash 5.2:
+
+```text
+substituted IFS: 0 chars, literal: 1 chars
+count is: [0
+0]
+lines counted after the pipe: 0
+pipeline status: 0
+```
+
+An empty separator, a two-line count, a lost counter and a failure reported as success: none of them raised an error, and the script itself exits zero.
+
 ## Symptom against cause
 
 | Symptom | Cause |

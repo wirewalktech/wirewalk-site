@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">
+<title>Which probe tests what</title>
+<desc>Six rows from the host name-service path down to a named HTTPS request pinned to one address, each paired with the read-only probe from this runbook that tests it and the section that covers it. An accent line between the DNS rows and the service rows marks that a returned address says nothing about TCP, TLS or HTTP.</desc>
+<rect width="960" height="520" fill="#FAF9F5"/>
+<text x="40" y="40" fill="#1F1E1D" font-size="20" font-weight="600">Six probes, from name lookup to HTTP response</text>
+<text x="40" y="64" fill="#5C5A54">A result at one row is evidence for that row only.</text>
+<g fill="#5C5A54"><text x="60" y="100">Layer</text><text x="400" y="100">Probe</text><text x="800" y="100">Section</text></g>
+<g fill="#FAF9F5" stroke="#8A8781" stroke-width="1.5">
+<rect x="40" y="112" width="880" height="48" rx="4"/>
+<rect x="40" y="168" width="880" height="48" rx="4"/>
+<rect x="40" y="224" width="880" height="48" rx="4"/>
+<rect x="40" y="280" width="880" height="48" rx="4"/>
+<rect x="40" y="376" width="880" height="48" rx="4"/>
+<rect x="40" y="432" width="880" height="48" rx="4"/>
+</g>
+<g fill="#1F1E1D">
+<text x="60" y="142">Host name-service path (NSS)</text>
+<text x="60" y="198">Configured recursive resolver</text>
+<text x="60" y="254">Authoritative server</text>
+<text x="60" y="310">Independent public view</text>
+<text x="60" y="406">TCP, TLS, certificate and HTTP</text>
+<text x="60" y="462">Same request, one pinned address</text>
+</g>
+<g fill="#1F1E1D">
+<text x="400" y="142">getent ahosts, resolvectl query</text>
+<text x="400" y="198">dig, dig @resolver</text>
+<text x="400" y="254">dig @auth +norecurse</text>
+<text x="400" y="310">curl to a DoH JSON endpoint</text>
+<text x="400" y="406">curl --head https://host/</text>
+<text x="400" y="462">curl --resolve host:443:ip</text>
+</g>
+<g fill="#5C5A54">
+<text x="800" y="142">2</text><text x="800" y="198">3</text><text x="800" y="254">3</text><text x="800" y="310">4</text><text x="800" y="406">6</text><text x="800" y="462">6</text>
+</g>
+<line x1="40" y1="352" x2="330" y2="352" stroke="#C2603F" stroke-width="2.5"/>
+<line x1="630" y1="352" x2="920" y2="352" stroke="#C2603F" stroke-width="2.5"/>
+<text x="480" y="358" fill="#C2603F" text-anchor="middle" font-weight="600">an address is not a service</text>
+<text x="40" y="506" fill="#5C5A54">Rows above the line answer "which address?" Rows below answer "does that address serve this name?"</text>
+</svg>

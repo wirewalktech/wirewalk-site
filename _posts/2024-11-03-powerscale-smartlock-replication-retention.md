@@ -39,6 +39,10 @@ Record the source and target domain types before replication. Run the supported 
 
 Then evaluate failback using Dell's matrix for the exact domain pair. A recovery plan that describes only copying forward leaves the harder operational decision unresolved.
 
+The matrix below condenses the source and target table in Dell's [SmartLock best practices](https://www.dell.com/en-us/infohub/articles/dell-powerscale-smartlock-best-practices) paper. Treat it as a map of what to look up, and confirm each cell in the guide for the installed release.
+
+<figure class="lab-figure"><img src="/assets/diagrams/powerscale-smartlock-replication-retention.svg" alt="A three by three matrix of SyncIQ source and target directory types showing which pairs replicate, which allow failback, and which are not allowed." width="960" height="500" loading="lazy" decoding="async"><figcaption><strong>SyncIQ pairs by directory type.</strong> Find the source row and target column; the highlighted cell replicates and reports success without enforcing retention.</figcaption></figure>
+
 ## Treat time and workflow as dependencies
 
 Dell documents additional planning for compliance-mode failover, including cluster configuration and compliance clocks. [Its failover guide](https://www.dell.com/support/manuals/en-us/isilon-onefs/ifs_pub_backup_and_recovery_guide_dell_emc/smartlock-compliance-mode-failover-and-failback?guid=guid-5f55892f-92b6-4219-bf55-4d79cfae4499&lang=en-us) should be part of the change record.

@@ -65,11 +65,27 @@ Replace the address with the verified device. Inspect the relevant upstream port
 
 Capture an idle sample and samples during a bounded transfer. Some devices change reported link state with power management, so an idle observation alone can be misleading. Conversely, a stable loaded width below the qualified baseline should not be dismissed because the device is still visible.
 
+### Try it on your own system
+
+The loop above checks one address. This one walks every PCI device and prints only those whose negotiated width is below the maximum the device itself reports:
+
+```bash
+for d in /sys/bus/pci/devices/*; do
+  [ -r "$d/current_link_width" ] && [ -r "$d/max_link_width" ] || continue
+  cur=$(cat "$d/current_link_width"); max=$(cat "$d/max_link_width")
+  [ "$cur" -lt "$max" ] && printf '%s  x%s of x%s  %s\n' "${d##*/}" "$cur" "$max" "$(cat "$d/current_link_speed")"
+done
+```
+
+Each line is a question for the slot map, not a fault: a narrower link can be correct for that server, and a port with nothing attached can also appear. An empty result means only that no exposed device is below its own maximum. It does not show that the links match the platform's intended layout.
+
 Keep units explicit. PCIe transfer rate, lane count, application bytes per second and a bidirectional benchmark total are different quantities. The endpoint's capability is an upper boundary, while actual transfers also pay protocol, memory and software costs.
 
 ## Follow every shared upstream connection
 
 Inspect the path from the endpoint through switches and bridges to the root port. A group of endpoints can collectively exceed a shared uplink even when each device has a full-width local link.
+
+<figure class="lab-figure"><img src="/assets/diagrams/pcie-aer-link-width-gpu-nic-diagnostics.svg" alt="An example PCIe tree: a GPU, an RDMA NIC and an NVMe device each have their own link to a PCIe switch, and the switch has a single shared uplink to the CPU root port." width="960" height="440" loading="lazy" decoding="async"><figcaption><strong>One uplink, three endpoints.</strong> The highlighted segment is the part of the path that a per-device link check never tests under combined load.</figcaption></figure>
 
 Measure one transfer, then the intended concurrent mix. For example, a GPU ingest workload may read local NVMe while a network adapter exchanges data with another node. Each component can pass a solo test and still compete for a common path during training.
 
