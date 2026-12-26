@@ -1,0 +1,17 @@
+configuration,request_id,status,send_ms,first_output_ms,done_ms,output_tokens,quality_pass
+balanced,i1,ok,10,80,280,11,true
+balanced,i2,ok,210,280,490,11,true
+balanced,i3,ok,405,480,530,1,true
+balanced,i4,ok,615,710,950,11,true
+balanced,i5,rejected,805,,820,,false
+balanced,b1,ok,110,250,850,21,true
+balanced,b2,ok,510,650,1500,21,true
+balanced,b3,ok,910,1100,1950,21,false
+batch-optimized,i1,ok,20,90,260,11,true
+batch-optimized,i2,ok,350,430,610,11,true
+batch-optimized,i3,ok,410,500,545,1,true
+batch-optimized,i4,ok,605,690,915,11,true
+batch-optimized,i5,ok,815,970,1140,11,true
+batch-optimized,b1,ok,105,200,730,21,true
+batch-optimized,b2,ok,510,600,1180,21,true
+batch-optimized,b3,ok,905,1000,1650,21,true

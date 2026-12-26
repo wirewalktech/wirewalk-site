@@ -31,6 +31,7 @@ Run a small repeatable workload first, then expand one variable at a time. Compa
 ## 2. Input and compute
 {: #input-and-compute}
 
+- **[Audit inference goodput by service class](/writing/audit-inference-goodput-by-service-class/).** Compare matched offered-request traces and count queue delay, failures and class-specific acceptance using the offline checker.
 - **[Interpret GPU utilization and MFU](/writing/reading-gpu-utilization-mfu-honestly/).** Capture completed tokens or samples, step-time distribution and the exact model FLOP assumption rather than treating utilization as throughput.
 - **[Diagnose PyTorch input starvation](/writing/pytorch-dataloader-bottlenecks-hpc-gpu-training/).** Compare the same workload with a controlled input path; record preprocessing, CPU and memory placement, storage reads, and batch readiness.
 - **[Read the NVIDIA GPU timeline and kernel counters](/writing/nsight-systems-compute-cache-core-analysis/)** or **[trace the AMD HIP workload](/writing/amd-rocm-rocgdb-rocprofv3-gpu-analysis/)**. Select tools supported by the installed stack and collect a bounded trace after establishing an application baseline. Profiling itself can affect timing.

@@ -4,7 +4,7 @@ layout: none
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Wirewalk Signal</title>
-  <subtitle>Enterprise technology, HPC and AI infrastructure news and research</subtitle>
+  <subtitle>HPC and AI infrastructure news and research</subtitle>
   <link rel="self" href="{{ '/signal/feed.xml' | absolute_url }}"/>
   <link href="{{ '/signal/' | absolute_url }}"/>
   <id>{{ '/signal/' | absolute_url }}</id>

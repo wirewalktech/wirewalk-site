@@ -1,0 +1,9 @@
+request_id,class,arrival_ms
+i1,interactive,0
+i2,interactive,200
+i3,interactive,400
+i4,interactive,600
+i5,interactive,800
+b1,batch,100
+b2,batch,500
+b3,batch,900

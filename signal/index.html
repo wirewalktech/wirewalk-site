@@ -1,8 +1,8 @@
 ---
 layout: base
 title: Wirewalk Signal
-seo_title: "Wirewalk Signal: HPC, AI and Enterprise Technology News"
-description: Daily technology news and research on enterprise infrastructure, Linux, cloud and security, with in-depth HPC, GPU, networking, storage and scheduling coverage.
+seo_title: "Wirewalk Signal: HPC & AI Infrastructure News and Research"
+description: "Daily HPC and AI infrastructure news and research: GPUs and accelerators, scientific computing, high-speed fabrics, storage and scheduling."
 permalink: /signal/
 nav_section: signal
 signal_feed: true
@@ -35,9 +35,9 @@ signal_schema: CollectionPage
 <div class="wrap signal-front">
   <header class="signal-hero">
     <h1>Wirewalk Signal</h1>
-    <p>Infrastructure news and research for engineers and operators, from enterprise Linux, cloud and security to our flagship HPC and AI systems coverage.</p>
+    <p>HPC and AI infrastructure news and research for engineers and operators: accelerators, scientific computing, high-speed fabrics, distributed storage and scheduling. Earlier enterprise coverage remains available in the archive.</p>
     <nav class="signal-nav" aria-label="Signal sections">
-      <a href="#hpc-ai-news">HPC &amp; AI News + Enterprise Technology</a>
+      <a href="#hpc-ai-news">HPC &amp; AI News</a>
       <a href="#research-frontiers">Research Frontiers</a>
       <a href="#weekly-briefing">Weekly editions</a>
       <a href="{{ '/signal/desk/' | relative_url }}">Research Desk</a>
@@ -61,7 +61,7 @@ signal_schema: CollectionPage
   </section>
 
   <div class="signal-columns">
-    {% assign sections = 'news:HPC &amp; AI News + Enterprise Technology:hpc-ai-news,research:Research Frontiers:research-frontiers' | split: ',' %}
+    {% assign sections = 'news:HPC &amp; AI News:hpc-ai-news,research:Research Frontiers:research-frontiers' | split: ',' %}
     {% for section in sections %}
       {% assign labels = section | split: ':' %}
       {% assign category = labels[0] %}

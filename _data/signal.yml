@@ -1,9 +1,70 @@
 - week: '2026-12-21'
-  summary: vLLM cache integrity, Taiwan’s power-limited GPU cluster, Linux networking, cloud deployment and enterprise security
-    join this week’s news. New research covers WAN training economics, cross-vendor training, remote inference caches, scientific
-    compression, scheduling, accelerators and systems reliability. Wirewalk Analysis examines the cost of an accepted training
-    result.
+  summary: Scientific-compute federation and China Mobile accelerator procurement meet an Intel MPI fabric-provider
+    transition and SGLang inference updates. Research Frontiers examines tomography pipeline scheduling, compressed
+    scientific surrogates, inference memory, scaling uncertainty and accelerator workloads. Wirewalk Analysis argues
+    for measuring completed scientific volumes. Earlier coverage remains in this edition.
   news:
+  - title: China starts construction of a national scientific-computing interoperability hub
+    org: Chinese Academy of Sciences / Computer Network Information Center
+    published: '2026-12-25'
+    url: https://www.cas.cn/yx/202612/t20261225_5127408.shtml
+    domain: HPC deployments and scheduling
+    kind: Reported news
+    report: The Computer Network Information Center announced a December 25 project kickoff in Chengdu for the research-sector
+      node of China's compute interoperability initiative. The project involves 17 research institutions across major
+      regional clusters and aims to connect computational resources across institutions, geographical regions and
+      hardware architectures. This is a construction launch, not a production capability or measured cross-site parallel
+      efficiency result.
+    impact: A federated research resource needs comparable hardware and software descriptors, data-placement policy,
+      identity and accounting, and workload portability. Validate remote job placement, queue-to-completion time,
+      staging costs, numerical reproducibility and failure recovery separately from tightly coupled multi-site MPI
+      scaling.
+  - title: Intel MPI 2021.20 changes the default fabric provider for NVIDIA InfiniBand and RoCE
+    org: Intel
+    published: '2026-12-23'
+    url: https://www.intel.com/content/www/us/en/developer/articles/release-notes/mpi-library/2021-20.html
+    domain: High-speed fabrics and MPI
+    kind: Reported news
+    report: Intel's December 23 updated release notes for oneAPI 2026.3 say the Linux MPI library switches from the
+      MLX OFI provider to the community UCX OFI provider on NVIDIA InfiniBand and RoCE, in line with libfabric 2.7.x.
+      The release also includes UCX fixes for selected hangs, GPU RMA stability updates, and revised small-message
+      all-to-all and variable-count all-to-all algorithms. Intel reports internal latency improvements without a cross-fabric
+      comparative benchmark in the summary.
+    impact: Requalify both fabrics with the exact MPI, libfabric, NIC firmware and CUDA stack. Record the provider
+      actually selected, MPI startup and progress behavior, small and irregular collective latency, GPU buffer correctness,
+      and RMA on representative rank layouts. Roll back the complete software environment if a candidate fails the
+      established application acceptance suite.
+  - title: SGLang 1.0.1 revises accelerator images and long-context inference paths
+    org: SGLang project
+    published: '2026-12-22'
+    url: https://github.com/sgl-project/sglang/releases/tag/v1.0.1
+    domain: AI serving and accelerators
+    kind: Reported news
+    report: The previously unlisted SGLang release moves its NVIDIA stack to PyTorch 2.15 for CUDA 13.4 and changes
+      its container repository scheme, with separate AMD and Intel GPU images. The release notes describe improvements
+      to long-prompt prefill on MI355X, CUDA-graph prefill for selected NVFP4 MoE backends and online NVFP4 quantization
+      of dense models. Reported speed and memory figures are configuration-specific maintainer results, not a platform-wide
+      comparison.
+    impact: Pin images and dependencies by accelerator platform and validate upgrades separately for prefill, decode,
+      memory pressure and model-output quality. Retain the previous known-good image and test burst load, request
+      cancellation and worker recovery; confirm existing deployment manifests point to the intended release or nightly
+      repository.
+  - title: China Mobile's second AI supernode tender reaches supplier awards
+    org: China Mobile / Dahua Technology
+    published: '2026-12-22'
+    url: https://static.cninfo.com.cn/finalpage/2026-12-22/1225737412.PDF
+    domain: Accelerator infrastructure and procurement
+    kind: Reported news
+    report: Dahua Technology's December 22 board disclosure confirms that subsidiary Zhejiang Huaqi Zhihui won a portion
+      of China Mobile's second centralized AI supernode equipment tender, project CMCC20260500304, for about CNY 3.694
+      billion including tax, subject to the final signed contract. The company's accompanying disclosure (https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12774186&stockid=002236)
+      specifies 52,160 accelerator cards across the tender, a 12.28% supplier share and a 30-day delivery period;
+      it says no formal contract had yet been signed with that supplier. The filings do not establish commissioning,
+      utilization, cluster topology or measured throughput.
+    impact: A large tender spanning multiple suppliers makes interoperability and staged acceptance central. Specify
+      common rack, cooling, power, network, accelerator software and telemetry interfaces, and acceptance at node,
+      scale-up domain and fabric levels. Require measured workload performance and service readiness before classing
+      ordered cards as delivered usable capacity.
   - title: vLLM 0.36 adds cache integrity checks and expands accelerator support
     org: vLLM project
     published: '2026-12-25'
@@ -282,6 +343,189 @@
     impact: Separate resource awards from actual realizable throughput. Plan for queuing, service interruptions, storage
       use and benchmark-based scaling readiness before requesting a large allocation.
   research:
+  - title: A Queue-Theoretic Framework for High-Throughput Computed Tomography
+    org: A*STAR, RIKEN, China University of Petroleum, Hokkaido University, CAS, Hong Kong Polytechnic University
+      and Argonne National Laboratory
+    authors: Xiangyu Meng, Xiangsheng Zeng, Cong Ma, Zhengyang Bai, Xun Wang, Jintao Meng, Zhaorui Zhang, Tao Luo,
+      Tekin Bicer, Mohamed Wahib, Peng Chen
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40873
+    domain: Scientific computing
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Experiments on two GPU systems, seven datasets, phase profiles and explicit accuracy checks on two datasets;
+      CT-specific performance and limited scaling range.
+    platform: NVIDIA A100 and H100, Intel Xeon 8358 (128 cores), Linux/CUDA 12, Intel IPP, experiments to eight A100
+      GPUs
+    baseline: RealFBP, iFDK and RTK, including static CPU-only/GPU-only filtering alternatives
+    report: QRECON adapts the placement of filtering to CPU/GPU queue state while overlapping transfers and computation.
+      The authors report 1.82× and 1.84× overall acceleration in the abstract summary versus RealFBP on single A100
+      and H100 respectively; on three fixed 2048³ reconstructions, eight A100s achieved 36.6–47.1% parallel efficiency.
+      On the profiled A100 case, adaptive filtering added up to 1.21× versus static CPU or GPU filtering. Reconstruction
+      fidelity is evaluated with reference metrics for two datasets, not clinical validation.
+    verified: Previously unlisted December 25 arXiv submission listing and full text §6 verified; submitted December
+      24. Experiment dates not independently established; no independent replication verified.
+    interpretation: Bids for scientific GPU pipelines should require end-to-end throughput and overlap measurements
+      and adequate CPU capacity, not just peak GPU kernels.
+    follow: Repeat with the site's projection sizes, data ingest/storage path, NUMA and GPU topology; record CPU/GPU
+      queue occupancy, transfers, end-to-end output and numerical tolerance.
+  - title: Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation
+    org: University of Florida and Lawrence Berkeley National Laboratory
+    authors: Kevin Acosta, Yingheng Tang, Zhe Bai, Yang Liu
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.39875
+    domain: Scientific computing
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Controlled surrogate-model comparison, selected configurations retrained across five seeds and train/test
+      splits, isolated GPU timings; one-step prediction on one NIMROD simulation limits generality.
+    platform: NVIDIA A100 isolated timing, batch 1, FP32; 3D NIMROD extended-MHD simulation data
+    baseline: Uncompressed STFNO and FNO, FNO-TT, STFNO-TT, QTT alternatives and persistence forecast
+    report: Authors find their selected ordinary tensor-train STFNO has 981k parameters and test L2 error 0.00817
+      versus 39.9M and 0.01248 for selected uncompressed STFNO. Its isolated inference takes 18.2 ms versus 9.2 ms;
+      a more aggressively compressed real-space model uses 99k parameters but has higher error and 30.5 ms inference.
+      Smaller models are not necessarily faster.
+    verified: Previously unlisted December 25 arXiv listing, submission December 23, and paper Table 2 verified. Experiment
+      date and independent replication not established.
+    interpretation: For AI surrogates of scientific solvers, compare memory footprint, numerical error, inference
+      time and contraction overhead independently.
+    follow: Measure rollout stability, conservation and full simulation coupling; repeat throughput at larger batches
+      and with GPU-memory-bandwidth and kernel-launch profiles.
+  - title: 'Godwit: Burning Model Weights for KV Cache During a Single Generation'
+    org: University of Nevada, Reno
+    authors: Hossein Jamali, Frederick C. Harris Jr
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40182
+    domain: GPU & accelerator systems
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Single-GPU allocator and cache experiments, partially preregistered analyses and fixed-memory paired task
+      comparisons; selected models, one batch size and 50 GSM8K problems per quality cell.
+    platform: Single GPU with imposed allocator cap; RTX 4090 in weight-layout test, Qwen3-8B and Gemma 3n E4B nested
+      configurations
+    baseline: Fixed model configuration, alternate weight/cache memory layouts, StreamingLLM and SnapKV eviction
+    report: The method reduces nested model width irreversibly within one generation to reclaim cache space. The authors
+      report 36,864 additional Qwen3-8B tokens at batch 1 and 19,455 per Gemma sequence at batch 16; co-allocated
+      tensor views released no usable cache space whereas split allocations did. With synthetic longer prompts, GEI
+      solved 62% of a 4k-token GSM8K cell versus 36% SnapKV, but SnapKV won the short-prompt cell.
+    verified: Previously unlisted December 25 arXiv listing; December 24 submission and full text §§4–8 verified.
+      Actual smaller GPU deployment, concurrent mixed requests and independent replication not established; experiment
+      date unknown.
+    interpretation: Inference capacity is bounded by allocator-visible usable memory, cache layout and task quality,
+      not only nominal bytes freed or model size.
+    follow: Test real long-context requests and varied batches, per-request nesting transitions, latency tails, correctness
+      and isolation; measure actual free-to-allocatable conversion under production allocators.
+  - title: Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves
+    org: University of Konstanz
+    authors: Heiko Hamann
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.39836
+    domain: Scheduling & resource management
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Retrospective multi-field corpus of 32 measured curves, mostly digitized, plus controlled traffic models;
+      corpus selected for peak behavior, not representative of all clusters or workloads.
+    platform: Published performance-versus-scale datasets across ten fields including parallel computing; no new GPU-cluster
+      measurement
+    baseline: 26 candidate functional families and best observed operating point; held-out extrapolation windows
+    report: Authors find the information-criterion-selected function beat the median candidate on 77 of 81 holdout
+      windows, but was the best on only 15. On the 18 curves with all three peak-relative windows, median throughput
+      regret for a pre-optimum fit climbed from 1% when capped at the window end to 9% at twice the window and 50%
+      at the end of the full observed curve (last 95% bootstrap interval 4–66%). These are retrospective, cross-domain
+      results.
+    verified: Public December 25 new listing and full text §§2–4 verified; submitted November 15, not a December experiment
+      date. Underlying result dates vary by dataset; no independent replication established.
+    interpretation: A good fit from small cluster sizes is not sufficient to buy additional nodes; measure at least
+      one next scale or mechanism transition and set procurement uncertainty bounds.
+    follow: Run blinded validation across job sizes, rank placement and network congestion regimes; compare candidate
+      scaling laws to direct measurements and report extrapolation error.
+  - title: 'Compressed Planning for In-Place Interval Relocation: Unit Write Amplification and Bounded-Scratch Parallelism'
+    org: Proof of Search K.K.
+    authors: Naoki Shibata
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.41375
+    domain: GPU & accelerator systems
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Limited
+    basis: Mathematical compression method, Python reference implementation and correctness simulations, symbolic
+      memory-transaction estimates, but no measured GPU runtime or hardware bandwidth.
+    platform: Python reference and threaded many-core memory model; no physical GPU benchmark
+    baseline: Explicit dependency traversal, interval traversal, dense pointer jumping and compressed plan
+    report: The author represents overlapping buffer moves without enumerating all transfer units. For a synthetic
+      layout of 1,024 input intervals and over 555M moved units, the plan uses approximately 52,000 records. The author's
+      logical access-count model estimates 63.37 MB of metadata accesses for compressed planning and segment generation,
+      versus 4.44 GB for explicit traversal. All 48,508 simulated segment schedules reportedly passed.
+    verified: Previously unlisted December 25 new listing, December 24 submission and full text §7 and Appendix C
+      verified. No independent execution or measured GPU data-mover speed verified; experimental dates unknown.
+    interpretation: A compaction planner could reduce metadata and scratch overhead separately from payload bandwidth
+      in tensor allocators and GPU memory remapping.
+    follow: Benchmark actual allocator compaction on a GPU, including synchronization, coalescing, temporary storage,
+      maximum dependency segment duration and fault recovery; validate generated schedules on real workloads.
+  - title: Minimum Central Twiddle Dictionaries for Vector and Streaming NTTs
+    org: Xi'an Jiaotong University
+    authors: Yunjie Li, Jianfei Wang, Chen Yang
+    venue: arXiv
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40350
+    domain: GPU & accelerator systems
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Limited
+    basis: Mathematical bound, RTL checks and routed FPGA comparisons at matched settings; routed resource results
+      do not establish board-level workload throughput or energy.
+    platform: Xilinx Virtex-7 XC7V585T-3 and Alveo U280, Vivado 2023.2, 100 MHz matched cores
+    baseline: Half-table and positional twiddle suppliers with matched datapaths and interfaces
+    report: For a 65,536-point transform, authors report reducing the central dictionary from 32,768 to 1,392 entries
+      and total memory from 192 to 137 BRAM36 equivalents while maintaining two coefficients/cycle at 100 MHz. At
+      4,096 points total BRAM instead increased from 19 to 21 under the matched block-buffer implementation because
+      endpoint buffers outweighed central savings.
+    verified: Previously unlisted December 25 listing, December 24 submission and full text §5 Tables 3–4 verified;
+      underlying result date and independent hardware replication unknown.
+    interpretation: When evaluating accelerators for homomorphic encryption or proof workloads, count whole-datapath
+      storage and ordering costs rather than isolated compression of lookup tables.
+    follow: Measure routed and end-to-end deployed throughput, power, full resource balance and transform mixes; compare
+      against software and alternative implementation baselines.
+  - title: 'Marrying Delay-Doppler Waveforms and Parallel Computing: Zak-OTFS on GPUs'
+    org: Duke University and Cohere Technologies
+    authors: Chung-Hsuan Tung, Junyao Zheng, Shachar Kons, Anton Monk, Robert Calderbank, Tingjun Chen
+    venue: arXiv; IEEE Wireless Communications (author-reported acceptance)
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40039
+    domain: GPU & accelerator systems
+    kind: Paper
+    review: Preprint; authors report magazine acceptance; publication not independently established
+    strength: Moderate
+    basis: Controlled CPU/GPU baseband signal-processing comparison across multiple device classes; excludes full
+      radio access network transport, host-device transfer and multi-user scheduling.
+    platform: Intel Xeon Gold 6348, NVIDIA H200, A100, RTX 6000 Ada and Jetson AGX Orin
+    baseline: OFDM and Zak-OTFS under aligned time-frequency resources; CPU thread counts and GPU implementations
+    report: For a tested 1,024-bin workload the authors report OTFS equalizer construction fell from 16.33 ms on 32
+      CPU threads to 0.36 ms on H200 and equalization from 84.45 to 0.81 ms. The pipeline's GPU launch overhead limited
+      small-size gains; workstation and edge devices can meet some of the tested deadlines. The results concern computational
+      signal processing, not full network performance.
+    verified: Previously unlisted December 25 listing, December 23 submission and full text §§V–VI verified. No independent
+      reproduction, underlying benchmark date or proceedings record established.
+    interpretation: For low-latency GPU signal-processing pipelines, hardware selection should use workload shape,
+      deadline and launch overhead rather than compute peak alone.
+    follow: Measure end-to-end acquisition-to-result latency including data transfer, resource contention and jitter
+      with the intended device and workloads; separate kernel and application deadlines.
   - title: 'The Cost of Going Wide: LLM Training across Geo-Distributed GPU Networks'
     org: Rabimba Karanjai et al.
     authors: Rabimba Karanjai, Yang Lu, Jianyi Yang, Lei Xu, Weidong Shi
@@ -3524,8 +3768,11 @@
     interpretation: Separate experiment and production capacity classification; demand policy simulation, protected floors
       and an emergency override before enabling global automation.
     follow: Replay classification changes and loss scenarios with a safety floor; monitor scheduling control-plane availability.
-  updated: '2026-12-25'
+  updated: '2026-12-26'
   analysis:
+  - title: Buy completed scientific volumes, not isolated GPU kernels
+    published: '2026-12-26'
+    url: /writing/accept-scientific-pipelines-by-completed-volumes/
   - title: Price cross-site training by accepted results
     published: '2026-12-25'
     url: /writing/price-cross-site-training-by-accepted-results/

@@ -15,7 +15,7 @@ layout: base
     {% endif %}
   </div>
   <nav class="topic-nav" aria-label="Briefing sections">
-    <a href="#hpc-ai-news">HPC &amp; AI News + Enterprise Technology</a>
+    <a href="#hpc-ai-news">HPC &amp; AI News</a>
     <a href="#research-frontiers">Research Frontiers</a>
     <a href="{{ '/signal/' | relative_url }}#weekly-briefing">All editions</a>
   </nav>
@@ -30,12 +30,13 @@ layout: base
 {% assign groups = "news,research" | split: "," %}
 {% for group in groups %}
 {% if group == 'news' %}
-  {% assign label = 'HPC & AI News + Enterprise Technology' %}{% assign anchor = 'hpc-ai-news' %}
+  {% assign label = 'HPC & AI News' %}{% assign anchor = 'hpc-ai-news' %}
 {% else %}
   {% assign label = 'Research Frontiers' %}{% assign anchor = 'research-frontiers' %}
 {% endif %}
 <section class="sec" id="{{ anchor }}"><div class="wrap">
   <h2>{{ label | escape }}</h2>
+  {% if group == 'news' and page.week == '2026-12-21' %}<p class="small muted">Earlier enterprise infrastructure stories are retained alongside HPC and AI coverage in this historical edition.</p>{% endif %}
   {% assign fields = "verified,report,architecture,performance,operations,interpretation,assumptions,follow" | split: "," %}
   <div class="plist">
   {% for item in edition[group] %}
