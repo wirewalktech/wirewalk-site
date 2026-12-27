@@ -35,4 +35,6 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 
 [Explore the relevant service](/services/infiniband-roce-diagnostics/), [see sample deliverables](/samples/) or [read how procurement works](/procurement/). You can use the guides and tools without starting an engagement.
 
+For multi-site services, [design federated HPC allocations and placement records](/writing/share-hpc-allocation-budgets-keep-placement-specific/).
+
 [Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).

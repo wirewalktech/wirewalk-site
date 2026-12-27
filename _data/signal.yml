@@ -1,9 +1,96 @@
 - week: '2026-12-21'
-  summary: Scientific-compute federation and China Mobile accelerator procurement meet an Intel MPI fabric-provider
-    transition and SGLang inference updates. Research Frontiers examines tomography pipeline scheduling, compressed
-    scientific surrogates, inference memory, scaling uncertainty and accelerator workloads. Wirewalk Analysis argues
-    for measuring completed scientific volumes. Earlier coverage remains in this edition.
+  summary: New coverage includes Japan’s HPCI allocation proposal, accelerator deployments in Shenzhen and Algeria, and
+    JUPITER operations. Research examines mixed-precision solver behavior, KV cache safety, and training and simulation
+    capacity. Wirewalk Analysis separates federation budgets, placement and results.
   news:
+  - title: Shenzhen's Longgang district launches an Ascend 950DT cluster
+    org: Huawei and Longgang District Urban Investment Group
+    published: '2026-12-25'
+    url: https://e.huawei.com/cn/news/2026/solutions/computing/longgang-district-urban-investment-group
+    domain: Accelerators and AI deployments
+    kind: Reported news
+    report: Huawei reports that the district public AI compute platform and its thousand-card-class Ascend 950DT cluster
+      went online December 25. The vendor describes a supernode architecture with unified addressing across physical nodes
+      and plans for operator-library and training support. The announcement gives no application throughput, independently
+      validated scale-out measurements or availability targets.
+    impact: Qualify CANN operator coverage and numerical output on real models. Measure collective tail latency within
+      and between supernodes, staffed recovery, and the share of delivered cards that can jointly satisfy a production
+      job's placement constraints.
+  - title: Japan seeks common settlement units for its HPCI research federation
+    org: Japan Ministry of Education, Culture, Sports, Science and Technology
+    published: '2026-12-25'
+    url: https://www.mext.go.jp/b_menu/boshu/detail/mext_00594.html
+    domain: HPC deployments and scheduling
+    kind: Reported news
+    report: The ministry opened an operations solicitation for the Fugaku-centered HPCI infrastructure. Its scope includes
+      expanding paid use, exploring common units for using and settling heterogeneous resources, and enabling resource
+      allocation for computation spanning institutions. The solicitation lists April 1, 2027 as the planned contract and
+      operations start. This is a procurement milestone. Rate schedules and site-spanning job behavior remain unspecified
+      in the notice.
+    impact: Keep native site usage behind settlement units. Acceptance should cover site eligibility, data staging, admission,
+      reconciliation after partial failures, and completion time. Inter-site tightly coupled jobs require a separate performance
+      test.
+  - title: KAI Scheduler 0.19.4 corrects fractional GPU accounting and gang updates
+    org: KAI Scheduler maintainers
+    published: '2026-12-24'
+    url: https://github.com/kai-scheduler/KAI-Scheduler/releases/tag/v0.19.4
+    domain: GPU scheduling and Kubernetes
+    kind: Reported news
+    report: Version 0.19.4 reduces redundant PodGroup updates when sibling pods join concurrently and fixes quota accounting
+      that could round some fractional GPU requests up for particular GPU memory sizes. The release also updates the bundled
+      GPU fractioning component.
+    impact: Canary admission for concurrent gangs and verify fractional quota boundaries against the exact chart and component
+      versions. Record pending time, admission consistency and the allocated fraction with representative device memory
+      sizes before rollout.
+  - title: Algeria inaugurates an initial 16-GPU research AI installation at CERIST
+    org: Algeria Ministry of Higher Education and Scientific Research
+    published: '2026-12-24'
+    url: https://www.mesrs.dz/en/2026/12/minister-of-higher-education-and-scientific-research-reviews-research-and-innovation-projects-and-inaugurates-the-first-core-of-the-artificial-intelligence-infrastructure-at-the-research-center-on-sci/
+    domain: Accelerators and research deployments
+    kind: Reported news
+    report: The ministry describes an initial 16-GPU installation at the Research Center on Scientific and Technical Information
+      and a planned expansion to hundreds of GPUs. The inauguration gives no GPU model, fabric, storage baseline or measured
+      performance.
+    impact: Use the initial system to define software compatibility and provisioning, queue and dataset targets for representative
+      research workloads. Verify facility and fabric behavior at the next scale before crediting the announced expansion
+      as delivered capacity.
+  - title: JUPITER access remains suspended pending a supplier update
+    org: Jülich Supercomputing Centre
+    published: '2026-12-23'
+    url: https://status.jsc.fz-juelich.de/services/49/#incident-1523
+    domain: HPC operations and availability
+    kind: Reported news
+    report: The center's December 23 maintenance notice expanded to a precautionary queue and login suspension affecting
+      JUPITER Booster and Cluster. The public status API still showed the incident unresolved on December 27. The operator
+      anticipated a supplier update early in calendar week 53 and pointed users to JUDAC for ExaSTORE and JUST6 access.
+      It gave no restoration time.
+    impact: Establish a data retrieval route that can survive compute login loss and exercise it with real permissions
+      and recoverable checkpoint formats. Track application restart and restored job admission separately from the arrival
+      of a software update.
+  - title: India reports 43 deployed National Supercomputing Mission systems
+    org: India Ministry of Electronics and Information Technology
+    published: '2026-12-23'
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354311&lang=2&reg=48
+    domain: HPC deployments and capacity
+    kind: Reported news
+    report: The ministry reports about 100 aggregate petaflops across 43 deployed systems and seven more in deployment,
+      with cumulative capacity projected above 125 petaflops. The aggregate figure is a ministry capacity statement without
+      an accompanying common precision and measurement protocol across systems.
+    impact: For research placement, request site-specific resource and application inventories, accepted local benchmark
+      results, queue access and storage policy. Fleet-wide arithmetic cannot establish capacity for a tightly coupled
+      job at any one site.
+  - title: Taiwan approves a Huwei GPU infrastructure demonstration investment
+    org: Central Taiwan Science Park Bureau
+    published: '2026-12-23'
+    url: https://www.ctsp.gov.tw/chinese/01-News/01-online_view.aspx?fr=1000&no=567&sn=16801&v=1
+    domain: AI data-center deployments
+    kind: Reported news
+    report: The park authority lists a NT$1.3 billion investment for a planned high-density AI data center and GPU infrastructure
+      demonstration in Huwei, alongside an AI application and compute research team. The approval notice does not establish
+      an energized installation, equipment delivery date or verified serving performance.
+    impact: Separate approval, commissioned electrical and cooling capacity, installed compute, and accepted inference
+      service. Require representative load and availability evidence before using the plan as a comparable deployment
+      benchmark.
   - title: China starts construction of a national scientific-computing interoperability hub
     org: Chinese Academy of Sciences / Computer Network Information Center
     published: '2026-12-25'
@@ -343,6 +430,182 @@
     impact: Separate resource awards from actual realizable throughput. Plan for queuing, service interruptions, storage
       use and benchmark-based scaling readiness before requesting a large allocation.
   research:
+  - title: A montage of mixed precision methods
+    org: Oak Ridge and Argonne national laboratories, NVIDIA, University of Tennessee, MIT Lincoln Laboratory, IISc, KAUST
+      and Shibaura Institute of Technology
+    authors: Harun Bayraktar, Akashi Dhruv, Al Geist, Jens Glaser, Hatem Ltaief, Piotr Luszczek, Phani Motamarri, Katsuhisa
+      Ozaki, Aditya Kashi, Paul Lin, Hao Lu and Feiyi Wang
+    venue: ORNL/DOE technical report, arXiv:2612.40221
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40221
+    domain: Scientific computing
+    kind: Technical report
+    review: Technical report; peer review not established
+    strength: Moderate
+    basis: Multiple named hardware and numerical case studies. Section 10 controls matrix generation and compares native
+      and emulated arithmetic, but conclusions vary across workloads and the hardware and ROCm versions differ between
+      the two systems.
+    platform: 'Section 10: Frontier AMD Instinct MI250X with ROCm 7.0.2 and Lux MI355X with ROCm 7.2.4. Other chapters
+      include NVIDIA B200/GB200 and Intel GPU Max on Aurora.'
+    baseline: Section 10 compares the vendor rocBLAS kernel, IEEE-style FP16-rounded inputs multiplied in FP32, emulated
+      subnormal flushing, and FP32 inputs; the team held synthetic matrix seeds constant.
+    report: This workshop synthesis covers precision choices in GEMM, scientific solvers and complete applications. In
+      the controlled rocBLAS case, authors report zero results for a constructed FP16-input/FP32-output subnormal probe
+      at power-of-two sizes 32 to 4096 on the MI250X stack, with correct results on the tested MI355X stack. The HPL-MxP
+      family took three rather than two refinement iterations on the MI250X path, and one moderately ill-conditioned constructed
+      case converged in 17 iterations on MI355X while MI250X did not converge.
+    verified: arXiv listing, December report text and Section 10 verified. Manuscript submitted December 22. The report
+      draws from a May 25, 2026 workshop and adds later analysis; the exact dates of the Section 10 runs are unstated.
+      No independent replication established.
+    interpretation: Treat numerical behavior as an acceptance property of the named accelerator, library, precision and
+      algorithm together. A supported precision type or peak throughput figure gives no assurance about rounding, subnormals,
+      convergence or time to accepted solution.
+    follow: Replay representative, ill-conditioned and rescaled production-shaped matrices against the site's FP64 reference;
+      record residual, iterations, failures, wall time, power and stack versions. Qualify fallback precision.
+  - title: 'MacroFit: Hardware-Efficient Macro Scaling for MXFP4 Quantization'
+    org: AMD
+    authors: Lin Zhao, Haoyang Li, Hang Yang, Wei Luo, Xinjun Niu, Ke Wang, Spandan Tiwari and Ashish Sirasao
+    venue: arXiv:2612.40738
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40738
+    domain: Accelerator inference
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Genuine end-to-end serving measurements with fixed request lengths and scheduling, separate model-quality simulations,
+      three quality models. Single serving model/platform and workload geometry; confidence intervals include zero for
+      some six-task gains.
+    platform: AMD Instinct MI355X, vLLM ROCm Triton backend, Qwen3-8B for serving. Quality evaluation also includes Gemma-4-12B
+      and Qwen3.5-35B-A3B.
+    baseline: Same-group-size MXFP4 round-to-nearest, 128-column macro scaling for serving, and macro block scaling for
+      model quality.
+    report: The authors choose one shared macro scale per output row, allowing one rescale after a completed dot product.
+      At 128 concurrent 8K-input/1K-output requests, Table 2 reports 1,845 output tokens/s versus 1,853.2 for round-to-nearest
+      and 1,741.4 for 128-column scaling. Per-row mean TTFT was 15.520 s versus 15.432 s for round-to-nearest and 17.199
+      s for 128-column scaling. Quality comparisons used simulated quantization.
+    verified: arXiv listing, v1 submission December 24, and PDF Sections 4.1–4.3/Table 2 checked. Absolute experiment
+      date and independent replication were not established.
+    interpretation: Include the scaling granularity and its deployed kernel path in inference acceptance. The accuracy
+      benefit of a tighter scale can come with an architectural cost when partial results must be rescaled within the
+      reduction.
+    follow: Compare quality and goodput on the same checkpoint, requests, concurrency and serving stack. Add latency-tail
+      and memory-usage checks before expanding to other GPU families.
+  - title: 'Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models'
+    org: The Chinese University of Hong Kong, Shenzhen
+    authors: Mengqi Li and Xiao Li
+    venue: arXiv:2612.41143
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.41143
+    domain: Inference scheduling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Frozen looped models, correctness comparisons, matched vLLM timing over two GPU pairs and stress tests that
+      surface opposite outcomes for different latency metrics. Specialized model family and synthetic request replay constrain
+      transfer.
+    platform: 80 GiB NVIDIA A800 GPUs, BF16 and vLLM. Main systems measurements use Ouro-2.6B, with additional Ouro, ARLoop
+      and SenseNova-Loop model checks.
+    baseline: Private per-policy cache versus class-keyed or read-only terminal reuse on the same hardware and engine.
+      Length-matched synthetic returning requests were issued to two GPU pairs.
+    report: The authors show that two policies can retain the same pass identifiers while yielding incompatible cache
+      contents. For Ouro-2.6B at twelve passes, a 16,384-token history occupies 72 GiB with Private and 24 GiB with terminal
+      reuse; returning-request timing with eight output tokens fell from 10.5–10.6 to 4.6 seconds for read-only reuse.
+      A separate 128-request burst raised throughput from 159 to 260 tokens/s and lowered median TTFT while worsening
+      p99 inter-token latency from 524 to 1,448 ms.
+    verified: arXiv listing, December 24 submission and PDF Sections 5.2–5.3 verified. Authors link an implementation.
+      Experiment dates and independent replication were not established.
+    interpretation: A serving cache key is part of model execution correctness. Capacity gains in looped models can change
+      batching behavior and worsen inter-token tails even as more requests start sooner.
+    follow: Test output equivalence after hits, eviction, rebuild and policy changes. Report cache bytes, goodput, p99
+      inter-token delay and workload-specific latency targets alongside throughput.
+  - title: Layer-wise Adaptive Gradient Compression with Generalized Error Estimation
+    org: University of Oslo, Integreat, TRUST and UiT The Arctic University of Norway
+    authors: Adrian Duric, Preben Nicholai Castberg, Oskar Høgberg Simensen, Ola Karlstad, Kristoffer Knutsen Wickstrøm,
+      Christina Runkel and Ali Ramezani-Kebrya
+    venue: arXiv:2612.40589
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40589
+    domain: Distributed training
+    kind: Paper
+    review: Preprint; authors report ICLR 2027 acceptance, independently unconfirmed
+    strength: Moderate
+    basis: End-to-end wall clock and held-out performance with generally three runs, named compressors and topology measurements.
+      16 GPUs, modest model sizes and an especially slow GH200 inter-node path make extrapolation to well-provisioned
+      fabrics unsafe.
+    platform: Four nodes of four NVIDIA L4 GPUs for vision and four nodes of four GH200 GPUs for Transformer-XL/WikiText-103,
+      via NCCL. Authors measure 5.4 Gbit/s GH200 cross-node bandwidth and 1,480 Gbit/s intra-node.
+    baseline: Uniform layer compression and cyclic per-layer selection based on the gradient L2 norm, including PowerSGD
+      low rank, top-k sparsification and QSGD.
+    report: GenComp varies the activation- or gradient-space error measure and the frequency of measuring it to choose
+      per-layer compression. In their Transformer-XL PowerSGD table, one cyclic activation-space variant cut mean wall
+      clock by 10.9% relative to cyclic gradient L2 while perplexity was 28.81 versus 28.02 for that baseline. The authors
+      also report up to 39% time savings over their gradient-L2 top-k baseline in the evaluated communication-limited
+      setting.
+    verified: arXiv listing, December 24 submission, paper experiments and Appendix E.3 were inspected. Author metadata
+      states acceptance, but no proceedings record, experiment date or independent replication was established.
+    interpretation: Compression trade-offs depend on the actual collective path. Measure time to a common convergence
+      target, since a faster fixed-step run can trade away model quality or hide profiling and reconstruction overhead.
+    follow: Repeat against uncompressed and gradient-L2 configurations on the intended 200/400/800 Gb/s fabric and same
+      model and global batch. Report achieved bandwidth, overhead, memory and convergence.
+  - title: 'KVSteer: Configuration-Aware Mixed-Precision KV Cache Allocation for Sparse MoE Models'
+    org: Xidian University
+    authors: An He, Yao Wang, Yufei Chen and Haibin Zhang (PDF byline)
+    venue: arXiv:2612.40477
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40477
+    domain: Inference capacity
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for calibration outcomes, limited for serving
+    basis: Matched quantization budgets, explicit baseline methods and six models. Search speed is measured during offline
+      calibration. Neither test-system specifics nor production serving metrics were established in the paper.
+    platform: Qwen3-30B-A3B-Instruct-2507-FP8 with Q4/Q8 cache layers in the main test and five additional sparse MoE
+      models; compute hardware unspecified.
+    baseline: Random and local-sensitivity allocation, fixed Q4 and Q8, and KVTuner, KVmix, PM-KVQ and NVIDIA AutoQuant
+      KV under matched nominal budgets.
+    report: At a nominal 5 bits, authors report 7.2% lower average natural KL divergence over the strongest baseline.
+      Their configuration search used shared-prefix replay and early candidate elimination, reducing cumulative forward
+      compute from 4.93 to 1.49 hours on the reported search; the paper's 3.31× figure describes this offline comparison.
+    verified: December 25 arXiv listing and PDF Section 5/Table 3 checked; submitted December 24. The arXiv abstract record
+      spells Yufei Cheng while the PDF spells Yufei Chen; byline above follows the PDF. No dated experiments or independent
+      replication found.
+    interpretation: Evaluate complete mixed-precision configurations at a fixed cache budget. In sparse MoE models interactions
+      among layers can make a local quantization-error metric a poor proxy for task behavior.
+    follow: Test with the actual serving stack and measure resident cache bytes, SLO-constrained goodput and accuracy
+      under long-context load.
+  - title: Accelerated Modeling of Elastic Lattice Structures using Discontinuous Galerkin Domain Decomposition Reduced
+      Order Models
+    org: Princeton University and Lawrence Livermore National Laboratory
+    authors: Axel Larsson, Seung Whan Chung, Youngsoo Choi and Sigrid Adriaenssens
+    venue: arXiv:2612.40828, LLNL-JRNL-2027738
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40828
+    domain: Scientific computing
+    kind: Paper
+    review: Preprint; submitted to Computer Methods in Applied Mechanics and Engineering according to arXiv
+    strength: Moderate
+    basis: Four use cases, matched high-fidelity comparisons and named CPU and memory platform, including previously unseen
+      geometries. Timings cover online solve only and do not measure distributed scaling.
+    platform: Apple M1 Max, 10 CPU cores and 64 GB unified memory; linear-elastic and neo-Hookean hyperelastic lattice
+      problems.
+    baseline: Wall-clock solve time and relative displacement error versus the high-fidelity full-order finite element
+      model for each compared configuration.
+    report: Authors extend the reduced-order domain decomposition approach to 3D elasticity and train component bases
+      on small assemblies. Table 7 reports 23.1–57.1× online speedups near 1% relative displacement error in Cases 1–3
+      and 291× at 0.352% in Case 4. The largest modeled mesh-equivalent case, 140 million degrees of freedom, was solved
+      only by the reduced model.
+    verified: Published arXiv list, December 24 submission, and full text Table 7 and §4 inspected. The code is identified
+      as part of scaleupROM. Benchmark dates and independent replication were not established.
+    interpretation: Separate offline training and online use when forecasting compute for design ensembles. Repeated within-family
+      solves may need fewer resources if the reduced basis stays valid on unseen cases.
+    follow: Measure total break-even against the incumbent FEM workflow, including snapshot generation, basis training
+      and out-of-distribution validation, before using the headline online ratio to size a cluster.
   - title: A Queue-Theoretic Framework for High-Throughput Computed Tomography
     org: A*STAR, RIKEN, China University of Petroleum, Hokkaido University, CAS, Hong Kong Polytechnic University
       and Argonne National Laboratory
@@ -3768,8 +4031,11 @@
     interpretation: Separate experiment and production capacity classification; demand policy simulation, protected floors
       and an emergency override before enabling global automation.
     follow: Replay classification changes and loss scenarios with a safety floor; monitor scheduling control-plane availability.
-  updated: '2026-12-26'
+  updated: '2026-12-27'
   analysis:
+  - title: Share HPC allocation budgets and keep placement specific
+    published: '2026-12-27'
+    url: /writing/share-hpc-allocation-budgets-keep-placement-specific/
   - title: Buy completed scientific volumes, not isolated GPU kernels
     published: '2026-12-26'
     url: /writing/accept-scientific-pipelines-by-completed-volumes/

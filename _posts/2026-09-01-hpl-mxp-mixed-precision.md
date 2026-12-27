@@ -1,6 +1,7 @@
 ---
 title: "HPL-MxP: reading a mixed-precision result without fooling yourself"
 date: 2026-09-01
+last_modified_at: "2026-12-27"
 category: Benchmarking
 tags: [HPL-MxP, HPL-AI, Mixed precision, Tensor cores]
 summary: >-
@@ -83,6 +84,25 @@ produced.
 **The usual HPL parameters.** Problem size, block size and process grid still
 matter, and the tuning intuition carries over, though the optimum block size is
 generally larger because the point is to keep wide matrix units saturated.
+
+## Qualify subnormal inputs on the intended matrix path
+
+Section 10 of [A montage of mixed precision methods](https://arxiv.org/abs/2612.40221) compares a specific FP16-input, FP32-output rocBLAS path on AMD MI250X with ROCm 7.0.2 and MI355X with ROCm 7.2.4. The authors observed that subnormal inputs disappeared under some MI250X kernel dispatches. In a controlled probe, input flushing on very small operands returned zero even when the mathematically correct product was a normal number. They also describe a dispatch path that preserved those values for small shapes. The results apply to the tested combinations. The [Frontier User Guide](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#using-reduced-precision-fp16-and-bf16-datatypes) documents the instructions and precision modes on Frontier. [Signal's technical report entry](/signal/2026-12-21/#research-frontiers-a-montage-of-mixed-precision-methods) records the study's controls and limits.
+
+The [offline CPU fixture](/assets/lab-tools/fp16-input-flush-fixture.py) uses Python's [binary16 packing](https://docs.python.org/3.12/library/struct.html) to round the operands, then models preserving and flushing the rounded subnormal inputs before a 32-term dot product. The selected powers of two have exact nonzero products in binary32. Run with Python 3.12 and no external packages. The following output was produced locally. Neither path exercises a GPU kernel.
+
+```console
+$ python3 fp16-input-flush-fixture.py
+case,binary16_inputs,preserving,flushing
+normal_control,6.10351562e-05*16,0.03125,0.03125
+left_subnormal,1.52587891e-05*16,0.0078125,0
+right_subnormal,16*-1.52587891e-05,-0.0078125,-0
+rounded_to_zero,0*16,0,0
+```
+
+For a vendor acceptance run on an isolated GPU allocation, record the accelerator and stepping, driver, ROCm and rocBLAS versions, input/accumulator/output types, selected kernel, matrix shape, leading dimensions and transpose flags. Keep all operands normal in the first control and put subnormal inputs in one operand at a time. Sweep around a dispatch boundary and repeat using the library path the solver actually invokes. Use a trusted FP32 or FP64 reference on the same inputs with the intended input rounding. Error at the subnormal probe and a correct normal-input output isolate a different question from overflow, rounding to zero during input conversion, or numerical cancellation. Avoid relying on an environment flag for a different output type or shape without retesting.
+
+Then replay well-conditioned and ill-conditioned cases from the intended workload, including plausible rescalings. Compare against the established precision path using the same residual threshold and iteration cap. Record failures, accepted solves, time to the residual threshold, iteration count and, where available, energy per accepted solution. A regression after a library, driver or device change can be held in the commissioning partition while the established precision path stays available. Report the paired microprobe and solver results together for a meaningful procurement decision.
 
 ## When it is worth running
 
