@@ -1,3 +1,241 @@
+- week: '2026-12-28'
+  summary: Beijing’s university compute award and access notices from Nagoya and LUMI open the week. Research Frontiers
+    examines GPU serving, speculative decoding, streaming video and scientific solvers. Wirewalk Analysis gives HPC
+    operators an acceptance worksheet for frontend maintenance.
+  news:
+  - title: Beijing awards a university AI compute center with separate fabric and storage tiers
+    org: Beijing Municipal Public Resources Trading Service Platform / North China University of Technology
+    published: '2026-12-28'
+    url: https://ggzyfw.beijing.gov.cn/jyxxzbjggg/20261228/5855036.html
+    domain: Accelerators, fabrics and storage
+    kind: Reported news
+    report: The RMB 31.70 million award lists four compute servers, 12 GPU servers, two 400/200 Gb/s lossless compute
+      switches, two 100 Gb/s service and storage core switches, three all-flash hot-tier nodes, three hybrid warm/cold
+      distributed storage nodes, and a heterogeneous scheduler. The listing calls for delivery, commissioning and
+      acceptance within 120 days of contract signature. The award does not establish installed capacity or accelerator
+      SKU.
+    impact: Require a port and oversubscription map and acceptance runs under concurrent collective and checkpoint
+      load. Test tier failure and recovery and confirm the scheduler can place eligible jobs across the actual delivered
+      node types.
+  - title: Nagoya warns of batch job egress risk during frontend maintenance
+    org: Nagoya University Information Technology Center
+    published: '2026-12-23'
+    url: https://www.cc.nagoya-u.ac.jp/ja/news/2026/12/flow2-maintenance-20261223/
+    domain: HPC operations and availability
+    kind: Reported news
+    report: The university scheduled staggered work on FLOW Type II login nodes, Open OnDemand and Nextcloud for
+      December 25 and 28. It expects running compute jobs generally to continue but warns that jobs reaching external
+      networks through the frontend can be interrupted or terminated. The warning does not report any observed job
+      loss.
+    impact: In staging, test an isolated batch job through loss of a frontend, then test an approved external dependency
+      and recovery path. Pre-stage inputs and confirm checkpoint retrieval through a route available during login
+      maintenance.
+  - title: LUMI targets December 30 login reopening after access delay
+    org: LUMI service operator
+    published: '2026-12-28'
+    url: https://status.lumi.csc.fi/api/maintenance
+    domain: HPC operations and availability
+    kind: Reported news
+    report: LUMI’s December 28 maintenance update gives a tentative Wednesday morning, December 30, target for login
+      nodes. Its 13:06 UTC status snapshot listed LUMI-C and LUMI-G as up and login nodes, Open OnDemand and FirecREST
+      as in maintenance, with read-only SFTP up. The target applies to login nodes. Component status does not confirm
+      individual job completion or universal storage access.
+    impact: Exercise compute, interactive access and data retrieval as distinct operating modes. A read-only file-transfer
+      fallback can share the same filesystem failure domain, so verify a checkpoint from an independent copy as well.
+  - title: China puts ultra-large AI clusters on its 2027 industrial work program
+    org: China Ministry of Industry and Information Technology
+    published: '2026-12-26'
+    url: https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html
+    domain: AI infrastructure planning
+    kind: Reported news
+    report: The ministry's December 25–26 work conference put the construction of ultra-large AI computing clusters
+      on its 2027 agenda and identified zero-carbon computing facilities under a separate workstream. The readout
+      contains no project award, completion date, site inventory, accelerator bill of materials or fabric design.
+    impact: Track awards, power and cooling availability, accepted network capacity, and application commissioning
+      as separate milestones. Avoid assigning schedulable capacity on the basis of a policy target.
+  - title: TorchTitan 0.5 adds RDMA microbatch transfer and checkpoint URI support
+    org: PyTorch TorchTitan maintainers
+    published: '2026-12-22'
+    url: https://github.com/pytorch/torchtitan/releases/tag/v0.5.0
+    domain: Distributed training and checkpointing
+    kind: Reported news
+    report: The versioned release adds an SGLang backend to TitanRL, trainer-to-generator RDMA microbatch transfer
+      through Monarch, and a new default model-state transport for weight synchronization. It expands activation
+      rematerialization and offload settings plus checkpoint save and load through fsspec URIs. The release identifies
+      a tested PyTorch and CUDA combination without presenting a comparative fleet benchmark.
+    impact: Pin the runtime and compare step tails, host and device memory, weight-sync freshness and restart correctness
+      with equivalent workloads. Measure the storage target through both restore and export instead of assuming an
+      interchangeable checkpoint URI yields interchangeable behavior.
+  research:
+  - title: 'RSI-Scale: Evolving Agentic Data Synthesis Systems at Scale in Minutes'
+    org: ByteDance Seed and University of Virginia
+    authors: Tingfeng Lan, Haoyu Zhao, Huaizheng Zhang et al.
+    venue: arXiv:2612.40527
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40527
+    domain: GPU serving and scheduling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Held-out traces, multi-node experiments and a frozen-policy ablation strengthen the evidence. Hardware
+      SKUs are undisclosed and the largest comparisons use 15-minute windows on workloads assembled by the authors.
+    platform: SGLang serving DeepSeek-V4.1-Flash-1017 with FP8 weights and KV cache, MXFP4 routed experts, and 8–64
+      multi-GPU serving nodes in the large-cluster experiment. Accelerator model names are undisclosed.
+    baseline: ThunderAgent and llm-d in the large-cluster replay, with KV-tight and KV-loose conditions. Appendix
+      Table 5 also compares the active controller to its frozen warm-start on the same gateway.
+    report: On the 64-node memory-constrained branching-workload test, Table 4 reports 18,170 tokens/s for RSI-Scale
+      versus 13,816 for llm-d and 9,537 for ThunderAgent, which stopped early on timeouts. Its same-gateway frozen
+      policy achieved 12,437 tokens/s in Appendix Table 5. The method tunes admission and placement with fast feedback
+      and evaluates policy changes before activating them.
+    verified: The December 25 cs.DC listing, December 24 submission and Figures/Tables in Section 6.6 and Appendix
+      Table 5 were inspected. Exact benchmark dates and independent replication were not established.
+    interpretation: A serving controller can affect capacity even when the model and accelerator count are fixed.
+      Require matched gateway and resource baselines plus completed work and tail SLO metrics before using headline
+      throughput in sizing.
+    follow: Replay workloads under both constrained and ample KV cache. Measure queue delay, completions, tenant
+      fairness, tail latency and rollback behavior. Commission policy changes with write-free shadow tests and bounded
+      canaries.
+  - title: 'Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative
+      Decoding'
+    org: Hangzhou Dianzi University
+    authors: Youhuizi Li, Jiapeng Zhou, Yuyu Yin and Yichen Li
+    venue: arXiv:2612.40254
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40254
+    domain: GPU inference and precision
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the microbenchmark and limited for serving
+    basis: Ablations and real packed-kernel timings on named hardware, paired with simulated quantization for closed-loop
+      acceptance. One model and device with no integrated end-to-end throughput measurement.
+    platform: NVIDIA RTX 4090, PyTorch 2.11, Triton 3.6 and Granite-3.1-3B-A800M-Instruct. Verification benchmark
+      uses that model's layer-0 weights.
+    baseline: Uniform four-bit round-to-nearest and out-of-sample static mixed precision for acceptance. Standard
+      BF16 verification and naive two-pass residual computation for isolated kernels.
+    report: With independent draft KV, greedy decoding and four permanent weight bits, the authors report 4.415 accepted
+      tokens per speculative step for VECD-Lite versus 3.760 for uniform W4 and 4.232 for static mixed precision.
+      Their isolated fused verification kernel took 501.7 microseconds, versus 508.1 for standard BF16 and 922.1
+      for a two-pass residual implementation.
+    verified: The December 25 cs.AI listing, December 24 submission, Section 5, Table 1 and Figure 4 were inspected.
+      Acceptance tests use simulated quantization, with hardware timing measured separately. Run dates and independent
+      replication were not established.
+    interpretation: Speculation acceptance, scratch demand and verification latency are distinct metrics. Integrate
+      real packed weights and low-rank draft kernels before projecting throughput, concurrency or GPU count.
+    follow: Benchmark the complete draft/verify path with warmed and cold caches, varied prompt mixes, bounded concurrency
+      and a BF16 reference. Track tokens/s, time to first token, tail token gaps and per-request scratch.
+  - title: 'LiveDraft: Speculative Revision for Streaming Vision-Language Inference'
+    org: The Chinese University of Hong Kong, Fudan University, Carnegie Mellon University and LIGHTSPEED
+    authors: Pengan Chen, Kaisheng Zheng, Liang Hong et al.
+    venue: arXiv:2612.40183
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40183
+    domain: GPU inference serving
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for single-stream replay
+    basis: Three backbones, a same-engine baseline and matched event coverage improve comparability. Single active
+      streams, judged commentary quality and undisclosed accelerator model limit extrapolation.
+    platform: vLLM, one active stream per instance, prefix caching enabled, and GPUs described as having 16,896 CUDA
+      cores, 132 SMs and 80 GB HBM3. Backbones include LiveStar-8B, Qwen3-VL-8B and InternVL3-9B.
+    baseline: LiveStarPro original engine and vLLM trigger-then-decode at the same 0.82 event coverage on OmniStar-RNG.
+    report: The system verifies revisable drafts against incoming frames and regenerates on disagreement. Table 1
+      reports Qwen3-VL-8B processing 5.27 frames/s, versus 2.66 on the vLLM trigger baseline and 1.26 for LiveStarPro,
+      at matched event coverage. The 2.7–4.4× headline across models compares against LiveStarPro and combines engine
+      and method effects.
+    verified: The December 25 cs.AI cross-list, December 24 submission, Table 1 and Appendix C serving conditions
+      were inspected. Experiment dates and independent replication were not established.
+    interpretation: Streaming serving capacity depends on input cadence, output commit policy and lag. Match coverage
+      and use the same engine to isolate the effect before translating single-stream frame rates into fleet sizing.
+    follow: Measure concurrent streams at fixed frame cadence, tail commit lag, accuracy drift and backpressure.
+      Quantify GPU memory per stream and compare to ordinary vLLM under the same constraints.
+  - title: 'Machine learning for analog IC design: a label-free neural operator trained on electrostatic energy'
+    org: Tsinghua University
+    authors: Chengcheng Qian, Gang Wang, Lutianze Xu and Xue Feng
+    venue: arXiv:2612.41230
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.41230
+    domain: Scientific computing and GPU acceleration
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate
+    basis: Comparisons on the same mesh, an identified CPU/GPU platform and separate mesh timings. Cross-platform
+      speed comparison and problem-specific training limit transfer to other solver workflows.
+    platform: One NVIDIA A800 GPU for the operator and a 32-core Intel Xeon 8358P with 16 threads for finite elements.
+      CapBench NanGate45 and Sky130 capacitance-extraction windows.
+    baseline: Quadratic finite-element solve on the same mesh, with meshing separately measured. The reference timings
+      supplied by CapBench ran on different hardware and were not used for same-machine factors.
+    report: Authors report median 3.4 and 5.1 seconds per window including meshing. The same-mesh CPU solve took
+      19× and 18× as long as the GPU operator path in solve-only comparisons. The surrogate adds average excess of
+      0.34% and 0.41% over same-mesh finite-element results in the authors' comparison.
+    verified: The December 25 cs.CE listing, December 24 submission, Figure 4 and Methods hardware were inspected.
+      Dates of timing runs and independent reproduction were not established.
+    interpretation: Faster repeated solves may move throughput limits to meshing and validation. Use an end-to-end
+      profile and declared accuracy tolerances before changing CPU/GPU balance or counting surrogate results as signoff.
+    follow: Measure mesh generation, training amortization, out-of-distribution validation, and full-extraction cost
+      against the incumbent solver. Include same-hardware baselines if available.
+  - title: Dynamic Stochastic Finite Elements for Multivariate Material and Loading Uncertainty Using Time-Dependent
+      Polynomial Chaos in Tensor-Train Format
+    org: University of California Berkeley, University of Chicago and GFZ Helmholtz Centre for Geosciences
+    authors: Maxime Lacour, Guillaume Bal, Camilo I. Pinilla-Ramos and Norman A. Abrahamson
+    venue: arXiv:2612.40342
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.40342
+    domain: Scientific computing and workload economics
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the benchmark mesh
+    basis: Specific single-core measurement settings and comparison against Monte Carlo and a fixed-basis approach.
+      One principal soil/seismic example, hardware model unestablished and larger mesh cost inferred.
+    platform: A 3D soil volume with spatially variable material and random seismic loading; 3,159 degrees of freedom
+      in the timed example; one CPU core.
+    baseline: 10,000 ordinary Monte Carlo realizations, chosen for the p99 exceedance estimation target, and fixed
+      degree-four polynomial chaos in the accuracy comparison.
+    report: The authors report 22× lower one-core runtime than 10,000 Monte Carlo realizations for six random material
+      inputs on the measured mesh, and about 8× when random loading adds six right-hand sides. The median error on
+      the surface p99 peak displacement is below 2% in their example. Larger-mesh costs in Fig. 17d are extrapolated.
+    verified: The December 25 cs.CE listing, December 24 submission, Figure 17 and Section 5.4 cost discussion were
+      inspected. Dated runs and independent replication were not established.
+    interpretation: A reduction in core-hours can alter capacity planning for risk analysis, while embarrassingly
+      parallel sampling and coupled solves have different memory, queue and wall-time profiles.
+    follow: Validate p99 accuracy against independent samples at representative mesh size and compare total core-hours,
+      memory and completion time against the site's parallel Monte Carlo workflow.
+  - title: A parallel-in-time solver via orthogonal decompositions
+    org: Karlsruhe Institute of Technology and Leipzig University
+    authors: Michael Crocoll, Roland Maier and Johannes Storn
+    venue: arXiv:2612.41044
+    published: '2026-12-25'
+    result: null
+    url: https://arxiv.org/abs/2612.41044
+    domain: Scientific computing and MPI scaling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the timed demonstrator
+    basis: Fixed-problem MPI strong scaling including solver setup and a same-spatial-grid serial comparator. The
+      scaling figure uses a 1D parabolic test and CPU model/node interconnect were not identified.
+    platform: Python, DOLFINx, NumPy, SciPy and mpi4py for orthogonal decomposition in time (OiT); PETSc Crank–Nicolson
+      (CN) baseline; one CPU core per MPI process.
+    baseline: 192 MPI processes at the fixed finest temporal step for strong scaling. Single-process midpoint CN
+      with the same spatial discretization for the separate time step sweep.
+    report: Independent fine-scale temporal corrections are condensed into a coarse time formulation and solved with
+      preconditioned MINRES. Figure 3 reports 129, 65.7, 35.6 and 20.5 seconds at 192, 384, 768 and 1,536 cores respectively,
+      including setup. The authors report second-order temporal convergence for both methods in the plotted test.
+    verified: The December 25 math.NA listing, December 24 submission, Figure 3 and computational setup were inspected.
+      Absolute timing date and independent replication were not established.
+    interpretation: The fixed case runs about 6.3× faster at 8× the cores, so lower elapsed time implies about 27%
+      more allocated core-seconds in this test. A buyer should compare end-to-end queue plus solve time and allocation
+      cost at matched error.
+    follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
+      inter-node traffic, memory and time-to-result under the site scheduler.
+  updated: '2026-12-28'
+  analysis:
+  - title: Require HPC jobs to survive login maintenance
+    published: '2026-12-28'
+    url: /writing/accept-hpc-jobs-through-login-maintenance/
 - week: '2026-12-21'
   summary: New coverage includes Japan’s HPCI allocation proposal, accelerator deployments in Shenzhen and Algeria, and
     JUPITER operations. Research examines mixed-precision solver behavior, KV cache safety, and training and simulation

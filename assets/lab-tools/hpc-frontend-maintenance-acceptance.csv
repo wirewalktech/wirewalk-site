@@ -1,0 +1,7 @@
+case_id,scenario,precondition,expected_observation,observed_result,evidence_ref,owner,status
+front01,Staged inputs through frontend loss,Approved staging workload and immutable inputs,Progress and validated output meet agreed allowance,,,,not_run
+front02,Deliberate remote dependency loss,Known licensed or remote test endpoint,Documented timeout or restart and clear error,,,,not_run
+front03,Session expiry during maintenance,Approved project account and duration,Renewal or controlled stop follows documented policy,,,,not_run
+front04,Checkpoint retrieval,Committed checkpoint and authorized alternate transfer path,Artifact set matches its manifest under normal access policy,,,,not_run
+front05,Application restart,Compatible staging allocation and committed checkpoint,Application reaches the next verifiable step within the allowance,,,,not_run
+front06,Frontend restoration,Approved restoration and duplicate detection procedures,No duplicate publication or silent stalls after return to service,,,,not_run

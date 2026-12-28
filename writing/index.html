@@ -15,6 +15,11 @@ description: Engineering guides and analysis for HPC, GPUs, AI infrastructure, S
     <div class="tools-row"><p class="small" id="article-results" role="status" aria-live="polite">{{ site.posts.size }} articles. Choose a category below.</p><button type="button" id="expand-articles">Expand categories</button><button type="button" id="collapse-articles">Collapse categories</button></div>
   </div>
   <p class="small muted">Start with a <a href="{{ '/guides/' | relative_url }}">problem-based guide</a>, use the <a href="{{ '/lab/' | relative_url }}">lab tools</a>, choose a category, or <a href="{{ '/writing/topics/' | relative_url }}">browse by topic</a>.</p>
+  {% assign current_signal = site.data.signal | sort: "week" | last %}
+  {% assign latest_analysis = current_signal.analysis | first %}
+  {% if latest_analysis %}
+  <p><strong>Latest Wirewalk Analysis:</strong> <a href="{{ latest_analysis.url | relative_url }}">{{ latest_analysis.title | escape }}</a>. <a href="{{ '/signal/' | append: current_signal.week | append: '/' | relative_url }}">Read the source coverage</a>.</p>
+  {% endif %}
   <p><strong>Engineering field library:</strong> <a href="/guides/engineering-field-library/">Explore GPU, fabric, storage, Slurm, application and procurement guides</a> organized by engineering task.</p>
   <p><strong>Flagship HPC &amp; AI:</strong> <a href="{{ '/guides/gpu-benchmarking/' | relative_url }}">Start with the GPU benchmarking and troubleshooting guide</a> to select tests, compare configurations and download the evidence worksheet.</p>
   <p><strong>Serving capacity:</strong> <a href="{{ '/writing/audit-inference-goodput-by-service-class/' | relative_url }}">Audit inference goodput by service class</a> with a downloadable acceptance checker, or <a href="{{ '/writing/accept-scientific-pipelines-by-completed-volumes/' | relative_url }}">evaluate scientific GPU pipeline capacity</a>. <a href="{{ '/signal/' | relative_url }}">Follow HPC and AI news and research</a>.</p>
