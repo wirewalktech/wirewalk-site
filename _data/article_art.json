@@ -723,6 +723,10 @@
     "alt": "Illustration of a monitoring display tracking activity across a system.",
     "src": "/assets/article-art/suricata-ips-controlled-rollout.jpg"
   },
+  "test-cpu-gpu-storage-ownership-handover": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/test-cpu-gpu-storage-ownership-handover.jpg"
+  },
   "test-hpc-benchmarks-with-blocked-pairs": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/test-hpc-benchmarks-with-blocked-pairs.jpg"

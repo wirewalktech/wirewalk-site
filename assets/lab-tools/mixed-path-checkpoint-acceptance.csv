@@ -1,0 +1,7 @@
+case_id,scenario,metric_or_invariant,operator_target,observed_result,evidence_ref,status
+mp01,Host-only reference,Time to separately verified generation,,,,not_run
+mp02,GPU-only reference,Direct path evidence and time to verified generation,,,,not_run
+mp03,Concurrent CPU load and GPU checkpoint,Host read tail and application step stall,,,,not_run
+mp04,Staged writer handover,Expected generation and artifact set visible to separate reader,,,,not_run
+mp05,Interrupted uncommitted attempt,Previous committed generation remains restorable,,,,not_run
+mp06,Cold restart through supported reader,Time to next verified application step and lost work,,,,not_run

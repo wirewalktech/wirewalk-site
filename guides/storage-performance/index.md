@@ -27,6 +27,10 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 
 [Download the benchmark run record](/assets/lab-tools/benchmark-manifest.json) and [acceptance checklist](/assets/lab-tools/acceptance-checklist.csv). The manifest is an illustrative starting template; fill in actual identities and criteria before using it as evidence.
 
+## Verify mixed CPU and GPU checkpoints
+
+When host I/O and GPU checkpoints share a target, use the [mixed-path acceptance worksheet](/assets/lab-tools/mixed-path-checkpoint-acceptance.csv). Record the verified generation, host read tail and time to resume the application under competing load. The [handover analysis](/writing/test-cpu-gpu-storage-ownership-handover/) explains the cold-start and restore checks.
+
 ## See how the investigation could look
 
 [Read the related illustrative lab scenario](/investigations/storage-feeding-gpus/). It explains the hypotheses, evidence and decision points without claiming a customer result.
