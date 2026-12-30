@@ -45,6 +45,10 @@ Start with [the separate numerical acceptance gates](/writing/reproducibility-is
 
 [Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#acceptance).
 
+## Gate each powered phase
+
+[Reconcile utility service and commissioned IT capacity](/writing/buy-ai-cluster-power-by-commissioned-phase/) before releasing the next equipment phase. Keep the measurement boundary and workload acceptance evidence with the phase record.
+
 ## Check continuity through frontend maintenance
 
 Use the [frontend maintenance acceptance worksheet](/assets/lab-tools/hpc-frontend-maintenance-acceptance.csv) in staging. Capture separate results for job progress, project access and checkpoint restoration. Record the last validated step, recovery time and evidence before declaring a system ready for maintenance. The [maintenance analysis](/writing/accept-hpc-jobs-through-login-maintenance/) describes the rehearsal.

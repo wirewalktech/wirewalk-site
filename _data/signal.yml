@@ -1,8 +1,74 @@
 - week: '2026-12-28'
-  summary: JUPITER login access returns as final checks continue and LUMI details a staged recovery. Research Frontiers
-    covers shared CPU/GPU storage, cross-vendor inference, accelerator collectives and scientific scaling. Wirewalk
-    Analysis proposes a checkpoint handover acceptance test.
+  summary: LUMI’s main service components return and Slurm publishes four maintenance branches. Research Frontiers examines
+    accelerator recovery, collectives, serving and scientific benchmarks. Wirewalk Analysis reconciles facility power
+    and commissioned IT capacity by deployment phase.
   news:
+  - title: LUMI status shows login and CPU/GPU partitions back up
+    org: LUMI / CSC
+    published: '2026-12-30'
+    url: https://status.lumi.csc.fi/api/status
+    domain: HPC operations and recovery
+    kind: Reported news
+    report: LUMI's public status snapshot at 12:58 UTC on December 30 marked regular and EuroHPC Federation login nodes,
+      the LUMI-C and LUMI-G partitions, Open OnDemand, FirecREST, and read-only SFTP up. The prior access-interruption
+      record was absent from the operator's active maintenance feed. LUMI-D and the VLQ quantum component were marked
+      down. Component status does not establish the end of every compute-node reboot or successful recovery of any individual
+      job.
+    impact: Check the scheduler's actual available inventory, mounts, site modules and restart behavior independently
+      before restoring production dispatch. Verify the exact partitions and storage needed by the workload with a representative
+      canary.
+  - title: SchedMD publishes Slurm security maintenance releases on four branches
+    org: SchedMD
+    published: '2026-12-29'
+    url: https://lists.schedmd.com/mailman3/hyperkitty/list/slurm-announce@lists.schedmd.com/thread/RVM2FF3EMAW2LR46NYNJ6J5H6IX4HJHX/
+    domain: HPC scheduling and operations
+    kind: Reported news
+    report: SchedMD released Slurm 26.11.2, 26.05.7, 25.11.10 and 25.05.10 with fixes for 15 issues. Its December 29
+      announcement says affected controller, database and compute daemons need restarting for the fixes to take effect.
+      The vendor does not expect existing job step daemons to need stopping.
+    impact: Select the supported maintenance release for the deployed branch and rehearse the vendor-supported restart
+      path in staging. After restarting, verify scheduler and database reconnection, node registration, queue and running-job
+      continuity, and accounting before returning to normal dispatch.
+  - title: Tata Power reports a 3.8 GW data-center opportunity pipeline
+    org: Tata Power
+    published: '2026-12-30'
+    url: https://www.tatapower.com/news-and-media/media-releases/tata-power-poised-to-enter-2027-with-3-8-gw-data-centre-opportunity-pipeline-supporting-india-ai-and-digital-growth
+    domain: AI facility power and commissioning
+    kind: Reported news
+    report: Tata Power reports work with 20 data-center operators across 29 workstreams. It identifies about 430 MW
+      of distribution load, 1,236 MW of transmission-linked opportunities and 2,150 MW of green energy capacity. Its
+      October disclosure listed the same distribution and transmission amounts and 1,150 MW of green energy capacity.
+      The reported pipeline combines different categories and is not commissioned rack load or site-level firm service.
+    impact: Ask suppliers to identify the deliverable firm MW at each site and the associated energized dates, redundancy
+      and curtailment terms. Keep renewable supply opportunities separate from the site's physical connection and cooling
+      readiness.
+  - title: PJM reviews grid lead times and capacity gaps as data-center load grows
+    org: PJM Interconnection
+    published: '2026-12-29'
+    url: https://insidelines.pjm.com/2026-in-review-planning-advances-solutions-for-addressing-reliability/
+    domain: AI facility power and grid planning
+    kind: Reported news
+    report: PJM's December 29 review says it expects about 4 GW of new generation to come online across the region in
+      2026, insufficient to match regional load growth. Its December 22 2029/2030 capacity auction procured 131,466
+      MW of unforced capacity and demand response, 16,313 MW below PJM's reliability requirement. These regional capacity-market
+      quantities are not contracted utility service or a site power guarantee.
+    impact: Underwrite each rack phase against the utility's written service amount and energization gates. Keep speculative
+      generation studies separate from dependable delivery, and price the exposure of delayed or interruptible service
+      using real workload completion and restart criteria.
+  - title: USTC discloses proposed teaching cluster with separate training and inference switching
+    org: University of Science and Technology of China
+    published: '2026-12-28'
+    url: https://cggl.ustc.edu.cn/sfw_cms/e?aid=115134&cid=104788&page=cms.detail
+    domain: University accelerator procurement
+    kind: Reported news
+    report: A December 28 university related-party procurement disclosure lists a proposed RMB 23.896 million graduate
+      teaching platform. It specifies three general-purpose or inference GPU servers, three dedicated training GPU servers,
+      one management server, separate training and inference switches and educational compute-management software. The
+      named firm ranked first after a December 25 tender review and the disclosure period runs through January 5. The
+      notice provides no accelerator SKU, bandwidth or production date.
+    impact: Verify delivered accelerator types, switch ports and paths, scheduler quotas and isolation under overlapping
+      training and inference demand. Treat the candidate stage as procurement evidence with no deployed performance
+      established.
   - title: Moore Threads details S6000 and T1000 accelerator plans
     org: Moore Threads
     published: '2026-12-29'
@@ -149,6 +215,418 @@
       with equivalent workloads. Measure the storage target through both restore and export instead of assuming an
       interchangeable checkpoint URI yields interchangeable behavior.
   research:
+  - title: What Survives Preemption? Validating LLM Post-Training Recovery Across Accelerators
+    org: Meta AI
+    authors: Loki Chen, Li Han, Tianyi Chen, Gregory B. Rehm, Hongye Xie, Song Yang, Mingfu Liang, Tej Choudhary, Xi
+      Liu
+    venue: arXiv:2612.45686
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.45686
+    domain: Accelerator scheduling and recovery
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for tested routes
+    basis: Fixed-cut comparisons and work-provenance checks, with few repetitions per route and different warm, cold
+      and admitted-allocation conditions. The four paired GRPO timings did not measure held-out quality.
+    platform: NVIDIA A100, H100 and GB200, AMD MI350X, Google TPU v7 and MTIA Iris; supervised fine-tuning, GRPO and
+      on-policy distillation up to 35B parameters.
+    baseline: Matched H100 warm rates for reported SFT restarts; regenerate completed groups on the same OpenRLHF engine
+      with two H100s per arm for GRPO; hold the home GPU unavailable for half the five-minute SFT trial.
+    report: Five matched SFT restarts on one MI350X sustained 1.40–1.71× the warm committed-token rate of one H100.
+      Four paired two-H100-per-arm GRPO restarts with saved rollouts reached commitment of all 64 groups in 87.2 s versus
+      121.7 s for regeneration. In each of three five-minute SFT trials with prestaged inputs, moving finished 48 updates
+      and waiting finished 16.
+    verified: December 30 cs.DC listing, December 28 submission, and abstract, Sections 4–6 and Tables 3–4 inspected.
+      Experiment dates and independent replication were not established.
+    interpretation: Validate that each destination stack can resume the intended update with correct trainer state and
+      data lineage. Treat queue-to-commit, warm throughput and outcome quality as separate procurement tests.
+    follow: Repeat with cold inputs, scheduler contention, in-flight work, larger resharding and measured time to first
+      useful committed update.
+  - title: 'Moodist: GPU Collectives as CPU-Driven Compiled Plans'
+    org: FAIR at Meta Superintelligence Labs; Columbia University
+    authors: Vegard Mella, Thu Ngoc Le, Jacob Kahn
+    venue: arXiv:2612.45769
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.45769
+    domain: High-speed fabrics and GPU collectives
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate-to-strong for reported test configurations
+    basis: Topology-, size- and operation-resolved benchmark with the fastest NCCL mode per case. NCCL used its enabled
+      flight recorder; compilation was excluded from steady-state timings.
+    platform: GB300 NVL72 configurations with up to 256 GPUs, ConnectX-8, four 200 Gb/s Spectrum-X RoCE ports per GPU,
+      BF16, NCCL 2.30.7 and PyTorch 2.14.1 on CUDA 13.2.
+    baseline: Fastest NCCL plain, registered or symmetric-memory configuration in each AllReduce, ReduceScatter and
+      AllGather cell.
+    report: Authors report geomean speedups of 1.69× single-rack, 1.55× two-rack, 1.44× 256-GPU and 1.98× RoCE-only.
+      Two-rack 1 MiB AllReduce took 57 versus 228 microseconds. At 64 MiB and above, single-rack and multi-rack NVL72
+      large AllGather and ReduceScatter range from 0.91× to 1.13×.
+    verified: December 30 cs.DC listing, December 29 submission, and Sections 4.1–4.3 and Tables 1–2 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: A library selection based on one large transfer can miss latency-sensitive decode and training collectives.
+      Match topology and memory registration and measure cold compile separately.
+    follow: Benchmark toolchain-matched diagnostics, rank placement, memory mode, cold-to-warm transitions and measured
+      step-time on actual tensor sizes.
+  - title: Scalable photonic neural processing on networking chiplets
+    org: NTT; Kyushu University; Keio University
+    authors: Mitsumasa Nakajima, Hidetaka Nishi, Yasuhiro Fujiwara, Taishi Sumiya, Shiori Konisho, Takuro Fujii, Nikolaos-Panteleimon
+      Diamantopoulos, Satoshi Kawakami, Hideyuki Kawashima, Takasumi Tanabe, Shinji Matsuo, Toshikazu Hashimoto
+    venue: arXiv:2612.45924
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.45924
+    domain: Optical networking and accelerator architecture
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for prototype; exploratory for scale projections
+    basis: Physical programmable optical/FPGA apparatus and digital quality comparisons. Larger energy-efficiency estimates
+      use projected device parameters rather than rack measurements.
+    platform: Membrane laser arrays, reconfigurable 8×8 Mach–Zehnder mesh, silicon-photonic receivers and FPGA control;
+      GPT-2 and OPT-125M experiments.
+    baseline: Corresponding digital workload references and one optical lane versus simultaneous three-lane operation
+      on a 256×1,024×256 matrix product.
+    report: Three lanes reduced optical processing time 2.97× and measured end-to-end wall time 1.9×. The prototype
+      executed dynamic attention matrix products for models over 100M parameters. Multi-chiplet efficiency projections
+      were not measured.
+    verified: December 30 cs.AR listing, December 29 submission, and Figures 2, 4 and 5 and Methods inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Commission optical accelerator paths with host transfer, conversion, setup and numerical quality
+      included. Lane scaling in the optical datapath can outpace real job speedup.
+    follow: Measure equal-accuracy latency and wall energy beyond the single prototype, plus wavelength drift, calibration
+      and scale-up control.
+  - title: 'Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving'
+    org: KAIST
+    authors: Seungjae Lim, Sukmin Cho, Sumin Lee, Youngjin Kwon
+    venue: arXiv:2612.46239
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46239
+    domain: GPU inference placement and scheduling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate within observed workflows
+    basis: Matched workflow deployments on two small GPU testbeds with both average and tail reporting. Agent patterns
+      and the memory-residency regime affect generalization.
+    platform: Qwen3-30B-A3B on 4 RTX A6000 with two replicas using expert parallelism and 4 RTX PRO 6000 with one replica
+      per GPU; vLLM 0.13.0.
+    baseline: Agentix, vLLM least-loaded, DualMap and ThunderAgent across SWE-bench, AppWorld, GDPval and GAIA; separate
+      rank and load comparisons.
+    report: On the two-rank regime the authors report up to 44% lower mean call latency and up to 42% lower mean job
+      completion time relative to Agentix, with prefix reuse and agent co-location considered jointly.
+    verified: December 30 cs.DC listing, December 29 submission, and Sections 4.4–5.2 and Figure 10 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Test cache retention and prefill cost under the actual tenant mix. A high cache hit rate alone does
+      not establish workflow tail latency.
+    follow: Replay equal offered load and parallelism and measure tail task duration, migration overhead, cache eviction
+      and hot-tenant interference.
+  - title: 'LegatoServe: Goodput-Optimized Serving for Real-Time Streaming Text-to-Speech'
+    org: UC Santa Cruz; Open Interaction Lab; Telos; Renmin University of China; Shanghai Innovation Institute; Shanghai
+      Jiao Tong University
+    authors: Fei Fang, Yuchu Luo, Yuhan Zhou, Bokai Xu, Shaolei Zhang, Ziyang Ma, Chen Qian
+    venue: arXiv:2612.46294
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46294
+    domain: GPU serving and audio goodput
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for tested H20 deployments
+    basis: Same engine optimizations and explicit 99% latency/continuity goodput boundary. Results depend on utterance
+      distribution and detokenizer cost.
+    platform: Up to 24 NVIDIA H20 GPUs; S2-Pro, Qwen3-TTS and Drama 3, with optimized SGLang-Omni engines.
+    baseline: Optimized monolithic AR, AR/vocoder split, and matched-pool prefill/decode disaggregation under 200 ms
+      first-audio and playback constraints.
+    report: For mixed S2-Pro traffic, separate prefill, initial-decode and continuation pools improved goodput 24.0%
+      over stateful-detokenizer monolithic serving and 35.3% over matched-pool prefill/decode. For Qwen3-TTS short-to-mixed
+      workloads the planner chose monolithic serving.
+    verified: December 30 cs.DC listing, December 29 submission, and Sections 4–5 and Table 1 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Place first-window audio work to meet a playback SLO. A text-oriented first-token metric and a fixed
+      disaggregation rule can both mis-size capacity.
+    follow: Compare cold references, duration mixes and first-audio and mid-stream stall tails with equal GPU counts
+      and matched pool placement.
+  - title: 'CapsuleGQA: Group-Adaptive Attention Decoding on Multi-HBM Arm SME Servers'
+    org: Zhejiang University of Science and Technology
+    authors: Chenyang Huang, Hang Cao, Hualun Zhu, Qinghua Yu, Yi He
+    venue: arXiv:2612.46264
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46264
+    domain: Arm CPUs and memory-bound inference
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the demonstrated memory topology
+    basis: Named compute/memory organization, three baselines and separate operator and live-model tests. One host family
+      and a limited model and concurrency set.
+    platform: 592-core Arm SME server with sixteen HBM domains; Qwen3-30B-A3B through llama.cpp revision c35b667, Q4_K_M
+      weights and BF16 KV for live-model tests.
+    baseline: ARM Compute Library, SMEAtten and SMEPilot. Operator sweep uses prepacked static KV, live-model campaign
+      appends new KV at each step.
+    report: Across 20 single-step decoding workload cases, the authors report geomean speedup of 4.754× over ACL. Full-load
+      equal-length cases improve 1.211–1.410× over ACL; variable-length full load 2.157–3.462×. These are operator results
+      with a separate end-to-end model evaluation.
+    verified: December 30 cs.DC listing, December 29 submission, and Sections 4.2–4.3 and Figure 4 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Qualify HBM placement and concurrency under the planned job mix; a fast one-step kernel does not
+      establish service-level capacity.
+    follow: Measure remote HBM, context-size distribution, dynamic cache packing and available model throughput at equal
+      precision.
+  - title: 'CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference'
+    org: University of Maryland
+    authors: Cunyang Wei, Prajwal Singhania, Abhinav Bhatele, Yafan Huang
+    venue: arXiv:2612.45583
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.45583
+    domain: GPU inference and long-context memory
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for Perlmutter experiments
+    basis: Real GPU measurements and long-context quality controls. Peak capacity benefits are sensitive to host bandwidth,
+      admission policy, prefix lengths and selected benchmark.
+    platform: NERSC Perlmutter nodes with AMD EPYC 7763, 256 GB host memory and four NVIDIA A100s; PCIe 4.0 x16, PyTorch
+      2.12 and CUDA 13.2.
+    baseline: vLLM 0.32 defaults and low-bit/offload alternatives; RULER, retrieval and LongBench versus full precision.
+    report: The authors report up to 5.5× smaller GPU-resident KV storage and up to 3.3× decoding throughput versus
+      vLLM; throughput benefit includes fitting more concurrent requests. Residual bits are retained in host memory
+      and fetched for selected entries.
+    verified: December 30 cs.DC listing, December 28 submission, and Sections 5.1–5.4 and Table 2 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Size host RAM, CPU–GPU bandwidth and device RAM together for long contexts; reducing device residency
+      can shift the bottleneck.
+    follow: Report total host and GPU memory, p95 delay at fixed offered load, decode speed for a single request and
+      fidelity on the intended task distribution.
+  - title: 'BFPS: A Bidirectional Folded Prefix Scan Context Parallelism for Linear Attention'
+    org: Huawei Technologies
+    authors: Ruiyu Qiu, Weiqiang Wu, Peng Guo, Zhi Li, Jiangben Wang
+    venue: arXiv:2612.46190
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46190
+    domain: Accelerator training and collective communication
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for Ascend testbed
+    basis: Real accelerator scaling with both kernel and training throughput, specific to a single hybrid architecture
+      and context-parallel workload.
+    platform: 8–256 Ascend 950DT NPUs, 1B hybrid model and Kimi Delta Attention with zigzag context partitioning.
+    baseline: KCP AllGather, LASP sequential scans, and separately KCP-P2P for KDA operator runtime.
+    report: At 256 NPUs, authors report 2.36× KDA operator speedup over KCP at 16K tokens per NPU and 49.7% higher end-to-end
+      training throughput versus KCP at 1K tokens per NPU. For the separate KCP-P2P control at 16K, the KDA speedup
+      is 1.15×.
+    verified: December 30 cs.AI listing, December 29 submission, and Sections 4.1–4.3, Figures 8–9 and Table 2 inspected.
+      Experiment dates and independent replication were not established.
+    interpretation: Compare alternative scan methods against the strongest available baseline at the same rank count
+      and partition. Keep kernel speed, memory and step throughput separate.
+    follow: Test larger hybrid models and collect communications volume, rank-memory peaks and convergence under matched
+      workloads.
+  - title: Where does learning beat classical solvers on long-range interactions? An equal-accuracy frontier across
+      seven cases
+    org: ONERA, Institut Polytechnique de Paris
+    authors: Denis Gueyffier
+    venue: arXiv:2612.46479
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46479
+    domain: Scientific computing and baseline methodology
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the seven cases
+    basis: Pinned-core median repeated-call timings at equal accuracy. Cloud VM speed varies across sessions, only 2D
+      problems tested, and training amortization is workload-specific.
+    platform: One pinned CPU core in cloud VMs; reported later sessions with 2.3 GHz Intel Xeon, JAX 0.12 and SciPy
+      1.18.
+    baseline: Strengthened classical pipelines including reusable tables, factorizations and T-matrices; body-fitted
+      finite-element solver for steady Re=40 cylinder flows.
+    report: Authors report at most 2.6× learned speedup when classical kernels can be reused, with learned models often
+      slower. A cylinder-flow surrogate is about 700× faster at equal accuracy than the repeated finite-element solve,
+      with labels and training repaid at about 3,600 queries.
+    verified: December 30 cs.CE listing, December 29 submission, and abstract and Appendices D and F inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Specify baseline reuse, accuracy tolerance and query count before accepting a surrogate-computing
+      capacity case.
+    follow: Record amortized costs and out-of-distribution accuracy; repeat at 3D production scale on target CPU and
+      accelerator platforms.
+  - title: 'Shunt: Bit-Level Operand-Aware Power Modeling and Column-Shared Co-Design for GPU Tensor Cores'
+    org: ShanghaiTech University
+    authors: Yunxiang He, Quanyu Chen, Xin Lou
+    venue: arXiv:2612.46610
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46610
+    domain: GPU power and performance observability
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for board measurements; exploratory for co-design
+    basis: Matched GPU board tests and held-out error metrics. Routed 45 nm tensor proxy and modeled speedups are distinct
+      from measured GPU data.
+    platform: RTX 3090 Ti, RTX 4090 and RTX 5090, synthetic tensor workloads; offline round-to-nearest-even activation
+      or weight transformations as specified by the paper.
+    baseline: Locked-frequency held-out board-power observations; tight-power-cap paired runs; conventional counter
+      model and separate proxy designs.
+    report: Authors report 19.36, 10.53 and 16.23 W held-out RMSE at 1.5 GHz across the three devices. Offline round-to-nearest-even
+      yielded 1.58–3.66% speed gains at tight caps; future co-designed proxy speedups are modeled.
+    verified: December 30 cs.AR listing, December 29 submission, and abstract, Figure 1 and Sections 3–5 inspected.
+      Experiment dates and independent replication were not established.
+    interpretation: Power-cap acceptance should exercise representative operand distributions as well as fixed instruction
+      counts. Quantization quality, throughput and actual energy should all be recorded.
+    follow: Measure accelerator, host and wall boundaries under realistic training and inference data, including actual
+      power-cap clocks and quality.
+  - title: 'Identical Schedules with Different Accuracy: Evaluation of Time Quantum Prediction for Round Robin Scheduling
+      Using Cluster Traces'
+    org: California State University, San Bernardino
+    authors: Zachary A. Hampton, Bilal M. Khan
+    venue: arXiv:2612.45606
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.45606
+    domain: Scheduler evaluation and simulation
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the metric failure; limited for real queues
+    basis: Trace-derived simulation with a mathematical schedule equivalence for static snapshots. Completion time ignores
+      context-switch costs and future arrivals in the test snapshots.
+    platform: Alibaba Cluster Trace v2018 and Google ClusterData 2011 applied to a single simulated server, up to 32
+      visible ready jobs.
+    baseline: Largest fixed time quantum versus smallest candidate covering the longest visible service duration, compared
+      under both tie-breaking rules.
+    report: Across 24,982 Google Medium test snapshots the two rules produced identical schedules and minimized mean
+      completion cost in 91.37% of cases, while exact match was 0% versus 90.90% solely under the original tie convention.
+    verified: December 30 cs.DC listing, December 28 submission, and Sections 2–3 and Figure 1 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Validate rankers against actual queue outcomes and objective cost, not agreement with one permissible
+      labeling convention.
+    follow: Replay under arrival bursts, heterogeneous capacity, resource fragmentation and switching costs. Compare
+      queue and tail metrics alongside prediction error.
+  - title: Accelerating Four-Phonon Scattering Matrix Calculations via Fourier Interpolation
+    org: Arizona State University
+    authors: Huan Wu
+    venue: arXiv:2612.46063
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46063
+    domain: Scientific computing and CPU capacity
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for modeled silicon conductivity
+    basis: Direct and interpolated physics results at two mesh resolutions with CPU-time and accuracy tradeoffs. Workload
+      is a specific material calculation and nodes differ between grid sizes.
+    platform: Four-phonon scattering computation on 18³ grids with 28 Intel Xeon E5-2695 v3 cores and 12³ grids with
+      eight AMD EPYC 7742 cores.
+    baseline: Direct collision-matrix calculation at the same target grid compared with coarse-mesh Fourier interpolation;
+      CPU time defined as elapsed time multiplied by parallel cores.
+    report: At the 18³ target grid the author reports approximately 150× lower CPU time and 3.5% conductivity error
+      with a 3³ coarse grid, or approximately 25× lower cost and 0.25% error using a 6³ coarse grid.
+    verified: December 30 physics.comp-ph listing, December 29 submission, and Section 3.2 and Figure 2 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Benchmark physics error at the planned mesh before reserving CPU capacity. The correct coarse mesh
+      may materially change the node-hour budget.
+    follow: Repeat on other materials and temperatures, track memory and scheduler time, and independently verify convergence
+      of direct and interpolated results.
+  - title: 'Tandem: A Unified-Memory Dual-Engine Inference System for MiniMax-H3-Image on AMD Ryzen AI MAX+ 395'
+    org: Author team; affiliation not specified in paper
+    authors: Di Hu, Yige Xue, Xinwei Zheng, Shan Yang
+    venue: arXiv:2612.46549
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46549
+    domain: Unified-memory accelerator execution
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the one-system test
+    basis: Matched latent and INT8 weights with repeated cold starts. Five-prompt primary subset and no BF16 quality
+      baseline. Improvements against SGLang include load and system implementation changes.
+    platform: AMD Ryzen AI MAX+ 395, 40-CU RDNA 3.5 iGPU, 32-AIE XDNA 2 NPU, 128 GB unified memory; MiniMax-H3-Image
+      W8A8 ConvRot.
+    baseline: SGLang INT8 using the same weights and a separate iGPU-only configuration. Five-prompt primary subset;
+      15 Tandem and 15 SGLang cold starts at 2048², with seven comparable SGLang runs at 1024².
+    report: On six-step 2048² cases, recorded median cold-start wall time fell from 135.53 to 30.28 seconds and denoise
+      time from 35.83 to 26.76 seconds. At 1024², cold-start gain was 12.46× and load-dominated; a separate reused-process
+      denoise test gained 1.22×. Authors report bit-exact dual-engine versus own iGPU-only outputs.
+    verified: December 30 cs.DC listing, December 29 submission, and Section 4 and Table 4 inspected. Experiment dates
+      and independent replication were not established.
+    interpretation: Measure process reuse separately from cold launch. On unified-memory hosts a fast model loader can
+      make a headline ratio larger than the arithmetic or dual-engine gain.
+    follow: Repeat at matched concurrent queues and resident models with peak unified memory, steady throughput, power
+      and full-precision output controls.
+  - title: 'DStream: Parallel Speculative Decoding with Streaming Target Features'
+    org: AMAP, Alibaba Group; Nanjing University
+    authors: Jinwei Gan, Zhihao Chen, Yong Wang, Zifeng Cheng, Dunyao Xue, Zhiwei Jiang, Qing Gu, Xiangxiang Chu
+    venue: arXiv:2612.46599
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46599
+    domain: GPU serving and speculative execution
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for single-request runs
+    basis: Matched block size and seven benchmarks; target and draft occupy different GPUs in DStream, making throughput
+      per reserved device a separate question.
+    platform: NVIDIA H20 GPUs and BF16, with DStream target and drafter on separate GPUs; Qwen3-4B and Qwen3-8B.
+    baseline: Standard autoregressive decoding, DFlash at matched 32-token draft block, and DFlare as the strongest
+      evaluated prior mean-speed baseline.
+    report: On Qwen3-8B greedy, mean acceptance rose from 6.48 to 7.57 and speedup versus autoregressive rose from 4.60×
+      for DFlash to 5.56× for DStream. The experiments are single-sequence comparisons.
+    verified: December 30 cs.LG listing, December 29 submission, and Sections 2 and 5, Table 1 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: A shorter request uses an additional reservation in this design. Compare SLO goodput per GPU and
+      fabric cost, rather than single-request latency only.
+    follow: Run equal-GPU concurrency sweeps and record inter-GPU transfers, memory headroom and throughput per allocated
+      device.
+  - title: 'CASS: Critical-Path-Aware Scheduling for Self-Speculative Decoding in Looped Language Models'
+    org: University of Science and Technology of China
+    authors: Xinpei Gao
+    venue: arXiv:2612.46493
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46493
+    domain: GPU inference scheduling and looped models
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate within single-stream benchmarks
+    basis: Multiple checkpoints, two GPUs and controlled full-depth decoders. Greedy, batch-one scope and model-specific
+      numerical-equivalence checks limit extrapolation.
+    platform: RTX 4090 and RTX A6000, Ouro-1.4B and 2.6B checkpoints including Thinking variants, and Huginn-3.5B; BF16
+      at batch one.
+    baseline: Same-model, same-GPU full-depth autoregressive execution, competing tree/speculative methods and maximum-width
+      execution under matched prompts.
+    report: On RTX 4090, authors report 2.64–6.48× higher decode throughput versus full-depth AR and gains of 4.8–18.1%
+      over the fastest competing method in each evaluation panel.
+    verified: December 30 cs.AI listing, December 29 submission, and Sections 5.1–5.2 and Table 1 inspected. Experiment
+      dates and independent replication were not established.
+    interpretation: Benchmark speculative scheduling using accepted tokens and wall-clock latency, including host overhead
+      and rejected compute. Maximum-width GPU batches may waste work.
+    follow: Repeat under concurrent and stochastic serving with numerical controls and terminal tails, and compare real-versus
+      padded graph execution.
+  - title: 'FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding'
+    org: Sungkyunkwan University
+    authors: Taehyun An, Dongkun Shin
+    venue: arXiv:2612.46042
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.46042
+    domain: GPU inference precision and verification
+    kind: Paper
+    review: arXiv paper; PDF claims ICLR 2027 publication, not independently confirmed
+    strength: Moderate for reported single-GPU data
+    basis: Same target weights and low-bit-backend controls across six datasets. Draft throughput measurements use a
+      single RTX 4090; larger serving stacks and independent replication are untested.
+    platform: Single RTX 4090, native INT4 output; DFlash and DSpark with the same W4A4 verification target in the matched
+      acceptance comparisons.
+    baseline: Aligned post-training quantization and 16-bit draft on the same target; separate W4A16 Marlin deployment
+      comparison at batch sizes 1–16.
+    report: Greedy six-dataset mean accepted prefix length was 100.2% and 99.0% of the 16-bit draft for DFlash and DSpark.
+      In the stochastic W4A16 comparison, author-reported end-to-end throughput increased 2.9–28.4% at tested batch
+      sizes.
+    verified: December 30 cs.AR listing, December 29 submission, and Sections 4.1–4.3, Table 1 and Figure 6 inspected.
+      Experiment dates and independent replication were not established. No matching official proceedings entry was
+      confirmed in this check.
+    interpretation: Validate the accepted-prefix distribution with the deployed verifier and kernel backend. Equal storage
+      bit widths need not imply equal compute cost or acceptance rate.
+    follow: Hold target, batch, prompt mix and sampling fixed, report per-position acceptance and GPU cost, and compare
+      with a tuned BF16 draft.
   - title: 'Plait: Keeping LLM Inference Alive Across Accelerator Vendors and Pipeline Layouts'
     org: Alibaba Group
     authors: Huanbing Lu
@@ -676,8 +1154,11 @@
       cost at matched error.
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
-  updated: '2026-12-29'
+  updated: '2026-12-30'
   analysis:
+  - title: Buy AI cluster power by commissioned phase
+    published: '2026-12-30'
+    url: /writing/buy-ai-cluster-power-by-commissioned-phase/
   - title: Test checkpoint handovers when CPU and GPU paths share storage
     published: '2026-12-29'
     url: /writing/test-cpu-gpu-storage-ownership-handover/
