@@ -7,6 +7,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/accept-hpc-jobs-through-login-maintenance.jpg"
   },
+  "accept-inference-state-offload-at-service-target": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/accept-inference-state-offload-at-service-target.jpg"
+  },
   "accept-scientific-pipelines-by-completed-volumes": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/accept-scientific-pipelines-by-completed-volumes.jpg"

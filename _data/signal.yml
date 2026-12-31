@@ -1,8 +1,143 @@
 - week: '2026-12-28'
-  summary: LUMI’s main service components return and Slurm publishes four maintenance branches. Research Frontiers examines
-    accelerator recovery, collectives, serving and scientific benchmarks. Wirewalk Analysis reconciles facility power
-    and commissioned IT capacity by deployment phase.
+  summary: GPU capacity contracting, 800 GbE qualification and cluster recovery lead the update. Research Frontiers
+    covers state offload, GPU scheduling, durable simulation and fabric recovery. Wirewalk Analysis proposes a procurement
+    test at matched service targets.
   news:
+  - title: China Southern Power Grid tenders software for a multi-tenant HPC and AI cluster
+    org: China Southern Power Grid / Digital Grid Group
+    published: '2026-12-31'
+    url: https://www.bidding.csg.cn/zbgg/1200457039.jhtml
+    domain: HPC cluster management and storage
+    kind: Reported news
+    report: The utility’s Digital Grid Group opened a Guangzhou-based, RMB 16.572 million capped tender for HPC cluster
+      software licenses and services. The notice lists 21 software categories including resource orchestration, container
+      and VM services, separate block and object storage, large-scale AI components, model serving and monitoring. It
+      calls for pooled compute, multi-tenancy and auditability. This is a software solicitation and gives no accelerator
+      count or fabric specification.
+    impact: A buyer treating storage, scheduling and serving as one control plane should set acceptance criteria for
+      resource isolation, accounting, concurrent I/O and telemetry across tenant workloads.
+  - title: Tsinghua seeks metered accelerator access with separately priced shared storage
+    org: Tsinghua University
+    published: '2026-12-31'
+    url: https://sbgysfw.sysc.tsinghua.edu.cn/tsinghua.war/tsinghua.api/publish/2026/12/31/1A2CB25415D22CB760B2DD22A5EA0998/content.html
+    domain: University accelerator procurement and cost
+    kind: Reported news
+    report: Tsinghua University issued a one-year compute rental solicitation capped at RMB 650,000. It sets ceilings
+      of RMB 7 and RMB 30 per accelerator-hour for two resource classes and RMB 550 per TB-month for shared storage,
+      with compute delivery due within ten working days of contract signing. The public notice does not name accelerator
+      models or specify storage performance. These are bid ceilings.
+    impact: Compare compute charges together with storage persistence, data staging and queueing. Ask bidders for exact
+      GPU and storage classes and how billed accelerator-hours are reconciled against job allocations.
+  - title: Michigan campus reports its first customer installation of NVIDIA B300 servers
+    org: Hyperscale Data / Alliance Cloud Services
+    published: '2026-12-31'
+    url: https://www.prnewswire.com/news-releases/hyperscale-datas-alliance-cloud-services-announces-existing-neocloud-customer-has-completed-first-installation-of-nvidia-b300-servers-at-michigan-data-center-302976784.html
+    domain: GPU deployments and inference operations
+    kind: Reported news
+    report: Hyperscale Data says an existing inference provider completed an initial NVIDIA B300 server installation
+      alongside its H200 servers at the Michigan campus. It did not specify server count, fabric, production availability
+      or benchmark performance. A separate customer and contract cover the planned 20 MW build-out previously reported
+      by Signal.
+    impact: Mixed GPU generations in one inference site make per-pool workload placement and capacity reporting important.
+      Benchmark each pool on model fit, latency and throughput under the same request mix before aggregating capacity.
+  - title: Sharon AI recontracts 10.6 MW of GPU capacity
+    org: Sharon AI / SEC
+    published: '2026-12-30'
+    url: https://www.sec.gov/Archives/edgar/data/2068385/000149315226058705/ex99-1.htm
+    domain: GPU deployments and capacity procurement
+    kind: Reported news
+    report: Sharon AI reported a 4.75-year, approximately US$920 million agreement covering 10.6 MW of GPU compute capacity
+      with an unnamed U.S. customer. The same capacity had been covered by a previous agreement. The company said 25%
+      is due upfront and that it plans to use the proceeds to reduce the cluster’s senior debt.
+    impact: Tie service commencement to delivered GPU and fabric inventory, sustained workload tests and capacity acceptance.
+      The agreement renews previously contracted capacity, so it contributes no verified increment to commissioned capacity.
+  - title: Sharon AI signs financing agreement for the first 80 MW at Albury
+    org: Sharon AI
+    published: '2026-12-30'
+    url: https://sharonai.com/press-releases/sharon-ai-announces-oversubscribed-us330-million-strategic-financing-for-the-first-80-mw-at-the-albury-technology-park/
+    domain: AI infrastructure procurement
+    kind: Reported news
+    report: Sharon AI said it signed a US$330 million securities purchase agreement and plans to order networking and
+      other long-lead equipment after closing. The site developer targets the second half of 2027 for the first 80 MW
+      to be ready for service. The issuer separately disclosed a conditional commitment for expansion.
+    impact: Track financing close, committed fabric orders and site acceptance as separate milestones. Ask which electrical
+      and cooling handover gates must clear before GPU racks enter service.
+  - title: D-Link announces a 32-port 800 GbE switch in new data-center portfolio
+    org: D-Link
+    published: '2026-12-30'
+    url: https://www.prnewswire.com/news-releases/d-link-launches-data-center-switches-and-optical-transceivers-for-ai-and-cloud-networks-302976319.html
+    domain: High-speed Ethernet and optics
+    kind: Reported news
+    report: D-Link announced four data-center switches and seven optical transceivers. Its DTS-5800-32S has 32 800 GbE
+      OSFP ports in 1U, with advertised RoCEv2, priority flow control and explicit congestion notification. The DTS-5400-32S
+      provides 32 400 GbE ports. D-Link says available features depend on hardware revision and software release. The
+      announcement contains vendor specifications without workload benchmarks.
+    impact: Before qualifying the hardware for a GPU fabric, verify the exact NOS release, optics and NIC interoperability,
+      then measure collective tail times, queue behavior and recovery under congestion and link loss.
+  - title: Spain and Portugal file bids in EuroHPC’s large-scale AI Gigafactory round
+    org: Spain SETT / Portugal Ministry of State Reform / EuroHPC JU
+    published: '2026-12-30'
+    url: https://sett.gob.es/espana-presenta-su-candidatura-para-liderar-la-transformacion-de-la-ia-en-europa/
+    domain: AI infrastructure procurement and deployment
+    kind: Reported news
+    report: Spain and Portugal each announced a submission in EuroHPC’s large-scale AI Gigafactory tender. Spain proposes
+      a principal site at Móra la Nova with a potential expansion in the Madrid region. EuroHPC listed a December 30
+      deadline for the large-scale lot, with the medium-scale lot due February 4, 2027. The announcements confirm submissions.
+      Selection, deployment and compute availability depend on the competition and subsequent execution.
+    impact: Track awarded compute access and operational acceptance separately from the bidding milestone. EuroHPC asks
+      bidders to demonstrate adequate power and address energy and water efficiency, so those constraints deserve the
+      same scrutiny as accelerator counts.
+    sources:
+    - label: Portugal government submission
+      url: https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-submete-candidatura-a-gigafabrica-de-inteligencia-artificial
+    - label: EuroHPC tender and dates
+      url: https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en
+  - title: Tsinghua reopens a tender for A100 or A800 training servers
+    org: Tsinghua University
+    published: '2026-12-30'
+    url: https://sbgysfw.sysc.tsinghua.edu.cn/tsinghua.war/tsinghua.api/publish/2026/12/30/1A2C75F7E9822CB773701C589262F580/content.html
+    domain: University accelerator procurement
+    kind: Reported news
+    report: Tsinghua University opened a second round of bids for rental of at least three servers fitted with NVIDIA
+      A100 or A800 GPUs, capped at RMB 2 million. The one-year service requires hardware and software installation and
+      acceptance within 30 days of contract signing, with bids due January 20, 2027. This is a solicitation.
+    impact: A cluster lease should tie acceptance to the specified GPU variant, GPU-to-GPU topology, inter-node fabric,
+      job-launch policy and a workload baseline. The count of servers alone leaves those delivery details unresolved.
+  - title: Riot extends bridge financing for its 191 IT MW Rockdale AI facility
+    org: Riot Platforms
+    published: '2026-12-30'
+    url: https://www.riotplatforms.com/riot-extends-573-million-rockdale-interim-financing-facility/
+    domain: AI facility power and commissioning
+    kind: Reported news
+    report: Riot reported that the $573 million interim facility funding early development of its Rockdale, Texas data
+      center now matures February 28, 2027, two months later than previously scheduled. The company says the first 96
+      IT MW remains on track for December 2027 and the full 191 IT MW for June 2028. It expects to pursue permanent
+      project financing in the first quarter of 2027, subject to market conditions.
+    impact: For staged campus deliveries, track financing close, energization and hall acceptance on separate schedules,
+      with contingency plans for overlapping facilities and IT commissioning.
+  - title: Quanome outlines a two-site rollout for 64 GPU servers
+    org: Quanome Technologies / SEC
+    published: '2026-12-29'
+    url: https://www.sec.gov/Archives/edgar/data/1996192/000121390026133423/ea031682901ex99-1htm.htm
+    domain: AI infrastructure deployment and inference
+    kind: Reported news
+    report: Quanome said it is seeking access to operating data centers near Boston and in Jacksonville for a planned
+      64-server rollout in the first quarter of 2027, subject to equipment delivery and other conditions. The servers
+      are intended to serve a committed customer order. A separate preliminary agreement for InferClear’s proposed capacity
+      remains non-binding.
+    impact: For two-site inference deployments, require site-specific capacity and readiness dates and verify where
+      data, models and failover traffic can move before relying on geographic redundancy.
+  - title: Harvard research computing restores storage after compute nodes hang
+    org: Harvard FAS Research Computing
+    published: '2026-12-28'
+    url: https://status.rc.fas.harvard.edu/cmy7ijra001f61fpftkcqgsnx
+    domain: HPC storage and recovery
+    kind: Reported news
+    report: Harvard FAS Research Computing reported at 16:50 UTC that high load had taken its HolyLFS06 storage service
+      offline, leaving compute nodes hung. The operator reported at 17:28 UTC that the storage service and affected
+      nodes had resumed. The notice does not quantify affected nodes or say whether running jobs or their output recovered.
+    impact: A storage recovery runbook should verify mounted filesystems and representative reads, writes and job restarts
+      on affected compute nodes before treating the recovery as complete.
   - title: LUMI status shows login and CPU/GPU partitions back up
     org: LUMI / CSC
     published: '2026-12-30'
@@ -215,6 +350,288 @@
       with equivalent workloads. Measure the storage target through both restore and export instead of assuming an
       interchangeable checkpoint URI yields interchangeable behavior.
   research:
+  - title: PPMT measures CPU and GPU energy by MPI phase on Leonardo
+    org: INAF and the Italian National Centre for HPC, Big Data and Quantum Computing
+    authors: David Goz, Giovanni Lacopo, Cristiano Urban, Giuliano Taffoni, Cristina Knapic
+    venue: arXiv:2612.47288 / ITADATA-WS 2026
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.47288
+    domain: HPC energy and performance
+    kind: Paper
+    review: arXiv preprint; authors report ITADATA-WS 2026 proceedings acceptance; review process unconfirmed
+    strength: Moderate for the measured workload
+    basis: One strong-scaling study averages five iterations, including warmup. Error bars show the spread across sockets
+      or nodes within a run. Energy counters cover CPU packages and GPUs.
+    platform: CINECA Leonardo, one to eight nodes. DCGP nodes use dual Xeon Platinum 8480+ CPUs. Booster nodes use a
+      Xeon Platinum 8358 and four Leonardo-specific 64 GB A100 SXM accelerators. Both partitions use HDR InfiniBand.
+    baseline: The same RICK radio-interferometric imaging workload on Leonardo DCGP and Booster, with each partition’s
+      own MPI, OpenMP and compiler configuration.
+    report: The authors report 30.5 s and 20.9 kJ on one DCGP node versus 47.2 s and 26.1 kJ on one Booster node. At
+      five to eight nodes, the Booster used 10–25% less measured energy at comparable application time, including 64.2
+      versus 75.4 kJ at eight nodes.
+    verified: arXiv lists the paper December 31 and records a December 29 submission and author-reported workshop proceedings
+      acceptance. The Leonardo configuration and measurement boundaries are in Sections 5–6. Experiment dates and independent
+      replication were not established.
+    interpretation: Measure time and energy per completed scientific run at the workload’s expected scales. An efficient
+      partition for one kernel or node count can lose its advantage elsewhere.
+    follow: Repeat with an external node or rack power meter, separate cold and warm I/O, and include costs for the
+      fabric and storage.
+  - title: Durable simulation benchmarks count trajectories committed to disk
+    org: Huawei
+    authors: Sida He
+    venue: arXiv:2612.48625
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48625
+    domain: GPU simulation and storage
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the tested node
+    basis: Five controlled headless workloads on one node. Gains depend on solver mix and intermediate-data compressibility,
+      and the test uses local scratch.
+    platform: One 8× NVIDIA A800-SXM4-80GB node, CUDA 12.4, Xeon Platinum 8378A, 1 TiB RAM and shared local NVMe/scratch.
+    baseline: Native-default and native-tuned cloth generation, synchronous writes and static proportional solver allocation.
+    report: In 100-step cloth runs, HetOpt reports 1.79× the durable throughput of the tuned native path and 2.97× the
+      default. Asynchronous persistence reports 2.00× the synchronous throughput on cloth and 1.324× on rigid bodies
+      over 60 s. The mixed-workload scheduler reports a 19.0% durable-throughput gain over static allocation.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Sections 2 and 5 document hardware,
+      timer boundaries and matched protocols. Experiment dates and independent replication were not established.
+    interpretation: Specify validated, durable trajectories per GPU-hour in simulation acceptance tests, including failed
+      work, storage drain and worker reconfiguration.
+    follow: Repeat on the production-intended storage class and data distribution, then check recovery, fsync latency
+      and audited committed output.
+  - title: Integer AMX tiles accelerate selected FP64 dense solvers on Xeon
+    org: University of Tokyo
+    authors: Huanyu Zhang
+    venue: arXiv:2612.49098
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.49098
+    domain: CPU accelerators and scientific computing
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the tested matrix classes
+    basis: Measured on one dual-socket host against oneMKL; performance, representation accuracy and workspace depend
+      on matrix properties and implementation settings. Mixed-precision refinement uses a separate numerical path.
+    platform: Two 32-core Intel Xeon Gold 6548Y+ processors with AMX INT8 tile hardware.
+    baseline: Intel oneMKL DGEMM, ZGEMM, LU and Cholesky comparisons on the same host.
+    report: For order-16,384 matrices, the paper reports 12.99 TFLOP/s for DGEMM versus 4.05 with oneMKL and 22.86 TFLOP/s
+      for ZGEMM versus 4.53. It obtains these results using integer decomposition with reconstruction and reports accuracy
+      comparable to oneMKL for well-scaled inputs.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. The manuscript describes the CPU
+      configuration, arithmetic paths and oneMKL comparisons. Experiment dates and independent replication were not
+      established.
+    interpretation: Screen dense CPU-heavy workflows for eligible matrix ranges, error limits and working-memory headroom
+      before comparing against an accelerator or replacing the library.
+    follow: Repeat across application matrices with varied scaling and conditioning, record backward error, memory footprint
+      and end-to-end factorization time.
+  - title: AnchorMap tests RDMA loss recovery under simulated packet spraying
+    org: Beijing University of Posts and Telecommunications
+    authors: Zhen Yang, Tian Pan
+    venue: arXiv:2612.48102
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48102
+    domain: High-speed fabrics and RDMA
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Limited to the modeled fabric
+    basis: Fixed path rotation in a packet-level model is evidence for recovery behavior under the tested assumptions.
+      It does not establish adaptive routing throughput or NIC implementation costs.
+    platform: UET HTSim, 64 hosts, eight leaves, four spines, 400 Gb/s links, 128-packet queues and 200 μs retransmission
+      timeout.
+    baseline: Sender-EV and PSN-PATH with shared seeds, plus AnchorMap with the scan disabled.
+    report: At the 16-packet ACK threshold the sender-side comparator had a 28.15% redundant share of retransmissions.
+      The paper reports zero for both receiver-side designs in the same experiment. AnchorMap directly recovered 4,895
+      of 4,904 losses, with the remaining nine requiring timeouts.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Section 5 specifies the models,
+      controls, packet sizes and loss accounting. No physical-fabric experiment or result date was established.
+    interpretation: Track unnecessary retransmits and completion tails when comparing multipath RDMA recovery. Median
+      throughput can hide the timeout cost of a few missed packets.
+    follow: Test reorder bursts, path changes, congestion-control interaction, NIC work and collective latency on a
+      physical fabric with the intended firmware.
+  - title: GhostCake moves sparse recurrent inference state updates to host CPUs
+    org: Peking University
+    authors: Feiyang Wu, Zhuoran Li, Youwei Zhuo
+    venue: arXiv:2612.47987
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.47987
+    domain: AI inference and accelerator memory
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the tested runtime
+    basis: Same-kernel comparisons and bit checks on two GPU systems. The largest quoted throughput gain is an SDM checkpoint
+      proxy with random weights. The released RAM-Net weights are a separate test, and online load is synthetic.
+    platform: RTX 4090 24 GB with AMD EPYC 7C13 and NVIDIA H20 96 GB with Intel Xeon 8457C. SDM and NSD use random weights;
+      RAM-Net uses trained weights.
+    baseline: Same-runtime GPU-resident state, row copying and alternating batches, plus native link-access mode for
+      NSD.
+    report: On RTX 4090 the authors report up to 7.22× GPU-resident decoding throughput at a 22.33 ms step on SDM-7B
+      with two GPU and 16 host requests. At a 25 ms token target, synthetic online goodput was 1.56× the row-copying
+      path for SDM-7B, using the authors’ attainment interpolation.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Section 6 documents machines,
+      weights, comparators, state checks and test load. Experiment dates and independent replication were not established.
+    interpretation: Model host DRAM, pinned CPU capacity and PCIe bandwidth alongside GPU memory when planning sparse
+      recurrent serving. Additional concurrent state can increase individual request latency.
+    follow: Retest with trained production checkpoints and real arrival traces on the intended NUMA topology, including
+      host memory pressure and p99 token latency.
+  - title: GenNova tests compute–state scheduling separation on Ascend
+    org: Huazhong University of Science and Technology
+    authors: Jingyuan Tian, Shuhao Zhang, Xiaofei Liao
+    venue: arXiv:2612.47964
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.47964
+    domain: Accelerator serving and scheduling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the paired experiment
+    basis: Five paired runs at each population hold the model, numerical path and memory budgets fixed. Separate engine
+      comparisons use different software paths. No arm met the joint latency target in the paired runs.
+    platform: Two Huawei Ascend 910B2 devices in tensor parallel for the core test, with Qwen3.5-35B-A3B and host-state
+      caching; supplementary measurements use Ascend A3.
+    baseline: The GenNova runtime with compute–state separation enabled versus disabled, plus SGLang and vLLM-Ascend
+      in separate comparisons.
+    report: The paired test reports geometric-mean output throughput ratios of 1.327 at 64 sessions and 1.180 at 96.
+      At 64 sessions, separation increased p95 time to first token in every pair while reducing median time per output
+      token.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Table 1, Figure 4 and Methods
+      document the paired controls and the separate engine comparisons. Experiment dates and independent replication
+      were not established.
+    interpretation: Treat first-token latency and decode throughput as separate acceptance gates for long-lived tool-using
+      sessions. An offload policy can free compute capacity while taking longer to admit new work.
+    follow: Replay local tool-return times and model-state sizes under the joint latency objective, and track CPU work,
+      transfer queues and first-token tails.
+  - title: ROCADE schedules heterogeneous GPU inference by stage contention
+    org: KAIST
+    authors: Jiyoung Jeong, Yelim Han, Sanghyeon Lee, Hongbeen Kim, Jaehyuk Huh
+    venue: arXiv:2612.47940
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.47940
+    domain: GPU scheduling and edge inference
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the evaluated model fleet
+    basis: Uses model-stage calibration and real four-GPU hosts with controlled request workloads. Capacity depends
+      on the stage mix, service objectives and interference profile of each GPU generation.
+    platform: Separate four-GPU NVIDIA H100 SXM 80 GB and RTX PRO 6000 Blackwell Server Edition 96 GB servers; BF16
+      PyTorch 2.7.1 and per-stage CUDA graphs.
+    baseline: Sequential shortest-queue scheduling and static splitting. Shortest queue was the stronger comparison
+      across the tested workloads.
+    report: The authors report 1.86–2.62× as many served robot request streams as shortest queue on RTX PRO 6000 and
+      1.43–1.77× on H100 while meeting per-model latency objectives.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Figure 9 and Section VI document
+      test hosts and workloads. Experiment dates and independent replication were not established.
+    interpretation: Profile co-running model stages on each accelerator SKU before using nominal GPU utilization to
+      consolidate latency-sensitive inference workloads.
+    follow: Test real request arrivals and new model revisions, then measure tail latency under clock changes and memory
+      pressure.
+  - title: Oxford models a panel-scale alternative to a 256-accelerator cluster
+    org: University of Oxford
+    authors: Jason Miller, Haoxiang Huang, Alex Lozano and colleagues
+    venue: arXiv:2612.48458
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48458
+    domain: Packaging and accelerator interconnects
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Limited to modeled configurations
+    basis: The paper proposes a design and models capacity, bandwidth and power using reference systems and component
+      assumptions. It presents no built panel or physical power measurement.
+    platform: A modeled panel with 256 TPU v5e-like accelerators, shared HBM and an optical circuit switch.
+    baseline: Google’s publicly described 256-chip TPU v5e pod at the same 50.4 PFLOP/s peak BF16 throughput. DGX H100
+      and Cerebras CS-3 are separate comparisons.
+    report: The authors estimate 1.56× reference memory capacity, 16× bisection bandwidth and 44.2% lower power at matched
+      peak throughput for the modeled panel. They consider memory capacity for a 3.2-trillion-parameter model.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. The preprint distinguishes modeled
+      resource totals and proposed packaging choices. A hardware test or underlying result date was not established.
+    interpretation: Closer memory and compute coupling changes the placement envelope. Dense integration also makes
+      cooling, fault containment and replacement granularity important in technology evaluation.
+    follow: Request measured goodput, power at the wall, redundancy costs, repair procedures and packaging yield before
+      using modeled savings in a procurement case.
+  - title: PICSP3D profiles plasma-solver scaling on a four-socket CPU node
+    org: Institute for Energy Technology, Institute for Plasma Research, Homi Bhabha National Institute and University
+      of Oslo
+    authors: Sayan Adhikari, Rakesh Moulick, Rinku Mishra
+    venue: arXiv:2612.48299
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48299
+    domain: Scientific computing and MPI
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for single-node scaling
+    basis: Real-hardware scaling and physics validation are presented, but the parallel measurements cover one shared-memory
+      host. Inter-node fabric behavior remains an open question.
+    platform: One four-socket Xeon Platinum 8354H node, 72 physical cores and four NUMA domains. The strong-scaling
+      benchmark uses approximately 95.6 million particles on a 144³-cell grid.
+    baseline: MPI rank per core versus one threaded MPI rank per socket and one rank threaded across all sockets.
+    report: The authors report a time per step of 5.57 s on one core and 0.160 s at 72 ranks, a 34.8× speedup. At 72
+      cores, one MPI rank per core was 1.6× as fast as one threaded rank per socket and 3.3× as fast as a single threaded
+      rank across all cores.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Sections 3–4 document the scientific
+      checks and scaling benchmark. Experiment dates and independent replication were not established.
+    interpretation: Paired rank and thread tests can expose NUMA and solver costs before purchasing more nodes or assuming
+      parallel efficiency from nominal core count.
+    follow: Repeat on the target CPU topology and across nodes, with rank placement recorded and with the actual particle
+      skew, solver settings and layouts.
+  - title: Interconnect Studio checks reproducible network-topology models
+    org: University of Batna and RLP Laboratory in Biskra
+    authors: Aymen Takie Eddine Selmi, Mohamed Faouzi Zerarka
+    venue: arXiv:2612.47389
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.47389
+    domain: Interconnect topology and modeling
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for discrete topology checks; limited for network performance
+    basis: Closed-form comparisons and a separately written check within the same research support structural properties.
+      The packet simulator simplifies link and traffic behavior.
+    platform: Interconnect Studio 1.2.0, Node.js and browser implementation with 34 built-in network families. No physical
+      fabric is involved in the topology comparisons.
+    baseline: Closed-form literature values, a separately implemented brute-force comparison, and enumerated spanning-tree
+      and trail checks.
+    report: All 476 comparisons across 22 families agreed with expected values, with three connectivity results at the
+      20-second limit retained as bounds even though they matched. The tool distinguishes exact, bounded and unknown
+      results.
+    verified: arXiv lists the paper December 31 and records a December 29 submission. Sections 9–11 identify the version,
+      counting method, limits and repository. Experiment dates and independent replication were not established.
+    interpretation: Use a reproducible graph model to eliminate weak topology candidates before committing to a switch
+      and cabling design. Keep graph connectivity separate from modeled queueing and observed fabric behavior.
+    follow: Compare candidate topologies under the same port budgets and link failures, then calibrate route balance,
+      latency and collective behavior on physical hardware.
+  - title: InvariKV tests bit-reproducible decoding through cache eviction and preemption
+    org: Eastern Institute of Technology, University of Pennsylvania, University of British Columbia, Institute of High
+      Performance Computing in Singapore and University of Science and Technology of China
+    authors: Shankai Chen, Jun Ouyang, Zixiao Jin, Xin Dong, Siyu Zhu, Haisheng Fu, Jiachun Liao, Yang He, Jie Liang
+    venue: arXiv:2612.48839
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48839
+    domain: AI inference reproducibility
+    kind: Paper
+    review: Preprint; peer review not established
+    strength: Moderate for the tested hardware and schedules
+    basis: Real-hardware reproductions and baseline ablations cover six models. The identity claim fixes cache slot
+      count and settings, and accuracy comparisons use particular reasoning sets.
+    platform: One NVIDIA A100 PCIe 40 GB and four logical CPU cores per run. Evaluation includes Qwen and Ministral
+      models, with sequences up to 64k generated tokens.
+    baseline: Same-engine reproducible FP8 cache, reproducible engine modes, and separately the fastest tested non-reproducible
+      vLLM mode.
+    report: At a preset slot count, the authors report bit-identical outputs across tested loads, speculative step sizes
+      and preemption. On the 4B model the 4-bit path was 1.59–1.68× as fast as the reproducible FP8 path. On long chains
+      under memory pressure it reached 1.08–1.32× the fastest vLLM mode they tested.
+    verified: arXiv lists the paper December 31 and records a December 30 submission. Sections 3 and 6–7 document invariants,
+      tests and comparator settings. Experiment dates and independent replication were not established.
+    interpretation: If repeatability matters for audit or model evaluation, pin the cache budget and verify preemption,
+      eviction and speculative paths as well as GPU kernel arithmetic.
+    follow: Repeat under mixed arrivals and across the intended accelerator and runtime versions. Record determinism,
+      task quality and tail latency at each cache budget.
   - title: What Survives Preemption? Validating LLM Post-Training Recovery Across Accelerators
     org: Meta AI
     authors: Loki Chen, Li Han, Tianyi Chen, Gregory B. Rehm, Hongye Xie, Song Yang, Mingfu Liang, Tej Choudhary, Xi
@@ -1154,8 +1571,11 @@
       cost at matched error.
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
-  updated: '2026-12-30'
+  updated: '2026-12-31'
   analysis:
+  - title: Accept inference state offload at the service target
+    published: '2026-12-31'
+    url: /writing/accept-inference-state-offload-at-service-target/
   - title: Buy AI cluster power by commissioned phase
     published: '2026-12-30'
     url: /writing/buy-ai-cluster-power-by-commissioned-phase/

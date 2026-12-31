@@ -62,6 +62,11 @@ layout: base
           </details>
         {% endif %}
         <p><a href="{{ item.url | escape }}" aria-label="Source for {{ item.title | escape }}">Source</a></p>
+        {% if item.sources %}
+          <ul aria-label="Additional primary sources">
+            {% for source in item.sources %}<li><a href="{{ source.url | escape }}">{{ source.label | escape }}</a></li>{% endfor %}
+          </ul>
+        {% endif %}
       </div>
       <div class="pm">
         {% if item.domain %}<b>{{ item.domain | escape }}</b>{% endif %}

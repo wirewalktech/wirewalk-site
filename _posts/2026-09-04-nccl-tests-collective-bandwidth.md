@@ -1,6 +1,7 @@
 ---
 title: "nccl-tests: bus bandwidth, and the one column worth reading"
 date: 2026-09-04
+last_modified_at: "2026-12-31"
 category: Benchmarking
 tags: [NCCL, GPU, Collectives, GPUDirect]
 summary: >-
@@ -28,7 +29,7 @@ only interesting case:
 {% include terminal-figure.html key="nccl-tests-collective-bandwidth" %}
 
 <details class="terminal-source" markdown="1">
-<summary>Read and copy the example as text</summary>
+<summary>Read and copy the build commands</summary>
 
 ```bash
 git clone https://github.com/NVIDIA/nccl-tests
@@ -76,21 +77,14 @@ all-to-all         busbw = algbw × (n-1)/n
 broadcast, reduce  busbw = algbw
 ```
 
-The consequence is the reason `busbw` exists. As you add ranks, `algbw` for a
-fixed message size falls, because there is more work to do per byte. `busbw`
-stays roughly flat, because it is measuring what the wire is doing. That makes
-`busbw` comparable against your hardware's per-link capability and comparable
-between a two-node run and a hundred-node run.
+The correction normalizes collective traffic by rank count. It does not measure a particular NIC, switch port or GPU link. A topology change, an altered transport or a different algorithm can move both bandwidth columns. Use the reported time to evaluate the workload and compare the normalized number with independently observed counters when diagnosing a path.
 
 **Where the factor comes from.** NVIDIA's own [performance notes for nccl-tests](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md) derive it without assuming a ring. Summing `n` buffers and delivering the result to all `n` ranks takes `n-1` additions and `n` assignments per element, and all but at most one of those steps crosses from one rank to another, which makes `2(n-1)` transfers. With `n` ranks that each have bandwidth `B` to the outside, the best possible time for a buffer of size `S` is `S × 2(n-1) / (n × B)`. Solve that for `B` and you have `busbw`. The notes say the result holds for ring, tree or any other algorithm built from point-to-point transfers.
 
 <figure class="lab-figure"><img src="/assets/diagrams/nccl-tests-collective-bandwidth.svg" alt="Bar chart of all-reduce algbw as a percentage of busbw at 2, 4, 8, 16 and 64 ranks, falling from 100 to 51 percent under a flat busbw line." width="960" height="420" loading="lazy" decoding="async"><figcaption><strong>Same hardware, more ranks.</strong> The accent line is busbw, which should not move; the gray bars are the algbw that the same run reports at each rank count.</figcaption></figure>
 
 <div class="note" markdown="1">
-Track `busbw`. Someone reporting that all-reduce "got slower when we scaled up"
-is almost always reading `algbw`, where a decline is arithmetic rather than a
-fault. Compare `busbw` at the same message size across job sizes; if that holds,
-the fabric is behaving.
+Keep elapsed time, correctness and `busbw` together. A stable normalized number is useful for comparison on a fixed test cell. Verify the selected transport and expected physical lanes before using it to characterize the fabric.
 </div>
 
 ## Reading the sweep
@@ -111,6 +105,14 @@ Work out where your gradient all-reduce lands. For a bucketed data-parallel
 setup, the bucket size is the message size, and it is frequently in the region
 where neither regime dominates cleanly. Moving the bucket size is a real tuning
 knob, and this sweep tells you which direction to move it.
+
+## Build a workload-matched acceptance matrix
+
+Collect collective type, message-size distribution and rank placement from the intended application before writing pass criteria. Define cells for each relevant collective, small and large messages, and intra-node versus inter-node placements. Pin the software build, GPU and NIC placement, data type, rank count, clock policy, and cold or warm session for each comparison. Start with repeated low-impact runs on an approved staging allocation.
+
+Record the correctness count, negotiated transport, actual per-link counters, and the distribution of elapsed time across repeats. For sustained workloads, also measure application step time with representative co-traffic. A cell dominated by latency and one dominated by throughput need separate thresholds. A regression in a high-frequency cell can cancel a win on the biggest messages.
+
+The [Moodist preprint](https://arxiv.org/abs/2612.45769) illustrates the value of this matrix. Its authors report a 1 MiB two-rack AllReduce improvement while several large NVL72 AllGather and ReduceScatter cells were near parity with their NCCL baseline. Those are results for the documented hardware, controls and message sizes. See the [research evidence and conditions](/signal/2026-12-28/#research-frontiers-moodist-gpu-collectives-as-cpu-driven-compiled-plans). This acceptance matrix is a planning recommendation. No new hardware measurements were performed for this update.
 
 ## When the plateau is too low
 

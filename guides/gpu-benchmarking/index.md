@@ -75,3 +75,7 @@ Use the [GPU performance evidence worksheet](/assets/lab-tools/gpu-performance-e
 A meaningful acceptance record keeps successful and unsuccessful trials, missing measurements, and remaining limits. Reserve time for a repeat run and document the previous supported configuration before a change. Read the [latest Wirewalk Signal research](/signal/) for new methods to evaluate, or [explore the benchmark service](/services/hpc-ai-benchmarking/) for independent testing support.
 
 [Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
+
+## Evaluate inference state placement
+
+[Compare CPU/GPU state-offload options at a shared service target](/writing/accept-inference-state-offload-at-service-target/). Use the [staging worksheet](/assets/lab-tools/inference-state-offload-acceptance.csv) to record latency attainment, host resource demand and correctness through migration.

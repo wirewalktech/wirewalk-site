@@ -1,0 +1,7 @@
+case_id,scenario,match_conditions,required_evidence,observed_result,evidence_ref,status
+off01,GPU-only baseline,Model precision trace quality and service targets,Offered completed rejected and target-attaining requests,,,not_run
+off02,Supported row-copy comparator,Same GPU count placement trace and service targets,Accepted service rate and CPU link and host memory demand,,,not_run
+off03,CPU-update placement,Same GPU count and host resource envelope as comparator,State correctness and joint service attainment,,,not_run
+off04,Cold initialization,Same initial state input set and startup protocol,Time to validated first response and peak temporary memory,,,not_run
+off05,State migration or reconnect,Supported migration mode and known intended version,Validated next request and no stale-state acceptance,,,not_run
+off06,Alternative hardware bill of materials,Agreed service targets and matched workload across systems,Accepted requests per server-hour with verified cost and resource boundaries,,,not_run
