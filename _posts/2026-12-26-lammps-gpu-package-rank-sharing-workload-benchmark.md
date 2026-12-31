@@ -12,6 +12,8 @@ permalink: /writing/lammps-gpu-package-rank-sharing-workload-benchmark/
 tags: [LAMMPS, Molecular Dynamics, GPU, MPI, HPC, Benchmarking]
 content_type: Technical guide
 domain: Scientific applications
+application: LAMMPS
+app_family: open-scientific-applications
 ---
 
 An accelerator can be underfed by one small molecular simulation rank, even though its memory and compute capacity are nominally sufficient. Alternatively, increasing the number of ranks sharing the accelerator can add costly transfers, CPU contention and MPI communications. LAMMPS has several acceleration packages with materially different runtime models, so the number of GPUs alone is not an adequate performance specification.

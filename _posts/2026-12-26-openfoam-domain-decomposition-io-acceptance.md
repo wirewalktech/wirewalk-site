@@ -12,6 +12,8 @@ permalink: /writing/openfoam-domain-decomposition-io-acceptance/
 tags: [OpenFOAM, CFD, MPI, Parallel Storage, HPC, Benchmarking]
 content_type: Technical guide
 domain: Scientific applications
+application: OpenFOAM
+app_family: open-scientific-applications
 ---
 
 A fluid simulation can have attractive per-iteration scaling and still deliver little usable throughput if partitioning, field output or reconstruction dominate the end-to-end workflow. Domain decomposition affects which ranks exchange boundary data, how cells and work are balanced, and how the application writes its results to the filesystem. Compute-node sizing for CFD should therefore be qualified on completed, accepted field data rather than loop timing alone.

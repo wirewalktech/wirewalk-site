@@ -20,6 +20,7 @@ description: Engineering guides and analysis for HPC, GPUs, AI infrastructure, S
   {% if latest_analysis %}
   <p><strong>Latest Wirewalk Analysis:</strong> <a href="{{ latest_analysis.url | relative_url }}">{{ latest_analysis.title | escape }}</a>. <a href="{{ '/signal/' | append: current_signal.week | append: '/' | relative_url }}">Read the source coverage</a>.</p>
   {% endif %}
+  <p><strong>HPC applications:</strong> <a href="{{ '/applications/' | relative_url }}">Find application-specific testing and optimization guides</a> for engineering simulation, scientific Python, MATLAB, R, open scientific solvers, CPU and GPU architecture.</p>
   <p><strong>Engineering field library:</strong> <a href="/guides/engineering-field-library/">Explore GPU, fabric, storage, Slurm, application and procurement guides</a> organized by engineering task.</p>
   <p><strong>Flagship HPC &amp; AI:</strong> <a href="{{ '/guides/gpu-benchmarking/' | relative_url }}">Start with the GPU benchmarking and troubleshooting guide</a> to select tests, compare configurations and download the evidence worksheet.</p>
   <p><strong>Serving capacity:</strong> <a href="{{ '/writing/audit-inference-goodput-by-service-class/' | relative_url }}">Audit inference goodput by service class</a> with a downloadable acceptance checker, or <a href="{{ '/writing/accept-scientific-pipelines-by-completed-volumes/' | relative_url }}">evaluate scientific GPU pipeline capacity</a>. <a href="{{ '/signal/' | relative_url }}">Follow HPC and AI news and research</a>.</p>
@@ -49,7 +50,7 @@ description: Engineering guides and analysis for HPC, GPUs, AI infrastructure, S
     <summary><h2 id="heading-{{ topic.name | slugify }}">{{ topic.name }} <span class="small muted">· {{ topic.items.size }} articles</span></h2></summary>
     <div class="plist">
       {% for post in topic.items %}
-      <article class="pitem" data-search="{{ post.title | escape }} {{ post.summary | escape }} {{ topic.name | escape }} {{ post.content_type | escape }} {{ post.domain | escape }} {{ post.tags | join: ' ' | escape }}">
+      <article class="pitem" data-search="{{ post.title | escape }} {{ post.summary | escape }} {{ topic.name | escape }} {{ post.content_type | escape }} {{ post.domain | escape }} {{ post.tags | join: ' ' | escape }} {{ post.application | escape }}">
         <div>
           <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
           <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 190 }}</p>
@@ -65,7 +66,7 @@ description: Engineering guides and analysis for HPC, GPUs, AI infrastructure, S
   </details>
   {% endfor %}
   {% if site.posts.size == 0 %}<p class="muted" style="padding:28px 0">No articles yet.</p>{% endif %}
-  <p style="margin-top:32px" class="small muted">By Wirewalk Engineering, Wirewalk Analysis and <a href="{{ '/about/lenny-shovsky/' | relative_url }}">Lenny Shovsky</a>; individual bylines appear with each article.
+  <p style="margin-top:32px" class="small muted">By Wirewalk Engineering, Wirewalk Editorial, Wirewalk Analysis and <a href="{{ '/about/lenny-shovsky/' | relative_url }}">Lenny Shovsky</a>; individual bylines appear with each article.
     <a href="{{ '/writing/topics/' | relative_url }}">Browse by topic</a>.
     <a href="{{ '/services/' | relative_url }}">Research infrastructure services</a>.
     Subscribe by <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>

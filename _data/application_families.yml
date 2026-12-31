@@ -1,0 +1,20 @@
+- id: commercial-simulation
+  title: Commercial engineering simulation
+  short: Ansys, COMSOL, Abaqus and LS-DYNA
+  description: Tune commercial CFD, structural, multiphysics and crash simulation workloads with controlled
+    solver, rank, memory, and license-aware acceptance tests.
+- id: scientific-computing
+  title: Scientific programming and data analysis
+  short: MATLAB, R and Python
+  description: Validate parallel pools, numerical libraries, reproducible scientific pipelines, GPU offload,
+    and process/thread placement in MATLAB, R, Python and their scientific packages.
+- id: open-scientific-applications
+  title: Open scientific and engineering applications
+  short: CFD, molecular dynamics, quantum chemistry and weather
+  description: Benchmark domain-specific codes for molecular dynamics, computational fluid dynamics, electronic
+    structure and weather modeling with scientific correctness checks.
+- id: architecture-optimization
+  title: CPU, GPU and architecture optimization
+  short: NUMA, MPI, compilers, memory and accelerators
+  description: Diagnose memory locality, CPU and GPU placement, library and compiler selection, communication,
+    scheduling and capacity with workload-specific acceptance methods.

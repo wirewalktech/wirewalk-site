@@ -293,7 +293,7 @@ footer{padding:52px 0 32px;background:#fff}
 /* the centered nav is ~512px and cannot shrink: shed the right-hand items
    before it reaches the brand or the buttons, then collapse to the burger */
 @media(max-width:1120px){.nav-r .navlink{display:none}}
-@media(max-width:1040px){
+@media(max-width:1160px){
  .nav-r .navlink{display:none}.burger{display:block}.nav-l{gap:0}
  #hd nav.lk{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
   background:#fff;border-bottom:1px solid var(--ln);padding:6px var(--pad) 14px;
@@ -413,11 +413,11 @@ nav.lk button.on .caret{transform:rotate(180deg);opacity:1}
 #mega a.m span{font-size:13.5px;color:var(--tx3);line-height:1.45;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #mega a.m i{font-style:normal;font:500 11px/1 var(--mono);color:var(--ac);margin-right:7px}
-@media(max-width:1040px){#mega{display:none}}
+@media(max-width:1160px){#mega{display:none}}
 /* below ~560px the brand, the pill button and the burger no longer fit on one
    line, so the call to action moves into the collapsed menu */
 #hd nav.lk .m-cta{display:none}
-@media(max-width:1040px){#hd nav.lk .m-cta{display:flex}}
+@media(max-width:1160px){#hd nav.lk .m-cta{display:flex}}
 @media(max-width:560px){.nav-r .btn{display:none}.nav-r{gap:0}}
 @media(max-width:380px){#hd .bn{display:none}#hd .brand{padding-right:0}}
 /* Approved vector identity: intrinsic dimensions reserve space during loading. */
@@ -439,9 +439,9 @@ footer .brand-logo{width:200px}
 .service-help a{border-bottom:1px solid var(--ln2)}
 
 /* Page-based navigation and readable content without scroll animations. */
-@media(max-width:1040px){#hd nav.lk,#hd nav.lk>a{transition:none;transform:none}#hd nav.lk>a{opacity:1}}
+@media(max-width:1160px){#hd nav.lk,#hd nav.lk>a{transition:none;transform:none}#hd nav.lk>a{opacity:1}}
 html{scroll-behavior:auto}
-nav.lk a[aria-current="page"]{color:var(--tx);background:var(--alt2)}
+nav.lk a[aria-current="page"],nav.lk a[aria-current="location"]{color:var(--tx);background:var(--alt2)}
 [data-rv],.hro,.hero .scopes,.sh h2>span,.sh-split h2>span,
 .sh .eyebrow,.sh-split .eyebrow,.sh p,.sh-split p{opacity:1;transform:none;animation:none;transition:none}
 .skip-link{position:fixed;left:20px;top:-80px;z-index:100;background:var(--tx);color:#fff;padding:10px 18px;border-radius:6px}
@@ -474,5 +474,16 @@ details.topic-group summary{cursor:pointer;color:var(--tx);font-weight:600}
 details.topic-group summary h2,details.topic-group summary h3{display:inline;font-size:21px;line-height:1.4}
 details.topic-group[open] summary{margin-bottom:20px}
 [hidden]{display:none!important}
+
+
+
+.application-families{grid-template-columns:repeat(2,minmax(0,1fr))}
+.application-families>section{background:#fff;padding:26px 24px;min-width:0}
+.application-families h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+.application-families h2 a:hover{text-decoration:underline}
+.application-anchors{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.application-anchors a{display:block;padding:4px 8px;border:1px solid var(--ln2);border-radius:5px;font-size:14px;line-height:1.4}
+.application-anchors a:hover{background:var(--alt)}
+@media(max-width:620px){.application-families{grid-template-columns:1fr}}
 
 </style>

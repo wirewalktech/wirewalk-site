@@ -1,0 +1,4 @@
+<article class="pitem" data-search="{{ include.post.application | escape }} {{ include.post.title | escape }} {{ include.post.summary | escape }} {{ include.post.tags | join: ' ' | escape }}">
+  <div><h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3><p>{{ include.post.summary | default: include.post.description | strip_html | escape }}</p></div>
+  <div class="pm"><b>{{ include.post.application | escape }}</b><span>{{ include.post.content_type | default: "Guide" | escape }}</span><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %b %Y" }}</time></div>
+</article>

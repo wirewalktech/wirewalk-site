@@ -3,6 +3,14 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/a-public-lab-for-research-infrastructure.jpg"
   },
+  "abaqus-explicit-domain-load-balancing": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/abaqus-explicit-domain-load-balancing.jpg"
+  },
+  "abaqus-standard-solver-parallel-scaling": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/abaqus-standard-solver-parallel-scaling.jpg"
+  },
   "accept-hpc-jobs-through-login-maintenance": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/accept-hpc-jobs-through-login-maintenance.jpg"
@@ -38,6 +46,14 @@
   "ansible-linux-patching-canaries": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/ansible-linux-patching-canaries.jpg"
+  },
+  "ansys-fluent-cpu-mpi-scaling": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/ansys-fluent-cpu-mpi-scaling.jpg"
+  },
+  "ansys-mechanical-sparse-solver-memory": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/ansys-mechanical-sparse-solver-memory.jpg"
   },
   "apptainer-mpi-rdma-host-container-compatibility": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -83,6 +99,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/big-data-partitioning-columnar-small-files.jpg"
   },
+  "bioconductor-biocparallel-worker-sizing": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/bioconductor-biocparallel-worker-sizing.jpg"
+  },
   "bounded-mpi-request-window": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/bounded-mpi-request-window.jpg"
@@ -127,9 +147,17 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/compare-gpu-configurations-under-a-power-budget.jpg"
   },
+  "comsol-cluster-parametric-sweep": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/comsol-cluster-parametric-sweep.jpg"
+  },
   "connectx-firmware-management-mft": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/connectx-firmware-management-mft.jpg"
+  },
+  "cp2k-dbcsr-gpu-numa-binding-benchmark": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cp2k-dbcsr-gpu-numa-binding-benchmark.jpg"
   },
   "cuda-gdb-compute-sanitizer-correctness": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -219,6 +247,10 @@
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/gpudirect-storage-direct-path-validation.jpg"
   },
+  "gromacs-gpu-resident-update-ensemble-sizing": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/gromacs-gpu-resident-update-ensemble-sizing.jpg"
+  },
   "gromacs-pme-offload-rank-gpu-qualification": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/gromacs-pme-offload-rank-gpu-qualification.jpg"
@@ -279,6 +311,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/lammps-gpu-package-rank-sharing-workload-benchmark.jpg"
   },
+  "lammps-kokkos-rank-thread-precision-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/lammps-kokkos-rank-thread-precision-qualification.jpg"
+  },
   "linux-cgroup-memory-pressure-triage": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/linux-cgroup-memory-pressure-triage.jpg"
@@ -290,6 +326,10 @@
   "lora-qlora-fine-tuning-memory-quality": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/lora-qlora-fine-tuning-memory-quality.jpg"
+  },
+  "ls-dyna-mpp-decomposition-scaling": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/ls-dyna-mpp-decomposition-scaling.jpg"
   },
   "lustre-client-eviction-recovery-evidence": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
@@ -326,6 +366,14 @@
   "management-network-bmc-isolation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/management-network-bmc-isolation.jpg"
+  },
+  "matlab-gpu-transfer-compute-benchmark": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/matlab-gpu-transfer-compute-benchmark.jpg"
+  },
+  "matlab-parfor-worker-thread-sizing": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/matlab-parfor-worker-thread-sizing.jpg"
   },
   "measure-the-payload-gap-in-optical-fabrics": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -367,6 +415,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/mpi-troubleshooting-playbook.jpg"
   },
+  "mpi4py-rank-binding-reduction-validation": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi4py-rank-binding-reduction-validation.jpg"
+  },
   "nccl-physical-rail-identity-audit": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/nccl-physical-rail-identity-audit.jpg"
@@ -398,6 +450,10 @@
   "nsight-systems-compute-cache-core-analysis": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/nsight-systems-compute-cache-core-analysis.jpg"
+  },
+  "numpy-scipy-blas-fixed-solve-benchmark": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/numpy-scipy-blas-fixed-solve-benchmark.jpg"
   },
   "nvidia-driver-kernel-upgrade-release-unit": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -442,6 +498,10 @@
   "openfoam-domain-decomposition-io-acceptance": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/openfoam-domain-decomposition-io-acceptance.jpg"
+  },
+  "openfoam-pressure-solver-convergence-cost": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/openfoam-pressure-solver-convergence-cost.jpg"
   },
   "openmp-thread-placement-oversubscription-acceptance": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -539,9 +599,17 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/quantized-model-release-acceptance.jpg"
   },
+  "quantum-espresso-mpi-pools-fft-diagonalization": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/quantum-espresso-mpi-pools-fft-diagonalization.jpg"
+  },
   "quantum-switch-port-splitting": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/quantum-switch-port-splitting.jpg"
+  },
+  "r-blas-thread-oversubscription": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/r-blas-thread-oversubscription.jpg"
   },
   "rag-fine-tuning-pretraining-decision": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
@@ -743,6 +811,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/test-hpc-benchmarks-with-blocked-pairs.jpg"
   },
+  "test-hpc-solver-numa-first-touch-memory-placement": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/test-hpc-solver-numa-first-touch-memory-placement.jpg"
+  },
   "test-the-failure-boundary-of-shared-inference-memory": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/test-the-failure-boundary-of-shared-inference-memory.jpg"
@@ -806,6 +878,10 @@
   "who-pays-for-egress-establish-it-behaviourally": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/who-pays-for-egress-establish-it-behaviourally.jpg"
+  },
+  "wrf-mpi-decomposition-io-quilting": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/wrf-mpi-decomposition-io-quilting.jpg"
   },
   "zeek-network-investigation-context": {
     "alt": "Illustration of a monitoring display tracking activity across a system.",

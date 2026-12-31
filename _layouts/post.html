@@ -7,6 +7,12 @@ layout: base
   <header class="art-hd" data-rv>
     <span class="eyebrow">{{ page.category | default: 'Notes' }}{% if page.content_type %} · {{ page.content_type | escape }}{% endif %}</span>
     <h1>{{ page.title }}</h1>
+    {% if page.app_family %}
+    {% assign application_family = site.data.application_families | where: 'id', page.app_family | first %}
+    {% if application_family %}
+    <p class="small"><a href="{{ '/applications/' | relative_url }}">HPC Applications</a> / <a href="{{ '/applications/' | append: page.app_family | append: '/' | relative_url }}">{{ application_family.title | escape }}</a>{% if page.application %} / {{ page.application | escape }}{% endif %}</p>
+    {% endif %}
+    {% endif %}
     {%- if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
     <div class="art-meta">
       {%- assign byline = page.author | default: site.author -%}
@@ -34,8 +40,18 @@ layout: base
 
   {% assign related_count = 0 %}
   {% capture related_links %}
+    {% if page.application %}
+      {% assign same_application = site.posts | where: 'application', page.application %}
+      {% for candidate in same_application %}
+        {% if candidate.url != page.url and related_count < 3 %}
+          <li><a href="{{ candidate.url | relative_url }}">{{ candidate.title }}</a></li>
+          {% assign related_count = related_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
     {% for candidate in site.posts %}
       {% if candidate.url != page.url and related_count < 3 %}
+        {% if page.application and candidate.application == page.application %}{% continue %}{% endif %}
         {% assign shared_topic = false %}
         {% for tag in page.tags %}{% if candidate.tags contains tag %}{% assign shared_topic = true %}{% endif %}{% endfor %}
         {% if shared_topic %}

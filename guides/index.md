@@ -8,6 +8,7 @@ eyebrow: Find the next useful check
 ---
 
 <div class="resource-grid">
+<section class="resource-card"><h2><a href="/applications/">HPC application testing and optimization</a></h2><p>Find solver-specific validation methods, scientific programming guides and CPU, GPU and NUMA tuning.</p></section>
 <section class="resource-card"><h2><a href="/guides/engineering-field-library/">HPC engineering field library</a></h2><p>Accelerator debugging, fabric and storage checks, scientific workloads, and cluster acceptance methods.</p></section>
 <section class="resource-card"><h2><a href="/guides/gpu-benchmarking/">GPU benchmarking and troubleshooting</a></h2><p>Choose a symptom, plan matched workload tests and compare performance, quality and power against acceptance criteria.</p></section>
 <section class="resource-card"><h2><a href="/guides/gpu-waiting/">Our GPUs are waiting on something</a></h2><p>Trace GPU idle time through input, CPU work, device communication and checkpoint I/O, then choose the next useful experiment.</p></section>

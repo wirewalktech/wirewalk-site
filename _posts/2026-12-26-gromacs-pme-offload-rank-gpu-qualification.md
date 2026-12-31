@@ -12,6 +12,8 @@ permalink: /writing/gromacs-pme-offload-rank-gpu-qualification/
 tags: [GROMACS, Molecular Dynamics, GPU, PME, HPC, Benchmarking]
 content_type: Technical guide
 domain: Scientific applications
+application: GROMACS
+app_family: open-scientific-applications
 ---
 
 GROMACS molecular dynamics may assign different computational stages to CPU and GPU resources. Simply raising the GPU count can leave an accelerator waiting on a long-range electrostatics calculation, or create a mismatch between particle-particle (PP) and particle-mesh Ewald (PME) work. A useful infrastructure acceptance test examines the work split, actual task mapping and total physics throughput rather than choosing a GPU count from a peak specification.

@@ -1,0 +1,45 @@
+---
+layout: base
+title: HPC application testing and optimization
+seo_title: HPC Application Testing and Optimization Guides
+description: Application-specific performance guides for Ansys, COMSOL, Abaqus, LS-DYNA, MATLAB, R, Python, scientific solvers, CPU, GPU and NUMA.
+nav_section: applications
+permalink: /applications/
+---
+{% assign application_posts = site.posts | where_exp: "post", "post.app_family != nil" %}
+<section class="sec"><div class="wrap">
+  <div class="sh-split"><div><span class="eyebrow">Scientific and engineering workloads</span><h1>HPC application testing and optimization</h1></div><p>Measure time to an accepted scientific result on the hardware and software you actually deploy. Start with the application, or diagnose the architecture underneath it.</p></div>
+  <div class="g3 application-families">
+  {% for family in site.data.application_families %}
+    {% assign family_posts = application_posts | where: "app_family", family.id %}
+    <section>
+      <h2><a href="{{ '/applications/' | append: family.id | append: '/' | relative_url }}">{{ family.title | escape }}</a></h2>
+      <p>{{ family.description | escape }}</p>
+      <p class="small muted">{{ family_posts.size }} application {% if family_posts.size == 1 %}guide{% else %}guides{% endif %}</p>
+      {% assign apps = family_posts | group_by: "application" | sort: "name" %}
+      {% if apps.size > 0 %}
+        <ul class="application-anchors" aria-label="{{ family.title | escape }} applications">
+          {% for app in apps %}<li><a href="{{ '/applications/' | append: family.id | append: '/' | relative_url }}#app-{{ app.name | slugify }}">{{ app.name | escape }}</a></li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endfor %}
+  </div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+  <div class="sh-split"><div><h2>Choose the right measurement</h2></div><p>Use matched workloads, correctness criteria, software versions and resource accounting. Guides say which procedures were executed, documented or proposed for a staging system.</p></div>
+  <div class="g3">
+    <div><h3>CPU and memory</h3><p>Core counts, SIMD capability, MPI/OpenMP mapping, NUMA locality and peak resident memory.</p><a class="ilink" href="{{ '/applications/architecture-optimization/' | relative_url }}">Architecture tuning</a></div>
+    <div><h3>GPU and accelerators</h3><p>Account for supported solver modes, data transfers, device memory, numerical precision and actual completed results.</p><a class="ilink" href="{{ '/guides/gpu-benchmarking/' | relative_url }}">GPU benchmarking methods</a></div>
+    <div><h3>Scaling and acceptance</h3><p>Compare runtime, throughput, accuracy, resource-hour cost and repeatability. Preserve configuration, data and logs.</p><a class="ilink" href="{{ '/guides/cluster-acceptance/' | relative_url }}">Cluster acceptance</a></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sh-split"><h2>Latest application guides</h2><p>{{ application_posts.size }} application guides across the collections. <a href="{{ '/writing/' | relative_url }}">Search all Wirewalk articles</a>.</p></div>
+  <div class="plist">
+  {% for post in application_posts limit: 12 %}
+    {% include application-card.html post=post %}
+  {% endfor %}
+  </div>
+  <p>For new infrastructure research and design decisions, follow <a href="{{ '/signal/' | relative_url }}">Wirewalk Signal</a> or <a href="{{ '/subscribe/' | relative_url }}">subscribe to the article feed</a>.</p>
+</div></section>

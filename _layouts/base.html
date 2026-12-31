@@ -89,7 +89,7 @@
   "inLanguage": "en",
   "author": {
     "@type": "{% if page.author %}Organization{% else %}Person{% endif %}",
-    "@id": {% if page.author %}{{ byline_url | absolute_url | append: '#analysis' | jsonify }}{% else %}{{ byline_url | absolute_url | append: '#person' | jsonify }}{% endif %},
+    "@id": {% if page.author %}{% if page.author == 'Wirewalk Editorial' %}{{ byline_url | absolute_url | append: '#editorial' | jsonify }}{% else %}{{ byline_url | absolute_url | append: '#analysis' | jsonify }}{% endif %}{% else %}{{ byline_url | absolute_url | append: '#person' | jsonify }}{% endif %},
     "name": {{ byline | jsonify }},{% unless page.author %}
     "jobTitle": {{ site.author_role | jsonify }},{% endunless %}
     "url": {{ byline_url | absolute_url | jsonify }}

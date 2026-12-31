@@ -10,6 +10,8 @@ permalink: /guides/engineering-field-library/
 
 Use this collection to choose commissioning checks, diagnose workload constraints or design a defensible acceptance test. The guides distinguish documented procedures, worked planning models and actual local execution; none claim a physical cluster was tested without evidence.
 
+**[HPC application testing and optimization](/applications/)** — find software-specific guides for engineering solvers, numerical and statistical libraries, scientific applications, and CPU/GPU architecture.
+
 ## GPU, accelerator and inference engineering
 {: #gpu-accelerators}
 

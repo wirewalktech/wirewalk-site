@@ -1,11 +1,12 @@
 {%- assign active = page.nav_section -%}
 {%- if page.layout == 'post' or page.url contains '/writing/' -%}{%- assign active = 'writing' -%}{%- endif -%}
+{%- if page.application or page.url contains '/applications/' -%}{%- assign active = 'applications' -%}{%- endif -%}
 {%- if page.url contains '/services/' -%}{%- assign active = 'services' -%}{%- endif -%}
 {%- if page.url contains '/about/' -%}{%- assign active = 'experience' -%}{%- endif -%}
 <header id="hd"><div class="wrap nav">
   <div class="nav-l"><a href="{{ '/' | relative_url }}" class="brand" aria-label="Wirewalk home"{% if page.is_home %} aria-current="page"{% endif %}><img class="brand-logo" src="{{ '/assets/brand/wirewalk/wirewalk.svg' | relative_url }}" alt="Wirewalk" width="2034" height="375"></a></div>
   <div class="nav-c"><nav class="lk" id="lk" aria-label="Main navigation">
-    {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if active == item.section %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif active == item.section %} aria-current="location"{% endif %}>{{ item.title }}</a>{% endfor %}
     <a class="m-cta" href="{{ '/contact/' | relative_url }}"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
   </nav></div>
   <div class="nav-r"><a href="{{ '/contact/' | relative_url }}" class="btn btn-g btn-sm"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a></div>
