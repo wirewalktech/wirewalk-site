@@ -63,7 +63,13 @@ Both terminal captures above come from a Slurm 25.11 controller with eight nodes
 - Under simulated storage pressure, a job carrying I/O tokens waited with reason `Licenses` while an untagged job started, and it ran once the pressure cleared.
 - A job asking for trusted nodes avoided the node the trust score had marked suspect.
 
-That is a functional test, not a production record. The tools have not yet run on a production-size cluster, the GPFS probe has not been run against a live filesystem, job fingerprints have not been run against a live accounting database, and the Slinky controller has not been run against Kubernetes. The repository's README states the status of each piece and includes the scripts to repeat every check.
+That is a functional test, not a production record. The tools have not yet run on a production-size cluster, the kernel probes have not been loaded into a kernel, the GPFS probe has not been run against a live filesystem, job fingerprints have not been run against a live accounting database, and the Slinky controller has not been run against Kubernetes. The repository's README states the status of each piece and includes the scripts to repeat every check.
+
+## Kernel probes
+
+A second set of tools runs on the compute nodes as eBPF programs and gives the scheduler facts only the kernel has: [what each job is doing to GPFS, Lustre and NFS](https://research.wirewalk.com/tools/slurm/kernel/), when it last wrote a checkpoint, hardware faults as they happen, what an out-of-memory victim's memory was made of, which user programs are running outside any job, and network traffic and power per job. There is also an experimental sched_ext scheduler that runs job tasks ahead of system daemons.
+
+These have a different status from the tools above. The programs compile clean and their user-space side is unit-tested, but none has been loaded into a kernel yet. The repository includes a self-test that loads them on one node, exercises them and unloads them in about ten seconds. I describe the design and its limits in [What the kernel knows about a Slurm job that the scheduler does not](/writing/slurm-ebpf-per-job-kernel-visibility/).
 
 ## Where to start
 
