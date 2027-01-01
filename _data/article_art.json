@@ -7,6 +7,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/abaqus-explicit-domain-load-balancing.jpg"
   },
+  "abaqus-explicit-odb-output-cadence-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/abaqus-explicit-odb-output-cadence-validation.jpg"
+  },
   "abaqus-standard-solver-parallel-scaling": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/abaqus-standard-solver-parallel-scaling.jpg"
@@ -55,9 +59,17 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/ansys-fluent-cpu-mpi-scaling.jpg"
   },
+  "ansys-fluent-native-gpu-remap-acceptance": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/ansys-fluent-native-gpu-remap-acceptance.jpg"
+  },
   "ansys-hfss-discrete-sweep-versus-distributed-memory": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/ansys-hfss-discrete-sweep-versus-distributed-memory.jpg"
+  },
+  "ansys-mechanical-modal-lanczos-solver-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/ansys-mechanical-modal-lanczos-solver-validation.jpg"
   },
   "ansys-mechanical-sparse-solver-memory": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -151,6 +163,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/ceph-erasure-coded-data-pool-acceptance.jpg"
   },
+  "cephfs-mds-standby-replay-failover-acceptance": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/cephfs-mds-standby-replay-failover-acceptance.jpg"
+  },
   "cgroup-io-controller-checkpoint-isolation": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/cgroup-io-controller-checkpoint-isolation.jpg"
@@ -174,6 +190,10 @@
   "comsol-cluster-parametric-sweep": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/comsol-cluster-parametric-sweep.jpg"
+  },
+  "comsol-solid-mechanics-iterative-multigrid-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/comsol-solid-mechanics-iterative-multigrid-validation.jpg"
   },
   "connectx-firmware-management-mft": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -335,6 +355,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/hpl-mxp-mixed-precision.jpg"
   },
+  "hugetlb-numa-reservation-admission": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hugetlb-numa-reservation-admission.jpg"
+  },
   "incident-containment-preserve-recovery": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/incident-containment-preserve-recovery.jpg"
@@ -350,6 +374,10 @@
   "infiniband-lid-budget-lmc": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/infiniband-lid-budget-lmc.jpg"
+  },
+  "infiniband-pkey-membership-acceptance": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/infiniband-pkey-membership-acceptance.jpg"
   },
   "intel-oneapi-compiler-gdb-optimized-debugging": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -382,6 +410,10 @@
   "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.jpg"
+  },
+  "kubernetes-podresources-gpu-assignment-audit": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/kubernetes-podresources-gpu-assignment-audit.jpg"
   },
   "kubernetes-security-boundaries": {
     "alt": "Illustration of a protective boundary around a computing system.",
@@ -547,6 +579,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numba-prange-race-correctness-thread-scaling.jpg"
   },
+  "numpy-reduction-accumulator-layout-accuracy": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/numpy-reduction-accumulator-layout-accuracy.jpg"
+  },
   "numpy-scipy-blas-fixed-solve-benchmark": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/numpy-scipy-blas-fixed-solve-benchmark.jpg"
@@ -618,6 +654,10 @@
   "osu-micro-benchmarks": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/osu-micro-benchmarks.jpg"
+  },
+  "pandas-scientific-chunk-aggregation-correctness": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/pandas-scientific-chunk-aggregation-correctness.jpg"
   },
   "parallel-data-analysis-skew-shuffle": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
@@ -811,6 +851,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-fft-worker-spectral-batch-validation.jpg"
   },
+  "scipy-superlu-column-ordering-fill-acceptance": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-superlu-column-ordering-fill-acceptance.jpg"
+  },
   "selinux-denials-without-disabling": {
     "alt": "Illustration of a protective boundary around a computing system.",
     "src": "/assets/article-art/selinux-denials-without-disabling.jpg"
@@ -854,6 +898,10 @@
   "slurm-efficiency-accounting-traps": {
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
     "src": "/assets/article-art/slurm-efficiency-accounting-traps.jpg"
+  },
+  "slurm-elastic-node-resume-readiness-acceptance": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/slurm-elastic-node-resume-readiness-acceptance.jpg"
   },
   "slurm-fair-tree-allocation-decay-review": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -930,6 +978,10 @@
   "suricata-ips-controlled-rollout": {
     "alt": "Illustration of a monitoring display tracking activity across a system.",
     "src": "/assets/article-art/suricata-ips-controlled-rollout.jpg"
+  },
+  "sympy-lambdify-cse-scientific-kernel-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/sympy-lambdify-cse-scientific-kernel-qualification.jpg"
   },
   "test-cpu-gpu-storage-ownership-handover": {
     "alt": "Illustration of three linked flash storage servers.",

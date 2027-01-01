@@ -47,7 +47,7 @@ If a controlled input change reduces the waiting interval and improves accepted 
 - **[Prove the selected communication path](/writing/ucx-transport-gpu-memory-debugging/)** and **[check rail utilization](/writing/mpi-multirail-multileg/).** Align before/after counter intervals with the job and verify transport selection rather than relying on inventory.
 - **[Investigate hung or poorly scaling distributed jobs](/guides/distributed-jobs/)**. Determine which rank or phase stops making progress before using a stress test.
 
-Record both isolated collective behavior and application scaling. At a fixed amount of work, strong-scaling speedup is baseline time divided by candidate time; efficiency divides that speedup by the ratio of candidate to baseline accelerator counts. For weak scaling, keep the work assigned per accelerator comparable and report total throughput and time separately. Neither measure removes quality or placement differences.
+Use the [offline strong-scaling acceptance screen](/guides/strong-scaling-gate/) to retain failed blocks and compare minimum speedup and worst allocation-hour overhead with predeclared thresholds. Record both isolated collective behavior and application scaling. At a fixed amount of work, strong-scaling speedup is baseline time divided by candidate time; efficiency divides that speedup by the ratio of candidate to baseline accelerator counts. For weak scaling, keep the work assigned per accelerator comparable and report total throughput and time separately. Neither measure removes quality or placement differences.
 
 ## 4. Reliability and recovery
 {: #reliability}

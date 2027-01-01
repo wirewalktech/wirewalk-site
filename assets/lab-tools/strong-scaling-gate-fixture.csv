@@ -1,0 +1,13 @@
+block,configuration,work_id,units,seconds,status
+b1,base,fixed-synthetic-v1,4,100,accepted
+b2,base,fixed-synthetic-v1,4,104,accepted
+b3,base,fixed-synthetic-v1,4,96,accepted
+b1,layout-a,fixed-synthetic-v1,8,56,accepted
+b2,layout-a,fixed-synthetic-v1,8,58,accepted
+b3,layout-a,fixed-synthetic-v1,8,54,accepted
+b1,layout-b,fixed-synthetic-v1,8,75,accepted
+b2,layout-b,fixed-synthetic-v1,8,78,accepted
+b3,layout-b,fixed-synthetic-v1,8,73,accepted
+b1,layout-c,fixed-synthetic-v1,8,49,accepted
+b2,layout-c,fixed-synthetic-v1,8,51,failed
+b3,layout-c,fixed-synthetic-v1,8,,not_run

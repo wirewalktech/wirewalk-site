@@ -58,6 +58,7 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Observe both cooling boundaries in a hybrid-cooled GPU rack](/writing/observe-liquid-cooled-gpu-rack-boundaries/).** Use synchronized facility and IT evidence to distinguish thermal headroom from workload or telemetry problems.
 - **[Plan GPU fleet acceptance sampling without hiding defective nodes](/writing/plan-gpu-fleet-acceptance-sampling/).** Use exact sampling arithmetic for expensive tests without treating a clean sample as proof that every GPU node is healthy.
 - **[Size HPC capacity by surviving failure domains, not spare GPU totals](/writing/size-hpc-capacity-by-failure-domain/).** Make the largest eligible job and simultaneous group count visible in normal and degraded cluster states.
+- **[Strong-scaling allocation gate](/guides/strong-scaling-gate/).** Download an offline matched-run decision screen with a synthetic register and explicit failed-run handling.
 - **[Use blocked A/B pairs to avoid misleading HPC benchmark gains](/writing/test-hpc-benchmarks-with-blocked-pairs/).** Reduce confounding from rack choice, cache state and time of day when comparing two HPC software configurations.
 
 [All articles](/writing/) · [Problem-based guides](/guides/) · [Wirewalk Signal](/signal/)
