@@ -20,6 +20,15 @@ categories:
 - Systems Management
 - Infrastructure Management
 resources:
+- title: HPC acceptance scope coverage gate
+  url: /guides/acceptance-scope-coverage/
+  themes:
+  - architecture-procurement
+  - benchmarking
+  download: /assets/lab-tools/acceptance-scope-coverage.py
+  category: HPC Architecture
+  type: Downloadable tool
+  description: Audit a frozen workload, hardware cohort, scenario and revision roster against approved passing run declarations.
 - title: HPC acceptance release planner
   url: /guides/acceptance-release-planner/
   themes:

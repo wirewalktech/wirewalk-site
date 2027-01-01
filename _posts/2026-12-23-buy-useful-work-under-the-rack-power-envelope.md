@@ -39,3 +39,5 @@ For serving, record accepted requests or useful tokens per second together with 
 A power cap may alter clocks, memory behavior and communication overlap; it may also move the bottleneck to CPU memory or the network. Compare job shapes, queue delay and failure recovery. Rerun after a material firmware or scheduling-policy change, and retain the previously accepted configuration until the relevant gates pass.
 
 The companion [power-envelope comparison guide](/writing/compare-gpu-configurations-under-a-power-budget/) provides an offline screen and matched-run data contract. It is a way to evaluate observed results, not to prescribe power settings. The final test should be a repeatable acceptance artifact that a buyer, operator and supplier can all inspect. That is more useful than discovering after commissioning that the advertised accelerator capacity cannot deliver the required work within the site's actual power envelope.
+
+**Related acceptance guide:** [Coincident rack power windows and aligned load excursions](/writing/qualify-gpu-rack-coincident-power-excursions/).

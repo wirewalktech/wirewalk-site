@@ -95,3 +95,5 @@ For performance qualification, use controlled files with the same schema, row co
 Promote a chunk size only when row and valid-value totals match the ingest manifest, per-group results remain within tolerance across alternative chunk boundaries, memory fits the allocation and end-to-end throughput improves. Write the output to a new temporary location and validate the complete group set before atomically publishing it on a filesystem that supports the intended operation. Retain the previous schema, chunk size, missing policy and result manifest as rollback evidence.
 
 For binary result tables consider the [PyArrow Parquet row-group test](/writing/pyarrow-parquet-scientific-scan-rowgroup-validation/). When scaling task distribution rather than a single reader, use the [Dask array task overhead guide](/writing/dask-array-chunk-task-overhead-hpc/) to measure the scheduler boundary independently. The count/sum contract still applies to every distributed partition.
+
+**Related acceptance guide:** [Partition-safe time alignment with an as-of join and tolerance halo](/writing/pandas-asof-partition-halo-acceptance/).

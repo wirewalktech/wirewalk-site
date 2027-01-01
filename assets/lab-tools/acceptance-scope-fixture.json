@@ -1,0 +1,63 @@
+{
+  "schema": "wirewalk-scope-coverage-v1",
+  "campaign": "synthetic-campaign",
+  "cells": [
+    {
+      "cell_id": "solver-a-normal",
+      "workload": "solver-a",
+      "cohort": "cohort-a",
+      "scenario": "normal",
+      "revision": "candidate-1",
+      "required_runs": [
+        "r01",
+        "r02"
+      ]
+    },
+    {
+      "cell_id": "solver-a-degraded",
+      "workload": "solver-a",
+      "cohort": "cohort-b",
+      "scenario": "degraded",
+      "revision": "candidate-1",
+      "required_runs": [
+        "r03",
+        "r04"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "cell_id": "solver-a-normal",
+      "workload": "solver-a",
+      "cohort": "cohort-a",
+      "scenario": "normal",
+      "revision": "candidate-1",
+      "run_id": "r01",
+      "status": "pass",
+      "review": "approved",
+      "evidence": "synthetic-r01"
+    },
+    {
+      "cell_id": "solver-a-normal",
+      "workload": "solver-a",
+      "cohort": "cohort-a",
+      "scenario": "normal",
+      "revision": "candidate-1",
+      "run_id": "r02",
+      "status": "pass",
+      "review": "approved",
+      "evidence": "synthetic-r02"
+    },
+    {
+      "cell_id": "solver-a-degraded",
+      "workload": "solver-a",
+      "cohort": "cohort-b",
+      "scenario": "degraded",
+      "revision": "candidate-1",
+      "run_id": "r03",
+      "status": "pass",
+      "review": "pending",
+      "evidence": "synthetic-r03"
+    }
+  ]
+}

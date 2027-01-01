@@ -107,3 +107,5 @@ Choose a small initial group covering the relevant hardware classes and workload
 The final release record should identify the booted stack, test evidence, rollout population and rollback result. That lets the next administrator determine whether a failure is an application issue or a node running a different qualified configuration.
 
 For enforcing the resulting allocation boundary, see [Slurm GPU isolation validation](/writing/slurm-cgroup-v2-gpu-isolation-validation/). An upgrade is complete when the service works through that boundary, not when the installer exits successfully.
+
+**Related acceptance guide:** [Early-boot dependency closure by hardware cohort](/writing/dracut-initramfs-hardware-cohort-gates/).

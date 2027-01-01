@@ -60,3 +60,5 @@ Use statuses such as not collected, not run, failed, accepted, and accepted with
 This method produces a re-reviewable artifact linking engineering facts to release decisions. It is an acceptance-record design, not a guarantee of SBOM coverage, system integrity or regulatory compliance. The provided CSV is a blank register for private use, not collected production evidence.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#acceptance).
+
+**Companion tool:** [Audit mandatory workload and hardware test-cell coverage](/guides/acceptance-scope-coverage/) against the frozen run roster before releasing capacity.

@@ -100,3 +100,5 @@ Roll out in small groups selected across relevant hardware classes. Watch for re
 The useful release record is concise: image identity, manifest, canary evidence, rollout population and rollback result. Another administrator should be able to tell what a node will become after provisioning without remembering the terminal session that created the image.
 
 For the state that deliberately stays outside an image, see [node-local state and reimaging](/writing/node-local-state-and-the-reimage-that-erases-it/).
+
+**Related acceptance guide:** [Per-node rendered-overlay acceptance in Warewulf](/writing/warewulf-overlay-render-admission/).

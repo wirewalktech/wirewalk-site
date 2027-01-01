@@ -122,6 +122,13 @@
     "software-environments",
     "schedulers"
   ],
+  "/writing/apptainer-sif-signer-admission/": [
+    "software-environments",
+    "security",
+    "provisioning",
+    "reliability",
+    "parallel-programming"
+  ],
   "/writing/audit-inference-goodput-by-service-class/": [
     "benchmarking",
     "ai-inference",
@@ -255,13 +262,32 @@
     "reliability",
     "schedulers"
   ],
+  "/writing/commission-cdu-coolant-quality-evidence-chain/": [
+    "facilities",
+    "architecture-procurement",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/commission-juniper-qfx5250-for-helios/": [
     "networking",
     "accelerators"
   ],
+  "/writing/commission-liquid-cooled-rack-dew-point-margin/": [
+    "facilities",
+    "architecture-procurement",
+    "benchmarking",
+    "observability",
+    "reliability"
+  ],
   "/writing/commission-modular-ai-capacity-job-by-job/": [
     "analysis",
     "accelerators",
+    "benchmarking"
+  ],
+  "/writing/compare-ai-data-center-site-water-intensity/": [
+    "facilities",
+    "architecture-procurement",
+    "economics",
     "benchmarking"
   ],
   "/writing/compare-checkpoint-tails-under-mixed-load/": [
@@ -384,6 +410,12 @@
     "architecture-procurement",
     "schedulers",
     "software-environments"
+  ],
+  "/writing/dracut-initramfs-hardware-cohort-gates/": [
+    "provisioning",
+    "os-kernel",
+    "hardware",
+    "reliability"
   ],
   "/writing/ecmp-hash-entropy-gpu-fabrics/": [
     "networking",
@@ -515,6 +547,12 @@
     "hardware",
     "os-kernel",
     "benchmarking"
+  ],
+  "/writing/hpc-machine-id-clone-admission/": [
+    "provisioning",
+    "os-kernel",
+    "security",
+    "reliability"
   ],
   "/writing/hpc-rack-meter-energy-boundary-reconciliation/": [
     "facilities",
@@ -846,6 +884,12 @@
     "hardware",
     "parallel-programming"
   ],
+  "/writing/numpy-lstsq-rank-physical-observable-acceptance/": [
+    "applications",
+    "hardware",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/numpy-reduction-accumulator-layout-accuracy/": [
     "applications",
     "benchmarking"
@@ -988,6 +1032,13 @@
     "networking",
     "parallel-programming"
   ],
+  "/writing/pandas-asof-partition-halo-acceptance/": [
+    "applications",
+    "storage",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/pandas-scientific-chunk-aggregation-correctness/": [
     "applications",
     "storage"
@@ -1113,6 +1164,14 @@
   "/writing/qualify-gpu-fabric-optics-with-fec/": [
     "networking",
     "accelerators"
+  ],
+  "/writing/qualify-gpu-rack-coincident-power-excursions/": [
+    "facilities",
+    "architecture-procurement",
+    "benchmarking",
+    "observability",
+    "ai-training",
+    "reliability"
   ],
   "/writing/qualify-linux-resctrl-memory-bandwidth-isolation/": [
     "architecture-procurement",
@@ -1254,6 +1313,12 @@
     "ai-training",
     "benchmarking"
   ],
+  "/writing/scipy-eigsh-shift-invert-eigenspace-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scipy-fft-worker-spectral-batch-validation/": [
     "applications",
     "hardware",
@@ -1266,6 +1331,13 @@
   "/writing/scipy-rectilinear-interpolation-block-validation/": [
     "applications",
     "hardware"
+  ],
+  "/writing/scipy-sobol-block-replay-ensemble-acceptance/": [
+    "applications",
+    "schedulers",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/scipy-sos-streaming-filter-state-acceptance/": [
     "applications",
@@ -1535,6 +1607,13 @@
     "benchmarking",
     "ai-inference",
     "accelerators"
+  ],
+  "/writing/warewulf-overlay-render-admission/": [
+    "provisioning",
+    "os-kernel",
+    "security",
+    "networking",
+    "reliability"
   ],
   "/writing/when-storage-is-actually-the-fabric/": [
     "networking",

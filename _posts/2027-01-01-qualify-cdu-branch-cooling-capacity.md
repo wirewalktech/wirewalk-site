@@ -75,3 +75,5 @@ Wirewalk executed the arithmetic locally with Python 3.12.16 on January 1, 2027.
 A failed gate is a hold on the affected rack's capacity commitment, even if aggregate cooling is sufficient. Return the installation to its approved baseline using the commissioning procedure and obtain a corrective plan. Requalify the actual corrected configuration, including the affected neighboring branches. Nothing in this procedure establishes a universal CDU sizing factor.
 
 For the complementary telemetry boundary, see [Observe both cooling boundaries in a hybrid-cooled GPU rack](/writing/observe-liquid-cooled-gpu-rack-boundaries/) and the [engineering field library](/guides/engineering-field-library/).
+
+**Related acceptance guide:** [Fluid-quality evidence and traceable charge revisions](/writing/commission-cdu-coolant-quality-evidence-chain/).

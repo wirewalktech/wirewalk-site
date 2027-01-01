@@ -60,6 +60,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 ## Cluster procurement, architecture and acceptance
 {: #acceptance}
 
+- **[HPC acceptance scope coverage gate](/guides/acceptance-scope-coverage/).** Audit exact workload, cohort, scenario and revision coverage before interpreting acceptance results.
+
 - **[HPC paired performance margin gate](/guides/paired-performance-margin-gate/).** Audit a predeclared slowdown threshold across independently sampled, matched benchmark blocks with explicit failed-result and tie handling.
 
 - **[Audit checkpoint capacity and retention](/guides/checkpoint-capacity-envelope/).** Model simultaneous generation reservations, failed writes and retention gaps rather than sizing by final checkpoint bytes.

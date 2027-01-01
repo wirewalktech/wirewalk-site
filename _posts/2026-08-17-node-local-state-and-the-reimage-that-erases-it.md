@@ -187,3 +187,5 @@ answer rather than depending on whether anyone remembered.
 | Image file present, no effect | Wrong path inside the tree, or wrong mode | assert content and mode from the image |
 
 Before closing the repair, check the copy that the next rebuild will read. A correct file on today's running node will not survive if the provisioning source still contains the old version.
+
+**Related acceptance guide:** [Generic image machine-identity admission checks](/writing/hpc-machine-id-clone-admission/).

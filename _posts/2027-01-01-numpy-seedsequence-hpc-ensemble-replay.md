@@ -89,3 +89,5 @@ Record completed task IDs, attempt IDs, result checksums, and configuration fing
 Once random streams and replay pass, compare end-to-end valid replica throughput across CPU counts and job layouts. Report queue delay separately; count only unique validated scientific results toward core-hour or GPU-hour efficiency. For asynchronous reductions, compare the aggregate against a reproducible reference with a scientifically justified tolerance; task-level replay does not force an identical accumulation order. Preserve baseline inputs, seed manifest and previous executable until the replacement passes.
 
 Related: [mpi4py rank binding and reduction validation](/writing/mpi4py-rank-binding-reduction-validation/), [Numba race correctness](/writing/numba-prange-race-correctness-thread-scaling/), and the [scientific computing application collection](/applications/scientific-computing/).
+
+**Related acceptance guide:** [Preserving a coupled Sobol quadrature design across retries](/writing/scipy-sobol-block-replay-ensemble-acceptance/).

@@ -118,3 +118,5 @@ Repeat acceptance after changing Slurm, MPI, the container runtime, the kernel o
 Keep native and container results in the supported-combination table, with the tested launch command. A researcher can then choose a known configuration, and the next two-node failure has a matching baseline to compare.
 
 Read next: [A distributed Slurm job is running but making no progress: a debugging sequence](/writing/slurm-distributed-job-hangs-launch-ranks-fabric/), [NVIDIA containers under Slurm: operating Enroot and Pyxis as a supported service](/writing/nvidia-enroot-pyxis-slurm-container-pipeline/).
+
+**Related acceptance guide:** [Signature scope and approved signers before container admission](/writing/apptainer-sif-signer-admission/).

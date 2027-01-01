@@ -70,3 +70,5 @@ For rollback, restore the original APDL input and modal extractor, preserve the 
 - [Ansys 2025 R2 theory reference: eigenvalue and eigenvector extraction](https://ansyshelp.ansys.com/public/views/secured/corp/v252/en/ans_thry/thy_tool13.html)
 - [Ansys Mechanical direct sparse memory and scratch sizing](/writing/ansys-mechanical-sparse-solver-memory/)
 - [Test HPC solver NUMA and first-touch placement](/writing/test-hpc-solver-numa-first-touch-memory-placement/)
+
+**Related acceptance guide:** [An open sparse eigenproblem known-answer and eigenspace check](/writing/scipy-eigsh-shift-invert-eigenspace-acceptance/).

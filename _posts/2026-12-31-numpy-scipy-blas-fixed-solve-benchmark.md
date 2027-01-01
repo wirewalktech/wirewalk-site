@@ -101,3 +101,5 @@ Choose the layout with the best accepted cases per allocated core-hour that fits
 - [SciPy, scipy.linalg.solve](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve.html)
 - [NumPy, Global configuration options](https://numpy.org/doc/stable/reference/global_state.html)
 - [threadpoolctl project documentation](https://github.com/joblib/threadpoolctl)
+
+**Related acceptance guide:** [Rank-threshold decisions for least-squares workloads](/writing/numpy-lstsq-rank-physical-observable-acceptance/).
