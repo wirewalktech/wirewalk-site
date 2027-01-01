@@ -123,3 +123,5 @@ Test cancellation during stage-in, computation and stage-out using disposable da
 Only mark the job complete when a fresh allocation can read and validate the published result without the original local disk. Researchers can then rely on the completion status even after the compute node is rebuilt.
 
 Read next: [Storage Scale has free space, but the job cannot write: filesets, inodes and quotas](/writing/storage-scale-filesets-inodes-quota-troubleshooting/), [Distributed AI checkpoints: storage performance and restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/).
+
+Related engineering method: [Budget copy-on-write headroom before using reflinks for HPC checkpoints](/writing/hpc-checkpoint-reflink-cow-capacity-qualification/).

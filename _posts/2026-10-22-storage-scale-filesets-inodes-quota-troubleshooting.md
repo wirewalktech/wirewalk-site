@@ -131,3 +131,5 @@ Do not delete broadly by age from a shared tree. Recent access time may not refl
 Close the incident by repeating the failed operation under the original identity and environment. Record the specific binding constraint, the change made and the resulting job behavior. Keep that explanation with the job record so a later write failure can be compared against the same constraint.
 
 Read next: [Node-local scratch under Slurm: stage data without losing the result](/writing/slurm-node-local-scratch-staging-result-publication/), [GPFS multihomed storage: when ARP filtering hides a second RDMA path](/writing/gpfs-multihomed-storage-arp-source-routing/).
+
+Related engineering method: [Find deleted-but-open checkpoint files consuming HPC scratch space](/writing/hpc-scratch-deleted-open-checkpoint-capacity/).

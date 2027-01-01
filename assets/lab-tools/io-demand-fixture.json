@@ -1,0 +1,15 @@
+{
+  "cohort": "synthetic-checkpoint-replay",
+  "window_ms": 250,
+  "window_count": 3,
+  "sources": ["solver-a", "solver-b"],
+  "caps_per_second": {"read_bytes": 40000, "write_bytes": 60000, "metadata_ops": 200},
+  "rows": [
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-a","window":0,"read_bytes":1000,"write_bytes":9000,"metadata_ops":20},
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-b","window":0,"read_bytes":1000,"write_bytes":1000,"metadata_ops":15},
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-a","window":1,"read_bytes":5000,"write_bytes":6000,"metadata_ops":30},
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-b","window":1,"read_bytes":4000,"write_bytes":12000,"metadata_ops":25},
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-a","window":2,"read_bytes":1000,"write_bytes":1000,"metadata_ops":0},
+    {"cohort":"synthetic-checkpoint-replay","source":"solver-b","window":2,"read_bytes":3000,"write_bytes":3000,"metadata_ops":10}
+  ]
+}

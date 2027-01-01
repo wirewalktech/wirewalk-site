@@ -64,6 +64,7 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 
 - **[HPC paired performance margin gate](/guides/paired-performance-margin-gate/).** Audit a predeclared slowdown threshold across independently sampled, matched benchmark blocks with explicit failed-result and tie handling.
 
+- **[Audit simultaneous I/O demand](/guides/io-demand-envelope/).** Check a complete synchronized job cohort against declared directional byte and metadata rate caps without confusing concurrent and independent peaks.
 - **[Audit checkpoint capacity and retention](/guides/checkpoint-capacity-envelope/).** Model simultaneous generation reservations, failed writes and retention gaps rather than sizing by final checkpoint bytes.
 
 - **[HPC accepted-result tariff audit](/guides/accepted-result-tariff-audit/).** Compare fixed per-allocation tariffs on one complete accepted scientific cohort, including rounded quanta, failed attempts, duplicates and fixed charges.

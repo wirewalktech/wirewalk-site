@@ -100,3 +100,5 @@ For performance, match the actual input and output token-length distributions, a
 ## Keep the model format and rollback together
 
 Approve deployment as a set: prompt/template contract, tokenizer assets, weights, engine and interface policy. Rollback should restore that compatible set and route staging traffic back to the previous validated configuration. Do not roll back weights while leaving an incompatible tokenizer or prompt rendering layer live. Keep a golden-request smoke test as a release gate, and require review when any artifact changes. Related methods include [vLLM prefix-cache residency](/writing/vllm-prefix-cache-residency-acceptance/) and [inference goodput by service class](/writing/audit-inference-goodput-by-service-class/).
+
+Related engineering method: [Accept offline model snapshots by content, not a warm cache](/writing/offline-model-snapshot-release-contract/).

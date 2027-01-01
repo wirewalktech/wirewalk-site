@@ -102,3 +102,5 @@ For stateless compatible candidates the fastest rollback may be re-pinning routi
 Promote only if requested and served versions agree, manifest inputs are independently verified, all relevant replicas are ready, reference outputs pass, measured request outcomes satisfy the predeclared latency and error gates, and rollback is rehearsed. Reject any unreported default version selection, absent old-version rollback path, or unqualified out-of-memory response. Archive the API checks, manifest digests, offered arrival profile and observed run data; distinguish expected fixture behavior from results actually observed. A model release is complete only when the request and the approved model meet at the right version boundary.
 
 Related: [Triton dynamic batching acceptance](/writing/triton-dynamic-batching-shape-contract/), [model release acceptance under quantization](/writing/quantized-model-release-acceptance/), and [inference histogram aggregation](/writing/inference-histogram-aggregation-acceptance/).
+
+Related engineering method: [Qualify Kubernetes GPU inference drain with a request ledger](/writing/kubernetes-gpu-inference-drain-request-ledger/).

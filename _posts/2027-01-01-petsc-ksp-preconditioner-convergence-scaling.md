@@ -61,3 +61,5 @@ Repeat each accepted candidate at 2, 4 and 8 allocated physical cores using the 
 A smaller iteration count alone is not acceptance, and a faster per-iteration time alone does not justify more nodes. If the stronger preconditioner saves iterations but does not recover its setup cost on the actual reuse schedule, keep the simpler preconditioner for that workload. If the time grows across nodes while the matrix and iteration count remain fixed, inspect the PETSc communication events, placement and fabric before changing the numerical method again.
 
 Use the [MPI placement qualification](/writing/benchmark-mpi-placement-before-buying-more-cores/) and [blocked-pair trial method](/writing/test-hpc-benchmarks-with-blocked-pairs/) for the larger run. Archive the previous validated options as rollback; apply new options only to the tested problem class and rerun the numerical gate after any solver or compiler update.
+
+Related engineering method: [PETSc SNES: qualify nonlinear convergence, Jacobians and the intended solution branch](/writing/petsc-snes-nonlinear-branch-jacobian-acceptance/).

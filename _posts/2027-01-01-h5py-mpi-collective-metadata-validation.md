@@ -90,3 +90,5 @@ Distinguish completion observed by the writer from recovery after a storage-syst
 Validate dimensions, types, complete coverage, expected values and a separate application reader. Failure or a hang can indicate unmatched collective metadata operations, incompatible MPI/runtime libraries, or a rank that exited before others reached a collective. Save the failing layout and logs before changing one factor; do not kill other users' processes or clear system storage caches.
 
 Preserve the accepted library environment and I/O schema as rollback. The [parallel storage benchmark guide](/writing/ior-mdtest-parallel-storage/) and [restart validation guide](/writing/distributed-ai-checkpoint-storage-restart-testing/) support separate fabric and checkpoint durability testing.
+
+Related engineering method: [h5py: qualify read-window alignment, chunk overhead and cache memory](/writing/h5py-chunk-window-amplification-cache-qualification/).

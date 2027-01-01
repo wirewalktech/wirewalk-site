@@ -464,6 +464,12 @@
     "accelerators",
     "security"
   ],
+  "/writing/gpu-optics-module-power-state-admission/": [
+    "networking",
+    "os-kernel",
+    "reliability",
+    "architecture-procurement"
+  ],
   "/writing/gpu-peer-memory-pair-admission-matrix/": [
     "accelerators"
   ],
@@ -509,6 +515,12 @@
     "benchmarking",
     "schedulers"
   ],
+  "/writing/h5py-chunk-window-amplification-cache-qualification/": [
+    "applications",
+    "storage",
+    "benchmarking",
+    "parallel-programming"
+  ],
   "/writing/h5py-mpi-collective-metadata-validation/": [
     "applications",
     "parallel-programming",
@@ -527,6 +539,13 @@
     "hardware",
     "parallel-programming",
     "benchmarking"
+  ],
+  "/writing/hpc-checkpoint-reflink-cow-capacity-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking",
+    "economics"
   ],
   "/writing/hpc-cpu-io-pressure-stall-allocation-qualification/": [
     "os-kernel",
@@ -561,10 +580,24 @@
     "observability",
     "architecture-procurement"
   ],
+  "/writing/hpc-rdma-async-event-recovery-qualification/": [
+    "networking",
+    "parallel-programming",
+    "observability",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-rdma-object-quota-admission/": [
     "networking",
     "os-kernel",
     "parallel-programming"
+  ],
+  "/writing/hpc-scratch-deleted-open-checkpoint-capacity/": [
+    "storage",
+    "os-kernel",
+    "observability",
+    "reliability",
+    "schedulers"
   ],
   "/writing/hpc-task-limit-launch-headroom-acceptance/": [
     "schedulers",
@@ -634,6 +667,13 @@
     "reliability",
     "benchmarking",
     "software-environments"
+  ],
+  "/writing/kubernetes-gpu-inference-drain-request-ledger/": [
+    "ai-inference",
+    "schedulers",
+    "reliability",
+    "provisioning",
+    "observability"
   ],
   "/writing/kubernetes-gpu-numa-admission-contract/": [
     "schedulers",
@@ -972,6 +1012,13 @@
     "facilities",
     "observability"
   ],
+  "/writing/offline-model-snapshot-release-contract/": [
+    "ai-inference",
+    "software-environments",
+    "provisioning",
+    "reliability",
+    "storage"
+  ],
   "/writing/onnxruntime-io-binding-device-transfer-qualification/": [
     "ai-inference",
     "accelerators",
@@ -1071,6 +1118,12 @@
     "hardware",
     "parallel-programming"
   ],
+  "/writing/petsc-snes-nonlinear-branch-jacobian-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/pip-offline-wheelhouse-closure-acceptance/": [
     "software-environments",
     "provisioning",
@@ -1126,6 +1179,13 @@
     "accelerators",
     "benchmarking",
     "observability"
+  ],
+  "/writing/pytorch-cuda-graph-replay-buffer-contract/": [
+    "ai-inference",
+    "accelerators",
+    "software-environments",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/pytorch-dataloader-bottlenecks-hpc-gpu-training/": [
     "accelerators",
@@ -1303,6 +1363,12 @@
     "observability",
     "economics"
   ],
+  "/writing/scikit-learn-grouped-scientific-validation-hpc/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming",
+    "reliability"
+  ],
   "/writing/scikit-learn-incremental-pca-batch-subspace-hpc/": [
     "applications",
     "benchmarking",
@@ -1323,6 +1389,12 @@
     "applications",
     "hardware",
     "benchmarking"
+  ],
+  "/writing/scipy-gaussian-filter-halo-slab-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
     "applications",
@@ -1582,6 +1654,13 @@
     "provisioning",
     "reliability",
     "observability"
+  ],
+  "/writing/triton-stateful-sequence-isolation-acceptance/": [
+    "ai-inference",
+    "accelerators",
+    "schedulers",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/ucx-transport-gpu-memory-debugging/": [
     "networking",

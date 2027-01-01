@@ -68,3 +68,5 @@ Any physical identification or path interruption should be a scheduled, individu
 ## Decide when to move on
 
 Acceptance demands an unambiguous match for all tested paths, signed by the cabling and fabric owners. Only then measure optical power, FEC deltas and traffic under load on that mapped path. A clean BER measurement alone cannot repair an ambiguous identity. Pair the audit with [optical and FEC acceptance](/writing/qualify-gpu-fabric-optics-with-fec/) and the [NCCL physical rail audit](/writing/nccl-physical-rail-identity-audit/) to connect physical engineering evidence to collective behavior without conflating them.
+
+Related engineering method: [Qualify optical module power state before admitting GPU fabric links](/writing/gpu-optics-module-power-state-admission/).

@@ -31,6 +31,8 @@ Use a bounded test allocation or agreed maintenance window. Save the exact workl
 
 When host I/O and GPU checkpoints share a target, use the [mixed-path acceptance worksheet](/assets/lab-tools/mixed-path-checkpoint-acceptance.csv). Record the verified generation, host read tail and time to resume the application under competing load. The [handover analysis](/writing/test-cpu-gpu-storage-ownership-handover/) explains the cold-start and restore checks.
 
+[Audit synchronized I/O demand](/guides/io-demand-envelope/) across the complete participating job roster before comparing directional storage and metadata limits. Then test whether the storage service actually delivers those rates while meeting latency and durability targets.
+
 [Run the matched checkpoint benchmark](/writing/compare-checkpoint-tails-under-mixed-load/) with the downloadable checker. It keeps failed and stale-generation attempts visible and scores publication and restart against separate limits.
 
 ## See how the investigation could look

@@ -61,3 +61,5 @@ Start with an idle, drained node and a short, approved two-endpoint test. Repeat
 Prevent new scheduler allocations on the incident node until the approved tests and monitoring window pass. An operator should stop immediately on repeat device errors, changed rail identity, a degraded alternate-path result or incorrect application output. Restore the supported approved driver/firmware combination or keep the node out of service if it fails the acceptance criteria; avoid blind resets in an allocated cluster. Any corrective update needs its independently reviewed maintenance and rollback plan.
 
 Related: [PCIe error and link width diagnosis](/writing/pcie-aer-link-width-gpu-nic-diagnostics/), [ConnectX firmware management](/writing/connectx-firmware-management-mft/) and [physical rail identity](/writing/nccl-physical-rail-identity-audit/).
+
+Related engineering method: [Separate RDMA asynchronous events from application recovery](/writing/hpc-rdma-async-event-recovery-qualification/).

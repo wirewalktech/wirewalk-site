@@ -226,3 +226,13 @@ resources:
   category: Benchmarking
   type: Downloadable tool
   description: Test predeclared slowdown margins with exact paired directional signs, ties, and failed-run hold gates.
+- title: HPC simultaneous I/O demand envelope
+  url: /guides/io-demand-envelope/
+  themes:
+  - storage
+  - benchmarking
+  - architecture-procurement
+  download: /assets/lab-tools/io-demand-envelope.py
+  category: Parallel Storage
+  type: Downloadable tool
+  description: Audit synchronized read, write and metadata demand across a declared complete job cohort before a mixed-load acceptance decision.

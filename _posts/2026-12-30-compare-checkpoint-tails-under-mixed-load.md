@@ -43,3 +43,5 @@ The 20-pair minimum is a tool default. A nearest-rank sample p95 from 20 pairs u
 ## Preserve the evidence needed for a decision
 
 Save raw per-attempt records, phase definitions, stack versions, timing instrumentation and the independent restart check. The [CGIO author experiment](https://arxiv.org/abs/2612.42535) illustrates why save-path speed and end-to-end recovery require separate baselines. If the mixed gate fails, keep the established production path, isolate the slow interval in staging and repeat with one change. The [checkpoint handover analysis](/writing/test-cpu-gpu-storage-ownership-handover/) provides the corresponding acceptance contract.
+
+For the companion demand-side check, use the [simultaneous I/O demand envelope](/guides/io-demand-envelope/) to preserve aligned per-job read, write and metadata increments. A passing demand screen does not replace the mixed-load publication and verified-restart tail gates above.

@@ -80,3 +80,5 @@ A defensible acceptance record names the worst supported input envelope, feasibl
 A single successful short run is not enough for a long-lived service. Include long-shape transitions, repeated evaluation/training phase changes, and a repeat from cold process state. Select headroom from observed variation and service requirements, rather than a universal percentage. Compare this memory evidence alongside [rank-aware job diagnosis](/writing/slurm-job-failure-memory-exit-code-debugging/) and [the GPU benchmark collection](/guides/gpu-benchmarking/). This method does not establish a hardware-specific memory capacity or performance number without actual measurements.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
+
+Related engineering method: [Accept PyTorch CUDA Graph replay only with stable buffer ownership](/writing/pytorch-cuda-graph-replay-buffer-contract/).
