@@ -11,6 +11,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/abaqus-explicit-odb-output-cadence-validation.jpg"
   },
+  "abaqus-standard-restart-state-continuity": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/abaqus-standard-restart-state-continuity.jpg"
+  },
   "abaqus-standard-solver-parallel-scaling": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/abaqus-standard-solver-parallel-scaling.jpg"
@@ -199,6 +203,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/comsol-solid-mechanics-iterative-multigrid-validation.jpg"
   },
+  "comsol-transient-output-storage-accuracy": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/comsol-transient-output-storage-accuracy.jpg"
+  },
   "connectx-firmware-management-mft": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/connectx-firmware-management-mft.jpg"
@@ -347,9 +355,25 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/h5py-mpi-collective-metadata-validation.jpg"
   },
+  "hpc-block-queue-checkpoint-tail-qualification": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-block-queue-checkpoint-tail-qualification.jpg"
+  },
   "hpc-cpu-rapl-energy-per-valid-result": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-cpu-rapl-energy-per-valid-result.jpg"
+  },
+  "hpc-cpufreq-policy-placement-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-cpufreq-policy-placement-qualification.jpg"
+  },
+  "hpc-rdma-object-quota-admission": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/hpc-rdma-object-quota-admission.jpg"
+  },
+  "hpc-task-limit-launch-headroom-acceptance": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-task-limit-launch-headroom-acceptance.jpg"
   },
   "hpcg-benchmarking": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -455,6 +479,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/lora-qlora-fine-tuning-memory-quality.jpg"
   },
+  "ls-dyna-explicit-mass-scaling-accuracy-cost": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/ls-dyna-explicit-mass-scaling-accuracy-cost.jpg"
+  },
   "ls-dyna-mpp-decomposition-scaling": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/ls-dyna-mpp-decomposition-scaling.jpg"
@@ -494,6 +522,10 @@
   "management-network-bmc-isolation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/management-network-bmc-isolation.jpg"
+  },
+  "matlab-codistributed-array-partition-validation": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/matlab-codistributed-array-partition-validation.jpg"
   },
   "matlab-gpu-transfer-compute-benchmark": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -658,6 +690,10 @@
   "openfoam-pressure-solver-convergence-cost": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/openfoam-pressure-solver-convergence-cost.jpg"
+  },
+  "openmm-platform-precision-force-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/openmm-platform-precision-force-qualification.jpg"
   },
   "openmp-thread-placement-oversubscription-acceptance": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -887,9 +923,21 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scikit-learn-incremental-pca-batch-subspace-hpc.jpg"
   },
+  "scikit-learn-incremental-standardization-weighted-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scikit-learn-incremental-standardization-weighted-validation.jpg"
+  },
   "scipy-fft-worker-spectral-batch-validation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-fft-worker-spectral-batch-validation.jpg"
+  },
+  "scipy-kdtree-periodic-neighbor-search-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-kdtree-periodic-neighbor-search-qualification.jpg"
+  },
+  "scipy-rectilinear-interpolation-block-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-rectilinear-interpolation-block-validation.jpg"
   },
   "scipy-sos-streaming-filter-state-acceptance": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",

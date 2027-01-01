@@ -1,0 +1,18 @@
+{
+  "members": 50,
+  "extra_attempts": 4,
+  "nodes": 10,
+  "cores_per_node": 64,
+  "memory_gib_per_node": 256,
+  "gpus_per_node": 0,
+  "cores_per_attempt": 16,
+  "memory_gib_per_attempt": 80,
+  "gpus_per_attempt": 0,
+  "license_units_available": 24,
+  "license_units_per_attempt": 2,
+  "concurrency_cap": 16,
+  "attempt_seconds": 3600,
+  "wave_overhead_seconds": 120,
+  "fixed_overhead_seconds": 600,
+  "deadline_seconds": 18000
+}

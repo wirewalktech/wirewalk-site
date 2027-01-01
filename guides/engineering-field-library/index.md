@@ -39,6 +39,9 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Qualify platform-specific Spectrum-X bundles](/writing/spectrum-x-platform-bundle-admission/).** Compare the complete supported release matrix for each hardware cohort instead of mixing packages across generations.
 - **[Prove BeeGFS file placement](/writing/beegfs-storage-pool-placement-inheritance/).** Distinguish directory policy, file-level stripe inheritance and a rename that leaves the original placement intact.
 
+- **[Qualify RDMA object headroom](/writing/hpc-rdma-object-quota-admission/).** Distinguish HCA handle/object quotas from link failures and verify teardown across repeated launches.
+- **[Separate block queue backlog from checkpoint completion](/writing/hpc-block-queue-checkpoint-tail-qualification/).** Compare reset-aware queue and completion metrics at the correct storage layer.
+
 ## Slurm, research software and scientific workloads
 {: #scientific-workloads}
 
@@ -51,6 +54,9 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Reconcile Slurm license reservations with the solver's actual token demand](/writing/slurm-license-token-admission-reconciliation/).** Keep finite token capacity, actual license demand and solver success aligned so that licensed HPC jobs do not waste expensive compute allocations.
 - **[Qualify Spack lockfiles and binary caches across HPC node generations](/writing/spack-lockfiles-cpu-target-buildcache-qualification/).** Treat the locked dependency graph, concrete machine target and external runtime compatibility as separate acceptance gates for research software.
 
+- **[Qualify Linux task-count headroom](/writing/hpc-task-limit-launch-headroom-acceptance/).** Check hierarchical task limits before escalating MPI rank and thread counts.
+- **[Qualify CPU frequency policy boundaries](/writing/hpc-cpufreq-policy-placement-qualification/).** Check shared CPU frequency domains and per-result performance before changing tuning.
+
 ## Cluster procurement, architecture and acceptance
 {: #acceptance}
 
@@ -62,6 +68,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Plan GPU fleet acceptance sampling without hiding defective nodes](/writing/plan-gpu-fleet-acceptance-sampling/).** Use exact sampling arithmetic for expensive tests without treating a clean sample as proof that every GPU node is healthy.
 - **[Size HPC capacity by surviving failure domains, not spare GPU totals](/writing/size-hpc-capacity-by-failure-domain/).** Make the largest eligible job and simultaneous group count visible in normal and degraded cluster states.
 - **[Benchmark evidence integrity](/guides/benchmark-evidence-integrity/).** Verify explicit file inventories after transferring HPC logs, inputs and results without pretending checksums prove a benchmark ran.
+
+- **[HPC ensemble deadline and license capacity planner](/guides/ensemble-deadline-planner/).** Model the simultaneous resource and license limits, bounded retries and fixed-wave campaign window before committing scientific capacity.
 
 - **[Strong-scaling allocation gate](/guides/strong-scaling-gate/).** Download an offline matched-run decision screen with a synthetic register and explicit failed-run handling.
 - **[Use blocked A/B pairs to avoid misleading HPC benchmark gains](/writing/test-hpc-benchmarks-with-blocked-pairs/).** Reduce confounding from rack choice, cache state and time of day when comparing two HPC software configurations.
