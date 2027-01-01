@@ -85,7 +85,7 @@ def write_parent(site, counts, write, yq):
     if len(counts) > 1:
         b.append("## Where the same rule lives in each scheduler\n")
         b.append("| What you want to do | Slurm | PBS | LSF |\n|---|---|---|---|")
-        b.append("| Check or rewrite a submission on the server | `job_submit.lua` | `queuejob` hook | `esub` |")
+        b.append("| Check or rewrite a submission | `job_submit.lua` (in slurmctld) | `queuejob` hook (in the server) | `esub` (on the submission host) |")
         b.append("| Check a change to a queued job | `slurm_job_modify()` in `job_submit.lua` | `modifyjob` hook | `esub` (bmod) |")
         b.append("| Run something on the node before the job | `Prolog` | `execjob_begin` or `execjob_prologue` hook | queue `PRE_EXEC` |")
         b.append("| Clean up the node after the job | `Epilog` | `execjob_epilogue` or `execjob_end` hook | queue `POST_EXEC` |")
@@ -93,7 +93,7 @@ def write_parent(site, counts, write, yq):
         b.append("| Record finished jobs | `jobcomp.lua` | accounting logs, `execjob_end` hook | `lsb.acct`, `epsub` |")
         b.append("")
     b.append("## How they were made and checked\n")
-    b.append("Each script was written against the scheduler's own source or documentation, then run against a mock of that scheduler's interface with at least two cases. "
+    b.append("Each script was written against the scheduler's own source or documentation, then run against a mock of that scheduler's interface with its own test cases. "
              "Each page says exactly what was checked. None of them has been run on your system, so treat them as a tested starting point and try them on a test cluster first.\n")
     b.append("If you want a rule that is not here, or a review of the policy you already run, [get in touch](/contact/). For the reasoning behind scheduler policy, see the [problem guides](/guides/) and [articles](/writing/).")
     write(os.path.join(site, "scheduler-scripts", "index.md"), "\n".join(fm) + "\n".join(b) + "\n")
