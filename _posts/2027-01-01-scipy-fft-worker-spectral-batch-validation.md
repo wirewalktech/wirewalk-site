@@ -80,3 +80,5 @@ Run a second experiment with multiple processes and fewer FFT workers per proces
 ## Promotion and rollback
 
 Promote a worker geometry only when all numerical gates pass, field throughput improves on repeated realistic trials and peak memory stays within the allocation. Preserve the previous worker count and transform-axis configuration as the rollback. Revalidate after any FFT backend, runtime, architecture or precision change. Use the [fixed dense BLAS solve](/writing/numpy-scipy-blas-fixed-solve-benchmark/) to separately qualify workloads that call BLAS and [blocked-pair trials](/writing/test-hpc-benchmarks-with-blocked-pairs/) to control timing variation. For distributed FFT-heavy codes, compare the application-specific [Quantum ESPRESSO MPI pool and FFT guide](/writing/quantum-espresso-mpi-pools-fft-diagonalization/) rather than interpreting these single-process results as network scaling.
+
+Related method: [FFTW wisdom portability and startup admission](/writing/fftw-wisdom-profile-admission/).

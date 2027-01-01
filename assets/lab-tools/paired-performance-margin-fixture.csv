@@ -1,0 +1,11 @@
+block_id,order,baseline_seconds,candidate_seconds,baseline_valid,candidate_valid
+b01,AB,100,103,true,true
+b02,BA,105,106,true,true
+b03,AB,99,100,true,true
+b04,BA,96,96.5,true,true
+b05,AB,110,114,true,true
+b06,BA,97,99,true,true
+b07,AB,100,99,true,true
+b08,BA,120,125,true,true
+b09,AB,101,103,true,true
+b10,BA,100,108,true,true

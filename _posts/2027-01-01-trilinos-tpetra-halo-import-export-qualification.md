@@ -177,3 +177,5 @@ For a real mesh, audit unique GID count, overlap multiplicity, per-rank remote I
 The documented Tpetra Import/Export objects retain a communication plan so repeated work can reuse it while Maps remain compatible. Record plan creation time separately from repeated import, computation and export; also measure full setup-to-solution time. Reuse is invalid when the mesh ownership, communicator, or mapping changes. Compare cold rebuild and fixed-map reuse at a fixed accepted workload, with the same scalar precision and convergence criteria. Profile MPI and device/runtime costs only after the CPU known-answer and representative mesh tests pass. A lower halo time with a changed matrix or incorrect convergence is rejected.
 
 For related qualification, see [PETSc sparse matrix preallocation](/writing/petsc-mpiaij-preallocation-assembly-qualification/), [mpi4py collective correctness](/writing/mpi4py-rank-binding-reduction-validation/) and the [open scientific application collection](/applications/open-scientific-applications/).
+
+Related method: [deal.II distributed-vector ghost and assembly acceptance](/writing/dealii-distributed-vector-ghost-lifecycle/).

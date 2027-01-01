@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: NRG signs long-term power agreement for approximately 1 GW of AI data-center load
     org: NRG Energy / SEC
@@ -411,6 +411,28 @@
     sources:
     - label: ESDS November 21 update describing installation and testing
       url: https://nsearchives.nseindia.in/corporate/ESDS_21112026214932_ESDS_General_Update_BSE_NSE.pdf
+  - title: Frontier introduces ROCm wheel stubs to preserve site-patched GPU communication
+      libraries
+    org: Oak Ridge Leadership Computing Facility
+    published: '2026-12-29'
+    url: https://docs.olcf.ornl.gov/software/software-news.html
+    domain: GPU software stack and fabric integration
+    kind: Reported news
+    report: OLCF reports that its December 29 reboot added ROCm 10.1 and 10.2 on Frontier.
+      Neither release is officially supported by the existing HPE/Cray programming environments;
+      GPU-aware MPI compatibility is not assured, and OLCF recommends the new versions
+      only when needed. OLCF patched the bundled RCCL for Frontier and documented stub
+      Python wheels so PyTorch installations can use the site's ROCm libraries instead
+      of pulling conflicting copies.
+    impact: Module availability is not a production compatibility certificate. Qualify
+      the loaded HSA, collective and MPI libraries together with the fabric path; require
+      a small GPU-buffer and multi-node collective correctness test before accepting
+      a new environment. Pin the prior validated environment for rollback.
+    sources:
+    - label: Frontier system updates and known issues
+      url: https://docs.olcf.ornl.gov/systems/frontier_user_guide.html
+    - label: OLCF PyTorch on Frontier
+      url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
   - title: CFD memory efficiency separates solver capacity from HBM size
     org: Tsinghua University
@@ -1877,7 +1899,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-01T20:32:04Z'
+  updated_at: '2027-01-01T21:39:08Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

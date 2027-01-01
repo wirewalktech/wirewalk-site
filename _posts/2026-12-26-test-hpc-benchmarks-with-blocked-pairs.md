@@ -51,4 +51,6 @@ Publish the workload definition, hardware and placement, software and environmen
 
 Before promoting B, repeat a larger representative campaign or independent reproduction and observe operational behavior under shared load. Roll back to A if the correctness, reliability or agreed performance gate fails. A modest measured improvement that survives multiple environments and a fixed decision rule is more valuable than a much larger number obtained from incompatible runs.
 
+For a separate predeclared directional margin decision on complete, independently sampled blocks, use the [paired performance margin gate](/guides/paired-performance-margin-gate/).
+
 [More in the HPC engineering field library](/guides/engineering-field-library/#acceptance).

@@ -208,3 +208,12 @@ resources:
   type: Downloadable tool
   description: Audit peak reserved bytes and retained restart generations across ordered
     checkpoint events, including failed writes.
+- title: HPC paired performance margin gate
+  url: /guides/paired-performance-margin-gate/
+  themes:
+  - benchmarking
+  - architecture-procurement
+  download: /assets/lab-tools/paired-performance-margin-gate.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Test predeclared slowdown margins with exact paired directional signs, ties, and failed-run hold gates.

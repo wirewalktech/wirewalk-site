@@ -96,3 +96,5 @@ Compare wall time per accepted simulation interval and allocated core-hours rath
 **Primary sources:** [OpenFOAM Foundation v13 solution control](https://doc.cfd.direct/openfoam/user-guide-v13/fvsolution), [v13 parallel execution](https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel).
 
 [Related decomposition and parallel I/O procedure](/writing/openfoam-domain-decomposition-io-acceptance/).
+
+Related method: [OpenFOAM signed boundary flux conservation qualification](/writing/openfoam-signed-boundary-flux-qualification/).

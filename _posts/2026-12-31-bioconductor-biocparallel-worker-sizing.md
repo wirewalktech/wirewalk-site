@@ -85,3 +85,5 @@ Before an architecture decision, compare the chosen layout with a serial referen
 - [Bioconductor, Introduction to BiocParallel](https://bioconductor.org/packages/release/bioc/vignettes/BiocParallel/inst/doc/Introduction_To_BiocParallel.html)
 - [Bioconductor, Random Numbers in BiocParallel](https://bioconductor.org/packages/release/bioc/vignettes/BiocParallel/inst/doc/Random_Numbers.html)
 - [BiocParallel reference manual](https://bioconductor.org/packages/release/bioc/manuals/BiocParallel/man/BiocParallel.pdf)
+
+Related method: [BiocParallel deterministic RNG restart qualification](/writing/biocparallel-rng-redo-acceptance/).

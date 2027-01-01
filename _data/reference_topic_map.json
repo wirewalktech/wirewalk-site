@@ -181,6 +181,12 @@
   "/writing/bioconductor-biocparallel-worker-sizing/": [
     "applications"
   ],
+  "/writing/biocparallel-rng-redo-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/blastp-threading-mode-query-database-hpc/": [
     "applications",
     "benchmarking",
@@ -306,6 +312,12 @@
     "accelerators",
     "os-kernel"
   ],
+  "/writing/cuda-mps-shared-gpu-admission-evidence/": [
+    "accelerators",
+    "schedulers",
+    "benchmarking",
+    "parallel-programming"
+  ],
   "/writing/cumulus-pfc-watchdog-containment-acceptance/": [
     "networking",
     "accelerators",
@@ -333,6 +345,17 @@
     "observability",
     "security",
     "schedulers"
+  ],
+  "/writing/dealii-distributed-vector-ghost-lifecycle/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/deepspeed-zero3-offload-bucket-qualification/": [
+    "ai-training",
+    "accelerators",
+    "storage",
+    "benchmarking"
   ],
   "/writing/deliver-hpc-acceptance-evidence-manifest/": [
     "architecture-procurement",
@@ -371,6 +394,12 @@
   "/writing/environment-modules-failure-modes/": [
     "software-environments",
     "reliability"
+  ],
+  "/writing/fftw-wisdom-profile-admission/": [
+    "applications",
+    "hardware",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/fio-file-verification-sync-boundary/": [
     "storage",
@@ -459,6 +488,13 @@
     "reliability",
     "os-kernel",
     "schedulers"
+  ],
+  "/writing/hpc-cgroup-cpuset-effective-placement-acceptance/": [
+    "schedulers",
+    "os-kernel",
+    "hardware",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/hpc-cpu-io-pressure-stall-allocation-qualification/": [
     "os-kernel",
@@ -640,6 +676,12 @@
     "storage",
     "reliability",
     "os-kernel"
+  ],
+  "/writing/lustre-lnet-route-failure-domain-acceptance/": [
+    "storage",
+    "networking",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/lustre-metadata-capacity-performance-operations/": [
     "storage",
@@ -860,6 +902,12 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/nvmeof-discovery-path-identity-acceptance/": [
+    "storage",
+    "networking",
+    "reliability",
+    "architecture-procurement"
+  ],
   "/writing/nvswitch-fabric-manager-boot-registration-gate/": [
     "accelerators",
     "networking",
@@ -903,6 +951,11 @@
     "benchmarking",
     "storage",
     "observability"
+  ],
+  "/writing/openfoam-signed-boundary-flux-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/openmm-platform-precision-force-qualification/": [
     "applications",
@@ -1107,6 +1160,12 @@
     "accelerators",
     "ai-inference",
     "architecture-procurement"
+  ],
+  "/writing/ray-placement-group-bundle-qualification/": [
+    "ai-training",
+    "accelerators",
+    "schedulers",
+    "networking"
   ],
   "/writing/rdma-memory-registration-memlock-context/": [
     "networking",
@@ -1387,6 +1446,11 @@
     "software-environments",
     "benchmarking"
   ],
+  "/writing/tensorrt-dynamic-optimization-profile-boundaries/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking"
+  ],
   "/writing/test-cpu-gpu-storage-ownership-handover/": [
     "analysis",
     "accelerators",
@@ -1460,6 +1524,12 @@
   ],
   "/writing/verifying-multi-terabyte-transfer-checksums/": [
     "storage"
+  ],
+  "/writing/vllm-chunked-prefill-token-budget-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "schedulers",
+    "benchmarking"
   ],
   "/writing/vllm-prefix-cache-residency-acceptance/": [
     "benchmarking",

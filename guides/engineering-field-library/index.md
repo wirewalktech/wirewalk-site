@@ -60,6 +60,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 ## Cluster procurement, architecture and acceptance
 {: #acceptance}
 
+- **[HPC paired performance margin gate](/guides/paired-performance-margin-gate/).** Audit a predeclared slowdown threshold across independently sampled, matched benchmark blocks with explicit failed-result and tie handling.
+
 - **[Audit checkpoint capacity and retention](/guides/checkpoint-capacity-envelope/).** Model simultaneous generation reservations, failed writes and retention gaps rather than sizing by final checkpoint bytes.
 
 - **[HPC accepted-result tariff audit](/guides/accepted-result-tariff-audit/).** Compare fixed per-allocation tariffs on one complete accepted scientific cohort, including rounded quanta, failed attempts, duplicates and fixed charges.
