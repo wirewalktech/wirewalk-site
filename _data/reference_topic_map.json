@@ -1,0 +1,1493 @@
+{
+  "/writing/abaqus-explicit-domain-load-balancing/": [
+    "applications",
+    "parallel-programming",
+    "hardware"
+  ],
+  "/writing/abaqus-explicit-odb-output-cadence-validation/": [
+    "applications",
+    "storage"
+  ],
+  "/writing/abaqus-explicit-quasistatic-loading-rate-validation/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/abaqus-standard-restart-state-continuity/": [
+    "applications",
+    "reliability",
+    "architecture-procurement",
+    "storage"
+  ],
+  "/writing/abaqus-standard-solver-parallel-scaling/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/accept-hpc-jobs-through-login-maintenance/": [
+    "analysis",
+    "reliability",
+    "provisioning",
+    "architecture-procurement"
+  ],
+  "/writing/accept-inference-state-offload-at-service-target/": [
+    "analysis",
+    "accelerators",
+    "ai-inference",
+    "hardware"
+  ],
+  "/writing/accept-scientific-pipelines-by-completed-volumes/": [
+    "analysis",
+    "accelerators",
+    "hardware",
+    "benchmarking"
+  ],
+  "/writing/ai-evaluation-thresholds-calibration/": [
+    "ai-inference"
+  ],
+  "/writing/ai-model-selection-operating-criteria/": [
+    "accelerators",
+    "architecture-procurement",
+    "ai-inference"
+  ],
+  "/writing/amber-cpptraj-rmsd-shard-reference-validation/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/amd-rccl-collective-release-qualification/": [
+    "benchmarking",
+    "accelerators",
+    "parallel-programming",
+    "networking"
+  ],
+  "/writing/amd-rocm-rocgdb-rocprofv3-gpu-analysis/": [
+    "benchmarking",
+    "accelerators",
+    "observability",
+    "os-kernel"
+  ],
+  "/writing/amd-uprof-ibs-core-cache-numa-analysis/": [
+    "benchmarking",
+    "observability",
+    "hardware",
+    "os-kernel"
+  ],
+  "/writing/ansys-cfx-partition-overlap-scalability/": [
+    "applications",
+    "observability",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/ansys-cfx-transient-timestep-coefficient-loop-qualification/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/ansys-fluent-cpu-mpi-scaling/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/ansys-fluent-native-gpu-remap-acceptance/": [
+    "applications",
+    "accelerators",
+    "hardware"
+  ],
+  "/writing/ansys-hfss-adaptive-mesh-phase-convergence/": [
+    "applications"
+  ],
+  "/writing/ansys-hfss-discrete-sweep-versus-distributed-memory/": [
+    "applications",
+    "architecture-procurement",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/ansys-mechanical-modal-lanczos-solver-validation/": [
+    "applications",
+    "hardware"
+  ],
+  "/writing/ansys-mechanical-prestress-modal-state-qualification/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/ansys-mechanical-sparse-solver-memory/": [
+    "applications",
+    "architecture-procurement",
+    "hardware",
+    "storage"
+  ],
+  "/writing/apptainer-mpi-rdma-host-container-compatibility/": [
+    "networking",
+    "parallel-programming",
+    "software-environments",
+    "schedulers"
+  ],
+  "/writing/audit-inference-goodput-by-service-class/": [
+    "benchmarking",
+    "ai-inference",
+    "accelerators"
+  ],
+  "/writing/audit-training-acceptance-across-matched-runs/": [
+    "benchmarking",
+    "accelerators",
+    "ai-training"
+  ],
+  "/writing/bcm-image-drift-release-validation/": [
+    "provisioning",
+    "os-kernel"
+  ],
+  "/writing/beegfs-buddy-mirroring-resync-recovery/": [
+    "storage",
+    "reliability",
+    "os-kernel"
+  ],
+  "/writing/beegfs-storage-pool-placement-inheritance/": [
+    "storage"
+  ],
+  "/writing/benchmark-mpi-placement-before-buying-more-cores/": [
+    "analysis",
+    "architecture-procurement",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/benchmark-rebuilds-before-buying-denser-storage/": [
+    "analysis",
+    "storage",
+    "benchmarking",
+    "architecture-procurement"
+  ],
+  "/writing/benchmark-the-workflow-across-the-research-wan/": [
+    "analysis",
+    "benchmarking",
+    "networking",
+    "storage"
+  ],
+  "/writing/benchmark-the-workflow-before-picking-an-inference-engine/": [
+    "analysis",
+    "benchmarking",
+    "ai-inference",
+    "accelerators"
+  ],
+  "/writing/benchmarks-that-lie/": [
+    "storage",
+    "benchmarking",
+    "observability"
+  ],
+  "/writing/big-data-partitioning-columnar-small-files/": [
+    "storage",
+    "accelerators",
+    "economics"
+  ],
+  "/writing/bioconductor-biocparallel-worker-sizing/": [
+    "applications"
+  ],
+  "/writing/blastp-threading-mode-query-database-hpc/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "storage"
+  ],
+  "/writing/bounded-mpi-request-window/": [
+    "parallel-programming",
+    "benchmarking",
+    "networking"
+  ],
+  "/writing/bring-up-amd-helios-with-slurm/": [
+    "schedulers",
+    "accelerators"
+  ],
+  "/writing/budget-outstanding-mpi-requests/": [
+    "analysis",
+    "parallel-programming",
+    "benchmarking",
+    "networking"
+  ],
+  "/writing/buy-ai-cluster-power-by-commissioned-phase/": [
+    "analysis",
+    "facilities",
+    "accelerators",
+    "architecture-procurement"
+  ],
+  "/writing/buy-gpu-capacity-your-jobs-can-use/": [
+    "analysis",
+    "accelerators",
+    "architecture-procurement"
+  ],
+  "/writing/buy-useful-work-under-the-rack-power-envelope/": [
+    "analysis",
+    "accelerators",
+    "architecture-procurement",
+    "benchmarking"
+  ],
+  "/writing/buy-validated-solver-capacity-not-gpu-memory/": [
+    "analysis",
+    "accelerators",
+    "architecture-procurement",
+    "benchmarking"
+  ],
+  "/writing/caching-filesystems-where-the-acl-is-authoritative/": [
+    "storage",
+    "security"
+  ],
+  "/writing/ceph-erasure-coded-data-pool-acceptance/": [
+    "storage",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/cephfs-mds-standby-replay-failover-acceptance/": [
+    "storage",
+    "reliability"
+  ],
+  "/writing/certify-mpo-fiber-lanes-before-gpu-fabric-activation/": [
+    "networking",
+    "accelerators",
+    "architecture-procurement"
+  ],
+  "/writing/cgroup-io-controller-checkpoint-isolation/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "schedulers"
+  ],
+  "/writing/commission-juniper-qfx5250-for-helios/": [
+    "networking",
+    "accelerators"
+  ],
+  "/writing/commission-modular-ai-capacity-job-by-job/": [
+    "analysis",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/compare-checkpoint-tails-under-mixed-load/": [
+    "storage",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/compare-gpu-configurations-under-a-power-budget/": [
+    "benchmarking",
+    "accelerators",
+    "ai-inference",
+    "economics"
+  ],
+  "/writing/comsol-cluster-parametric-sweep/": [
+    "applications",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/comsol-solid-mechanics-iterative-multigrid-validation/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/comsol-transient-output-storage-accuracy/": [
+    "applications",
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/connectx-firmware-management-mft/": [
+    "networking",
+    "provisioning"
+  ],
+  "/writing/cp2k-dbcsr-gpu-numa-binding-benchmark/": [
+    "applications",
+    "hardware",
+    "parallel-programming",
+    "accelerators"
+  ],
+  "/writing/cp2k-ot-preconditioner-convergence-cost/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/cuda-fatbin-generation-admission-test/": [
+    "accelerators"
+  ],
+  "/writing/cuda-gdb-compute-sanitizer-correctness/": [
+    "accelerators",
+    "os-kernel"
+  ],
+  "/writing/cumulus-pfc-watchdog-containment-acceptance/": [
+    "networking",
+    "accelerators",
+    "os-kernel",
+    "reliability"
+  ],
+  "/writing/cupy-device-pool-memory-residency-testing/": [
+    "applications",
+    "accelerators"
+  ],
+  "/writing/darshan-dxt-storage-tail-latency/": [
+    "benchmarking",
+    "storage",
+    "observability",
+    "parallel-programming"
+  ],
+  "/writing/dask-array-chunk-task-overhead-hpc/": [
+    "applications",
+    "architecture-procurement",
+    "schedulers",
+    "hardware"
+  ],
+  "/writing/dcgm-gpu-telemetry-job-attribution/": [
+    "accelerators",
+    "observability",
+    "security",
+    "schedulers"
+  ],
+  "/writing/deliver-hpc-acceptance-evidence-manifest/": [
+    "architecture-procurement",
+    "provisioning",
+    "security",
+    "accelerators"
+  ],
+  "/writing/distributed-ai-checkpoint-storage-restart-testing/": [
+    "storage",
+    "reliability",
+    "ai-training"
+  ],
+  "/writing/distributed-training-parallelism-topology/": [
+    "accelerators",
+    "networking",
+    "ai-training"
+  ],
+  "/writing/dm-verity-compute-image-integrity-gate/": [
+    "provisioning",
+    "os-kernel",
+    "security",
+    "reliability",
+    "storage"
+  ],
+  "/writing/docker-apptainer-research-container-operating-models/": [
+    "architecture-procurement",
+    "schedulers",
+    "software-environments"
+  ],
+  "/writing/ecmp-hash-entropy-gpu-fabrics/": [
+    "networking",
+    "accelerators",
+    "observability",
+    "benchmarking"
+  ],
+  "/writing/environment-modules-failure-modes/": [
+    "software-environments",
+    "reliability"
+  ],
+  "/writing/fio-file-verification-sync-boundary/": [
+    "storage",
+    "reliability"
+  ],
+  "/writing/gatk-haplotypecaller-pairhmm-thread-sizing/": [
+    "applications",
+    "hardware",
+    "architecture-procurement",
+    "benchmarking"
+  ],
+  "/writing/gpfs-client-cluster-remote-mount/": [
+    "storage"
+  ],
+  "/writing/gpfs-ece-cluster-deployment/": [
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/gpfs-multihomed-storage-arp-source-routing/": [
+    "storage",
+    "networking"
+  ],
+  "/writing/gpu-clock-event-triage/": [
+    "accelerators",
+    "facilities",
+    "observability"
+  ],
+  "/writing/gpu-fabric-breakout-port-identity/": [
+    "networking",
+    "accelerators",
+    "security"
+  ],
+  "/writing/gpu-peer-memory-pair-admission-matrix/": [
+    "accelerators"
+  ],
+  "/writing/gpu-rack-power-feed-failure-domains/": [
+    "architecture-procurement",
+    "accelerators",
+    "reliability",
+    "facilities"
+  ],
+  "/writing/gpu-rank-affinity-contract/": [
+    "accelerators",
+    "hardware",
+    "schedulers",
+    "benchmarking"
+  ],
+  "/writing/gpudirect-storage-direct-path-validation/": [
+    "storage",
+    "ai-training",
+    "benchmarking",
+    "accelerators"
+  ],
+  "/writing/gromacs-checkpoint-append-restart-qualification/": [
+    "applications",
+    "reliability",
+    "schedulers",
+    "storage"
+  ],
+  "/writing/gromacs-gpu-resident-update-ensemble-sizing/": [
+    "applications",
+    "accelerators",
+    "hardware",
+    "architecture-procurement"
+  ],
+  "/writing/gromacs-pme-offload-rank-gpu-qualification/": [
+    "applications",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/gromacs-replica-exchange-ladder-placement-validation/": [
+    "applications",
+    "parallel-programming",
+    "accelerators",
+    "benchmarking",
+    "schedulers"
+  ],
+  "/writing/h5py-mpi-collective-metadata-validation/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage"
+  ],
+  "/writing/hpc-block-queue-checkpoint-tail-qualification/": [
+    "storage",
+    "reliability",
+    "os-kernel",
+    "schedulers"
+  ],
+  "/writing/hpc-cpu-io-pressure-stall-allocation-qualification/": [
+    "os-kernel",
+    "hardware",
+    "storage",
+    "observability",
+    "benchmarking",
+    "schedulers"
+  ],
+  "/writing/hpc-cpu-rapl-energy-per-valid-result/": [
+    "benchmarking",
+    "hardware",
+    "os-kernel",
+    "observability"
+  ],
+  "/writing/hpc-cpufreq-policy-placement-qualification/": [
+    "architecture-procurement",
+    "hardware",
+    "os-kernel",
+    "benchmarking"
+  ],
+  "/writing/hpc-rack-meter-energy-boundary-reconciliation/": [
+    "facilities",
+    "economics",
+    "benchmarking",
+    "observability",
+    "architecture-procurement"
+  ],
+  "/writing/hpc-rdma-object-quota-admission/": [
+    "networking",
+    "os-kernel",
+    "parallel-programming"
+  ],
+  "/writing/hpc-task-limit-launch-headroom-acceptance/": [
+    "schedulers",
+    "os-kernel",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/hpcg-benchmarking/": [
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/hpl-benchmarking/": [
+    "benchmarking"
+  ],
+  "/writing/hpl-mxp-mixed-precision/": [
+    "benchmarking"
+  ],
+  "/writing/hugetlb-numa-reservation-admission/": [
+    "architecture-procurement",
+    "hardware",
+    "os-kernel"
+  ],
+  "/writing/inference-histogram-aggregation-acceptance/": [
+    "ai-inference",
+    "observability",
+    "benchmarking"
+  ],
+  "/writing/infiniband-error-counters-deltas-not-totals/": [
+    "networking",
+    "observability",
+    "benchmarking"
+  ],
+  "/writing/infiniband-lid-budget-lmc/": [
+    "networking"
+  ],
+  "/writing/infiniband-pkey-membership-acceptance/": [
+    "networking"
+  ],
+  "/writing/intel-oneapi-compiler-gdb-optimized-debugging/": [
+    "architecture-procurement",
+    "reliability",
+    "os-kernel"
+  ],
+  "/writing/intel-vtune-pcm-core-cache-memory-analysis/": [
+    "benchmarking",
+    "os-kernel",
+    "hardware",
+    "observability"
+  ],
+  "/writing/ior-mdtest-parallel-storage/": [
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/jax-compile-cache-execution-benchmark/": [
+    "applications",
+    "ai-training",
+    "benchmarking",
+    "software-environments"
+  ],
+  "/writing/joblib-memmap-scientific-ensemble-workers/": [
+    "applications",
+    "hardware"
+  ],
+  "/writing/julia-pmap-batch-replay-ensemble-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "reliability",
+    "benchmarking",
+    "software-environments"
+  ],
+  "/writing/kubernetes-gpu-numa-admission-contract/": [
+    "schedulers",
+    "accelerators",
+    "hardware"
+  ],
+  "/writing/kubernetes-gpu-sharing-capacity-contract/": [
+    "accelerators",
+    "schedulers",
+    "architecture-procurement"
+  ],
+  "/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/": [
+    "accelerators",
+    "networking",
+    "schedulers"
+  ],
+  "/writing/kubernetes-podresources-gpu-assignment-audit/": [
+    "schedulers",
+    "accelerators",
+    "observability"
+  ],
+  "/writing/kueue-hpc-ai-batch-admission-setup-debugging/": [
+    "schedulers"
+  ],
+  "/writing/lammps-gpu-package-rank-sharing-workload-benchmark/": [
+    "applications",
+    "accelerators",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/lammps-kokkos-rank-thread-precision-qualification/": [
+    "applications",
+    "accelerators",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/lammps-neighbor-list-skin-rebuild-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/linux-edac-memory-error-epoch-validation/": [
+    "hardware",
+    "os-kernel",
+    "reliability",
+    "observability",
+    "benchmarking"
+  ],
+  "/writing/linux-irq-rss-numa-network-cpu-tuning/": [
+    "networking",
+    "hardware",
+    "os-kernel",
+    "accelerators"
+  ],
+  "/writing/linux-kernel-module-signature-image-admission/": [
+    "provisioning",
+    "os-kernel",
+    "security",
+    "accelerators",
+    "reliability"
+  ],
+  "/writing/lora-qlora-fine-tuning-memory-quality/": [
+    "accelerators",
+    "ai-training",
+    "architecture-procurement"
+  ],
+  "/writing/ls-dyna-explicit-mass-scaling-accuracy-cost/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/ls-dyna-mpp-decomposition-scaling/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/lustre-client-eviction-recovery-evidence/": [
+    "storage",
+    "reliability",
+    "os-kernel"
+  ],
+  "/writing/lustre-metadata-capacity-performance-operations/": [
+    "storage",
+    "ai-training"
+  ],
+  "/writing/lustre-ost-headroom-drain-planning/": [
+    "storage",
+    "reliability"
+  ],
+  "/writing/lustre-striping-ai-hpc-workloads/": [
+    "storage"
+  ],
+  "/writing/make-accelerator-ports-prove-what-they-support/": [
+    "analysis",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/make-fabric-upgrades-pass-a-provider-specific-test/": [
+    "analysis",
+    "networking",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/make-inference-schedulers-prove-their-tail-gains/": [
+    "analysis",
+    "ai-inference",
+    "schedulers",
+    "benchmarking"
+  ],
+  "/writing/make-the-digital-twin-an-acceptance-artifact/": [
+    "analysis",
+    "architecture-procurement",
+    "benchmarking"
+  ],
+  "/writing/matlab-codistributed-array-partition-validation/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/matlab-gpu-transfer-compute-benchmark/": [
+    "applications",
+    "accelerators",
+    "benchmarking",
+    "economics"
+  ],
+  "/writing/matlab-parfor-worker-thread-sizing/": [
+    "applications",
+    "architecture-procurement",
+    "software-environments",
+    "benchmarking"
+  ],
+  "/writing/measure-the-payload-gap-in-optical-fabrics/": [
+    "analysis",
+    "networking",
+    "benchmarking"
+  ],
+  "/writing/measuring-compression-parallel-filesystem/": [
+    "storage",
+    "schedulers"
+  ],
+  "/writing/mlx5-devlink-health-recovery-evidence/": [
+    "networking",
+    "accelerators",
+    "reliability",
+    "os-kernel"
+  ],
+  "/writing/model-hpc-gpu-hour-cost-denominators/": [
+    "architecture-procurement",
+    "accelerators",
+    "economics"
+  ],
+  "/writing/mpi-fanout-collective-scaling/": [
+    "benchmarking",
+    "parallel-programming",
+    "networking"
+  ],
+  "/writing/mpi-infiniband-vs-spectrumx/": [
+    "networking",
+    "parallel-programming"
+  ],
+  "/writing/mpi-io-file-view-offset-qualification/": [
+    "storage",
+    "benchmarking",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/mpi-layered-test-methodology/": [
+    "benchmarking",
+    "parallel-programming",
+    "networking"
+  ],
+  "/writing/mpi-mixed-generation-fabrics/": [
+    "networking"
+  ],
+  "/writing/mpi-multirail-multileg/": [
+    "networking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/mpi-troubleshooting-playbook/": [
+    "networking",
+    "parallel-programming"
+  ],
+  "/writing/mpi4py-alltoallv-redistribution-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/mpi4py-rank-binding-reduction-validation/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming",
+    "hardware"
+  ],
+  "/writing/namd-pairlist-regeneration-energy-qualification/": [
+    "applications",
+    "hardware",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/namd3-resident-peer-topology-molecular-dynamics/": [
+    "applications",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/nccl-async-completion-recovery-acceptance/": [
+    "networking",
+    "accelerators",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/nccl-physical-rail-identity-audit/": [
+    "networking",
+    "accelerators",
+    "parallel-programming",
+    "security"
+  ],
+  "/writing/nccl-tests-collective-bandwidth/": [
+    "benchmarking",
+    "accelerators",
+    "parallel-programming"
+  ],
+  "/writing/nfs-nconnect-workload-validation/": [
+    "storage",
+    "os-kernel"
+  ],
+  "/writing/nfs-pnfs-data-path-validation-for-hpc/": [
+    "storage"
+  ],
+  "/writing/ninety-seven-percent-of-the-work-was-unnecessary/": [
+    "applications",
+    "benchmarking",
+    "observability"
+  ],
+  "/writing/nsight-systems-compute-cache-core-analysis/": [
+    "accelerators",
+    "observability"
+  ],
+  "/writing/numba-prange-race-correctness-thread-scaling/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/numpy-reduction-accumulator-layout-accuracy/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/numpy-scipy-blas-fixed-solve-benchmark/": [
+    "applications",
+    "hardware",
+    "software-environments",
+    "benchmarking"
+  ],
+  "/writing/numpy-seedsequence-hpc-ensemble-replay/": [
+    "applications"
+  ],
+  "/writing/nvidia-driver-kernel-upgrade-release-unit/": [
+    "accelerators",
+    "os-kernel",
+    "reliability",
+    "provisioning"
+  ],
+  "/writing/nvidia-enroot-pyxis-slurm-container-pipeline/": [
+    "accelerators",
+    "schedulers",
+    "software-environments"
+  ],
+  "/writing/nvidia-gpu-xid-ecc-fault-recovery-triage/": [
+    "accelerators",
+    "reliability",
+    "observability",
+    "schedulers"
+  ],
+  "/writing/nvidia-mig-slurm-profile-admission/": [
+    "accelerators",
+    "schedulers"
+  ],
+  "/writing/nvme-controller-namespace-identity-management/": [
+    "storage",
+    "security",
+    "os-kernel"
+  ],
+  "/writing/nvme-firmware-slots-activation-maintenance/": [
+    "storage",
+    "provisioning",
+    "reliability",
+    "os-kernel"
+  ],
+  "/writing/nvme-health-error-log-endurance-analysis/": [
+    "storage",
+    "observability",
+    "os-kernel"
+  ],
+  "/writing/nvme-multipath-ana-failure-validation/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/nvswitch-fabric-manager-boot-registration-gate/": [
+    "accelerators",
+    "networking",
+    "provisioning",
+    "reliability",
+    "observability",
+    "os-kernel"
+  ],
+  "/writing/nwchem-global-array-memory-rank-budget/": [
+    "applications",
+    "hardware",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/observe-liquid-cooled-gpu-rack-boundaries/": [
+    "architecture-procurement",
+    "accelerators",
+    "facilities",
+    "observability"
+  ],
+  "/writing/onnxruntime-io-binding-device-transfer-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/openfoam-domain-decomposition-io-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage"
+  ],
+  "/writing/openfoam-pressure-solver-convergence-cost/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/openfoam-probes-interpolation-time-contract/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage",
+    "observability"
+  ],
+  "/writing/openmm-platform-precision-force-qualification/": [
+    "applications",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/openmp-thread-placement-oversubscription-acceptance/": [
+    "benchmarking",
+    "parallel-programming",
+    "schedulers",
+    "hardware"
+  ],
+  "/writing/openmpi-mca-effective-job-configuration/": [
+    "networking",
+    "parallel-programming",
+    "software-environments"
+  ],
+  "/writing/openmpi-ulfm-process-loss-acceptance/": [
+    "architecture-procurement",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/opensm-routing-engines/": [
+    "networking",
+    "observability"
+  ],
+  "/writing/osu-micro-benchmarks/": [
+    "benchmarking",
+    "networking",
+    "parallel-programming"
+  ],
+  "/writing/pandas-scientific-chunk-aggregation-correctness/": [
+    "applications",
+    "storage"
+  ],
+  "/writing/parallel-data-analysis-skew-shuffle/": [
+    "observability",
+    "accelerators"
+  ],
+  "/writing/pcie-aer-link-width-gpu-nic-diagnostics/": [
+    "accelerators",
+    "observability",
+    "networking",
+    "os-kernel"
+  ],
+  "/writing/perf-counter-multiplexing-qualification/": [
+    "benchmarking",
+    "hardware",
+    "os-kernel",
+    "observability"
+  ],
+  "/writing/petsc-ksp-preconditioner-convergence-scaling/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming",
+    "hardware"
+  ],
+  "/writing/petsc-mpiaij-preallocation-assembly-qualification/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/pip-offline-wheelhouse-closure-acceptance/": [
+    "software-environments",
+    "provisioning",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/plan-gpu-fleet-acceptance-sampling/": [
+    "benchmarking",
+    "accelerators",
+    "architecture-procurement"
+  ],
+  "/writing/powerscale-isilon-ai-hpc-storage-design/": [
+    "storage"
+  ],
+  "/writing/powerscale-isilon-nfs-performance-troubleshooting/": [
+    "storage",
+    "os-kernel"
+  ],
+  "/writing/price-cross-site-training-by-accepted-results/": [
+    "analysis",
+    "accelerators",
+    "ai-training",
+    "economics"
+  ],
+  "/writing/price-the-prefill-decode-handoff/": [
+    "analysis",
+    "ai-inference",
+    "architecture-procurement",
+    "networking"
+  ],
+  "/writing/production-ai-it-service-boundaries/": [
+    "accelerators",
+    "ai-inference",
+    "observability",
+    "reliability"
+  ],
+  "/writing/ptp-clock-uncertainty-fabric-latency/": [
+    "networking",
+    "observability"
+  ],
+  "/writing/put-cold-starts-in-the-inference-capacity-plan/": [
+    "analysis",
+    "accelerators",
+    "ai-inference",
+    "architecture-procurement"
+  ],
+  "/writing/pyarrow-parquet-scientific-scan-rowgroup-validation/": [
+    "applications",
+    "storage"
+  ],
+  "/writing/pytorch-amp-applied-update-accounting/": [
+    "ai-training",
+    "accelerators",
+    "benchmarking",
+    "observability"
+  ],
+  "/writing/pytorch-dataloader-bottlenecks-hpc-gpu-training/": [
+    "accelerators",
+    "ai-training",
+    "storage"
+  ],
+  "/writing/pytorch-ddp-communication-hook-numerical-contract/": [
+    "ai-training",
+    "parallel-programming",
+    "networking",
+    "benchmarking"
+  ],
+  "/writing/pytorch-fsdp-allgather-residency-acceptance/": [
+    "ai-training",
+    "accelerators",
+    "hardware",
+    "benchmarking",
+    "networking"
+  ],
+  "/writing/pytorch-gpu-allocator-oom-forensics/": [
+    "accelerators",
+    "ai-training",
+    "observability"
+  ],
+  "/writing/pytorch-reshard-checkpoint-portability/": [
+    "accelerators",
+    "ai-training",
+    "reliability"
+  ],
+  "/writing/qualify-cdu-branch-cooling-capacity/": [
+    "architecture-procurement",
+    "facilities",
+    "accelerators",
+    "benchmarking"
+  ],
+  "/writing/qualify-gpu-fabric-optics-with-fec/": [
+    "networking",
+    "accelerators"
+  ],
+  "/writing/qualify-linux-resctrl-memory-bandwidth-isolation/": [
+    "architecture-procurement",
+    "hardware",
+    "os-kernel"
+  ],
+  "/writing/qualify-nfsv41-byte-range-lock-handoff/": [
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/qualify-scientific-compression-by-observable/": [
+    "analysis",
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/quantized-model-release-acceptance/": [
+    "benchmarking",
+    "ai-inference",
+    "accelerators"
+  ],
+  "/writing/quantum-espresso-clean-stop-walltime-restart/": [
+    "applications",
+    "schedulers",
+    "reliability",
+    "parallel-programming"
+  ],
+  "/writing/quantum-espresso-mpi-pools-fft-diagonalization/": [
+    "applications",
+    "parallel-programming"
+  ],
+  "/writing/quantum-switch-port-splitting/": [
+    "networking",
+    "economics"
+  ],
+  "/writing/r-blas-thread-oversubscription/": [
+    "applications",
+    "software-environments",
+    "hardware"
+  ],
+  "/writing/r-datatable-foverlaps-genomic-join-qualification/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/rag-fine-tuning-pretraining-decision/": [
+    "accelerators",
+    "ai-inference",
+    "architecture-procurement"
+  ],
+  "/writing/rdma-memory-registration-memlock-context/": [
+    "networking",
+    "schedulers",
+    "os-kernel"
+  ],
+  "/writing/reading-gpu-utilization-mfu-honestly/": [
+    "benchmarking",
+    "accelerators",
+    "ai-training",
+    "observability"
+  ],
+  "/writing/redfish-automation-state-machines-tasks-etags/": [
+    "provisioning"
+  ],
+  "/writing/redfish-firmware-rollout-slurm-admission-gates/": [
+    "provisioning",
+    "schedulers"
+  ],
+  "/writing/redfish-telemetry-inventory-freshness/": [
+    "observability",
+    "provisioning",
+    "security",
+    "os-kernel"
+  ],
+  "/writing/rehearse-gpu-cluster-operations-before-delivery/": [
+    "analysis",
+    "accelerators",
+    "schedulers"
+  ],
+  "/writing/replay-the-queue-before-trusting-runtime-predictions/": [
+    "analysis",
+    "software-environments",
+    "schedulers",
+    "benchmarking"
+  ],
+  "/writing/reproducibility-is-not-gpu-correctness/": [
+    "analysis",
+    "accelerators",
+    "benchmarking",
+    "ai-training"
+  ],
+  "/writing/reproducible-model-training-release-pipeline/": [
+    "ai-training",
+    "reliability",
+    "software-environments",
+    "storage"
+  ],
+  "/writing/retire-a-research-scheduler-only-after-workflows-move/": [
+    "analysis",
+    "schedulers",
+    "accelerators"
+  ],
+  "/writing/retraining-drift-labels-promotion/": [
+    "accelerators",
+    "observability"
+  ],
+  "/writing/roce-congestion-ecn-pfc-investigation/": [
+    "networking",
+    "accelerators"
+  ],
+  "/writing/rocev2-gid-vlan-mtu-validation/": [
+    "networking",
+    "accelerators"
+  ],
+  "/writing/romio-collective-buffering-checkpoint-hint-qualification/": [
+    "storage",
+    "parallel-programming",
+    "networking",
+    "benchmarking",
+    "applications"
+  ],
+  "/writing/runai-hpc-ai-gpu-platform-setup-troubleshooting/": [
+    "accelerators",
+    "schedulers",
+    "observability",
+    "economics"
+  ],
+  "/writing/scikit-learn-incremental-pca-batch-subspace-hpc/": [
+    "applications",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/scikit-learn-incremental-standardization-weighted-validation/": [
+    "applications",
+    "ai-training",
+    "benchmarking"
+  ],
+  "/writing/scipy-fft-worker-spectral-batch-validation/": [
+    "applications",
+    "hardware",
+    "benchmarking"
+  ],
+  "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
+    "applications",
+    "hardware"
+  ],
+  "/writing/scipy-rectilinear-interpolation-block-validation/": [
+    "applications",
+    "hardware"
+  ],
+  "/writing/scipy-sos-streaming-filter-state-acceptance/": [
+    "applications",
+    "benchmarking"
+  ],
+  "/writing/scipy-stiff-ode-solver-ensemble-qualification/": [
+    "applications",
+    "benchmarking",
+    "architecture-procurement"
+  ],
+  "/writing/scipy-superlu-column-ordering-fill-acceptance/": [
+    "applications"
+  ],
+  "/writing/share-hpc-allocation-budgets-keep-placement-specific/": [
+    "analysis",
+    "schedulers",
+    "applications",
+    "architecture-procurement"
+  ],
+  "/writing/siesta-mesh-cutoff-eggbox-force-qualification/": [
+    "applications",
+    "benchmarking",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/size-hpc-capacity-by-failure-domain/": [
+    "architecture-procurement",
+    "accelerators",
+    "reliability",
+    "networking"
+  ],
+  "/writing/slinky-slurm-operator-kubernetes-setup-debugging/": [
+    "schedulers"
+  ],
+  "/writing/slurm-cgroup-v2-gpu-isolation-validation/": [
+    "accelerators",
+    "os-kernel",
+    "schedulers",
+    "hardware"
+  ],
+  "/writing/slurm-checkpoint-signals-requeue-contract/": [
+    "schedulers",
+    "reliability",
+    "accelerators",
+    "os-kernel"
+  ],
+  "/writing/slurm-controller-ha-failover-state-validation/": [
+    "reliability",
+    "schedulers",
+    "os-kernel"
+  ],
+  "/writing/slurm-dependency-failure-acceptance/": [
+    "schedulers",
+    "reliability",
+    "software-environments"
+  ],
+  "/writing/slurm-distributed-job-hangs-launch-ranks-fabric/": [
+    "accelerators",
+    "networking",
+    "parallel-programming",
+    "schedulers"
+  ],
+  "/writing/slurm-ebpf-per-job-kernel-visibility/": [
+    "os-kernel",
+    "schedulers",
+    "storage",
+    "observability"
+  ],
+  "/writing/slurm-efficiency-accounting-traps/": [
+    "economics",
+    "schedulers",
+    "hardware"
+  ],
+  "/writing/slurm-elastic-node-resume-readiness-acceptance/": [
+    "schedulers",
+    "accelerators",
+    "reliability"
+  ],
+  "/writing/slurm-fair-tree-allocation-decay-review/": [
+    "schedulers"
+  ],
+  "/writing/slurm-heterogeneous-job-component-placement/": [
+    "schedulers",
+    "accelerators",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/slurm-job-arrays-metadata-concurrency/": [
+    "schedulers",
+    "storage",
+    "os-kernel"
+  ],
+  "/writing/slurm-job-failure-memory-exit-code-debugging/": [
+    "schedulers",
+    "os-kernel"
+  ],
+  "/writing/slurm-kubernetes-integration-resource-ownership/": [
+    "architecture-procurement",
+    "accelerators",
+    "schedulers"
+  ],
+  "/writing/slurm-license-token-admission-reconciliation/": [
+    "schedulers",
+    "economics",
+    "applications",
+    "architecture-procurement"
+  ],
+  "/writing/slurm-node-local-scratch-staging-result-publication/": [
+    "architecture-procurement",
+    "schedulers",
+    "storage"
+  ],
+  "/writing/slurm-pending-job-causal-chain-explain/": [
+    "schedulers",
+    "observability"
+  ],
+  "/writing/slurm-pending-jobs-priority-backfill-qos/": [
+    "schedulers"
+  ],
+  "/writing/slurm-preemption-least-lost-work-checkpoints/": [
+    "schedulers",
+    "reliability",
+    "accelerators"
+  ],
+  "/writing/slurm-tree-leaf-switch-allocation-qualification/": [
+    "schedulers",
+    "networking",
+    "parallel-programming",
+    "benchmarking",
+    "architecture-procurement"
+  ],
+  "/writing/slurm-what-if-drain-maintenance-queue-impact/": [
+    "provisioning",
+    "schedulers"
+  ],
+  "/writing/spack-lockfiles-cpu-target-buildcache-qualification/": [
+    "applications",
+    "software-environments",
+    "hardware",
+    "parallel-programming"
+  ],
+  "/writing/spectrum-x-multiplane-ra21-setup-validation/": [
+    "networking",
+    "benchmarking",
+    "accelerators",
+    "schedulers"
+  ],
+  "/writing/spectrum-x-platform-bundle-admission/": [
+    "networking",
+    "accelerators"
+  ],
+  "/writing/spectrum-x-spcx-ecn-firmware-parameter-audit/": [
+    "networking",
+    "provisioning",
+    "os-kernel"
+  ],
+  "/writing/storage-engine-latency-curves/": [
+    "analysis",
+    "storage",
+    "benchmarking",
+    "schedulers"
+  ],
+  "/writing/storage-scale-descriptor-quorum-failure-domains/": [
+    "storage",
+    "reliability"
+  ],
+  "/writing/storage-scale-filesets-inodes-quota-troubleshooting/": [
+    "storage",
+    "schedulers"
+  ],
+  "/writing/streaming-batch-watermarks-replay-correctness/": [
+    "ai-inference",
+    "accelerators"
+  ],
+  "/writing/sympy-lambdify-cse-scientific-kernel-qualification/": [
+    "applications",
+    "os-kernel",
+    "software-environments",
+    "benchmarking"
+  ],
+  "/writing/test-cpu-gpu-storage-ownership-handover/": [
+    "analysis",
+    "accelerators",
+    "storage",
+    "architecture-procurement"
+  ],
+  "/writing/test-hpc-benchmarks-with-blocked-pairs/": [
+    "benchmarking",
+    "accelerators"
+  ],
+  "/writing/test-hpc-solver-numa-first-touch-memory-placement/": [
+    "applications",
+    "hardware",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/test-the-failure-boundary-of-shared-inference-memory/": [
+    "analysis",
+    "ai-inference",
+    "benchmarking",
+    "hardware"
+  ],
+  "/writing/test-tiered-storage-policy-on-unseen-workloads/": [
+    "analysis",
+    "storage",
+    "benchmarking"
+  ],
+  "/writing/time-the-first-recovered-step/": [
+    "analysis",
+    "accelerators",
+    "ai-training",
+    "benchmarking"
+  ],
+  "/writing/training-data-point-in-time-leakage/": [
+    "ai-training",
+    "accelerators",
+    "storage"
+  ],
+  "/writing/transformers-chat-token-contract-acceptance/": [
+    "ai-inference",
+    "software-environments",
+    "benchmarking"
+  ],
+  "/writing/trilinos-tpetra-halo-import-export-qualification/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/triton-dynamic-batching-shape-contract/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking",
+    "observability"
+  ],
+  "/writing/triton-model-version-rollout-acceptance/": [
+    "ai-inference",
+    "provisioning",
+    "reliability",
+    "observability"
+  ],
+  "/writing/ucx-transport-gpu-memory-debugging/": [
+    "networking",
+    "accelerators",
+    "parallel-programming"
+  ],
+  "/writing/vasp-kpar-ncore-electronic-minimization/": [
+    "applications",
+    "hardware",
+    "benchmarking",
+    "parallel-programming"
+  ],
+  "/writing/verifying-multi-terabyte-transfer-checksums/": [
+    "storage"
+  ],
+  "/writing/vllm-prefix-cache-residency-acceptance/": [
+    "benchmarking",
+    "ai-inference",
+    "accelerators"
+  ],
+  "/writing/when-storage-is-actually-the-fabric/": [
+    "networking",
+    "storage"
+  ],
+  "/writing/who-pays-for-egress-establish-it-behaviourally/": [
+    "storage",
+    "economics"
+  ],
+  "/writing/wrf-mpi-decomposition-io-quilting/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage"
+  ],
+  "/writing/wrf-restart-checkpoint-continuity-validation/": [
+    "applications",
+    "reliability",
+    "storage",
+    "schedulers"
+  ],
+  "/writing/xarray-coordinate-alignment-scientific-reduction-acceptance/": [
+    "applications",
+    "benchmarking"
+  ]
+}

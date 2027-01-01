@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: NRG signs long-term power agreement for approximately 1 GW of AI data-center load
     org: NRG Energy / SEC
@@ -374,6 +374,43 @@
     impact: Pin the runtime and compare step tails, host and device memory, weight-sync freshness and restart correctness
       with equivalent workloads. Measure the storage target through both restore and export instead of assuming an
       interchangeable checkpoint URI yields interchangeable behavior.
+  - title: Meep 1.37 adds GPU field timestepping for electromagnetic simulation
+    org: NanoComp / Meep project
+    published: '2026-12-28'
+    url: https://github.com/NanoComp/meep/releases/tag/v1.37.0
+    domain: Scientific computing and accelerator execution
+    kind: Reported news
+    report: The Meep maintainers released version 1.37.0 on December 28 with optional NVIDIA CUDA and AMD HIP acceleration
+      of electromagnetic field timesteps, plus build-time support for including both field precisions. The project
+      documents one MPI process per GPU, boundary exchange through host memory with MPI, and an optional NCCL build
+      path for suitable configurations. The documented continuous-wave solver remains on the CPU. The release establishes
+      a new capability, not a measured speedup for a reader's problem or a claim that every simulation feature uses
+      the GPU.
+    impact: Qualify the exact supported solver feature set, runtime backend, rank-to-device mapping, precision and
+      scientifically accepted field or flux result before procurement. Measure complete simulation phases and boundary
+      exchange at matched decomposition; do not extrapolate timestep acceleration to end-to-end throughput or to a
+      different mesh, material or cluster.
+    sources:
+    - label: Project GPU acceleration documentation (rolling; consulted January 1)
+      url: https://meep.readthedocs.io/en/stable/GPU_Acceleration/
+  - title: ESDS reports commissioning of 8,064 production B300 GPUs in Sydney
+    org: ESDS Software Solution / National Stock Exchange of India
+    published: '2027-01-01'
+    url: https://nsearchives.nseindia.com/corporate/ESDS_01012027084657_ESDS_Commencement_Commercial_Operations_BSE_NSE.pdf
+    domain: GPU cluster commissioning and acceptance
+    kind: Reported news
+    report: ESDS disclosed on January 1 that its subsidiary and Sharon AI signed a commissioning certificate for the
+      Sydney AI cluster and that service began that day. It lists 8,208 NVIDIA HGX B300 GPUs at the Norwest facility,
+      of which 8,064 are production units and 144 are spares. The November 21 company disclosure had described these
+      same GPUs as installed and undergoing final tests. This is a reported milestone on existing contracted capacity,
+      not a new installation count. The customer's disclosure establishes its stated acceptance, not independent verification
+      of performance or utilization.
+    impact: Keep production allocation capacity distinct from spare inventory when comparing accelerator-hour commitments.
+      Require an inventory reconciliation, fabric and storage acceptance artifacts, spare replacement policy and workload
+      service-level evidence; the filing does not provide topology, benchmark or availability measurements.
+    sources:
+    - label: ESDS November 21 update describing installation and testing
+      url: https://nsearchives.nseindia.in/corporate/ESDS_21112026214932_ESDS_General_Update_BSE_NSE.pdf
   research:
   - title: CFD memory efficiency separates solver capacity from HBM size
     org: Tsinghua University
@@ -1840,6 +1877,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
+  updated_at: '2027-01-01T20:32:04Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

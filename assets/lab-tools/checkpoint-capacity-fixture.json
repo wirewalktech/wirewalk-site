@@ -1,0 +1,22 @@
+{
+  "pools": {
+    "burst": {"usable_bytes": 100, "baseline_bytes": 10},
+    "parallel": {"usable_bytes": 230, "baseline_bytes": 30}
+  },
+  "workloads": {"solver-a":{"minimum_committed":1}, "solver-b":{"minimum_committed":1}},
+  "events": [
+    {"time_s":0,"op":"reserve","workload":"solver-a","generation":"a0","bytes_by_pool":{"parallel":80}},
+    {"time_s":0,"op":"commit","workload":"solver-a","generation":"a0"},
+    {"time_s":0,"op":"reserve","workload":"solver-b","generation":"b0","bytes_by_pool":{"parallel":60}},
+    {"time_s":0,"op":"commit","workload":"solver-b","generation":"b0"},
+    {"time_s":10,"op":"reserve","workload":"solver-a","generation":"a1","bytes_by_pool":{"burst":60,"parallel":80}},
+    {"time_s":11,"op":"reserve","workload":"solver-b","generation":"b1","bytes_by_pool":{"burst":25}},
+    {"time_s":12,"op":"abort","workload":"solver-b","generation":"b1"},
+    {"time_s":15,"op":"commit","workload":"solver-a","generation":"a1"},
+    {"time_s":15,"op":"delete","workload":"solver-a","generation":"a0"},
+    {"time_s":18,"op":"delete","workload":"solver-b","generation":"b1"},
+    {"time_s":20,"op":"reserve","workload":"solver-b","generation":"b2","bytes_by_pool":{"parallel":60}},
+    {"time_s":21,"op":"delete","workload":"solver-b","generation":"b0"},
+    {"time_s":22,"op":"commit","workload":"solver-b","generation":"b2"}
+  ]
+}

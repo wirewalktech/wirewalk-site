@@ -1,0 +1,102 @@
+# Theme definitions, titles and curated discovery terms. Explicit reference_topics
+# metadata overrides fallback matching when supplied by an editor.
+- id: hardware
+  title: Compute hardware, CPU and memory
+  description: CPU architecture, memory bandwidth, NUMA, SIMD, processor placement, cooling-adjacent node constraints and resource sizing.
+  categories: []
+  pattern: '\b(cpu|processor|numa|memory.bandwidth|hugetlb|hugepages|simd|avx|cpufreq|resctrl|dram|hbm|cache.locality|memory.locality|cxl)\b'
+- id: accelerators
+  title: GPUs, accelerators and heterogeneous systems
+  description: GPU resource geometry, CUDA and ROCm, device memory, collective libraries, clocks, power and accelerator topology.
+  categories: [GPU Infrastructure]
+  pattern: '\b(gpu|gpus|accelerator|accelerators|cuda|rocm|rccl|nccl|nvlink|nvls|mig|xpu|device.memory)\b'
+- id: networking
+  title: Networking, fabrics and optics
+  description: Ethernet, InfiniBand, RoCE, RDMA, optical qualification, topology, congestion and collective transport.
+  categories: [Fabric]
+  pattern: '\b(infiniband|ethernet|roce|rdma|fabric|fabrics|optics|optical|mpo|ecmp|spectrum.x|ucx|network|networking|pfc|fec|bisection)\b'
+- id: provisioning
+  title: Cluster management, provisioning and automation
+  description: Image lifecycle, configuration management, inventory, BMC and Redfish, boot workflows and software rollout.
+  categories: []
+  pattern: '\b(provisioning|provision|bmc|redfish|pxe|firmware|inventory|image.rollout|node.image|warewulf|configuration.management|cluster.management|ansible|maintenance|automation|bcm)\b'
+- id: os-kernel
+  title: Linux, operating systems and kernel
+  description: Kernel behavior, memory and cgroups, resource limits, process accounting, syscall and low-level system diagnosis in HPC.
+  categories: []
+  pattern: '\b(linux|kernel|cgroup|cgroups|sysctl|task.limit|resctrl|hugetlb|systemd|irq|cpufreq|numactl|perf|ebpf|bpf|scheduler.latency)\b'
+- id: schedulers
+  title: Schedulers and workload orchestration
+  description: Slurm, PBS, LSF, Kubernetes batch scheduling, queue policy, admission, job allocation and fair share.
+  categories: [Scheduling]
+  pattern: '\b(slurm|pbs|lsf|kubernetes|run.ai|scheduler|schedulers|queue|fair.share|backfill|qos|allocation|gang.scheduling)\b'
+- id: applications
+  title: HPC applications and scientific software
+  description: Commercial simulation, molecular dynamics, computational chemistry, numerical libraries, Python, R and application correctness.
+  categories: [HPC Applications, Scientific Computing, Genomics]
+  pattern: '\b(ansys|abaqus|comsol|matlab|gromacs|lammps|openfoam|vasp|cp2k|amber|wrf|petsc|trilinos|scipy|numpy|openmm|xarray|scientific.software|scientific.computing|scientific.workload)\b'
+- id: parallel-programming
+  title: SMP, MPI, OpenMP and distributed programming
+  description: Rank and thread placement, MPI collectives, shared-memory parallelism, hybrid execution, data decomposition and communication correctness.
+  categories: []
+  pattern: '\b(smp|mpi|mpi4py|openmp|thread.placement|rank.binding|rank.placement|collective|collectives|allreduce|alltoallv|communication.overlap|halo.exchange|domain.decomposition|parallel.programming|simd)\b'
+- id: storage
+  title: Storage, file systems and data platforms
+  description: Parallel file systems, object and file data paths, metadata, storage fabrics, checkpoint I/O and dataset delivery.
+  categories: [Storage, Parallel Storage]
+  pattern: '\b(storage|filesystem|file.system|lustre|beegfs|gpfs|storage.scale|nfs|pnfs|weka|ceph|nvme|object.storage|ior|mdtest|darshan|checkpoint.io|metadata.server)\b'
+- id: ai-training
+  title: Distributed AI training and model engineering
+  description: Training pipelines, distributed collectives, optimizer and checkpoint state, precision, data loaders and accepted model progress.
+  categories: []
+  pattern: '\b(training|pytorch|jax|deepspeed|megatron|fsdp|optimizer|dataloader|loss.scaling|gradient|distributed.model|model.training)\b'
+- id: ai-inference
+  title: AI inference, serving and model deployment
+  description: Serving engine selection, batching, KV cache, goodput, latency objectives, precision and deployment acceptance.
+  categories: []
+  pattern: '\b(inference|serving|vllm|tensorrt.llm|triton|kv.cache|prefix.cache|goodput|token.throughput|model.serving|quantized.model|quantization|ttft)\b'
+- id: observability
+  title: Monitoring, observability and performance diagnosis
+  description: Metrics, counters, tracing, logging, telemetry, profiling and causal measurement across hardware and workload phases.
+  categories: []
+  pattern: '\b(observability|telemetry|monitoring|profiling|profiler|trace|tracing|counter|counters|prometheus|dcgm|nsight|diagnos(e|is)|troubleshoot|metrics|latency.tail)\b'
+- id: benchmarking
+  title: Benchmarking, testing and reproducibility
+  description: Correctness gates, matched experiments, scaling, reproducible benchmark records and hardware or software qualification methods.
+  categories: [Benchmarking]
+  pattern: '\b(benchmark|benchmarks|benchmarking|strong.scaling|weak.scaling|fixture|reproducib|acceptance.test|validation|qualification|throughput.test|performance.measurement|correctness)\b'
+- id: facilities
+  title: Data centers, power, cooling and energy
+  description: GPU rack thermal design, liquid cooling, CDU, facility dependencies, energy measurement and power envelopes.
+  categories: []
+  pattern: '\b(cooling|liquid.cooled|cdu|cold.plate|thermal|rack.power|gpu.power|power.budget|power.envelope|cluster.power|power.feed|power.capacity|pdu|facility|facilities|data.center.energy|energy.efficiency|kilowatt)\b'
+- id: architecture-procurement
+  title: Reference architecture, procurement and acceptance
+  description: Architecture decisions, capacity design, requirements, procurement gates, deployment readiness and evidence-based acceptance.
+  categories: [HPC Architecture, Research Infrastructure]
+  pattern: '\b(architecture|procurement|rfp|commissioning|handover|capacity.plan|capacity.planner|reference.design|cluster.acceptance|fleet.acceptance|sizing)\b'
+- id: reliability
+  title: Reliability, recovery and resilience
+  description: Failure domains, availability, restart, checkpoints, failure rehearsals, redundancy and operational continuity.
+  categories: []
+  pattern: '\b(recover|recovery|resilience|reliability|failure|failover|fault|restart|checkpoint|redundan|degraded|availability|rollback|drain)\b'
+- id: security
+  title: HPC security, isolation and access
+  description: Security and trust boundaries directly relevant to research computing, isolation, resource ownership and secure cluster operation.
+  categories: []
+  pattern: '\b(security|tenant.isolation|gpu.isolation|access.control|authentication|privilege|identity|trust.boundary|confidential|secure|attestation|container.escape|vulnerability|compliance)\b'
+- id: economics
+  title: HPC economics, capacity and efficiency
+  description: Cost per accepted result, resource hours, utilization, procurement tradeoffs, capacity economics and energy efficiency.
+  categories: []
+  pattern: '\b(cost|costs|economics|pricing|license|licenses|utilization|efficiency|capacity.economics|gpu.hours|core.hours|power.budget|total.cost)\b'
+- id: software-environments
+  title: Software stacks, compilers, containers and libraries
+  description: Spack, modules, compiler/library compatibility, Apptainer and OCI containers, dependency resolution and environment reproducibility.
+  categories: []
+  pattern: '\b(spack|module|modules|apptainer|singularity|container|containers|compiler|compilers|library|libraries|dependency|dependencies|abi|runtime|environment|buildcache|toolchain|blas|lapack)\b'
+- id: analysis
+  title: Wirewalk Analysis and architecture decisions
+  description: Clearly labeled opinion and evidence-backed engineering judgment on HPC and AI infrastructure decisions.
+  categories: [Wirewalk Analysis]
+  pattern: '^$'

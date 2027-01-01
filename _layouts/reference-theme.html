@@ -1,0 +1,33 @@
+---
+layout: base
+---
+{% assign theme = site.data.reference_themes | where: "id", page.reference_theme | first %}
+{% assign reference_map = site.data.reference_topic_map %}
+{% assign resource_rows = site.data.reference_library.resources %}
+<section class="sec"><div class="wrap">
+  <nav class="small muted" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/library/">Reference Library</a> / {{ theme.title | escape }}</nav>
+  <div class="sh-split"><h1>{{ theme.title | escape }}</h1><p>{{ theme.description | escape }}</p></div>
+  <p><a href="/library/">All themes and filters</a> · <a href="/subscribe/#topic-feeds">Follow topic feeds</a></p>
+  {% assign matching_tools = 0 %}
+  {% capture tools %}
+  {% for resource in resource_rows %}{% if resource.themes contains theme.id %}
+    {% assign matching_tools = matching_tools | plus: 1 %}
+    <article class="pitem"><div><h3><a href="{{ resource.url | relative_url }}">{{ resource.title | escape }}</a></h3><p>{{ resource.description | escape }}</p>{% if resource.download %}<a class="small" href="{{ resource.download | relative_url }}" download>Download Python source</a>{% endif %}</div><div class="pm"><b>{{ resource.type | escape }}</b></div></article>
+  {% endif %}{% endfor %}
+  {% endcapture %}
+  {% if matching_tools > 0 %}<h2>Tools and starting points</h2><div class="plist">{{ tools }}</div>{% endif %}
+  <h2>Technical articles and methods</h2>
+  <p class="small muted">Articles keep their original publication dates and canonical URLs. Consult each article for version-specific procedures, evidence and execution limits.</p>
+  <div class="plist">
+  {% for post in site.posts %}
+    {% assign topics = reference_map[post.url] %}
+    {% if topics contains theme.id %}
+    {% assign kind = post.content_type | default: 'Article' %}
+    {% if post.category == 'Wirewalk Analysis' %}{% assign kind = 'Opinion' %}{% endif %}
+    <article class="pitem"><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.summary | default: post.description | default: post.excerpt | strip_html | truncate: 210 | escape }}</p></div><div class="pm"><b>{{ kind | escape }}</b>{% if post.application %}<span>{{ post.application | escape }}</span>{% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></div></article>
+    {% endif %}
+  {% endfor %}
+  </div>
+  <p><a href="/library/">Explore the other reference themes</a></p>
+</div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"CollectionPage","name":"HPC and AI Reference Library","url":{{ '/library/' | absolute_url | jsonify }}}}</script>

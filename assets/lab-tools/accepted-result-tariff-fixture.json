@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "required_members": ["case-a", "case-b", "case-c"],
+  "offers": [
+    {"id":"minute-tariff","billing_unit":"gpu","quantum_seconds":60,"microcurrency_per_unit_quantum":20000,"fixed_microcurrency":100000,"attempts":[
+      {"id":"m1","member":"case-a","allocated_units":2,"billable_seconds":61,"accepted":true},
+      {"id":"m2","member":"case-b","allocated_units":2,"billable_seconds":30,"accepted":false},
+      {"id":"m3","member":"case-b","allocated_units":2,"billable_seconds":60,"accepted":true},
+      {"id":"m4","member":"case-c","allocated_units":2,"billable_seconds":119,"accepted":true},
+      {"id":"m5","member":"case-c","allocated_units":2,"billable_seconds":10,"accepted":true}]},
+    {"id":"second-tariff","billing_unit":"node","quantum_seconds":1,"microcurrency_per_unit_quantum":1000,"fixed_microcurrency":0,"attempts":[
+      {"id":"s1","member":"case-a","allocated_units":1,"billable_seconds":81,"accepted":true},
+      {"id":"s2","member":"case-b","allocated_units":1,"billable_seconds":75,"accepted":true},
+      {"id":"s3","member":"case-c","allocated_units":1,"billable_seconds":110,"accepted":true}]},
+    {"id":"incomplete","billing_unit":"node","quantum_seconds":1,"microcurrency_per_unit_quantum":100,"fixed_microcurrency":0,"attempts":[
+      {"id":"i1","member":"case-a","allocated_units":1,"billable_seconds":20,"accepted":true},
+      {"id":"i2","member":"case-c","allocated_units":1,"billable_seconds":20,"accepted":false}]}
+  ]
+}

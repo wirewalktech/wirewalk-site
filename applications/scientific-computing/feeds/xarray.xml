@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: xarray'
+feed_subtitle: xarray testing, optimization and scientific validation guides.
+feed_hub: /applications/scientific-computing/#app-xarray
+feed_scope: application
+feed_family: scientific-computing
+feed_application: xarray
+---
+{% include topic-atom.xml %}

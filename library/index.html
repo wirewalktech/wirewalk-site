@@ -1,0 +1,76 @@
+---
+layout: base
+title: HPC and AI Reference Library
+seo_title: HPC and AI Reference Library | Software, Engineering Methods and Tools
+description: Find HPC and AI application testing guides, GPU and CPU optimization, cluster architecture, benchmarking, fabric, storage, Slurm methods and downloadable tools.
+nav_section: guides
+permalink: /library/
+---
+{% assign categories = site.data.reference_library.categories %}
+{% assign resources = site.data.reference_library.resources %}
+{% assign reference_posts = site.posts | where_exp: "post", "categories contains post.category" %}
+<section class="sec"><div class="wrap">
+  <div class="sh-split"><div><span class="eyebrow">Wirewalk reference</span><h1>HPC and AI Reference Library</h1></div><p>Find a concrete method, tool or application guide. Search by workload, software, component or engineering problem, then read the full procedure and its evidence limits.</p></div>
+  <div class="g3">
+    <section><h2><a href="{{ '/applications/' | relative_url }}">Applications</a></h2><p>Engineering simulation, scientific computing, CPU/GPU optimization and correctness tests.</p></section>
+    <section><h2><a href="{{ '/guides/engineering-field-library/' | relative_url }}">Methods and architectures</a></h2><p>Cluster acceptance, performance engineering, diagnostics, storage and networking.</p></section>
+    <section><h2><a href="{{ '/lab/' | relative_url }}">Lab tools</a></h2><p>Offline utilities, evidence templates, test methods and interactive labs.</p></section>
+  </div>
+  <p>Follow <a href="{{ '/subscribe/#topic-feeds' | relative_url }}">application, infrastructure and Signal feeds</a> · <a href="{{ '/signal/' | relative_url }}">research and news</a> · <a href="{{ '/writing/' | relative_url }}">complete article archive</a>.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sh-split"><h2>Browse by theme</h2><p>Each collection links directly to canonical articles, relevant methods and tools. Cross-disciplinary articles can belong to several themes.</p></div>
+  <div class="g3 reference-themes">
+  {% for theme in site.data.reference_themes %}
+    <section><h3><a href="{{ '/library/themes/' | append: theme.id | append: '/' | relative_url }}">{{ theme.title | escape }}</a></h3><p>{{ theme.description | escape }}</p></section>
+  {% endfor %}
+  </div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+  <div class="sh-split"><h2>Find a resource</h2><p>{{ reference_posts.size }} selected flagship articles and {{ resources.size }} selected resource collections or tools. Older enterprise articles remain in the complete archive.</p></div>
+  <div class="article-tools" id="reference-controls" hidden>
+    <label for="reference-search">Search title, application, subject or keyword</label>
+    <input id="reference-search" type="search" placeholder="Try Slurm, COMSOL, GPU power, storage or MPI" aria-describedby="reference-status" autocomplete="off">
+    <div class="reference-filters">
+      <div><label for="reference-theme">Theme</label><select id="reference-theme"><option value="">All themes</option>{% for theme in site.data.reference_themes %}<option value="{{ theme.id | escape }}">{{ theme.title | escape }}</option>{% endfor %}</select></div>
+      <div><label for="reference-category">Subject</label><select id="reference-category"><option value="">All subjects</option>{% assign sorted_categories = categories | sort %}{% for category in sorted_categories %}<option value="{{ category | escape }}">{{ category | escape }}</option>{% endfor %}</select></div>
+      <div><label for="reference-kind">Resource type</label><select id="reference-kind"><option value="">All types</option></select></div>
+      <div><label for="reference-application">Application</label><select id="reference-application"><option value="">All applications</option></select></div>
+      <button type="button" id="reference-clear">Clear filters</button>
+    </div>
+    <p class="small" id="reference-status" role="status" aria-live="polite"></p>
+  </div>
+  <noscript><p>All reference links are available below without JavaScript. Use your browser’s Find command to locate a title.</p></noscript>
+  <p class="small muted">Content types reflect the source metadata; older unclassified articles are labeled Article. Execution and version evidence are stated in individual resources, not inferred from titles.</p>
+  <div class="plist" id="reference-results">
+    {% for resource in resources %}
+    <article class="pitem" data-reference data-themes="{{ resource.themes | join: ' ' | escape }}" data-kind="{{ resource.type | escape }}" data-category="{{ resource.category | escape }}" data-application="" data-search="{{ resource.title | escape }} {{ resource.description | escape }} {{ resource.category | escape }} {{ resource.type | escape }}">
+      <div><h3><a href="{{ resource.url | relative_url }}">{{ resource.title | escape }}</a></h3><p>{{ resource.description | escape }}</p>{% if resource.download %}<p class="small"><a href="{{ resource.download | relative_url }}" download>Download Python source</a></p>{% endif %}</div>
+      <div class="pm"><b>{{ resource.category | escape }}</b><span>{{ resource.type | escape }}</span></div>
+    </article>
+    {% endfor %}
+    {% for post in reference_posts %}
+    {% assign kind = post.content_type | default: 'Article' %}
+    {% if post.category == 'Wirewalk Analysis' %}{% assign kind = 'Opinion' %}{% endif %}
+    {% assign post_themes = site.data.reference_topic_map[post.url] %}
+    <article class="pitem" data-reference data-themes="{{ post_themes | join: ' ' | escape }}" data-kind="{{ kind | escape }}" data-category="{{ post.category | escape }}" data-application="{{ post.application | escape }}" data-search="{{ post.title | escape }} {{ post.summary | escape }} {{ post.description | escape }} {{ post.category | escape }} {{ kind | escape }} {{ post.tags | join: ' ' | escape }} {{ post.application | escape }} {{ post.domain | escape }}">
+      <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.summary | default: post.description | default: post.excerpt | strip_html | truncate: 220 | escape }}</p></div>
+      <div class="pm"><b>{{ post.category | escape }}</b><span>{{ kind | escape }}</span>{% if post.application %}<span>{{ post.application | escape }}</span>{% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></div>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" id="reference-more" hidden>Show more results</button>
+  <p id="reference-empty" hidden>No matching resources. Try a broader term or clear filters.</p>
+</div></section>
+<style>
+.reference-filters {display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:12px}
+.reference-filters div {flex:1 1 13rem;min-width:0}
+.reference-filters label {display:block}
+.reference-filters select {width:100%;min-width:0;max-width:100%;font:inherit;padding:8px;border:1px solid currentColor;border-radius:4px;background:var(--paper,#fff);color:inherit}
+#reference-results .pitem[hidden],#reference-more[hidden],#reference-empty[hidden],#reference-controls[hidden]{display:none!important}
+#reference-results .pitem h3{font-size:1.12rem;margin:0 0 5px;overflow-wrap:anywhere}
+#reference-results .pitem p{overflow-wrap:anywhere}
+#reference-more{margin-top:20px;padding:10px 16px;font:inherit}
+</style>
+<script src="{{ '/assets/js/reference-library.js' | relative_url }}" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }}}</script>

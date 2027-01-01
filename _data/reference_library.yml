@@ -1,0 +1,210 @@
+categories:
+- HPC Applications
+- Wirewalk Analysis
+- Fabric
+- Storage
+- Benchmarking
+- AI Infrastructure
+- HPC Operations
+- GPU Infrastructure
+- HPC Architecture
+- Scheduling
+- Parallel Storage
+- HPC
+- Scientific Computing
+- Research Infrastructure
+- Genomics
+- Networking
+- Kubernetes
+- Data Infrastructure
+- Systems Management
+- Infrastructure Management
+resources:
+- title: HPC acceptance release planner
+  url: /guides/acceptance-release-planner/
+  themes:
+  - architecture-procurement
+  - benchmarking
+  download: /assets/lab-tools/acceptance-release-planner.py
+  category: HPC Architecture
+  type: Downloadable tool
+  description: Model dependency and evidence gates before releasing purchased cluster
+    capacity.
+- title: Benchmark evidence integrity
+  url: /guides/benchmark-evidence-integrity/
+  themes:
+  - benchmarking
+  - reliability
+  download: /assets/lab-tools/benchmark-evidence-integrity.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Check a transferred evidence manifest before interpreting a benchmark.
+- title: HPC ensemble deadline planner
+  url: /guides/ensemble-deadline-planner/
+  themes:
+  - schedulers
+  - economics
+  download: /assets/lab-tools/ensemble-deadline-planner.py
+  category: Scheduling
+  type: Downloadable tool
+  description: Model concurrency, license constraints and deadline capacity.
+- title: Strong-scaling allocation gate
+  url: /guides/strong-scaling-gate/
+  themes:
+  - benchmarking
+  - parallel-programming
+  download: /assets/lab-tools/strong-scaling-gate.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Compare paired scientific workload runs and distinguish successful
+    scaling from failed runs.
+- title: Local baseline collector
+  url: /lab/inventory/
+  themes:
+  - hardware
+  - provisioning
+  - os-kernel
+  download: /assets/lab-tools/inventory.py
+  category: HPC Operations
+  type: Downloadable tool
+  description: Collect read-only CPU, GPU, Linux, network and RDMA inventory; review
+    output before sharing.
+- title: Counter-delta calculator
+  url: /lab/counter-deltas/
+  themes:
+  - observability
+  - benchmarking
+  download: /assets/lab-tools/counter-delta.py
+  category: HPC Operations
+  type: Downloadable tool
+  description: Convert time-separated counter samples into rates with reset and unit
+    checks.
+- title: Benchmark records and acceptance
+  url: /lab/benchmark-records/
+  themes:
+  - benchmarking
+  - architecture-procurement
+  category: Benchmarking
+  type: Templates and checklists
+  description: Record workload, software stack, placement, cache state and acceptance
+    criteria before measuring.
+- title: Slurm explain, replay and what-if
+  url: /lab/slurm-tools/
+  themes:
+  - schedulers
+  - reliability
+  category: Scheduling
+  type: Tools and methods
+  description: Investigate pending jobs, queue behavior, preemption and storage back-pressure.
+- title: GPU benchmarking and troubleshooting
+  url: /guides/gpu-benchmarking/
+  themes:
+  - accelerators
+  - benchmarking
+  category: GPU Infrastructure
+  type: Method collection
+  description: Plan comparable accelerator tests and diagnose performance, precision
+    and utilization.
+- title: Distributed job troubleshooting
+  url: /guides/distributed-jobs/
+  themes:
+  - parallel-programming
+  - networking
+  category: Fabric
+  type: Method collection
+  description: Trace launch, rank placement and communication failures in MPI and
+    GPU workloads.
+- title: Parallel storage performance
+  url: /guides/storage-performance/
+  themes:
+  - storage
+  - observability
+  category: Parallel Storage
+  type: Method collection
+  description: Separate client, metadata, cache, concurrency and fabric limitations.
+- title: Cluster acceptance
+  url: /guides/cluster-acceptance/
+  themes:
+  - architecture-procurement
+  - reliability
+  category: HPC Architecture
+  type: Method collection
+  description: Build an independent handover and acceptance plan around correctness,
+    recovery and sustained workloads.
+- title: Application testing and optimization
+  url: /applications/
+  themes:
+  - applications
+  - benchmarking
+  category: HPC Applications
+  type: Method collection
+  description: Browse software-specific performance and correctness guides in four
+    application families.
+- title: HPC Engineering Field Library
+  url: /guides/engineering-field-library/
+  themes:
+  - architecture-procurement
+  - benchmarking
+  category: HPC Architecture
+  type: Method collection
+  description: Read curated engineering paths for accelerator, fabric, storage, scheduler
+    and procurement problems.
+- title: Slurm Lua script library
+  url: /slurm-lua/
+  themes:
+  - schedulers
+  - provisioning
+  category: Scheduling
+  type: Script collection
+  description: Reference job-submit Lua scripts by policy, validation and operational
+    problem; inspect supported version and staging prerequisites before use.
+- title: PBS hook script library
+  url: /pbs-hooks/
+  themes:
+  - schedulers
+  - provisioning
+  category: Scheduling
+  type: Script collection
+  description: Explore PBS hook patterns by event and policy, with deployment and
+    validation considerations.
+- title: LSF esub and elim script library
+  url: /lsf-scripts/
+  themes:
+  - schedulers
+  - provisioning
+  category: Scheduling
+  type: Script collection
+  description: Explore submission policy and external load-information script patterns
+    for LSF.
+- title: Overlapping failure-domain placement audit
+  url: /guides/overlapping-domain-placement-audit/
+  download: /assets/lab-tools/overlapping-domain-placement-audit.py
+  category: HPC Architecture
+  type: Downloadable tool
+  description: Screen simultaneous same-pool placement capacity under explicitly mapped
+    dependency losses.
+  themes:
+  - architecture-procurement
+  - reliability
+- title: HPC accepted-result tariff audit
+  url: /guides/accepted-result-tariff-audit/
+  download: /assets/lab-tools/accepted-result-tariff-audit.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Compare fixed per-allocation tariffs for a common complete scientific
+    workload cohort, accounting for billing increments and failed attempts.
+  themes:
+  - economics
+  - benchmarking
+  - architecture-procurement
+- title: HPC checkpoint capacity envelope and retention audit
+  url: /guides/checkpoint-capacity-envelope/
+  themes:
+  - storage
+  - reliability
+  - architecture-procurement
+  download: /assets/lab-tools/checkpoint-capacity-envelope.py
+  category: Parallel Storage
+  type: Downloadable tool
+  description: Audit peak reserved bytes and retained restart generations across ordered
+    checkpoint events, including failed writes.

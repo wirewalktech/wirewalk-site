@@ -60,6 +60,12 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 ## Cluster procurement, architecture and acceptance
 {: #acceptance}
 
+- **[Audit checkpoint capacity and retention](/guides/checkpoint-capacity-envelope/).** Model simultaneous generation reservations, failed writes and retention gaps rather than sizing by final checkpoint bytes.
+
+- **[HPC accepted-result tariff audit](/guides/accepted-result-tariff-audit/).** Compare fixed per-allocation tariffs on one complete accepted scientific cohort, including rounded quanta, failed attempts, duplicates and fixed charges.
+
+- **[Overlapping failure-domain placement audit](/guides/overlapping-domain-placement-audit/).** Screen simultaneous same-pool HPC job capacity against explicitly mapped overlapping power, fabric and other dependency losses.
+
 - **[HPC acceptance release planner](/guides/acceptance-release-planner/).** Download an offline dependency and evidence gate planner to keep failed, unreviewed and unrun prerequisites from silently releasing downstream HPC capacity.
 
 - **[Deliver an HPC acceptance evidence manifest that survives a firmware change](/writing/deliver-hpc-acceptance-evidence-manifest/).** Keep evidence tied to the exact accepted node, image, firmware and workload rather than a folder of detached test logs.

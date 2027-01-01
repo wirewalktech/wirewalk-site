@@ -1,0 +1,135 @@
+{
+  "nodes_per_job": 2,
+  "required_groups": 3,
+  "nodes": [
+    {
+      "id": "a1",
+      "pool": "island-a",
+      "eligible": true,
+      "dependencies": [
+        "leaf:a",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "a2",
+      "pool": "island-a",
+      "eligible": true,
+      "dependencies": [
+        "leaf:a",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "a3",
+      "pool": "island-a",
+      "eligible": true,
+      "dependencies": [
+        "leaf:a",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "a4",
+      "pool": "island-a",
+      "eligible": true,
+      "dependencies": [
+        "leaf:a",
+        "power:a"
+      ]
+    },
+    {
+      "id": "b1",
+      "pool": "island-b",
+      "eligible": true,
+      "dependencies": [
+        "leaf:b",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "b2",
+      "pool": "island-b",
+      "eligible": true,
+      "dependencies": [
+        "leaf:b",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "b3",
+      "pool": "island-b",
+      "eligible": true,
+      "dependencies": [
+        "leaf:b",
+        "power:shared"
+      ]
+    },
+    {
+      "id": "b4",
+      "pool": "island-b",
+      "eligible": true,
+      "dependencies": [
+        "leaf:b",
+        "power:b"
+      ]
+    },
+    {
+      "id": "c1",
+      "pool": "island-c",
+      "eligible": true,
+      "dependencies": [
+        "leaf:c",
+        "power:c"
+      ]
+    },
+    {
+      "id": "c2",
+      "pool": "island-c",
+      "eligible": true,
+      "dependencies": [
+        "leaf:c",
+        "power:c"
+      ]
+    },
+    {
+      "id": "c3",
+      "pool": "island-c",
+      "eligible": true,
+      "dependencies": [
+        "leaf:c",
+        "power:c"
+      ]
+    },
+    {
+      "id": "c4",
+      "pool": "island-c",
+      "eligible": true,
+      "dependencies": [
+        "leaf:c",
+        "power:c"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "one-leaf",
+      "failed_dependencies": [
+        "leaf:a"
+      ]
+    },
+    {
+      "id": "shared-power",
+      "failed_dependencies": [
+        "power:shared"
+      ]
+    },
+    {
+      "id": "two-dependency",
+      "failed_dependencies": [
+        "leaf:a",
+        "power:c"
+      ]
+    }
+  ]
+}

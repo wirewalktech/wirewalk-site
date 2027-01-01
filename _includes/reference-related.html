@@ -1,0 +1,17 @@
+{% assign reference_topics = site.data.reference_topic_map[page.url] %}
+{% if reference_topics == nil %}
+  {% assign matching_reference = site.data.reference_library.resources | where: 'url', page.url | first %}
+  {% assign reference_topics = matching_reference.themes %}
+{% endif %}
+{% if reference_topics and reference_topics.size > 0 %}
+<nav class="prose" aria-label="Reference library themes" style="margin-top:36px">
+  <h2>Explore this subject</h2>
+  <ul>
+    {% for id in reference_topics %}
+      {% assign ref_theme = site.data.reference_themes | where: 'id', id | first %}
+      {% if ref_theme %}<li><a href="{{ '/library/themes/' | append: id | append: '/' | relative_url }}">{{ ref_theme.title | escape }}</a></li>{% endif %}
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/library/' | relative_url }}">Search the HPC and AI Reference Library</a>.</p>
+</nav>
+{% endif %}

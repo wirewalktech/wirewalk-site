@@ -9,6 +9,7 @@ permalink: /applications/
 {% assign application_posts = site.posts | where_exp: "post", "post.app_family != nil" %}
 <section class="sec"><div class="wrap">
   <div class="sh-split"><div><span class="eyebrow">Scientific and engineering workloads</span><h1>HPC application testing and optimization</h1></div><p>Measure time to an accepted scientific result on the hardware and software you actually deploy. Start with the application, or diagnose the architecture underneath it.</p></div>
+  <p><a href="/library/">Search the full HPC and AI Reference Library</a> for infrastructure methods and downloadable tools.</p>
   <p><a class="ilink" href="{{ '/applications/feed.xml' | relative_url }}">Follow all HPC application guides in your Atom reader</a> · <a href="{{ '/subscribe/#topic-feeds' | relative_url }}">Choose a topic feed</a></p>
   <div class="g3 application-families">
   {% for family in site.data.application_families %}
