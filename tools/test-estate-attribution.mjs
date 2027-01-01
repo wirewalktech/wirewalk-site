@@ -16,15 +16,17 @@ const expectedEndpoint = "https://wirewalk-orders.wirewalk-upload.workers.dev/ev
 async function simulate({
   path = "/", host = "www.wirewalk.com", protocol = "https:", referrer = "",
   articleType = "", canonical, family, gpc, dnt, windowDnt, msDnt,
-  robots = [], duplicate = false, prerender = false, crypto = true, missingFetch = false
+  robots = [], duplicate = false, prerender = false, crypto = true, missingFetch = false, clicks = []
 } = {}) {
   const requests = [], digests = [];
+  let listener;
   const fetch = (url, options) => {
     requests.push({ url, options });
     return Promise.resolve({ ok: true });
   };
   const doc = {
     referrer, prerendering: prerender,
+    addEventListener: (type, cb, options) => { assert.equal(type, "click"); assert(options.capture && options.passive); listener = cb; },
     querySelectorAll: selector => {
       assert.equal(selector, 'meta[name="robots"]');
       return robots.map(content => ({ content }));
@@ -51,6 +53,7 @@ async function simulate({
   };
   const ctx = runInNewContext(source, context);
   if (duplicate) runInNewContext(source, context);
+  for (const click of clicks) listener?.({isTrusted: click.trusted !== false, target: {closest: () => click.href ? {href: click.href} : null}});
   await Promise.all(digests);
   await new Promise(resolve => setImmediate(resolve));
   const names = [];
@@ -72,6 +75,10 @@ async function simulate({
   return names.sort();
 }
 const cases = [
+  ["link intents", {path:"/applications/",clicks:[{href:"https://www.wirewalk.com/assets/lab-tools/file.py?x="+secret},{href:"https://www.wirewalk.com/applications/scientific-computing/feeds/numba.xml"},{href:"https://www.wirewalk.com/subscribe/"},{href:"https://www.wirewalk.com/contact/"},{href:"https://www.wirewalk.com/lab/"},{href:"https://www.wirewalk.com"+article},{href:"https://www.wirewalk.com/applications/scientific-computing/"},{href:"https://feedmail.org/subscriptions/new?url="+secret},{href:"https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack"},{href:"https://evil.example/"+secret},{href:"https://www.wirewalk.com/private/"+secret},{href:"https://www.wirewalk.com/feed.xml",trusted:false}]}, ["www.page-applications","www.apphub-index","www.src-apps-unknown","www.intent-download","www.intent-feed","www.intent-subscribe","www.intent-contact","www.intent-labs","www.intent-appguide","www.intent-appfamily","www.intent-email","www.intent-slack"]],
+  ["GPC blocks intents", {gpc:true,clicks:[{href:"https://www.wirewalk.com/feed.xml"}]}, []],
+  ["hosted labs block intents", {path:"/lab/cluster-simulator/",clicks:[{href:"https://www.wirewalk.com/feed.xml"}]}, ["www.page-labs"]],
+  ["private contact blocks intents", {path:"/contact/",clicks:[{href:"https://www.wirewalk.com/subscribe/"}]}, []],
   ["home unknown", {}, ["www.page-home", "www.src-home-unknown"]],
   ["collection google", {path:"/applications/",referrer:"https://www.google.com/search?q="+secret},
     ["www.page-applications","www.apphub-index","www.src-apps-search"]],

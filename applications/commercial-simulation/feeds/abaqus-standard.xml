@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: Abaqus/Standard'
+feed_subtitle: Abaqus/Standard testing, optimization and scientific validation guides.
+feed_hub: /applications/commercial-simulation/#app-abaqus-standard
+feed_scope: application
+feed_family: commercial-simulation
+feed_application: Abaqus/Standard
+---
+{% include topic-atom.xml %}

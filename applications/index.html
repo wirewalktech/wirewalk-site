@@ -9,13 +9,14 @@ permalink: /applications/
 {% assign application_posts = site.posts | where_exp: "post", "post.app_family != nil" %}
 <section class="sec"><div class="wrap">
   <div class="sh-split"><div><span class="eyebrow">Scientific and engineering workloads</span><h1>HPC application testing and optimization</h1></div><p>Measure time to an accepted scientific result on the hardware and software you actually deploy. Start with the application, or diagnose the architecture underneath it.</p></div>
+  <p><a class="ilink" href="{{ '/applications/feed.xml' | relative_url }}">Follow all HPC application guides in your Atom reader</a> · <a href="{{ '/subscribe/#topic-feeds' | relative_url }}">Choose a topic feed</a></p>
   <div class="g3 application-families">
   {% for family in site.data.application_families %}
     {% assign family_posts = application_posts | where: "app_family", family.id %}
     <section>
       <h2><a href="{{ '/applications/' | append: family.id | append: '/' | relative_url }}">{{ family.title | escape }}</a></h2>
       <p>{{ family.description | escape }}</p>
-      <p class="small muted">{{ family_posts.size }} application {% if family_posts.size == 1 %}guide{% else %}guides{% endif %}</p>
+      <p class="small muted">{{ family_posts.size }} application {% if family_posts.size == 1 %}guide{% else %}guides{% endif %} · <a href="{{ '/applications/' | append: family.id | append: '/feed.xml' | relative_url }}" aria-label="Atom feed: {{ family.title | escape }}">Atom feed</a></p>
       {% assign apps = family_posts | group_by: "application" | sort: "name" %}
       {% if apps.size > 0 %}
         <ul class="application-anchors" aria-label="{{ family.title | escape }} applications">
@@ -41,5 +42,5 @@ permalink: /applications/
     {% include application-card.html post=post %}
   {% endfor %}
   </div>
-  <p>For new infrastructure research and design decisions, follow <a href="{{ '/signal/' | relative_url }}">Wirewalk Signal</a> or <a href="{{ '/subscribe/' | relative_url }}">subscribe to the article feed</a>.</p>
+  <p>For new infrastructure research and design decisions, follow <a href="{{ '/signal/' | relative_url }}">Wirewalk Signal</a> or <a href="{{ '/subscribe/' | relative_url }}">subscribe to the article and topic feeds</a>.</p>
 </div></section>

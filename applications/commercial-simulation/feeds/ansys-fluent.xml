@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: Ansys Fluent'
+feed_subtitle: Ansys Fluent testing, optimization and scientific validation guides.
+feed_hub: /applications/commercial-simulation/#app-ansys-fluent
+feed_scope: application
+feed_family: commercial-simulation
+feed_application: Ansys Fluent
+---
+{% include topic-atom.xml %}

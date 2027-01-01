@@ -51,6 +51,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 ## Cluster procurement, architecture and acceptance
 {: #acceptance}
 
+- **[HPC acceptance release planner](/guides/acceptance-release-planner/).** Download an offline dependency and evidence gate planner to keep failed, unreviewed and unrun prerequisites from silently releasing downstream HPC capacity.
+
 - **[Deliver an HPC acceptance evidence manifest that survives a firmware change](/writing/deliver-hpc-acceptance-evidence-manifest/).** Keep evidence tied to the exact accepted node, image, firmware and workload rather than a folder of detached test logs.
 - **[Model GPU-hour costs using provisioned, eligible and accepted hours](/writing/model-hpc-gpu-hour-cost-denominators/).** Understand why cheap provisioned GPU hours can become expensive usable capacity without pretending all allocated work produces value.
 - **[Observe both cooling boundaries in a hybrid-cooled GPU rack](/writing/observe-liquid-cooled-gpu-rack-boundaries/).** Use synchronized facility and IT evidence to distinguish thermal headroom from workload or telemetry problems.

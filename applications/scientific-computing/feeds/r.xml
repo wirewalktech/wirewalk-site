@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: R'
+feed_subtitle: R testing, optimization and scientific validation guides.
+feed_hub: /applications/scientific-computing/#app-r
+feed_scope: application
+feed_family: scientific-computing
+feed_application: R
+---
+{% include topic-atom.xml %}

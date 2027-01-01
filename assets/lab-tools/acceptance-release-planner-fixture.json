@@ -1,0 +1,9 @@
+{
+  "gates": [
+    {"id": "delivery-inventory", "purpose": "Match delivered nodes and firmware to the agreed manifest", "depends_on": [], "result": "pass", "evidence": "synthetic/inventory-review", "reviewed": true},
+    {"id": "fabric-paths", "purpose": "Prove expected transport and placement on delivered node pairs", "depends_on": ["delivery-inventory"], "result": "fail", "evidence": "synthetic/fabric-discrepancy", "reviewed": true},
+    {"id": "storage-restart", "purpose": "Restore the accepted workload from a verified checkpoint", "depends_on": ["delivery-inventory"], "result": "pass", "evidence": "synthetic/checkpoint-run", "reviewed": false},
+    {"id": "distributed-solver", "purpose": "Validate correctness and agreed time-to-solution", "depends_on": ["fabric-paths", "storage-restart"], "result": "not_run", "evidence": "", "reviewed": false},
+    {"id": "handover", "purpose": "Release the accepted workload capacity for operation", "depends_on": ["distributed-solver"], "result": "not_run", "evidence": "", "reviewed": false}
+  ]
+}

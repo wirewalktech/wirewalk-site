@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: GATK'
+feed_subtitle: GATK testing, optimization and scientific validation guides.
+feed_hub: /applications/scientific-computing/#app-gatk
+feed_scope: application
+feed_family: scientific-computing
+feed_application: GATK
+---
+{% include topic-atom.xml %}

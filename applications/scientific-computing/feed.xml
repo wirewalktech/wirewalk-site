@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: Scientific programming and data analysis'
+feed_subtitle: Validate parallel pools, numerical libraries, reproducible scientific
+  pipelines, GPU offload, and process/thread placement in MATLAB, R, Python and their
+  scientific packages.
+feed_hub: /applications/scientific-computing/
+feed_scope: application-family
+feed_family: scientific-computing
+---
+{% include topic-atom.xml %}

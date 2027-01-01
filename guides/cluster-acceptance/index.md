@@ -52,3 +52,7 @@ Start with [the separate numerical acceptance gates](/writing/reproducibility-is
 ## Check continuity through frontend maintenance
 
 Use the [frontend maintenance acceptance worksheet](/assets/lab-tools/hpc-frontend-maintenance-acceptance.csv) in staging. Capture separate results for job progress, project access and checkpoint restoration. Record the last validated step, recovery time and evidence before declaring a system ready for maintenance. The [maintenance analysis](/writing/accept-hpc-jobs-through-login-maintenance/) describes the rehearsal.
+
+## Plan release dependencies
+
+The [offline acceptance release planner](/guides/acceptance-release-planner/) keeps staged checkout, evidence review and downstream workload release distinct. Download the Python script and synthetic register to identify failed, unrun or unreviewed prerequisites before handover.

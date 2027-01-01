@@ -149,4 +149,29 @@
     }
   }
   send("www.src-" + sourceGroup + "-" + sourceCategory(document.referrer));
+
+  // Count one fixed category for a trusted link activation; not a conversion.
+  // These counters never transmit a link URL, filename, form value or identifier.
+  document.addEventListener("click", event => {
+    if (!event.isTrusted || navigator.globalPrivacyControl === true ||
+        [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack]
+          .some(value => /^(1|yes)$/i.test(String(value)))) return;
+    const link = event.target?.closest?.("a[href]");
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href); } catch (_) { return; }
+    let intent = "";
+    if (url.origin === "https://www.wirewalk.com") {
+      const target = url.pathname.replace(/\/index\.html$/, "/");
+      if (/^\/assets\/lab-tools\/[a-z0-9._-]+$/i.test(target)) intent = "download";
+      else if (/^\/(?:feed\.xml|signal\/feed\.xml|applications\/(?:[a-z0-9-]+\/)?(?:feed\.xml|feeds\/[a-z0-9-]+\.xml)|writing\/(?:infrastructure-feed\.xml|feeds\/[a-z0-9-]+\.xml))$/.test(target)) intent = "feed";
+      else if (target === "/subscribe/" || target === "/subscribe") intent = "subscribe";
+      else if (target === "/contact/" || target === "/contact") intent = "contact";
+      else if (target === "/lab/" || target === "/lab") intent = "labs";
+      else if (applicationHub && /^\/writing\/[a-z0-9_-]+\/$/.test(target)) intent = "appguide";
+      else if (applicationHub && Object.keys(families).some(id => target === "/applications/" + id + "/")) intent = "appfamily";
+    } else if (url.origin === "https://feedmail.org" && url.pathname === "/subscriptions/new") intent = "email";
+    else if (url.origin === "https://slack.com" && url.pathname === "/help/articles/218688467-Add-RSS-feeds-to-Slack") intent = "slack";
+    if (intent) send("www.intent-" + intent);
+  }, {capture: true, passive: true});
 })();

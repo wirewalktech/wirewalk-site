@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: PETSc'
+feed_subtitle: PETSc testing, optimization and scientific validation guides.
+feed_hub: /applications/open-scientific-applications/#app-petsc
+feed_scope: application
+feed_family: open-scientific-applications
+feed_application: PETSc
+---
+{% include topic-atom.xml %}

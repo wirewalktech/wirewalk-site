@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: CP2K'
+feed_subtitle: CP2K testing, optimization and scientific validation guides.
+feed_hub: /applications/open-scientific-applications/#app-cp2k
+feed_scope: application
+feed_family: open-scientific-applications
+feed_application: CP2K
+---
+{% include topic-atom.xml %}

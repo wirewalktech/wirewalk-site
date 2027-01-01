@@ -1,0 +1,50 @@
+{%- assign selected = site.posts -%}
+{%- if page.feed_scope == "applications" -%}
+  {%- assign selected = selected | where_exp: "post", "post.app_family != nil" -%}
+{%- elsif page.feed_scope == "application-family" or page.feed_scope == "application" -%}
+  {%- assign selected = selected | where: "app_family", page.feed_family -%}
+  {%- if page.feed_scope == "application" -%}
+    {%- assign selected = selected | where: "application", page.feed_application -%}
+  {%- endif -%}
+{%- elsif page.feed_scope == "infrastructure" -%}
+  {%- assign candidates = selected | where_exp: "post", "post.app_family == nil" -%}
+  {%- assign selected = "" | split: "" -%}
+  {%- for candidate in candidates -%}
+    {%- for category in candidate.categories -%}
+      {%- if page.feed_categories contains category -%}
+        {%- assign selected = selected | push: candidate -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign feed_updated = "1970-01-01T00:00:00Z" -%}
+{%- for post in selected -%}
+  {%- assign post_updated = post.last_modified_at | default: post.date -%}
+  {%- assign post_epoch = post_updated | date: "%s" | plus: 0 -%}
+  {%- assign feed_epoch = feed_updated | date: "%s" | plus: 0 -%}
+  {%- if post_epoch > feed_epoch -%}
+    {%- assign feed_updated = post_updated -%}
+  {%- endif -%}
+{%- endfor -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ page.feed_title | xml_escape }}</title>
+  <subtitle>{{ page.feed_subtitle | xml_escape }}</subtitle>
+  <link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ page.feed_hub | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <updated>{{ feed_updated | date_to_xmlschema }}</updated>
+  <author><name>{{ site.organization | xml_escape }}</name></author>
+  {% for post in selected -%}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
+    <id>{{ post.url | absolute_url | xml_escape }}</id>
+    <author><name>{{ post.author | default: site.author | xml_escape }}</name></author>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ post.summary | default: post.description | default: post.excerpt | strip_html | strip_newlines | strip | xml_escape }}</summary>
+  </entry>
+  {% endfor -%}
+</feed>

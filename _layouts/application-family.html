@@ -6,6 +6,7 @@ layout: base
 {% assign application_groups = posts | group_by: "application" | sort: "name" %}
 <section class="sec"><div class="wrap">
   <div class="sh-split"><div><a class="eyebrow" href="{{ '/applications/' | relative_url }}">HPC Applications</a><h1>{{ page.title | escape }}</h1></div><p>{{ family.description | escape }}</p></div>
+  <p><a class="ilink" href="{{ '/applications/' | append: page.app_family | append: '/feed.xml' | relative_url }}">Atom feed for this collection</a> · <a href="{{ '/applications/feed.xml' | relative_url }}">All HPC application guides feed</a></p>
   <nav class="topic-nav" aria-label="Applications in this collection">
     {% for app in application_groups %}<a href="#app-{{ app.name | slugify }}">{{ app.name | escape }}</a>{% endfor %}
     <a href="{{ '/applications/' | relative_url }}">All application collections</a>
@@ -18,6 +19,8 @@ layout: base
   {% for app in application_groups %}
     <section class="application-group" id="app-{{ app.name | slugify }}" aria-labelledby="heading-{{ app.name | slugify }}" style="margin-top:32px">
       <h2 id="heading-{{ app.name | slugify }}">{{ app.name | escape }}</h2>
+      {% assign app_feeds = site.pages | where: "feed_scope", "application" | where: "feed_family", page.app_family | where: "feed_application", app.name %}
+      {% for app_feed in app_feeds limit: 1 %}<p class="small"><a href="{{ app_feed.url | relative_url }}">Atom feed for {{ app.name | escape }} guides</a></p>{% endfor %}
       <div class="plist">
       {% for post in app.items %}{% include application-card.html post=post %}{% endfor %}
       </div>

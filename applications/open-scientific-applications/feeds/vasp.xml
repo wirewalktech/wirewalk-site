@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: VASP'
+feed_subtitle: VASP testing, optimization and scientific validation guides.
+feed_hub: /applications/open-scientific-applications/#app-vasp
+feed_scope: application
+feed_family: open-scientific-applications
+feed_application: VASP
+---
+{% include topic-atom.xml %}

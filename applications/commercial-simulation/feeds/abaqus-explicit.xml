@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: Abaqus/Explicit'
+feed_subtitle: Abaqus/Explicit testing, optimization and scientific validation guides.
+feed_hub: /applications/commercial-simulation/#app-abaqus-explicit
+feed_scope: application
+feed_family: commercial-simulation
+feed_application: Abaqus/Explicit
+---
+{% include topic-atom.xml %}

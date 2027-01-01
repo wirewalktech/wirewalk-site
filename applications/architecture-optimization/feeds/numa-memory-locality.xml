@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: NUMA memory locality'
+feed_subtitle: NUMA memory locality testing, optimization and scientific validation
+  guides.
+feed_hub: /applications/architecture-optimization/#app-numa-memory-locality
+feed_scope: application
+feed_family: architecture-optimization
+feed_application: NUMA memory locality
+---
+{% include topic-atom.xml %}

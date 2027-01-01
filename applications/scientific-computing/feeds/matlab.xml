@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: MATLAB'
+feed_subtitle: MATLAB testing, optimization and scientific validation guides.
+feed_hub: /applications/scientific-computing/#app-matlab
+feed_scope: application
+feed_family: scientific-computing
+feed_application: MATLAB
+---
+{% include topic-atom.xml %}

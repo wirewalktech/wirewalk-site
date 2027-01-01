@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: Commercial engineering simulation'
+feed_subtitle: Tune commercial CFD, structural, multiphysics and crash simulation
+  workloads with controlled solver, rank, memory, and license-aware acceptance tests.
+feed_hub: /applications/commercial-simulation/
+feed_scope: application-family
+feed_family: commercial-simulation
+---
+{% include topic-atom.xml %}

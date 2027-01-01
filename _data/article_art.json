@@ -151,6 +151,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/ceph-erasure-coded-data-pool-acceptance.jpg"
   },
+  "cgroup-io-controller-checkpoint-isolation": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/cgroup-io-controller-checkpoint-isolation.jpg"
+  },
   "commission-juniper-qfx5250-for-helios": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/commission-juniper-qfx5250-for-helios.jpg"
@@ -283,6 +287,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/gpu-clock-event-triage.jpg"
   },
+  "gpu-fabric-breakout-port-identity": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/gpu-fabric-breakout-port-identity.jpg"
+  },
   "gpu-peer-memory-pair-admission-matrix": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/gpu-peer-memory-pair-admission-matrix.jpg"
@@ -310,6 +318,10 @@
   "h5py-mpi-collective-metadata-validation": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/h5py-mpi-collective-metadata-validation.jpg"
+  },
+  "hpc-cpu-rapl-energy-per-valid-result": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-cpu-rapl-energy-per-valid-result.jpg"
   },
   "hpcg-benchmarking": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -354,6 +366,10 @@
   "jax-compile-cache-execution-benchmark": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/jax-compile-cache-execution-benchmark.jpg"
+  },
+  "joblib-memmap-scientific-ensemble-workers": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/joblib-memmap-scientific-ensemble-workers.jpg"
   },
   "kubernetes-gpu-numa-admission-contract": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -587,6 +603,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/openmp-thread-placement-oversubscription-acceptance.jpg"
   },
+  "openmpi-mca-effective-job-configuration": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/openmpi-mca-effective-job-configuration.jpg"
+  },
   "openscap-hardening-evidence": {
     "alt": "Illustration of a protective boundary around a computing system.",
     "src": "/assets/article-art/openscap-hardening-evidence.jpg"
@@ -666,6 +686,10 @@
   "put-cold-starts-in-the-inference-capacity-plan": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/put-cold-starts-in-the-inference-capacity-plan.jpg"
+  },
+  "pyarrow-parquet-scientific-scan-rowgroup-validation": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/pyarrow-parquet-scientific-scan-rowgroup-validation.jpg"
   },
   "pytorch-dataloader-bottlenecks-hpc-gpu-training": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -778,6 +802,14 @@
   "s3-object-lock-version-aware-recovery": {
     "alt": "Illustration of protected data copies across linked storage servers.",
     "src": "/assets/article-art/s3-object-lock-version-aware-recovery.jpg"
+  },
+  "scikit-learn-incremental-pca-batch-subspace-hpc": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scikit-learn-incremental-pca-batch-subspace-hpc.jpg"
+  },
+  "scipy-fft-worker-spectral-batch-validation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-fft-worker-spectral-batch-validation.jpg"
   },
   "selinux-denials-without-disabling": {
     "alt": "Illustration of a protective boundary around a computing system.",

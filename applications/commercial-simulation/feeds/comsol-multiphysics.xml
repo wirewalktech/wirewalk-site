@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: COMSOL Multiphysics'
+feed_subtitle: COMSOL Multiphysics testing, optimization and scientific validation
+  guides.
+feed_hub: /applications/commercial-simulation/#app-comsol-multiphysics
+feed_scope: application
+feed_family: commercial-simulation
+feed_application: COMSOL Multiphysics
+---
+{% include topic-atom.xml %}

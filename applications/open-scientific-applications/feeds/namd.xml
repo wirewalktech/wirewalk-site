@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: NAMD'
+feed_subtitle: NAMD testing, optimization and scientific validation guides.
+feed_hub: /applications/open-scientific-applications/#app-namd
+feed_scope: application
+feed_family: open-scientific-applications
+feed_application: NAMD
+---
+{% include topic-atom.xml %}

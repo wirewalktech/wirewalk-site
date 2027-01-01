@@ -15,6 +15,15 @@
 {%- if page.signal_feed %}
 <link rel="alternate" type="application/atom+xml" title="Wirewalk Signal" href="{{ '/signal/feed.xml' | absolute_url }}">
 {%- endif %}
+{%- if page.url == '/applications/' or page.app_family %}
+<link rel="alternate" type="application/atom+xml" title="Wirewalk HPC Applications" href="{{ '/applications/feed.xml' | absolute_url }}">
+{%- if page.app_family %}
+{%- assign app_family_feed = '/applications/' | append: page.app_family | append: '/feed.xml' %}
+<link rel="alternate" type="application/atom+xml" title="Wirewalk {{ page.app_family | replace: '-', ' ' | escape }}" href="{{ app_family_feed | absolute_url }}">
+{%- endif %}
+{%- elsif page.url == '/writing/' or page.layout == 'post' %}
+<link rel="alternate" type="application/atom+xml" title="Wirewalk Infrastructure" href="{{ '/writing/infrastructure-feed.xml' | absolute_url }}">
+{%- endif %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ search_title | escape }}">
 <meta property="og:description" content="{{ meta_desc | escape }}">
