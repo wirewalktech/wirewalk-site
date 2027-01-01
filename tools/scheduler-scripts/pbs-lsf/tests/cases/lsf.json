@@ -1,0 +1,4782 @@
+{
+ "require-run-limit": {
+  "file": "lsf/scripts/require-run-limit.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "has limit",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 7200
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "missing",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": "abort",
+    "stderr": "bsub -W"
+   },
+   {
+    "name": "exempt queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "interactive"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "bmod skipped",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-run-limit-by-queue": {
+  "file": "lsf/scripts/cap-run-limit-by-queue.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "within",
+    "parm": {
+     "LSB_SUB_QUEUE": "short",
+     "LSB_SUB_RLIMIT_RUN": 3600
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "over",
+    "parm": {
+     "LSB_SUB_QUEUE": "short",
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": "abort",
+    "stderr": "600 minutes exceeds the 120-minute"
+   },
+   {
+    "name": "default queue over",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 999999
+    },
+    "expect_exit": "abort",
+    "stderr": "default"
+   },
+   {
+    "name": "no limit",
+    "parm": {
+     "LSB_SUB_QUEUE": "short"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "require-memory-request": {
+  "file": "lsf/scripts/require-memory-request.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "rusage mem",
+    "parm": {
+     "LSB_SUB_RES_REQ": "select[type==any] rusage[mem=4096]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "none",
+    "parm": {
+     "LSB_SUB_RES_REQ": "span[hosts=1]"
+    },
+    "expect_exit": "abort",
+    "stderr": "rusage"
+   },
+   {
+    "name": "other resource only",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[maxmem=1,lic=1]"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "limit only accepted",
+    "cfg": {
+     "ACCEPT_LIMIT_ONLY": 1
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RSS": 4096
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "mem after another",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[lic=1:mem=2G]"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-memory-limit": {
+  "file": "lsf/scripts/cap-memory-limit.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "fits",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_RLIMIT_RSS": 8388608
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "too big",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_RLIMIT_RSS": 999999999
+    },
+    "expect_exit": "abort",
+    "stderr": "never run"
+   },
+   {
+    "name": "himem ok",
+    "parm": {
+     "LSB_SUB_QUEUE": "himem",
+     "LSB_SUB_RLIMIT_RSS": 999999999
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "unit MB",
+    "cfg": {
+     "LIMIT_UNIT_KB": 1024
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RSS": 300000
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "cap-slots-per-job": {
+  "file": "lsf/scripts/cap-slots-per-job.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small",
+    "parm": {
+     "LSB_SUB_QUEUE": "short",
+     "LSB_SUB_NUM_PROCESSORS": 16,
+     "LSB_SUB_MAX_NUM_PROCESSORS": 16
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "too big",
+    "parm": {
+     "LSB_SUB_QUEUE": "short",
+     "LSB_SUB_NUM_PROCESSORS": 128,
+     "LSB_SUB_MAX_NUM_PROCESSORS": 128
+    },
+    "expect_exit": "abort",
+    "stderr": "128 slots"
+   },
+   {
+    "name": "range max counts",
+    "parm": {
+     "LSB_SUB_QUEUE": "short",
+     "LSB_SUB_NUM_PROCESSORS": 8,
+     "LSB_SUB_MAX_NUM_PROCESSORS": 512
+    },
+    "expect_exit": "abort",
+    "stderr": "512 slots"
+   },
+   {
+    "name": "serial",
+    "parm": {
+     "LSB_SUB_QUEUE": "short"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "require-single-host-span": {
+  "file": "lsf/scripts/require-single-host-span.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "span added",
+    "parm": {
+     "LSB_SUB_QUEUE": "smp",
+     "LSB_SUB_NUM_PROCESSORS": 16
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "span[hosts=1]"
+    }
+   },
+   {
+    "name": "appended to resreq",
+    "parm": {
+     "LSB_SUB_QUEUE": "smp",
+     "LSB_SUB_NUM_PROCESSORS": 16,
+     "LSB_SUB_RES_REQ": "rusage[mem=4G]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "rusage[mem=4G] span[hosts=1]"
+    }
+   },
+   {
+    "name": "user span kept",
+    "parm": {
+     "LSB_SUB_QUEUE": "smp",
+     "LSB_SUB_NUM_PROCESSORS": 16,
+     "LSB_SUB_RES_REQ": "span[ptile=8]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "too large",
+    "parm": {
+     "LSB_SUB_QUEUE": "smp",
+     "LSB_SUB_NUM_PROCESSORS": 512
+    },
+    "expect_exit": "abort",
+    "stderr": "one host"
+   },
+   {
+    "name": "other queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "mpi",
+     "LSB_SUB_NUM_PROCESSORS": 16
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "restrict-submit-hosts": {
+  "file": "lsf/scripts/restrict-submit-hosts.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "login host",
+    "parm": {},
+    "stubs": {
+     "hostname": "echo login02"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "compute host",
+    "parm": {},
+    "stubs": {
+     "hostname": "echo node017"
+    },
+    "expect_exit": "abort",
+    "stderr": "node017"
+   },
+   {
+    "name": "exempt user",
+    "parm": {},
+    "cfg": {
+     "EXEMPT_USERS": "root"
+    },
+    "stubs": {
+     "hostname": "echo node017",
+     "id": "echo root"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "block-root-submissions": {
+  "file": "lsf/scripts/block-root-submissions.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "root denied",
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "not allowed"
+   },
+   {
+    "name": "normal user",
+    "parm": {},
+    "stubs": {
+     "id": "case \"$1\" in -un) echo alice ;; -u) echo 12345 ;; esac"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "low uid",
+    "parm": {},
+    "stubs": {
+     "id": "case \"$1\" in -un) echo svc ;; -u) echo 400 ;; esac"
+    },
+    "expect_exit": "abort",
+    "stderr": "system account"
+   },
+   {
+    "name": "allowed service",
+    "parm": {},
+    "cfg": {
+     "ALLOW_USERS": "svc"
+    },
+    "stubs": {
+     "id": "case \"$1\" in -un) echo svc ;; -u) echo 400 ;; esac"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "restrict-host-selection": {
+  "file": "lsf/scripts/restrict-host-selection.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no -m",
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "group ok",
+    "parm": {
+     "LSB_SUB_HOSTS": "gpu_hosts"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "group with preference",
+    "parm": {
+     "LSB_SUB_HOSTS": "cpu_hosts+2 himem_hosts"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "single host",
+    "parm": {
+     "LSB_SUB_HOSTS": "cpu_hosts node042"
+    },
+    "expect_exit": "abort",
+    "stderr": "node042"
+   }
+  ]
+ },
+ "block-exclusive-jobs": {
+  "file": "lsf/scripts/block-exclusive-jobs.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not exclusive",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "exclusive rejected",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_EXCLUSIVE": "Y"
+    },
+    "expect_exit": "abort",
+    "stderr": "wholehost"
+   },
+   {
+    "name": "exclusive allowed",
+    "parm": {
+     "LSB_SUB_QUEUE": "wholehost",
+     "LSB_SUB_EXCLUSIVE": "Y"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "block-bmod-run-limit-increase": {
+  "file": "lsf/scripts/block-bmod-run-limit-increase.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "plain submission",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 3600
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "bmod other option",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_JOB_NAME": "x"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "bmod -W",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_RLIMIT_RUN": 999999
+    },
+    "expect_exit": "abort",
+    "stderr": "administrator"
+   },
+   {
+    "name": "bmod -Wn reset",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_RLIMIT_RUN": "SUB_RESET"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "admin",
+    "cfg": {
+     "ADMINS": "root"
+    },
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_RLIMIT_RUN": 999999
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-deferred-start-time": {
+  "file": "lsf/scripts/cap-deferred-start-time.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no -b",
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "tomorrow",
+    "parm": {
+     "LSB_SUB_BEGIN_TIME": 1000086400
+    },
+    "stubs": {
+     "date": "echo 1000000000"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "next year",
+    "parm": {
+     "LSB_SUB_BEGIN_TIME": 1031536000
+    },
+    "stubs": {
+     "date": "echo 1000000000"
+    },
+    "expect_exit": "abort",
+    "stderr": "14 days"
+   }
+  ]
+ },
+ "require-rerunnable-in-preemptable-queue": {
+  "file": "lsf/scripts/require-rerunnable-in-preemptable-queue.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "made rerunnable",
+    "parm": {
+     "LSB_SUB_QUEUE": "scavenger"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RERUNNABLE": "Y"
+    }
+   },
+   {
+    "name": "already",
+    "parm": {
+     "LSB_SUB_QUEUE": "scavenger",
+     "LSB_SUB_RERUNNABLE": "Y"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "-rn rejected",
+    "parm": {
+     "LSB_SUB_QUEUE": "scavenger",
+     "LSB_SUB_RERUNNABLE": "N"
+    },
+    "expect_exit": "abort",
+    "stderr": "rerunnable"
+   },
+   {
+    "name": "interactive",
+    "parm": {
+     "LSB_SUB_QUEUE": "scavenger",
+     "LSB_SUB_INTERACTIVE": "Y"
+    },
+    "expect_exit": "abort",
+    "stderr": "interactive"
+   },
+   {
+    "name": "other queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "block-user-pre-exec": {
+  "file": "lsf/scripts/block-user-pre-exec.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "clean",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "pre-exec",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_PRE_EXEC": "/home/alice/check.sh"
+    },
+    "expect_exit": "abort",
+    "stderr": "bsub -E"
+   },
+   {
+    "name": "post-exec",
+    "parm": {
+     "LSB_SUB3_POST_EXEC": "/home/alice/clean.sh"
+    },
+    "expect_exit": "abort",
+    "stderr": "-Ep"
+   },
+   {
+    "name": "post allowed",
+    "cfg": {
+     "BLOCK_POST_EXEC": 0
+    },
+    "parm": {
+     "LSB_SUB3_POST_EXEC": "/home/alice/clean.sh"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "block-reserved-resources-in-resreq": {
+  "file": "lsf/scripts/block-reserved-resources-in-resreq.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "ordinary",
+    "parm": {
+     "LSB_SUB_RES_REQ": "select[mem>1000] rusage[mem=2000]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "reserved select",
+    "parm": {
+     "LSB_SUB_RES_REQ": "select[bench_only]"
+    },
+    "expect_exit": "abort",
+    "stderr": "bench_only"
+   },
+   {
+    "name": "reserved rusage",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[admin_lic=1]"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "substring not matched",
+    "parm": {
+     "LSB_SUB_RES_REQ": "select[maintained]"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "default-run-limit-by-queue": {
+  "file": "lsf/scripts/default-run-limit-by-queue.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "already set",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 600
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "queue default",
+    "parm": {
+     "LSB_SUB_QUEUE": "short"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RLIMIT_RUN": 1800
+    },
+    "stderr": "-W 30"
+   },
+   {
+    "name": "fallback",
+    "parm": {},
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RLIMIT_RUN": 3600
+    }
+   },
+   {
+    "name": "bmod untouched",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "default-memory-reservation": {
+  "file": "lsf/scripts/default-memory-reservation.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "added",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 4
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "rusage[mem=15200]"
+    }
+   },
+   {
+    "name": "merged into rusage",
+    "parm": {
+     "LSB_SUB_RES_REQ": "select[type==any] rusage[lic=1]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "select[type==any] rusage[mem=3800:lic=1]"
+    }
+   },
+   {
+    "name": "already there",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[mem=100]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "per slot mode",
+    "cfg": {
+     "PER_SLOT_RESERVATION": true
+    },
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 4,
+     "LSB_SUB_RES_REQ": "span[hosts=1]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "span[hosts=1] rusage[mem=3800]"
+    }
+   },
+   {
+    "name": "alternative string left",
+    "parm": {
+     "LSB_SUB_RES_REQ": "{select[a]} || {select[b]}"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "default-output-file": {
+  "file": "lsf/scripts/default-output-file.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "added",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "./run.sh"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_OUT_FILE": "lsf-%J.out"
+    }
+   },
+   {
+    "name": "array",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-100]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_OUT_FILE": "lsf-%J-%I.out"
+    }
+   },
+   {
+    "name": "user -o kept",
+    "parm": {
+     "LSB_SUB_OUT_FILE": "my.out"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "interactive",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "default-project-from-group": {
+  "file": "lsf/scripts/default-project-from-group.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "mapped",
+    "parm": {},
+    "stubs": {
+     "id": "echo chem"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_PROJECT_NAME": "proj123"
+    }
+   },
+   {
+    "name": "group name",
+    "parm": {},
+    "stubs": {
+     "id": "echo bio"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_PROJECT_NAME": "bio"
+    }
+   },
+   {
+    "name": "explicit kept",
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "mine"
+    },
+    "stubs": {
+     "id": "echo chem"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "no mapping no fallback",
+    "cfg": {
+     "USE_GROUP_NAME": 0
+    },
+    "parm": {},
+    "stubs": {
+     "id": "echo bio"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "default-core-limit-zero": {
+  "file": "lsf/scripts/default-core-limit-zero.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "set to zero",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RLIMIT_CORE": 0
+    }
+   },
+   {
+    "name": "user value kept",
+    "parm": {
+     "LSB_SUB_RLIMIT_CORE": 1000000
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "debug queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "set-app-profile-from-command": {
+  "file": "lsf/scripts/set-app-profile-from-command.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "matched",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "/apps/ansys/bin/fluent 3ddp -g -i run.jou"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB3_APP": "fluent_app"
+    }
+   },
+   {
+    "name": "unknown command",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "./my_solver"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "profile given",
+    "parm": {
+     "LSB_SUB3_APP": "other",
+     "LSB_SUB_COMMAND_LINE": "fluent"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "set-thread-count-from-slots": {
+  "file": "lsf/scripts/set-thread-count-from-slots.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "single host",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 8,
+     "LSB_SUB_RES_REQ": "span[hosts=1]"
+    },
+    "expect_exit": 0,
+    "envmod": {
+     "OMP_NUM_THREADS": 8,
+     "MKL_NUM_THREADS": 8
+    }
+   },
+   {
+    "name": "multi host untouched",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 64
+    },
+    "expect_exit": 0,
+    "check": [
+     "emod == {}"
+    ]
+   },
+   {
+    "name": "user value kept",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 8,
+     "LSB_SUB_RES_REQ": "span[hosts=1]"
+    },
+    "env": {
+     "OMP_NUM_THREADS": 2
+    },
+    "expect_exit": 0,
+    "check": [
+     "emod == {}"
+    ]
+   },
+   {
+    "name": "serial",
+    "parm": {},
+    "expect_exit": 0,
+    "envmod": {
+     "OMP_NUM_THREADS": 1
+    }
+   }
+  ]
+ },
+ "default-job-group": {
+  "file": "lsf/scripts/default-job-group.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "assigned",
+    "parm": {},
+    "stubs": {
+     "id": "echo alice"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB2_JOB_GROUP": "/users/alice"
+    }
+   },
+   {
+    "name": "explicit kept",
+    "parm": {
+     "LSB_SUB2_JOB_GROUP": "/proj/x"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "bmod",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "route-gpu-jobs-to-gpu-queue": {
+  "file": "lsf/scripts/route-gpu-jobs-to-gpu-queue.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "cpu job",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[mem=4G]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "routed",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=1"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "gpu"
+    }
+   },
+   {
+    "name": "rusage ngpus",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[ngpus_physical=2]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "gpu"
+    }
+   },
+   {
+    "name": "wrong queue",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=1",
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": "abort",
+    "stderr": "-q gpu"
+   },
+   {
+    "name": "gpu debug ok",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=1",
+     "LSB_SUB_QUEUE": "gpu_debug"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "route-by-run-limit": {
+  "file": "lsf/scripts/route-by-run-limit.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "short",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 600
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "short"
+    }
+   },
+   {
+    "name": "long via routing queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "auto",
+     "LSB_SUB_RLIMIT_RUN": 300000
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "long"
+    }
+   },
+   {
+    "name": "explicit kept",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_RLIMIT_RUN": 600
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "too long",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 9999999
+    },
+    "expect_exit": "abort",
+    "stderr": "longer than any queue"
+   },
+   {
+    "name": "no limit",
+    "parm": {},
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "short"
+    }
+   }
+  ]
+ },
+ "route-large-memory-jobs": {
+  "file": "lsf/scripts/route-large-memory-jobs.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small stays",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[mem=4000]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "big routed",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[mem=900GB]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "himem"
+    }
+   },
+   {
+    "name": "big in normal",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_RES_REQ": "rusage[mem=900G]"
+    },
+    "expect_exit": "abort",
+    "stderr": "-q himem"
+   },
+   {
+    "name": "small in himem",
+    "parm": {
+     "LSB_SUB_QUEUE": "himem",
+     "LSB_SUB_RES_REQ": "rusage[mem=4000]"
+    },
+    "expect_exit": "abort",
+    "stderr": "above 256000"
+   },
+   {
+    "name": "no mem in himem",
+    "parm": {
+     "LSB_SUB_QUEUE": "himem"
+    },
+    "expect_exit": "abort",
+    "stderr": "no memory"
+   }
+  ]
+ },
+ "route-interactive-jobs": {
+  "file": "lsf/scripts/route-interactive-jobs.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "batch",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "routed",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y",
+     "LSB_SUB_PTY_SHELL": "Y"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "interactive"
+    }
+   },
+   {
+    "name": "wrong queue",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y",
+     "LSB_SUB_QUEUE": "long"
+    },
+    "expect_exit": "abort",
+    "stderr": "-q interactive"
+   },
+   {
+    "name": "debug ok",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y",
+     "LSB_SUB_QUEUE": "debug"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "route-by-slot-count": {
+  "file": "lsf/scripts/route-by-slot-count.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "serial",
+    "parm": {},
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "small"
+    }
+   },
+   {
+    "name": "large",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 256,
+     "LSB_SUB_MAX_NUM_PROCESSORS": 256
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_QUEUE": "parallel"
+    }
+   },
+   {
+    "name": "explicit kept",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug",
+     "LSB_SUB_NUM_PROCESSORS": 256
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "require-project": {
+  "file": "lsf/scripts/require-project.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "valid",
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "missing",
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "bsub -P"
+   },
+   {
+    "name": "bad format",
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "My Project"
+    },
+    "expect_exit": "abort",
+    "stderr": "not a valid"
+   },
+   {
+    "name": "debug exempt",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "validate-project-membership": {
+  "file": "lsf/scripts/validate-project-membership.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "member",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob # note\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "not member",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj456"
+    },
+    "expect_exit": "abort",
+    "stderr": "proj123"
+   },
+   {
+    "name": "auto fill",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_PROJECT_NAME": "proj123"
+    }
+   },
+   {
+    "name": "ambiguous",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "stubs": {
+     "id": "echo bob"
+    },
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "several"
+   },
+   {
+    "name": "file missing",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/none"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "x"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "check-allocation-balance": {
+  "file": "lsf/scripts/check-allocation-balance.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "enough",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 1000}"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123",
+     "LSB_SUB_NUM_PROCESSORS": 32,
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "too expensive",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 100}"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123",
+     "LSB_SUB_NUM_PROCESSORS": 32,
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": "abort",
+    "stderr": "320 core-hours"
+   },
+   {
+    "name": "unknown project",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "files": {
+     "{tmp}/l.json": "{}"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "zzz",
+     "LSB_SUB_RLIMIT_RUN": 3600
+    },
+    "expect_exit": "abort",
+    "stderr": "no allocation"
+   },
+   {
+    "name": "ledger missing",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/none"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123",
+     "LSB_SUB_RLIMIT_RUN": 3600
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "lock-project-on-bmod": {
+  "file": "lsf/scripts/lock-project-on-bmod.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "submission",
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "bmod project",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_PROJECT_NAME": "proj999"
+    },
+    "expect_exit": "abort",
+    "stderr": "project"
+   },
+   {
+    "name": "bmod group",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_USER_GROUP": "other"
+    },
+    "expect_exit": "abort",
+    "stderr": "user group"
+   },
+   {
+    "name": "bmod other",
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_JOB_NAME": "x"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "admin",
+    "cfg": {
+     "ADMINS": "root"
+    },
+    "parm": {
+     "LSB_SUB_MODIFY": "Y",
+     "LSB_SUB_PROJECT_NAME": "proj999"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-user-priority": {
+  "file": "lsf/scripts/cap-user-priority.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no priority",
+    "parm": {},
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "within",
+    "parm": {
+     "LSB_SUB2_JOB_PRIORITY": 20
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "clamped",
+    "parm": {
+     "LSB_SUB2_JOB_PRIORITY": 100
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB2_JOB_PRIORITY": 50
+    }
+   },
+   {
+    "name": "rejected",
+    "cfg": {
+     "REJECT": 1
+    },
+    "parm": {
+     "LSB_SUB2_JOB_PRIORITY": 100
+    },
+    "expect_exit": "abort",
+    "stderr": "reserved"
+   },
+   {
+    "name": "admin",
+    "cfg": {
+     "ADMINS": "root"
+    },
+    "parm": {
+     "LSB_SUB2_JOB_PRIORITY": 100
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "throttle-submission-rate": {
+  "file": "lsf/scripts/throttle-submission-rate.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "first",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate"
+    },
+    "dirs": [
+     "{tmp}/rate"
+    ],
+    "stubs": {
+     "date": "echo 1000000",
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/rate/alice') == '1000000\\n'"
+    ]
+   },
+   {
+    "name": "over limit",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate",
+     "MAX_PER_WINDOW": 3
+    },
+    "files": {
+     "{tmp}/rate/alice": "999990\n999995\n999999\n"
+    },
+    "stubs": {
+     "date": "echo 1000000",
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "job array"
+   },
+   {
+    "name": "old entries expire",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate",
+     "MAX_PER_WINDOW": 3
+    },
+    "files": {
+     "{tmp}/rate/alice": "900000\n900001\n900002\n"
+    },
+    "stubs": {
+     "date": "echo 1000000",
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/rate/alice') == '1000000\\n'"
+    ]
+   },
+   {
+    "name": "no state dir",
+    "cfg": {
+     "STATE_DIR": "{tmp}/none"
+    },
+    "parm": {},
+    "expect_exit": 0
+   }
+  ]
+ },
+ "block-suspended-users": {
+  "file": "lsf/scripts/block-suspended-users.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no file",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/none"
+    },
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "suspended",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "# user until reason\nalice - running jobs on login hosts\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "login hosts"
+   },
+   {
+    "name": "expired",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "alice 2020-01-01 old issue\n"
+    },
+    "stubs": {
+     "id": "echo alice",
+     "date": "echo 2027-01-01"
+    },
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "someone else",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "bob - reason\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "parm": {},
+    "expect_exit": 0
+   }
+  ]
+ },
+ "defer-large-jobs-to-off-hours": {
+  "file": "lsf/scripts/defer-large-jobs-to-off-hours.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small job",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 16
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "big job daytime",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 2048
+    },
+    "stubs": {
+     "date": "case \"$*\" in *%u*) echo 2 ;; *%H*) echo 09 ;; *) echo 1800230400 ;; esac"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_BEGIN_TIME": 1800295200
+    },
+    "stderr": "begin time set"
+   },
+   {
+    "name": "big job evening",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 2048
+    },
+    "stubs": {
+     "date": "case \"$*\" in *%u*) echo 2 ;; *%H*) echo 21 ;; *) echo 1800230400 ;; esac"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "weekend",
+    "parm": {
+     "LSB_SUB_NUM_PROCESSORS": 2048
+    },
+    "stubs": {
+     "date": "case \"$*\" in *%u*) echo 6 ;; *%H*) echo 10 ;; *) echo 1800230400 ;; esac"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "require-gpu-request-in-gpu-queue": {
+  "file": "lsf/scripts/require-gpu-request-in-gpu-queue.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "gpu job",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu",
+     "LSB_SUB4_GPU_REQ": "num=1:mode=exclusive_process"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "cpu job in gpu queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu"
+    },
+    "expect_exit": "abort",
+    "stderr": "-gpu"
+   },
+   {
+    "name": "cpu queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "queue default",
+    "cfg": {
+     "QUEUE_HAS_DEFAULT_GPU_REQ": 1
+    },
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-gpus-per-job": {
+  "file": "lsf/scripts/cap-gpus-per-job.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "within",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu",
+     "LSB_SUB4_GPU_REQ": "num=4:mode=shared"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "over",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu",
+     "LSB_SUB4_GPU_REQ": "num=16"
+    },
+    "expect_exit": "abort",
+    "stderr": "16 GPUs"
+   },
+   {
+    "name": "debug",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu_debug",
+     "LSB_SUB4_GPU_REQ": "mode=shared:num=2"
+    },
+    "expect_exit": "abort",
+    "stderr": "allows 1"
+   },
+   {
+    "name": "default request",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu_debug",
+     "LSB_SUB4_GPU_REQ": "-"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "no gpu",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "force-gpu-exclusive-mode": {
+  "file": "lsf/scripts/force-gpu-exclusive-mode.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "added",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=2"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB4_GPU_REQ": "num=2:j_exclusive=yes"
+    }
+   },
+   {
+    "name": "user chose no",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=2:j_exclusive=no"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "exclusive_process",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=1:mode=exclusive_process"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "default request",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "-"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB4_GPU_REQ": "num=1:j_exclusive=yes"
+    }
+   },
+   {
+    "name": "shared queue",
+    "parm": {
+     "LSB_SUB_QUEUE": "gpu_shared",
+     "LSB_SUB4_GPU_REQ": "num=2"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "require-gpu-option-syntax": {
+  "file": "lsf/scripts/require-gpu-option-syntax.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "rusage style",
+    "parm": {
+     "LSB_SUB_RES_REQ": "rusage[ngpus_physical=2]"
+    },
+    "expect_exit": "abort",
+    "stderr": "num=2"
+   },
+   {
+    "name": "gpu option",
+    "parm": {
+     "LSB_SUB4_GPU_REQ": "num=2",
+     "LSB_SUB_RES_REQ": "rusage[mem=8G]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "exempt queue",
+    "cfg": {
+     "EXEMPT_QUEUES": "legacy"
+    },
+    "parm": {
+     "LSB_SUB_QUEUE": "legacy",
+     "LSB_SUB_RES_REQ": "rusage[ngpus_excl_p=1]"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-array-size": {
+  "file": "lsf/scripts/cap-array-size.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not an array",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "run1"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "small",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-100]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "too big",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-20000]%50"
+    },
+    "expect_exit": "abort",
+    "stderr": "20000 elements"
+   },
+   {
+    "name": "step counted",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug",
+     "LSB_SUB_JOB_NAME": "s[0-100:10]"
+    },
+    "expect_exit": "abort",
+    "stderr": "11 elements"
+   }
+  ]
+ },
+ "default-array-slot-limit": {
+  "file": "lsf/scripts/default-array-slot-limit.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "limit added",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-5000]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_JOB_NAME": "sweep[1-5000]%100"
+    }
+   },
+   {
+    "name": "small array untouched",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-20]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "user limit kept",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-5000]%20"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "ceiling",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-5000]%4000"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_JOB_NAME": "sweep[1-5000]%500"
+    }
+   },
+   {
+    "name": "not array",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "run"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "block-arrays-in-queues": {
+  "file": "lsf/scripts/block-arrays-in-queues.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "array in normal",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_JOB_NAME": "a[1-10]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "array in debug",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug",
+     "LSB_SUB_JOB_NAME": "a[1-10]%2"
+    },
+    "expect_exit": "abort",
+    "stderr": "debug"
+   },
+   {
+    "name": "single in debug",
+    "parm": {
+     "LSB_SUB_QUEUE": "debug",
+     "LSB_SUB_JOB_NAME": "a"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "cap-interactive-run-limit": {
+  "file": "lsf/scripts/cap-interactive-run-limit.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "batch",
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 999999
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "default",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RLIMIT_RUN": 3600
+    }
+   },
+   {
+    "name": "too long",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y",
+     "LSB_SUB_RLIMIT_RUN": 86400
+    },
+    "expect_exit": "abort",
+    "stderr": "480 minutes"
+   },
+   {
+    "name": "gpu limit",
+    "parm": {
+     "LSB_SUB_INTERACTIVE": "Y",
+     "LSB_SUB_RLIMIT_RUN": 21600,
+     "LSB_SUB4_GPU_REQ": "num=1"
+    },
+    "expect_exit": "abort",
+    "stderr": "GPU"
+   }
+  ]
+ },
+ "sanitize-job-name": {
+  "file": "lsf/scripts/sanitize-job-name.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "good",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "run_01.test"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "array good",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "sweep[1-10]%2"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "too long",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect_exit": "abort",
+    "stderr": "limit is 64"
+   },
+   {
+    "name": "bad chars",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "my job;rm"
+    },
+    "expect_exit": "abort",
+    "stderr": "not allowed"
+   }
+  ]
+ },
+ "restrict-output-paths": {
+  "file": "lsf/scripts/restrict-output-paths.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "shared",
+    "parm": {
+     "LSB_SUB_OUT_FILE": "/home/alice/out.%J"
+    },
+    "cwd": "/",
+    "expect_exit": 0
+   },
+   {
+    "name": "output in tmp",
+    "parm": {
+     "LSB_SUB_OUT_FILE": "/tmp/out.txt"
+    },
+    "cwd": "/",
+    "expect_exit": "abort",
+    "stderr": "node-local"
+   },
+   {
+    "name": "relative output from tmp",
+    "parm": {
+     "LSB_SUB_OUT_FILE": "out.txt",
+     "LSB_SUB3_CWD": "/tmp/work"
+    },
+    "cwd": "/",
+    "expect_exit": "abort",
+    "stderr": "/tmp/work/out.txt"
+   },
+   {
+    "name": "submitted from tmp",
+    "parm": {},
+    "cwd": "/tmp",
+    "expect_exit": "abort",
+    "stderr": "would run in /tmp"
+   },
+   {
+    "name": "tmpfoo is fine",
+    "parm": {
+     "LSB_SUB3_CWD": "/tmpfoo"
+    },
+    "cwd": "/",
+    "expect_exit": 0
+   }
+  ]
+ },
+ "restrict-mail-recipients": {
+  "file": "lsf/scripts/restrict-mail-recipients.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no mail",
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "allowed",
+    "parm": {
+     "LSB_SUB_MAIL_USER": "alice@example.org"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "subdomain",
+    "parm": {
+     "LSB_SUB_MAIL_USER": "alice@hpc.example.org"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "external",
+    "parm": {
+     "LSB_SUB_MAIL_USER": "someone@elsewhere.test"
+    },
+    "expect_exit": "abort",
+    "stderr": "example.org"
+   },
+   {
+    "name": "lookalike",
+    "parm": {
+     "LSB_SUB_MAIL_USER": "x@notexample.org"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "block-mail-on-large-arrays": {
+  "file": "lsf/scripts/block-mail-on-large-arrays.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small array with mail",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "a[1-10]",
+     "LSB_SUB_NOTIFY_END": "Y"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "large array with mail",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "a[1-1000]",
+     "LSB_SUB_NOTIFY_END": "Y"
+    },
+    "expect_exit": "abort",
+    "stderr": "1000 emails"
+   },
+   {
+    "name": "large array no mail",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "a[1-1000]"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "single job",
+    "parm": {
+     "LSB_SUB_JOB_NAME": "a",
+     "LSB_SUB_NOTIFY_BEGIN": "Y"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "clear-preload-variables": {
+  "file": "lsf/scripts/clear-preload-variables.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "clean env",
+    "parm": {},
+    "expect_exit": 0,
+    "check": [
+     "emod == {}"
+    ]
+   },
+   {
+    "name": "cleared",
+    "parm": {},
+    "env": {
+     "LD_PRELOAD": "/opt/vgl/libdlfaker.so"
+    },
+    "expect_exit": 0,
+    "envmod": {
+     "LD_PRELOAD": ""
+    },
+    "stderr": "LD_PRELOAD cleared"
+   },
+   {
+    "name": "reject mode",
+    "cfg": {
+     "REJECT": 1
+    },
+    "parm": {},
+    "env": {
+     "LD_PRELOAD": "/opt/x.so",
+     "BASH_ENV": "/x"
+    },
+    "expect_exit": "abort",
+    "stderr": "LD_PRELOAD BASH_ENV"
+   }
+  ]
+ },
+ "submission-freeze-switch": {
+  "file": "lsf/scripts/submission-freeze-switch.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "open",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "frozen with message",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": "Scratch filesystem is down until 14:00.\n"
+    },
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "Scratch filesystem"
+   },
+   {
+    "name": "frozen default",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": ""
+    },
+    "parm": {},
+    "expect_exit": "abort",
+    "stderr": "temporarily disabled"
+   },
+   {
+    "name": "exempt queue",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": "x"
+    },
+    "parm": {
+     "LSB_SUB_QUEUE": "admin"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "hold-jobs-crossing-maintenance": {
+  "file": "lsf/scripts/hold-jobs-crossing-maintenance.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no file",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/none"
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "finishes before",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "1800050000 1800090000 quarterly\n"
+    },
+    "stubs": {
+     "date": "echo 1800000000"
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "delayed",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "# planned\n1800020000 1800090000 quarterly\n"
+    },
+    "stubs": {
+     "date": "echo 1800000000"
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_BEGIN_TIME": 1800090000
+    },
+    "stderr": "start afterwards"
+   },
+   {
+    "name": "rejected",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w",
+     "REJECT": 1
+    },
+    "files": {
+     "{tmp}/w": "1800020000 1800090000\n"
+    },
+    "stubs": {
+     "date": "echo 1800000000"
+    },
+    "parm": {
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": "abort",
+    "stderr": "maintenance"
+   },
+   {
+    "name": "exempt queue",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "1800020000 1800090000\n"
+    },
+    "stubs": {
+     "date": "echo 1800000000"
+    },
+    "parm": {
+     "LSB_SUB_QUEUE": "admin",
+     "LSB_SUB_RLIMIT_RUN": 36000
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   }
+  ]
+ },
+ "require-license-rusage": {
+  "file": "lsf/scripts/require-license-rusage.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "unlicensed command",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "./mycode"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "added",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "/apps/bin/fluent 3d -g"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "rusage[lic_fluent=1]"
+    }
+   },
+   {
+    "name": "merged",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "abaqus job=x",
+     "LSB_SUB_RES_REQ": "rusage[mem=8G] span[hosts=1]"
+    },
+    "expect_exit": 0,
+    "modify": {
+     "LSB_SUB_RES_REQ": "rusage[lic_abaqus=5:mem=8G] span[hosts=1]"
+    }
+   },
+   {
+    "name": "already reserved",
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "fluent",
+     "LSB_SUB_RES_REQ": "rusage[lic_fluent=2]"
+    },
+    "expect_exit": 0,
+    "no_modify": true
+   },
+   {
+    "name": "reject mode",
+    "cfg": {
+     "AUTO_ADD": false
+    },
+    "parm": {
+     "LSB_SUB_COMMAND_LINE": "fluent"
+    },
+    "expect_exit": "abort",
+    "stderr": "lic_fluent=1"
+   }
+  ]
+ },
+ "validate-container-image": {
+  "file": "lsf/scripts/validate-container-image.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "esub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not a container job",
+    "parm": {},
+    "expect_exit": 0
+   },
+   {
+    "name": "approved registry",
+    "parm": {},
+    "env": {
+     "CONTAINER_IMAGE": "registry.example.org/ml/pytorch:2.3"
+    },
+    "expect_exit": 0
+   },
+   {
+    "name": "public image",
+    "parm": {},
+    "env": {
+     "CONTAINER_IMAGE": "docker://docker.io/library/ubuntu"
+    },
+    "expect_exit": "abort",
+    "stderr": "approved"
+   },
+   {
+    "name": "path traversal",
+    "parm": {},
+    "env": {
+     "CONTAINER_IMAGE": "/project/../etc/x.sif"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "privileged",
+    "parm": {},
+    "env": {
+     "CONTAINER_IMAGE": "/apps/containers/a.sif",
+     "CONTAINER_OPTS": "--nv --privileged"
+    },
+    "expect_exit": "abort",
+    "stderr": "--privileged"
+   }
+  ]
+ },
+ "log-submissions-as-json": {
+  "file": "lsf/scripts/log-submissions-as-json.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "epsub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "accepted job",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog",
+     "id": "echo alice",
+     "hostname": "echo login01"
+    },
+    "parm": {
+     "LSB_SUB_PROJECT_NAME": "proj123",
+     "LSB_SUB_NUM_PROCESSORS": 4,
+     "LSB_SUB_JOB_NAME": "my \"job\""
+    },
+    "env": {
+     "LSB_SUB_JOB_ID": 4711,
+     "LSB_SUB_JOB_QUEUE": "normal",
+     "LSB_SUB_JOB_ERR": 0
+    },
+    "expect_exit": 0,
+    "check": [
+     "'\"job_id\":4711' in read(tmp + '/syslog')",
+     "'\"queue\":\"normal\"' in read(tmp + '/syslog')",
+     "'my \\\\\"job\\\\\"' in read(tmp + '/syslog')",
+     "'-t lsf-submit' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "failed submission",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog",
+     "id": "echo alice",
+     "hostname": "echo login01"
+    },
+    "parm": {},
+    "env": {
+     "LSB_SUB_JOB_ID": -1,
+     "LSB_SUB_JOB_ERR": 12
+    },
+    "expect_exit": 0,
+    "check": [
+     "'\"job_id\":-1' in read(tmp + '/syslog')",
+     "'\"err\":12' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "logger missing",
+    "cfg": {
+     "LOGGER": "{tmp}/bin/nologger"
+    },
+    "parm": {},
+    "env": {
+     "LSB_SUB_JOB_ID": 1
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "print-submission-summary": {
+  "file": "lsf/scripts/print-submission-summary.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "epsub",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "summary",
+    "parm": {
+     "LSB_SUB_QUEUE": "normal",
+     "LSB_SUB_NUM_PROCESSORS": 8,
+     "LSB_SUB_RLIMIT_RUN": 7200
+    },
+    "env": {
+     "LSB_SUB_JOB_ID": 4711,
+     "LSB_SUB_JOB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "stderr": "Job 4711: queue normal, 8 slot\\(s\\), run limit 120 min$"
+   },
+   {
+    "name": "queue changed",
+    "parm": {
+     "LSB_SUB_QUEUE": "auto"
+    },
+    "env": {
+     "LSB_SUB_JOB_ID": 4712,
+     "LSB_SUB_JOB_QUEUE": "short"
+    },
+    "expect_exit": 0,
+    "stderr": "queue changed from auto"
+   },
+   {
+    "name": "failed submission silent",
+    "parm": {},
+    "env": {
+     "LSB_SUB_JOB_ID": -1
+    },
+    "expect_exit": 0,
+    "check": [
+     "err == ''"
+    ]
+   },
+   {
+    "name": "quiet",
+    "parm": {},
+    "env": {
+     "LSB_SUB_JOB_ID": 5,
+     "SITE_SUBMIT_QUIET": 1
+    },
+    "expect_exit": 0,
+    "check": [
+     "err == ''"
+    ]
+   }
+  ]
+ },
+ "audit-job-start-eexec": {
+  "file": "lsf/scripts/audit-job-start-eexec.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "eexec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "start logged",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog",
+     "id": "echo alice"
+    },
+    "env": {
+     "LS_EXEC_T": "START",
+     "LSB_JOBID": 4711,
+     "LSB_QUEUE": "normal",
+     "LS_JOBPID": 999
+    },
+    "expect_exit": 0,
+    "check": [
+     "'job=4711 index=0 user=alice' in read(tmp + '/syslog')",
+     "'pid=999' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "end ignored",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog"
+    },
+    "env": {
+     "LS_EXEC_T": "END",
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/syslog') == ''"
+    ]
+   },
+   {
+    "name": "logger missing",
+    "cfg": {
+     "LOGGER": "{tmp}/bin/none"
+    },
+    "env": {
+     "LS_EXEC_T": "START"
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "create-job-scratch-dir": {
+  "file": "lsf/scripts/create-job-scratch-dir.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "pre-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "created",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "dirs": [
+     "{tmp}/scr"
+    ],
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBINDEX": 0
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.isdir(tmp + '/scr/alice/4711')",
+     "oct(os.stat(tmp + '/scr/alice/4711').st_mode)[-3:] == '700'"
+    ]
+   },
+   {
+    "name": "array element",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "dirs": [
+     "{tmp}/scr"
+    ],
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBINDEX": 7
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.isdir(tmp + '/scr/alice/4711.7')"
+    ]
+   },
+   {
+    "name": "cannot create",
+    "cfg": {
+     "SCRATCH_ROOT": "/proc/nonexistent"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 1
+   }
+  ]
+ },
+ "remove-job-scratch-dir": {
+  "file": "lsf/scripts/remove-job-scratch-dir.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "removed",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "files": {
+     "{tmp}/scr/alice/4711/data/x": "1",
+     "{tmp}/scr/alice/4712/y": "1"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 0
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/scr/alice/4711')",
+     "os.path.exists(tmp + '/scr/alice/4712/y')"
+    ]
+   },
+   {
+    "name": "kept on failure",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr",
+     "KEEP_ON_FAILURE": 1
+    },
+    "files": {
+     "{tmp}/scr/alice/4711/x": "1"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 256
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.exists(tmp + '/scr/alice/4711/x')"
+    ]
+   },
+   {
+    "name": "requeued job kept",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "files": {
+     "{tmp}/scr/alice/4711/x": "1"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBPEND": 1
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.exists(tmp + '/scr/alice/4711/x')"
+    ]
+   },
+   {
+    "name": "no job id",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "files": {
+     "{tmp}/scr/alice/unknown/x": "1"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.exists(tmp + '/scr/alice/unknown/x')"
+    ]
+   }
+  ]
+ },
+ "kill-stray-job-processes": {
+  "file": "lsf/scripts/kill-stray-job-processes.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "finds leftovers (dry run)",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": 1,
+     "LOG_FILE": "{tmp}/log"
+    },
+    "files": {
+     "{tmp}/proc/9001/environ": "A=1\u0000LSB_JOBID=4711\u0000",
+     "{tmp}/proc/9002/environ": "LSB_JOBID=47110\u0000",
+     "{tmp}/proc/9003/environ": "XLSB_JOBID=4711\u0000"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'leftover pids 9001 (dry_run=1)' in read(tmp + '/log')",
+     "'9002' not in read(tmp + '/log')",
+     "'9003' not in read(tmp + '/log')"
+    ]
+   },
+   {
+    "name": "nothing left",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": 1,
+     "LOG_FILE": "{tmp}/log"
+    },
+    "files": {
+     "{tmp}/proc/9002/environ": "LSB_JOBID=5\u0000"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/log') == ''"
+    ]
+   },
+   {
+    "name": "no job id",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": 1,
+     "LOG_FILE": "{tmp}/log"
+    },
+    "files": {
+     "{tmp}/proc/9001/environ": "LSB_JOBID=\u0000"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/log') == ''"
+    ]
+   }
+  ]
+ },
+ "clean-user-files-in-tmp": {
+  "file": "lsf/scripts/clean-user-files-in-tmp.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "cleaned",
+    "cfg": {
+     "CLEAN_DIRS": "{tmp}/shm",
+     "MIN_UID": 0
+    },
+    "files": {
+     "{tmp}/shm/a": "1",
+     "{tmp}/shm/d/b": "1"
+    },
+    "stubs": {
+     "pgrep": "exit 1"
+    },
+    "env": {
+     "USER": "root"
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.listdir(tmp + '/shm') == []"
+    ]
+   },
+   {
+    "name": "user still active",
+    "cfg": {
+     "CLEAN_DIRS": "{tmp}/shm",
+     "MIN_UID": 0
+    },
+    "files": {
+     "{tmp}/shm/a": "1"
+    },
+    "stubs": {
+     "pgrep": "echo 1"
+    },
+    "env": {
+     "USER": "root"
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.exists(tmp + '/shm/a')"
+    ]
+   },
+   {
+    "name": "system user skipped",
+    "cfg": {
+     "CLEAN_DIRS": "{tmp}/shm"
+    },
+    "files": {
+     "{tmp}/shm/a": "1"
+    },
+    "stubs": {
+     "pgrep": "exit 1"
+    },
+    "env": {
+     "USER": "root"
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.path.exists(tmp + '/shm/a')"
+    ]
+   }
+  ]
+ },
+ "drop-page-cache-post-exec": {
+  "file": "lsf/scripts/drop-page-cache-post-exec.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "dropped",
+    "cfg": {
+     "DROP_FILE": "{tmp}/drop"
+    },
+    "env": {
+     "LSB_QUEUE": "wholehost"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/drop') == '3\\n'"
+    ]
+   },
+   {
+    "name": "shared queue skipped",
+    "cfg": {
+     "DROP_FILE": "{tmp}/drop"
+    },
+    "env": {
+     "LSB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/drop')"
+    ]
+   },
+   {
+    "name": "no queue",
+    "cfg": {
+     "DROP_FILE": "{tmp}/drop"
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/drop')"
+    ]
+   }
+  ]
+ },
+ "check-filesystems-pre-exec": {
+  "file": "lsf/scripts/check-filesystems-pre-exec.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "pre-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "all good",
+    "cfg": {
+     "REQUIRED_MOUNTS": "/",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "dirs": [
+     "{tmp}/h"
+    ],
+    "expect_exit": 0,
+    "check": [
+     "os.listdir(tmp + '/h') == []"
+    ]
+   },
+   {
+    "name": "not mounted",
+    "cfg": {
+     "REQUIRED_MOUNTS": "{tmp}",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "dirs": [
+     "{tmp}/h"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 1,
+    "stderr": "is not mounted",
+    "check": [
+     "'job 4711' in read(tmp + '/h/fs_check_failed')"
+    ]
+   },
+   {
+    "name": "home missing",
+    "cfg": {
+     "REQUIRED_MOUNTS": "/",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "env": {
+     "HOME": "{tmp}/nohome"
+    },
+    "expect_exit": 1,
+    "stderr": "home directory"
+   }
+  ]
+ },
+ "check-gpus-pre-exec": {
+  "file": "lsf/scripts/check-gpus-pre-exec.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "pre-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "healthy",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "dirs": [
+     "{tmp}/h"
+    ],
+    "stubs": {
+     "nvidia-smi": "echo '0, 0'; echo '1, [N/A]'"
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.listdir(tmp + '/h') == []"
+    ]
+   },
+   {
+    "name": "smi fails",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "dirs": [
+     "{tmp}/h"
+    ],
+    "stubs": {
+     "nvidia-smi": "exit 9"
+    },
+    "expect_exit": 1,
+    "stderr": "nvidia-smi failed",
+    "check": [
+     "os.path.exists(tmp + '/h/gpu_check_failed')"
+    ]
+   },
+   {
+    "name": "too few",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "MIN_GPUS": 4,
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '0, 0'"
+    },
+    "expect_exit": 1,
+    "stderr": "1 GPU\\(s\\) answer, 4 expected"
+   },
+   {
+    "name": "ecc",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "MARKER_DIR": "{tmp}/h"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '0, 0'; echo '1, 7'"
+    },
+    "expect_exit": 1,
+    "stderr": "ECC errors on GPU\\(s\\) 1"
+   }
+  ]
+ },
+ "save-job-script-copy": {
+  "file": "lsf/scripts/save-job-script-copy.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "pre-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "archived",
+    "cfg": {
+     "ARCHIVE_ROOT": "{tmp}/arch"
+    },
+    "dirs": [
+     "{tmp}/arch"
+    ],
+    "files": {
+     "{tmp}/jobfile": "#!/bin/sh\n./solver\n"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBFILENAME": "{tmp}/jobfile",
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'./solver' in read(tmp + '/arch/alice/4711')"
+    ]
+   },
+   {
+    "name": "too large",
+    "cfg": {
+     "ARCHIVE_ROOT": "{tmp}/arch",
+     "MAX_BYTES": 5
+    },
+    "dirs": [
+     "{tmp}/arch"
+    ],
+    "files": {
+     "{tmp}/jobfile": "0123456789"
+    },
+    "stubs": {
+     "id": "echo alice"
+    },
+    "env": {
+     "LSB_JOBFILENAME": "{tmp}/jobfile",
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/arch/alice/4711')"
+    ]
+   },
+   {
+    "name": "no job file",
+    "cfg": {
+     "ARCHIVE_ROOT": "{tmp}/arch"
+    },
+    "dirs": [
+     "{tmp}/arch"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "os.listdir(tmp + '/arch') == []"
+    ]
+   }
+  ]
+ },
+ "write-job-end-record": {
+  "file": "lsf/scripts/write-job-end-record.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "record",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog",
+     "id": "echo alice",
+     "hostname": "echo node001"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBINDEX": 3,
+     "LSB_QUEUE": "normal",
+     "LSB_MCPU_HOSTS": "node001 4 node002 4",
+     "LSB_DJOB_NUMPROC": 8,
+     "LSB_JOBEXIT_STAT": 256
+    },
+    "expect_exit": 0,
+    "check": [
+     "'\"job_id\":4711,\"index\":3,\"user\":\"alice\"' in read(tmp + '/syslog')",
+     "'\"hosts\":\"node001 4 node002 4\"' in read(tmp + '/syslog')",
+     "'\"exit_stat\":256,\"requeued\":false' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "requeued",
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog"
+    },
+    "env": {
+     "LSB_JOBID": 1,
+     "LSB_JOBPEND": 1
+    },
+    "expect_exit": 0,
+    "check": [
+     "'\"requeued\":true' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "logger missing",
+    "cfg": {
+     "LOGGER": "{tmp}/bin/none"
+    },
+    "env": {
+     "LSB_JOBID": 1
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "mail-admin-on-job-failure": {
+  "file": "lsf/scripts/mail-admin-on-job-failure.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "watched code mails",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STAMP_FILE": "{tmp}/stamp"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail",
+     "hostname": "echo node001",
+     "id": "echo alice",
+     "date": "echo 1000000"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 25344,
+     "LSB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "check": [
+     "'exit code 99 on node001' in read(tmp + '/mail')",
+     "read(tmp + '/stamp').strip() == '1000000'"
+    ]
+   },
+   {
+    "name": "plain code form",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STAMP_FILE": "{tmp}/stamp"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail",
+     "date": "echo 1000000"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 75
+    },
+    "expect_exit": 0,
+    "check": [
+     "'exit code 75' in read(tmp + '/mail')"
+    ]
+   },
+   {
+    "name": "ordinary failure ignored",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STAMP_FILE": "{tmp}/stamp"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 256
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/mail')"
+    ]
+   },
+   {
+    "name": "rate limited",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STAMP_FILE": "{tmp}/stamp"
+    },
+    "files": {
+     "{tmp}/stamp": "999900\n"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail",
+     "date": "echo 1000000"
+    },
+    "env": {
+     "LSB_JOBID": 4711,
+     "LSB_JOBEXIT_STAT": 99
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/mail')"
+    ]
+   }
+  ]
+ },
+ "record-job-energy": {
+  "file": "lsf/scripts/record-job-energy.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host pre-exec and post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "begin stores",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "1000000000\n",
+     "{tmp}/rapl1/energy_uj": "2000000000\n"
+    },
+    "args": [
+     "begin"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/st/4711').strip() == '3000000000'"
+    ]
+   },
+   {
+    "name": "end logs delta",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "4600000000\n",
+     "{tmp}/st/4711": "1000000000\n"
+    },
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog",
+     "hostname": "echo node001",
+     "id": "echo alice"
+    },
+    "args": [
+     "end"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'job=4711 host=node001 user=alice joules=3600' in read(tmp + '/syslog')",
+     "not os.path.exists(tmp + '/st/4711')"
+    ]
+   },
+   {
+    "name": "counter wrap",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "RAPL_MAX_GLOB": "{tmp}/rapl*/max_energy_range_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "100000000\n",
+     "{tmp}/rapl0/max_energy_range_uj": "262143000000\n",
+     "{tmp}/st/4711": "262000000000\n"
+    },
+    "stubs": {
+     "logger": "echo \"$@\" >> {tmp}/syslog"
+    },
+    "args": [
+     "end"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'joules=243' in read(tmp + '/syslog')"
+    ]
+   },
+   {
+    "name": "no rapl",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/none*",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "args": [
+     "begin"
+    ],
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "not os.path.exists(tmp + '/st')"
+    ]
+   }
+  ]
+ },
+ "set-cpu-governor-pre-post": {
+  "file": "lsf/scripts/set-cpu-governor-pre-post.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host pre-exec and post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "begin",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "powersave\n",
+     "{tmp}/cpu1/scaling_governor": "powersave\n"
+    },
+    "args": [
+     "begin"
+    ],
+    "env": {
+     "LSB_QUEUE": "wholehost"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor').strip() == 'performance'",
+     "read(tmp + '/cpu1/scaling_governor').strip() == 'performance'"
+    ]
+   },
+   {
+    "name": "end",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "performance\n"
+    },
+    "args": [
+     "end"
+    ],
+    "env": {
+     "LSB_QUEUE": "wholehost"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor').strip() == 'powersave'"
+    ]
+   },
+   {
+    "name": "shared queue untouched",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "powersave\n"
+    },
+    "args": [
+     "begin"
+    ],
+    "env": {
+     "LSB_QUEUE": "normal"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor').strip() == 'powersave'"
+    ]
+   }
+  ]
+ },
+ "remove-leftover-containers": {
+  "file": "lsf/scripts/remove-leftover-containers.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "removed",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/docker"
+    },
+    "stubs": {
+     "docker": "echo \"$@\" >> {tmp}/calls; if [ \"$1\" = ps ]; then echo abc123; echo def456; fi"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'label=lsf_jobid=4711' in read(tmp + '/calls')",
+     "'rm -f abc123' in read(tmp + '/calls')",
+     "'rm -f def456' in read(tmp + '/calls')"
+    ]
+   },
+   {
+    "name": "none",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/docker"
+    },
+    "stubs": {
+     "docker": "echo \"$@\" >> {tmp}/calls"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'rm' not in read(tmp + '/calls')"
+    ]
+   },
+   {
+    "name": "no runtime",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/missing"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0
+   }
+  ]
+ },
+ "kill-leftover-gpu-processes": {
+  "file": "lsf/scripts/kill-leftover-gpu-processes.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "host post-exec",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "leftover found (dry run)",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": 1,
+     "LOG_FILE": "{tmp}/log"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 4001; echo 4002"
+    },
+    "files": {
+     "{tmp}/proc/4001/environ": "HOME=/home/alice\u0000LSB_JOBID=4711\u0000",
+     "{tmp}/proc/4002/environ": "LSB_JOBID=999\u0000"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "'GPU process 4001' in read(tmp + '/log')",
+     "'4002' not in read(tmp + '/log')"
+    ]
+   },
+   {
+    "name": "other job only",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": 1,
+     "LOG_FILE": "{tmp}/log"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 4002"
+    },
+    "files": {
+     "{tmp}/proc/4002/environ": "LSB_JOBID=999\u0000"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/log') == ''"
+    ]
+   },
+   {
+    "name": "no gpu host",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none",
+     "LOG_FILE": "{tmp}/log"
+    },
+    "env": {
+     "LSB_JOBID": 4711
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/log') == ''"
+    ]
+   }
+  ]
+ },
+ "scratch-free-space-elim": {
+  "file": "lsf/scripts/scratch-free-space-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "reports",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}"
+    },
+    "stubs": {
+     "df": "echo 'Filesystem 1048576-blocks Used Available Capacity Mounted on'; echo '/dev/sda1 100000 40000 60000 40% /scratch'"
+    },
+    "indices": {
+     "scratch_free": 60000
+    },
+    "only": [
+     "scratch_free"
+    ]
+   },
+   {
+    "name": "path missing reports zero",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}/none"
+    },
+    "stubs": {
+     "df": "exit 1"
+    },
+    "indices": {
+     "scratch_free": 0
+    }
+   },
+   {
+    "name": "not wanted on this host",
+    "env": {
+     "LSF_RESOURCES": "other_res"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "wanted",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}"
+    },
+    "env": {
+     "LSF_RESOURCES": "foo scratch_free"
+    },
+    "stubs": {
+     "df": "echo h; echo 'd 1 1 777 1% /x'"
+    },
+    "indices": {
+     "scratch_free": 777
+    }
+   }
+  ]
+ },
+ "gpu-health-elim": {
+  "file": "lsf/scripts/gpu-health-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "two gpus",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '55, 0'; echo '71, 3'"
+    },
+    "indices": {
+     "gpu_maxtemp": 71,
+     "gpu_ecc": 3
+    },
+    "only": [
+     "gpu_maxtemp",
+     "gpu_ecc"
+    ]
+   },
+   {
+    "name": "no ecc support",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '60, [N/A]'"
+    },
+    "indices": {
+     "gpu_maxtemp": 60,
+     "gpu_ecc": 0
+    }
+   },
+   {
+    "name": "no nvidia-smi",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "not wanted",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '55, 0'"
+    },
+    "env": {
+     "LSF_RESOURCES": "scratch_free"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "flexlm-license-elim": {
+  "file": "lsf/scripts/flexlm-license-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "two features",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil"
+    },
+    "stubs": {
+     "lmutil": "case \"$*\" in *fluent*) echo 'Users of fluent:  (Total of 10 licenses issued;  Total of 3 licenses in use)' ;; *) echo 'Users of abaqus:  (Total of 50 licenses issued;  Total of 50 licenses in use)' ;; esac"
+    },
+    "env": {
+     "LSF_MASTER": "Y"
+    },
+    "indices": {
+     "lic_fluent": 7,
+     "lic_abaqus": 0
+    },
+    "only": [
+     "lic_fluent",
+     "lic_abaqus"
+    ]
+   },
+   {
+    "name": "server down",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil"
+    },
+    "stubs": {
+     "lmutil": "echo 'lmgrd is not running'; exit 1"
+    },
+    "env": {
+     "LSF_MASTER": "Y"
+    },
+    "indices": {
+     "lic_fluent": 0,
+     "lic_abaqus": 0
+    }
+   },
+   {
+    "name": "not management host",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil"
+    },
+    "env": {
+     "LSF_MASTER": "N"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "single seat wording",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil",
+     "FEATURES": "lic_x:x"
+    },
+    "stubs": {
+     "lmutil": "echo 'Users of x:  (Total of 1 license issued;  Total of 0 licenses in use)'"
+    },
+    "env": {
+     "LSF_MASTER": "Y"
+    },
+    "indices": {
+     "lic_x": 1
+    }
+   }
+  ]
+ },
+ "filesystem-mounted-elim": {
+  "file": "lsf/scripts/filesystem-mounted-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "mounted",
+    "cfg": {
+     "REQUIRED_MOUNTS": "/"
+    },
+    "indices": {
+     "fs_ok": 1
+    },
+    "only": [
+     "fs_ok"
+    ]
+   },
+   {
+    "name": "missing",
+    "cfg": {
+     "REQUIRED_MOUNTS": "/ {tmp}"
+    },
+    "indices": {
+     "fs_ok": 0
+    }
+   },
+   {
+    "name": "not wanted",
+    "env": {
+     "LSF_RESOURCES": "x y"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "infiniband-link-elim": {
+  "file": "lsf/scripts/infiniband-link-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "one active",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/ib/*/ports/*/state"
+    },
+    "files": {
+     "{tmp}/ib/mlx5_0/ports/1/state": "4: ACTIVE\n",
+     "{tmp}/ib/mlx5_1/ports/1/state": "1: DOWN\n"
+    },
+    "indices": {
+     "ib_active": 1
+    },
+    "only": [
+     "ib_active"
+    ]
+   },
+   {
+    "name": "all down",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/ib/*/ports/*/state"
+    },
+    "files": {
+     "{tmp}/ib/mlx5_0/ports/1/state": "1: DOWN\n"
+    },
+    "indices": {
+     "ib_active": 0
+    }
+   },
+   {
+    "name": "no hardware",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/none/*/state"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "memory-errors-elim": {
+  "file": "lsf/scripts/memory-errors-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "counts",
+    "cfg": {
+     "EDAC_DIR": "{tmp}/mc"
+    },
+    "files": {
+     "{tmp}/mc/mc0/ue_count": "0\n",
+     "{tmp}/mc/mc0/ce_count": "3\n",
+     "{tmp}/mc/mc1/ue_count": "2\n",
+     "{tmp}/mc/mc1/ce_count": "40\n"
+    },
+    "indices": {
+     "mem_ue": 2,
+     "mem_ce": 43
+    },
+    "only": [
+     "mem_ue",
+     "mem_ce"
+    ]
+   },
+   {
+    "name": "no edac",
+    "cfg": {
+     "EDAC_DIR": "{tmp}/none"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "not wanted",
+    "cfg": {
+     "EDAC_DIR": "{tmp}/mc"
+    },
+    "files": {
+     "{tmp}/mc/mc0/ue_count": "0\n"
+    },
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "filesystem-latency-elim": {
+  "file": "lsf/scripts/filesystem-latency-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "fast",
+    "cfg": {
+     "PROBE_PATH": "{tmp}"
+    },
+    "stubs": {
+     "date": "if [ -e {tmp}/second ]; then echo 1000000042000000; else touch {tmp}/second; echo 1000000000000000; fi"
+    },
+    "indices": {
+     "fs_lat_ms": 42
+    },
+    "only": [
+     "fs_lat_ms"
+    ]
+   },
+   {
+    "name": "missing path",
+    "cfg": {
+     "PROBE_PATH": "{tmp}/none"
+    },
+    "indices": {
+     "fs_lat_ms": 99999
+    }
+   },
+   {
+    "name": "not wanted",
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "clock-offset-elim": {
+  "file": "lsf/scripts/clock-offset-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "in sync",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo 'Reference ID    : 0A000001 (ntp1)'; echo 'System time     : 0.000412345 seconds fast of NTP time'"
+    },
+    "indices": {
+     "clock_off_ms": 0
+    },
+    "only": [
+     "clock_off_ms"
+    ]
+   },
+   {
+    "name": "drifted",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo 'System time     : 37.412000000 seconds slow of NTP time'"
+    },
+    "indices": {
+     "clock_off_ms": 37412
+    }
+   },
+   {
+    "name": "chronyd down",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo '506 Cannot talk to daemon'; exit 1"
+    },
+    "indices": {
+     "clock_off_ms": 99999
+    }
+   },
+   {
+    "name": "not wanted",
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "oom-kill-count-elim": {
+  "file": "lsf/scripts/oom-kill-count-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "first report is zero",
+    "cfg": {
+     "VMSTAT": "{tmp}/vmstat"
+    },
+    "files": {
+     "{tmp}/vmstat": "nr_free_pages 100\noom_kill 12\n"
+    },
+    "indices": {
+     "oom_kills": 0
+    },
+    "only": [
+     "oom_kills"
+    ]
+   },
+   {
+    "name": "no counter",
+    "cfg": {
+     "VMSTAT": "{tmp}/vmstat"
+    },
+    "files": {
+     "{tmp}/vmstat": "nr_free_pages 100\n"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "not wanted",
+    "cfg": {
+     "VMSTAT": "{tmp}/vmstat"
+    },
+    "files": {
+     "{tmp}/vmstat": "oom_kill 1\n"
+    },
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "cpu-temperature-elim": {
+  "file": "lsf/scripts/cpu-temperature-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "hottest reported",
+    "cfg": {
+     "TEMP_GLOB": "{tmp}/hwmon*/temp*_input"
+    },
+    "files": {
+     "{tmp}/hwmon0/temp1_input": "54000\n",
+     "{tmp}/hwmon0/temp2_input": "71500\n",
+     "{tmp}/hwmon1/temp1_input": "48000\n"
+    },
+    "indices": {
+     "cpu_temp": 71
+    },
+    "only": [
+     "cpu_temp"
+    ]
+   },
+   {
+    "name": "no sensors",
+    "cfg": {
+     "TEMP_GLOB": "{tmp}/none*/temp*_input"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "not wanted",
+    "cfg": {
+     "TEMP_GLOB": "{tmp}/hwmon*/temp*_input"
+    },
+    "files": {
+     "{tmp}/hwmon0/temp1_input": "54000\n"
+    },
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "node-power-elim": {
+  "file": "lsf/scripts/node-power-elim.sh",
+  "mode": "elim",
+  "event": null,
+  "kind": "elim",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "first report",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "5000000000\n"
+    },
+    "indices": {
+     "power_w": 0
+    },
+    "only": [
+     "power_w"
+    ]
+   },
+   {
+    "name": "no rapl",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/none*/energy_uj"
+    },
+    "expect_exit": "abort"
+   },
+   {
+    "name": "not wanted",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "1\n"
+    },
+    "env": {
+     "LSF_RESOURCES": "x"
+    },
+    "expect_exit": "abort"
+   }
+  ]
+ },
+ "module-environment-starter": {
+  "file": "lsf/scripts/module-environment-starter.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "job starter",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "runs command words",
+    "cfg": {
+     "MODULES_INIT": "{tmp}/none"
+    },
+    "args": [
+     "echo",
+     "hello",
+     "world"
+    ],
+    "stdout": "^hello world\\n$"
+   },
+   {
+    "name": "runs command string",
+    "cfg": {
+     "MODULES_INIT": "{tmp}/none"
+    },
+    "args": [
+     "echo one; echo two"
+    ],
+    "stdout": "^one\\ntwo\\n$"
+   },
+   {
+    "name": "loads modules",
+    "cfg": {
+     "MODULES_INIT": "{tmp}/mod.sh",
+     "DEFAULT_MODULES": "gcc openmpi"
+    },
+    "files": {
+     "{tmp}/mod.sh": "module() { echo \"module $*\" >> {tmp}/calls; }\n"
+    },
+    "args": [
+     "true"
+    ],
+    "check": [
+     "read(tmp + '/calls') == 'module purge\\nmodule load gcc\\nmodule load openmpi\\n'"
+    ]
+   },
+   {
+    "name": "exit status passes through",
+    "cfg": {
+     "MODULES_INIT": "{tmp}/none"
+    },
+    "args": [
+     "exit 7"
+    ],
+    "expect_exit": 7
+   }
+  ]
+ },
+ "limit-core-and-umask-starter": {
+  "file": "lsf/scripts/limit-core-and-umask-starter.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "job starter",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "umask and core",
+    "cfg": {
+     "NOFILE_LIMIT": "",
+     "STACK_LIMIT": ""
+    },
+    "args": [
+     "umask; ulimit -c"
+    ],
+    "stdout": "^0027\\n0\\n$"
+   },
+   {
+    "name": "words form",
+    "cfg": {
+     "NOFILE_LIMIT": "",
+     "STACK_LIMIT": ""
+    },
+    "args": [
+     "echo",
+     "ok"
+    ],
+    "stdout": "^ok\\n$"
+   },
+   {
+    "name": "bad limit reported not fatal",
+    "cfg": {
+     "NOFILE_LIMIT": "notanumber",
+     "STACK_LIMIT": ""
+    },
+    "args": [
+     "echo ran"
+    ],
+    "stdout": "ran",
+    "stderr": "cannot set ulimit -n"
+   }
+  ]
+ },
+ "low-priority-nice-starter": {
+  "file": "lsf/scripts/low-priority-nice-starter.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "job starter",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "niced",
+    "cfg": {
+     "IONICE_CLASS": ""
+    },
+    "args": [
+     "nice"
+    ],
+    "stdout": "^19\\n$"
+   },
+   {
+    "name": "ionice used",
+    "stubs": {
+     "ionice": "echo \"ionice $1 $2\" >> {tmp}/calls; shift 2; exec \"$@\""
+    },
+    "args": [
+     "echo",
+     "ran"
+    ],
+    "stdout": "ran",
+    "check": [
+     "read(tmp + '/calls') == 'ionice -c 3\\n'"
+    ]
+   },
+   {
+    "name": "exit status",
+    "cfg": {
+     "IONICE_CLASS": ""
+    },
+    "args": [
+     "exit 3"
+    ],
+    "expect_exit": 3
+   }
+  ]
+ },
+ "apptainer-job-starter": {
+  "file": "lsf/scripts/apptainer-job-starter.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "job starter",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "native when no image",
+    "args": [
+     "echo native"
+    ],
+    "stdout": "^native\\n$"
+   },
+   {
+    "name": "in container",
+    "cfg": {
+     "APPTAINER": "{tmp}/bin/apptainer"
+    },
+    "files": {
+     "{tmp}/a.sif": "x"
+    },
+    "stubs": {
+     "apptainer": "echo \"apptainer $*\""
+    },
+    "env": {
+     "CONTAINER_IMAGE": "{tmp}/a.sif"
+    },
+    "args": [
+     "python train.py"
+    ],
+    "stdout": "apptainer exec --bind /home,/scratch,/project \\S+/a\\.sif /bin/sh -c python train\\.py"
+   },
+   {
+    "name": "gpu flag",
+    "cfg": {
+     "APPTAINER": "{tmp}/bin/apptainer"
+    },
+    "files": {
+     "{tmp}/a.sif": "x"
+    },
+    "stubs": {
+     "apptainer": "echo \"apptainer $*\""
+    },
+    "env": {
+     "CONTAINER_IMAGE": "{tmp}/a.sif",
+     "CUDA_VISIBLE_DEVICES": "0"
+    },
+    "args": [
+     "nvidia-smi"
+    ],
+    "stdout": "--nv"
+   },
+   {
+    "name": "missing image",
+    "env": {
+     "CONTAINER_IMAGE": "/nonexistent/x.sif"
+    },
+    "args": [
+     "true"
+    ],
+    "expect_exit": 1,
+    "stderr": "not readable"
+   }
+  ]
+ },
+ "close-hosts-on-failed-health": {
+  "file": "lsf/scripts/close-hosts-on-failed-health.sh",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "bash",
+  "custom": [],
+  "tests": [
+   {
+    "name": "healthy nothing to do",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER_DIR": "{tmp}/m",
+     "STATE_FILE": "{tmp}/state",
+     "BADMIN": "{tmp}/bin/badmin"
+    },
+    "stubs": {
+     "health": "exit 0",
+     "badmin": "echo \"$@\" >> {tmp}/calls",
+     "hostname": "echo node001"
+    },
+    "expect_exit": 0,
+    "check": [
+     "read(tmp + '/calls') == ''"
+    ]
+   },
+   {
+    "name": "fails and closes",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER_DIR": "{tmp}/m",
+     "STATE_FILE": "{tmp}/state",
+     "BADMIN": "{tmp}/bin/badmin"
+    },
+    "stubs": {
+     "health": "echo 'scratch not mounted'; exit 2",
+     "badmin": "echo \"$@\" >> {tmp}/calls",
+     "hostname": "echo node001"
+    },
+    "expect_exit": 1,
+    "check": [
+     "read(tmp + '/calls') == 'hclose -C health: scratch not mounted node001\\n'",
+     "os.path.exists(tmp + '/state')"
+    ]
+   },
+   {
+    "name": "already closed not repeated",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER_DIR": "{tmp}/m",
+     "STATE_FILE": "{tmp}/state",
+     "BADMIN": "{tmp}/bin/badmin"
+    },
+    "files": {
+     "{tmp}/state": "x"
+    },
+    "stubs": {
+     "health": "exit 2",
+     "badmin": "echo \"$@\" >> {tmp}/calls",
+     "hostname": "echo node001"
+    },
+    "expect_exit": 1,
+    "check": [
+     "read(tmp + '/calls') == ''"
+    ]
+   },
+   {
+    "name": "recovers and reopens",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER_DIR": "{tmp}/m",
+     "STATE_FILE": "{tmp}/state",
+     "BADMIN": "{tmp}/bin/badmin"
+    },
+    "files": {
+     "{tmp}/state": "x"
+    },
+    "stubs": {
+     "health": "exit 0",
+     "badmin": "echo \"$@\" >> {tmp}/calls",
+     "hostname": "echo node001"
+    },
+    "expect_exit": 0,
+    "check": [
+     "'hopen' in read(tmp + '/calls')",
+     "not os.path.exists(tmp + '/state')"
+    ]
+   },
+   {
+    "name": "pre-exec marker closes",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/none",
+     "MARKER_DIR": "{tmp}/m",
+     "STATE_FILE": "{tmp}/state",
+     "BADMIN": "{tmp}/bin/badmin"
+    },
+    "files": {
+     "{tmp}/m/gpu_check_failed": "1800000000 job 4711: nvidia-smi failed\n"
+    },
+    "stubs": {
+     "badmin": "echo \"$@\" >> {tmp}/calls",
+     "hostname": "echo node001"
+    },
+    "expect_exit": 1,
+    "check": [
+     "'pre-exec check: job 4711: nvidia-smi failed' in read(tmp + '/calls')"
+    ]
+   }
+  ]
+ },
+ "run-esub-locally": {
+  "file": "lsf/scripts/run-esub-locally.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "esub not executable",
+    "files": {
+     "{tmp}/esub.x": "#!/bin/sh\nexit 0\n"
+    },
+    "args": [
+     "{tmp}/esub.x",
+     "LSB_SUB_NUM_PROCESSORS=4"
+    ],
+    "expect_exit": 2,
+    "stderr": "cannot run"
+   },
+   {
+    "name": "rejecting esub",
+    "stubs": {
+     "esub.r": "grep -q 'LSB_SUB_QUEUE=\"short\"' \"$LSB_SUB_PARM_FILE\" && { echo 'too long' >&2; exit \"$LSB_SUB_ABORT_VALUE\"; }; exit 0"
+    },
+    "args": [
+     "{tmp}/bin/esub.r",
+     "LSB_SUB_QUEUE=short",
+     "LSB_SUB_RLIMIT_RUN=36000"
+    ],
+    "expect_exit": 1,
+    "stdout": "verdict : REJECT \\(exit 97\\)\\nmessage : too long"
+   },
+   {
+    "name": "accept with modifications",
+    "stubs": {
+     "esub.m": "echo 'LSB_SUB_QUEUE=\"gpu\"' >> \"$LSB_SUB_MODIFY_FILE\"; echo 'OMP_NUM_THREADS=4' >> \"$LSB_SUB_MODIFY_ENVFILE\""
+    },
+    "args": [
+     "{tmp}/bin/esub.m",
+     "LSB_SUB_NUM_PROCESSORS=4"
+    ],
+    "expect_exit": 0,
+    "stdout": "verdict : accept \\(exit 0\\)\\noptions : LSB_SUB_QUEUE=\\\"gpu\\\"\\nenv     : OMP_NUM_THREADS=4"
+   },
+   {
+    "name": "usage",
+    "args": [],
+    "expect_exit": 2,
+    "stderr": "usage"
+   }
+  ]
+ },
+ "check-elim-output": {
+  "file": "lsf/scripts/check-elim-output.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "good elim",
+    "stubs": {
+     "elim.good": "echo '2 a 1 b 2.5'; sleep 30"
+    },
+    "args": [
+     "{tmp}/bin/elim.good",
+     "reports=1"
+    ],
+    "expect_exit": 0,
+    "stdout": "^ok   2 a 1 b 2\\.5\\n$"
+   },
+   {
+    "name": "wrong count",
+    "stubs": {
+     "elim.bad": "echo '3 a 1 b 2'; sleep 30"
+    },
+    "args": [
+     "{tmp}/bin/elim.bad",
+     "reports=1"
+    ],
+    "expect_exit": 1,
+    "stdout": "FAIL 3 a 1 b 2   <- count says 3 indices but 2"
+   },
+   {
+    "name": "non numeric",
+    "stubs": {
+     "elim.str": "echo '1 a hello'; sleep 30"
+    },
+    "args": [
+     "{tmp}/bin/elim.str",
+     "reports=1"
+    ],
+    "expect_exit": 1,
+    "stdout": "not numeric"
+   },
+   {
+    "name": "abort value",
+    "stubs": {
+     "elim.abort": "exit 97"
+    },
+    "args": [
+     "{tmp}/bin/elim.abort"
+    ],
+    "expect_exit": 0,
+    "stdout": "not needed on this host"
+   },
+   {
+    "name": "too fast",
+    "cfg": {
+     "MIN_INTERVAL": 15
+    },
+    "stubs": {
+     "elim.fast": "echo '1 a 1'; echo '1 a 2'; sleep 30"
+    },
+    "args": [
+     "{tmp}/bin/elim.fast",
+     "reports=2"
+    ],
+    "expect_exit": 0,
+    "stdout": "warn reports 0 s apart"
+   },
+   {
+    "name": "usage",
+    "args": [],
+    "expect_exit": 2,
+    "stderr": "usage"
+   }
+  ]
+ }
+}

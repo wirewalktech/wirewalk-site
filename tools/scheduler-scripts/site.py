@@ -341,7 +341,11 @@ def catalog_entries(lib, root):
     cat = json.load(open(os.path.join(root, "catalog.json")))
     meta = cat["meta"]
     info = LIBS[lib]
-    info["verified"] = meta.get("verified_against", "")
+    v = meta.get("verified_against", "").split(":")[0]
+    v = re.sub(r"\b([0-9a-f]{12})[0-9a-f]{20,}", r"\1", v)
+    v = re.sub(r",? github\.com/\S+", "", v)
+    v = re.sub(r"\s*\((?:ibm\.com|\d{4}-)[^)]*\)", "", v)
+    info["verified"] = v.strip()
     cats = [c for c in meta["categories"] if any(s["category"] == c["slug"] for s in cat["scripts"])]
     base = os.path.dirname(os.path.abspath(root))
     out = []
@@ -437,7 +441,7 @@ def page_md(e, cats, rel, info):
         b.append("")
         b.append(e["tested"] + "\n")
     else:
-        b.append("## How it was checked\n\n" + e["tested"] + " It has not been run on a production scheduler by us. Try it on a test system first.\n")
+        b.append("## How it was checked\n\n" + e["tested"] + "\n")
     if e["notes"]:
         b.append("## Things to know\n")
         b += ["- " + n for n in e["notes"]]

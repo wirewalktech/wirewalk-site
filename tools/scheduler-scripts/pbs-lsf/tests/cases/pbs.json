@@ -1,0 +1,6516 @@
+{
+ "require-walltime": {
+  "file": "pbs/scripts/require-walltime.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "has walltime",
+    "job": {
+     "Resource_List": {
+      "walltime": "01:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "missing",
+    "job": {},
+    "expect": "reject",
+    "match": "walltime"
+   },
+   {
+    "name": "exempt queue",
+    "job": {
+     "queue": "interactive"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-walltime-by-queue": {
+  "file": "pbs/scripts/cap-walltime-by-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "within",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "00:20:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "over",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "long"
+   },
+   {
+    "name": "default limit",
+    "job": {
+     "Resource_List": {
+      "walltime": "72:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "default"
+   }
+  ]
+ },
+ "reject-short-walltime-jobs": {
+  "file": "pbs/scripts/reject-short-walltime-jobs.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "long enough",
+    "job": {
+     "Resource_List": {
+      "walltime": "00:10:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too short",
+    "job": {
+     "Resource_List": {
+      "walltime": "00:01:00"
+     }
+    },
+    "expect": "reject",
+    "match": "minimum"
+   },
+   {
+    "name": "debug ok",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "60"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "require-memory-request": {
+  "file": "pbs/scripts/require-memory-request.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "select with mem",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=4:mem=8gb"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "select without mem",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=4"
+     }
+    },
+    "expect": "reject",
+    "match": "mem"
+   },
+   {
+    "name": "one chunk missing",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4:mem=8gb+1:ncpus=2"
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "name": "old style",
+    "job": {
+     "Resource_List": {
+      "ncpus": 4,
+      "mem": "4gb"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-memory-per-cpu": {
+  "file": "pbs/scripts/cap-memory-per-cpu.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "ok ratio",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4:mem=16gb"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "ratio too high",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=1:mem=64gb"
+     }
+    },
+    "expect": "reject",
+    "match": "per core"
+   },
+   {
+    "name": "himem exempt",
+    "job": {
+     "queue": "himem",
+     "Resource_List": {
+      "select": "1:ncpus=1:mem=64gb"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "bigger than node",
+    "job": {
+     "queue": "himem",
+     "Resource_List": {
+      "select": "1:ncpus=64:mem=4096gb"
+     }
+    },
+    "expect": "reject",
+    "match": "never run"
+   }
+  ]
+ },
+ "cap-total-cores-per-job": {
+  "file": "pbs/scripts/cap-total-cores-per-job.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small",
+    "job": {
+     "Resource_List": {
+      "select": "4:ncpus=16"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too big for debug",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "select": "4:ncpus=32"
+     }
+    },
+    "expect": "reject",
+    "match": "128 cores"
+   },
+   {
+    "name": "old style over",
+    "job": {
+     "Resource_List": {
+      "ncpus": 4096
+     }
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "require-select-syntax": {
+  "file": "pbs/scripts/require-select-syntax.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "select ok",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=2:mem=2gb"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "nodes rejected",
+    "job": {
+     "Resource_List": {
+      "nodes": "2:ppn=8"
+     }
+    },
+    "expect": "reject",
+    "match": "nodes="
+   },
+   {
+    "name": "bare ncpus",
+    "job": {
+     "Resource_List": {
+      "ncpus": 8
+     }
+    },
+    "expect": "reject",
+    "match": "select"
+   },
+   {
+    "name": "empty allowed",
+    "job": {},
+    "expect": "accept"
+   }
+  ]
+ },
+ "reject-oversized-chunks": {
+  "file": "pbs/scripts/reject-oversized-chunks.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "fits",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=64:ngpus=4"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "ncpus too big",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=256"
+     }
+    },
+    "expect": "reject",
+    "match": "ncpus=256"
+   },
+   {
+    "name": "too many chunks",
+    "job": {
+     "Resource_List": {
+      "select": "5000:ncpus=1"
+     }
+    },
+    "expect": "reject",
+    "match": "chunks"
+   }
+  ]
+ },
+ "block-exclusive-placement": {
+  "file": "pbs/scripts/block-exclusive-placement.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "shared ok",
+    "job": {
+     "Resource_List": {
+      "place": "scatter"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "excl rejected",
+    "job": {
+     "Resource_List": {
+      "place": "scatter:excl"
+     }
+    },
+    "expect": "reject",
+    "match": "wholenode"
+   },
+   {
+    "name": "allowed queue",
+    "job": {
+     "queue": "wholenode",
+     "Resource_List": {
+      "place": "exclhost"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "rewrite",
+    "cfg": {
+     "REWRITE": true
+    },
+    "job": {
+     "Resource_List": {
+      "place": "pack:excl"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['place']) == 'pack:shared'"
+    ]
+   }
+  ]
+ },
+ "require-whole-node-core-counts": {
+  "file": "pbs/scripts/require-whole-node-core-counts.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "other queue ignored",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "select": "1:ncpus=3"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "full node",
+    "job": {
+     "queue": "wholenode",
+     "Resource_List": {
+      "select": "4:ncpus=128"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "partial",
+    "job": {
+     "queue": "wholenode",
+     "Resource_List": {
+      "select": "4:ncpus=3"
+     }
+    },
+    "expect": "reject",
+    "match": "whole nodes"
+   }
+  ]
+ },
+ "restrict-submit-hosts": {
+  "file": "pbs/scripts/restrict-submit-hosts.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "login node",
+    "requestor_host": "login002.cluster",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "compute node",
+    "requestor_host": "node017",
+    "job": {},
+    "expect": "reject",
+    "match": "node017"
+   },
+   {
+    "name": "root anywhere",
+    "requestor": "root",
+    "requestor_host": "node017",
+    "job": {},
+    "expect": "accept"
+   }
+  ]
+ },
+ "block-system-users": {
+  "file": "pbs/scripts/block-system-users.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "normal user unknown locally",
+    "requestor": "alice",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "root denied",
+    "requestor": "root",
+    "job": {},
+    "expect": "reject",
+    "match": "not allowed"
+   },
+   {
+    "name": "low uid",
+    "requestor": "daemon",
+    "job": {},
+    "expect": "reject",
+    "match": "system account"
+   },
+   {
+    "name": "allowed service",
+    "requestor": "daemon",
+    "cfg": {
+     "ALLOW_USERS": [
+      "daemon"
+     ]
+    },
+    "job": {},
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-exported-environment-size": {
+  "file": "pbs/scripts/cap-exported-environment-size.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small env",
+    "job": {
+     "Variable_List": {
+      "A": "1"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "huge value",
+    "job": {
+     "Variable_List": {
+      "BASH_FUNC_x": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+     }
+    },
+    "expect": "reject",
+    "match": "BASH_FUNC_x"
+   },
+   {
+    "name": "huge total",
+    "cfg": {
+     "MAX_ENV_BYTES": 100
+    },
+    "job": {
+     "Variable_List": {
+      "A": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "B": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+     }
+    },
+    "expect": "reject",
+    "match": "qsub -v"
+   }
+  ]
+ },
+ "restrict-qalter-walltime-increase": {
+  "file": "pbs/scripts/restrict-qalter-walltime-increase.py",
+  "mode": "hook",
+  "event": "modifyjob",
+  "kind": "modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "lower ok",
+    "job": {
+     "Resource_List": {
+      "walltime": "01:00:00"
+     }
+    },
+    "job_o": {
+     "job_state": "Q",
+     "Resource_List": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "raise rejected",
+    "job": {
+     "Resource_List": {
+      "walltime": "05:00:00"
+     }
+    },
+    "job_o": {
+     "job_state": "Q",
+     "Resource_List": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "lowered"
+   },
+   {
+    "name": "running locked",
+    "job": {
+     "Resource_List": {
+      "walltime": "01:00:00"
+     }
+    },
+    "job_o": {
+     "job_state": "R",
+     "Resource_List": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "running"
+   },
+   {
+    "name": "scheduler",
+    "requestor": "Scheduler",
+    "job": {
+     "Resource_List": {
+      "walltime": "09:00:00"
+     }
+    },
+    "job_o": {
+     "job_state": "R",
+     "Resource_List": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "other attr",
+    "job": {
+     "Job_Name": "x"
+    },
+    "job_o": {
+     "job_state": "Q"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "validate-job-dependencies": {
+  "file": "pbs/scripts/validate-job-dependencies.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no depend",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "valid",
+    "job": {
+     "depend": "afterok:10.pbs-server"
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "10.pbs-server",
+       "Job_Owner": "alice@login001"
+      }
+     ]
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "missing",
+    "job": {
+     "depend": "afterok:99.pbs-server"
+    },
+    "expect": "reject",
+    "match": "does not exist"
+   },
+   {
+    "name": "other owner",
+    "job": {
+     "depend": "afterany:10.pbs-server:11.pbs-server"
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "10.pbs-server",
+       "Job_Owner": "alice@login001"
+      },
+      {
+       "id": "11.pbs-server",
+       "Job_Owner": "bob@login001"
+      }
+     ]
+    },
+    "expect": "reject",
+    "match": "bob"
+   }
+  ]
+ },
+ "cap-deferred-start-time": {
+  "file": "pbs/scripts/cap-deferred-start-time.py",
+  "mode": "hook",
+  "event": "queuejob,modifyjob",
+  "kind": "queuejob and modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no -a",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "next week",
+    "now": 1800000000,
+    "job": {
+     "Execution_Time": 1800604800
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "next year",
+    "now": 1800000000,
+    "job": {
+     "Execution_Time": 1831536000
+    },
+    "expect": "reject",
+    "match": "14 days"
+   },
+   {
+    "name": "qalter far",
+    "event": "modifyjob",
+    "now": 1800000000,
+    "job": {
+     "Execution_Time": 1831536000
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "require-rerunnable-in-preempt-queue": {
+  "file": "pbs/scripts/require-rerunnable-in-preempt-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "other queue",
+    "job": {
+     "queue": "workq",
+     "Rerunable": false
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "rerunnable",
+    "job": {
+     "queue": "low",
+     "Rerunable": true
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "not rerunnable",
+    "job": {
+     "queue": "low",
+     "Rerunable": false
+    },
+    "expect": "reject",
+    "match": "rerunnable"
+   },
+   {
+    "name": "forced",
+    "cfg": {
+     "FORCE": true
+    },
+    "job": {
+     "queue": "low",
+     "Rerunable": false
+    },
+    "expect": "accept",
+    "check": [
+     "bool(job.Rerunable)"
+    ]
+   },
+   {
+    "name": "interactive",
+    "job": {
+     "queue": "low",
+     "interactive": 1
+    },
+    "expect": "reject",
+    "match": "interactive"
+   }
+  ]
+ },
+ "default-walltime-by-queue": {
+  "file": "pbs/scripts/default-walltime-by-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "already set",
+    "job": {
+     "Resource_List": {
+      "walltime": "05:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Resource_List['walltime']) == 18000"
+    ]
+   },
+   {
+    "name": "filled",
+    "job": {
+     "queue": "debug"
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Resource_List['walltime']) == 900",
+     "'set walltime' in log"
+    ]
+   },
+   {
+    "name": "fallback",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "int(job.Resource_List['walltime']) == 3600"
+    ]
+   }
+  ]
+ },
+ "default-mem-per-cpu": {
+  "file": "pbs/scripts/default-mem-per-cpu.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "untouched",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=4:mem=1gb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['select']) == '2:ncpus=4:mem=1gb'"
+    ]
+   },
+   {
+    "name": "added",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=4+1:ncpus=1:mem=2gb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['select']) == '2:ncpus=4:mem=15200mb+1:ncpus=1:mem=2gb'"
+    ]
+   },
+   {
+    "name": "old style",
+    "job": {
+     "Resource_List": {
+      "ncpus": 2
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['mem']) == '7600mb'"
+    ]
+   }
+  ]
+ },
+ "default-place-by-queue": {
+  "file": "pbs/scripts/default-place-by-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "explicit kept",
+    "job": {
+     "queue": "mpi",
+     "Resource_List": {
+      "place": "free"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['place']) == 'free'"
+    ]
+   },
+   {
+    "name": "mpi default",
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Resource_List['place']) == 'scatter:excl'"
+    ]
+   },
+   {
+    "name": "unlisted queue",
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['place'] is None"
+    ]
+   }
+  ]
+ },
+ "default-project-from-group": {
+  "file": "pbs/scripts/default-project-from-group.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "explicit project kept",
+    "job": {
+     "project": "mine"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.project) == 'mine'"
+    ]
+   },
+   {
+    "name": "from group",
+    "requestor": "root",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "str(job.project) == 'root'"
+    ]
+   },
+   {
+    "name": "mapped",
+    "requestor": "root",
+    "cfg": {
+     "GROUP_TO_PROJECT": {
+      "root": "proj999"
+     }
+    },
+    "job": {
+     "project": "_pbs_project_default"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.project) == 'proj999'"
+    ]
+   },
+   {
+    "name": "unknown user",
+    "requestor": "nosuchuser",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "job.project is None"
+    ]
+   }
+  ]
+ },
+ "set-omp-threads-at-launch": {
+  "file": "pbs/scripts/set-omp-threads-at-launch.py",
+  "mode": "hook",
+  "event": "execjob_launch",
+  "kind": "execjob_launch hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "sets threads",
+    "vnodes": [
+     {
+      "name": "node001",
+      "resources_available": {
+       "ncpus": 4
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "e.env['OMP_NUM_THREADS'] == '4'",
+     "e.env['MKL_NUM_THREADS'] == '4'"
+    ]
+   },
+   {
+    "name": "user value kept",
+    "env": {
+     "OMP_NUM_THREADS": "2"
+    },
+    "vnodes": [
+     {
+      "name": "node001",
+      "resources_available": {
+       "ncpus": 4
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "e.env['OMP_NUM_THREADS'] == '2'",
+     "e.env['MKL_NUM_THREADS'] == '4'"
+    ]
+   },
+   {
+    "name": "unknown count",
+    "vnodes": [
+     {
+      "name": "node001"
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "'OMP_NUM_THREADS' not in e.env"
+    ]
+   }
+  ]
+ },
+ "export-site-variables-at-launch": {
+  "file": "pbs/scripts/export-site-variables-at-launch.py",
+  "mode": "hook",
+  "event": "execjob_launch",
+  "kind": "execjob_launch hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "exports",
+    "job": {
+     "euser": "alice"
+    },
+    "expect": "accept",
+    "check": [
+     "e.env['SITE_SCRATCH'] == '/scratch/alice'",
+     "e.env['SITE_JOB_HOST'] == 'node001'"
+    ]
+   },
+   {
+    "name": "no override",
+    "job": {
+     "euser": "alice"
+    },
+    "env": {
+     "SITE_CLUSTER": "mine"
+    },
+    "expect": "accept",
+    "check": [
+     "e.env['SITE_CLUSTER'] == 'mine'"
+    ]
+   },
+   {
+    "name": "nothing to add",
+    "job": {
+     "euser": "alice"
+    },
+    "cfg": {
+     "SITE_VARS": {
+      "A": "b"
+     }
+    },
+    "env": {
+     "A": "user"
+    },
+    "expect": "accept",
+    "check": [
+     "e.env['A'] == 'user'",
+     "sets == []"
+    ]
+   },
+   {
+    "name": "pbs vars skipped",
+    "job": {
+     "euser": "alice"
+    },
+    "cfg": {
+     "SITE_VARS": {
+      "PBS_JOBID": "x",
+      "A": "b"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "e.env['PBS_JOBID'] == '123.pbs-server'",
+     "e.env['A'] == 'b'"
+    ]
+   }
+  ]
+ },
+ "join-output-by-default": {
+  "file": "pbs/scripts/join-output-by-default.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "joined",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "str(job.Join_Path) == 'oe'"
+    ]
+   },
+   {
+    "name": "explicit error path",
+    "job": {
+     "Error_Path": "login001:/home/alice/err.txt"
+    },
+    "expect": "accept",
+    "check": [
+     "job.Join_Path is None"
+    ]
+   },
+   {
+    "name": "user chose n",
+    "job": {
+     "Join_Path": "n"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Join_Path) == 'n'"
+    ]
+   }
+  ]
+ },
+ "enable-shrink-to-fit": {
+  "file": "pbs/scripts/enable-shrink-to-fit.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "converted",
+    "job": {
+     "queue": "flex",
+     "Resource_List": {
+      "walltime": "08:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Resource_List['min_walltime']) == 7200",
+     "int(job.Resource_List['max_walltime']) == 28800"
+    ]
+   },
+   {
+    "name": "other queue",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "walltime": "08:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['min_walltime'] is None"
+    ]
+   },
+   {
+    "name": "too short",
+    "job": {
+     "queue": "flex",
+     "Resource_List": {
+      "walltime": "00:20:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['min_walltime'] is None"
+    ]
+   }
+  ]
+ },
+ "tolerate-node-failures-for-large-jobs": {
+  "file": "pbs/scripts/tolerate-node-failures-for-large-jobs.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "large job",
+    "job": {
+     "Resource_List": {
+      "select": "128:ncpus=32"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.tolerate_node_failures == 'job_start'"
+    ]
+   },
+   {
+    "name": "small job",
+    "job": {
+     "Resource_List": {
+      "select": "2:ncpus=32"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.tolerate_node_failures is None"
+    ]
+   },
+   {
+    "name": "user choice kept",
+    "job": {
+     "tolerate_node_failures": "none",
+     "Resource_List": {
+      "select": "128:ncpus=32"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.tolerate_node_failures == 'none'"
+    ]
+   }
+  ]
+ },
+ "set-sandbox-private-by-queue": {
+  "file": "pbs/scripts/set-sandbox-private-by-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "set",
+    "job": {
+     "queue": "ci"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.sandbox) == 'PRIVATE'"
+    ]
+   },
+   {
+    "name": "other queue",
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "job.sandbox is None"
+    ]
+   },
+   {
+    "name": "user value kept",
+    "job": {
+     "queue": "ci",
+     "sandbox": "HOME"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.sandbox) == 'HOME'"
+    ]
+   }
+  ]
+ },
+ "set-default-job-umask": {
+  "file": "pbs/scripts/set-default-job-umask.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "default applied",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "int(job.umask) == 27"
+    ]
+   },
+   {
+    "name": "user 022 ok",
+    "job": {
+     "umask": 22
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "world writable",
+    "job": {
+     "umask": 0
+    },
+    "expect": "reject",
+    "match": "world-writable"
+   }
+  ]
+ },
+ "route-gpu-jobs-to-gpu-queue": {
+  "file": "pbs/scripts/route-gpu-jobs-to-gpu-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "cpu job untouched",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "not job.queue"
+    ]
+   },
+   {
+    "name": "routed",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4:ngpus=2"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "gpu"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'gpu'"
+    ]
+   },
+   {
+    "name": "wrong queue",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "select": "1:ncpus=4:ngpus=2"
+     }
+    },
+    "expect": "reject",
+    "match": "-q gpu"
+   },
+   {
+    "name": "gpu debug ok",
+    "job": {
+     "queue": "gpu-debug",
+     "Resource_List": {
+      "ngpus": 1
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "route-by-walltime": {
+  "file": "pbs/scripts/route-by-walltime.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "short",
+    "job": {
+     "Resource_List": {
+      "walltime": "00:30:00"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "short"
+      },
+      {
+       "name": "medium"
+      },
+      {
+       "name": "long"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'short'"
+    ]
+   },
+   {
+    "name": "long",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "walltime": "100:00:00"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "short"
+      },
+      {
+       "name": "medium"
+      },
+      {
+       "name": "long"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'long'"
+    ]
+   },
+   {
+    "name": "explicit kept",
+    "job": {
+     "queue": "medium",
+     "Resource_List": {
+      "walltime": "00:30:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'medium'"
+    ]
+   },
+   {
+    "name": "too long",
+    "job": {
+     "Resource_List": {
+      "walltime": "400:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "longer than any queue"
+   }
+  ]
+ },
+ "route-large-memory-jobs": {
+  "file": "pbs/scripts/route-large-memory-jobs.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small stays",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4:mem=32gb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "not job.queue"
+    ]
+   },
+   {
+    "name": "big routed",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=4:mem=900gb"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "himem"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'himem'"
+    ]
+   },
+   {
+    "name": "small in himem",
+    "job": {
+     "queue": "himem",
+     "Resource_List": {
+      "select": "1:ncpus=4:mem=32gb"
+     }
+    },
+    "expect": "reject",
+    "match": "above 256 GB"
+   },
+   {
+    "name": "big in workq",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "mem": "512gb"
+     }
+    },
+    "expect": "reject",
+    "match": "-q himem"
+   }
+  ]
+ },
+ "route-by-core-count": {
+  "file": "pbs/scripts/route-by-core-count.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=8"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "small"
+      },
+      {
+       "name": "large"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'small'"
+    ]
+   },
+   {
+    "name": "large",
+    "job": {
+     "Resource_List": {
+      "select": "16:ncpus=64"
+     }
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "small"
+      },
+      {
+       "name": "large"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'large'"
+    ]
+   },
+   {
+    "name": "explicit",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "select": "16:ncpus=64"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'debug'"
+    ]
+   },
+   {
+    "name": "missing queue",
+    "job": {},
+    "expect": "reject",
+    "match": "does not exist"
+   }
+  ]
+ },
+ "route-by-unix-group": {
+  "file": "pbs/scripts/route-by-unix-group.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no mapping",
+    "requestor": "root",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "not job.queue"
+    ]
+   },
+   {
+    "name": "mapped",
+    "requestor": "root",
+    "cfg": {
+     "GROUP_QUEUES": [
+      [
+       "root",
+       "admin-q"
+      ]
+     ]
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "admin-q"
+      }
+     ]
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'admin-q'"
+    ]
+   },
+   {
+    "name": "explicit kept",
+    "requestor": "root",
+    "cfg": {
+     "GROUP_QUEUES": [
+      [
+       "root",
+       "admin-q"
+      ]
+     ]
+    },
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'workq'"
+    ]
+   }
+  ]
+ },
+ "block-direct-submission-to-execution-queues": {
+  "file": "pbs/scripts/block-direct-submission-to-execution-queues.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "default",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "open queue",
+    "job": {
+     "queue": "debug"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "internal queue",
+    "job": {
+     "queue": "long-exec"
+    },
+    "expect": "reject",
+    "match": "workq, debug"
+   },
+   {
+    "name": "root ok",
+    "requestor": "root",
+    "job": {
+     "queue": "long-exec"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "restrict-qmove-destinations": {
+  "file": "pbs/scripts/restrict-qmove-destinations.py",
+  "mode": "hook",
+  "event": "movejob",
+  "kind": "movejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "plain move",
+    "job": {
+     "queue": "long"
+    },
+    "src_queue": "workq",
+    "expect": "accept"
+   },
+   {
+    "name": "into protected",
+    "job": {
+     "queue": "priority"
+    },
+    "src_queue": "workq",
+    "expect": "reject",
+    "match": "priority"
+   },
+   {
+    "name": "out of reservation",
+    "job": {
+     "queue": "workq"
+    },
+    "src_queue": "R1234",
+    "expect": "reject",
+    "match": "reservation"
+   },
+   {
+    "name": "scheduler",
+    "requestor": "Scheduler",
+    "job": {
+     "queue": "priority"
+    },
+    "src_queue": "workq",
+    "expect": "accept"
+   }
+  ]
+ },
+ "recheck-limits-on-qmove": {
+  "file": "pbs/scripts/recheck-limits-on-qmove.py",
+  "mode": "hook",
+  "event": "movejob",
+  "kind": "movejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "fits",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "00:10:00",
+      "select": "1:ncpus=8"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too long",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "10:00:00",
+      "select": "1:ncpus=8"
+     }
+    },
+    "expect": "reject",
+    "match": "walltime"
+   },
+   {
+    "name": "too big",
+    "job": {
+     "queue": "debug",
+     "Resource_List": {
+      "walltime": "00:10:00",
+      "select": "4:ncpus=64"
+     }
+    },
+    "expect": "reject",
+    "match": "256 cores"
+   },
+   {
+    "name": "unlisted queue",
+    "job": {
+     "queue": "long",
+     "Resource_List": {
+      "walltime": "100:00:00"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "route-interactive-jobs": {
+  "file": "pbs/scripts/route-interactive-jobs.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "batch default",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "interactive routed",
+    "job": {
+     "interactive": 1
+    },
+    "server": {
+     "queues": [
+      {
+       "name": "interactive"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.queue) == 'interactive'"
+    ]
+   },
+   {
+    "name": "interactive wrong queue",
+    "job": {
+     "interactive": 1,
+     "queue": "long"
+    },
+    "expect": "reject",
+    "match": "qsub -I -q interactive"
+   },
+   {
+    "name": "batch in interactive",
+    "job": {
+     "queue": "interactive"
+    },
+    "expect": "reject",
+    "match": "only"
+   }
+  ]
+ },
+ "require-account-string": {
+  "file": "pbs/scripts/require-account-string.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "valid",
+    "job": {
+     "Account_Name": "proj123"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "missing",
+    "job": {},
+    "expect": "reject",
+    "match": "qsub -A"
+   },
+   {
+    "name": "bad format",
+    "job": {
+     "Account_Name": "my account"
+    },
+    "expect": "reject",
+    "match": "not a valid"
+   },
+   {
+    "name": "debug exempt",
+    "job": {
+     "queue": "debug"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "validate-account-from-file": {
+  "file": "pbs/scripts/validate-account-from-file.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "member",
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "job": {
+     "Account_Name": "proj123"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "not member",
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "job": {
+     "Account_Name": "proj456"
+    },
+    "expect": "reject",
+    "match": "proj123"
+   },
+   {
+    "name": "auto fill",
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "str(job.Account_Name) == 'proj123'"
+    ]
+   },
+   {
+    "name": "ambiguous",
+    "requestor": "bob",
+    "files": {
+     "{tmp}/m": "proj123: alice bob\nproj456: bob\n"
+    },
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/m"
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "several"
+   },
+   {
+    "name": "file missing fail open",
+    "cfg": {
+     "MEMBERSHIP_FILE": "{tmp}/nope"
+    },
+    "job": {
+     "Account_Name": "x"
+    },
+    "expect": "accept",
+    "check": [
+     "'cannot read' in log"
+    ]
+   }
+  ]
+ },
+ "require-project": {
+  "file": "pbs/scripts/require-project.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "has project",
+    "job": {
+     "project": "proj123"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "placeholder",
+    "job": {
+     "project": "_pbs_project_default"
+    },
+    "expect": "reject",
+    "match": "qsub -P"
+   },
+   {
+    "name": "unknown",
+    "cfg": {
+     "KNOWN_PROJECTS": [
+      "proj123"
+     ]
+    },
+    "job": {
+     "project": "other"
+    },
+    "expect": "reject",
+    "match": "Unknown"
+   }
+  ]
+ },
+ "check-allocation-balance": {
+  "file": "pbs/scripts/check-allocation-balance.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "enough",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 1000}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "select": "2:ncpus=16",
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too expensive",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 100}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "select": "2:ncpus=16",
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "320 core-hours"
+   },
+   {
+    "name": "unknown account",
+    "files": {
+     "{tmp}/l.json": "{}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "zzz",
+     "Resource_List": {
+      "walltime": "1:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "no allocation"
+   },
+   {
+    "name": "ledger missing",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/none.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "walltime": "1:00:00"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "hold-job-when-allocation-exhausted": {
+  "file": "pbs/scripts/hold-job-when-allocation-exhausted.py",
+  "mode": "hook",
+  "event": "runjob",
+  "kind": "runjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "runs",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 5000}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "ncpus": 32,
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "held",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 50}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "ncpus": 32,
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "held",
+    "check": [
+     "str(job.Hold_Types) == 's'"
+    ]
+   },
+   {
+    "name": "no ledger entry",
+    "files": {
+     "{tmp}/l.json": "{}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Resource_List": {
+      "walltime": "1:00:00"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "update-allocation-ledger": {
+  "file": "pbs/scripts/update-allocation-ledger.py",
+  "mode": "hook",
+  "event": "jobobit",
+  "kind": "jobobit hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "charged",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 100}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "Exit_status": 0,
+     "Resource_List": {
+      "ncpus": 8
+     },
+     "resources_used": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'84.0' in read(tmp + '/l.json')",
+     "'charged 16.00' in log"
+    ]
+   },
+   {
+    "name": "no account",
+    "files": {
+     "{tmp}/l.json": "{\"proj123\": 100}"
+    },
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/l.json"
+    },
+    "job": {
+     "resources_used": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'100' in read(tmp + '/l.json')",
+     "log == ''"
+    ]
+   },
+   {
+    "name": "ledger unreadable",
+    "cfg": {
+     "LEDGER_FILE": "{tmp}/x.json"
+    },
+    "job": {
+     "Account_Name": "proj123",
+     "resources_used": {
+      "walltime": "02:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'cannot read' in log"
+    ]
+   }
+  ]
+ },
+ "lock-account-after-submission": {
+  "file": "pbs/scripts/lock-account-after-submission.py",
+  "mode": "hook",
+  "event": "modifyjob",
+  "kind": "modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "unrelated change",
+    "job": {
+     "Job_Name": "x"
+    },
+    "job_o": {
+     "Account_Name": "proj123"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "account change",
+    "job": {
+     "Account_Name": "proj999"
+    },
+    "job_o": {
+     "Account_Name": "proj123"
+    },
+    "expect": "reject",
+    "match": "Account_Name"
+   },
+   {
+    "name": "project change",
+    "job": {
+     "project": "b"
+    },
+    "job_o": {
+     "project": "a"
+    },
+    "expect": "reject",
+    "match": "project"
+   },
+   {
+    "name": "operator",
+    "requestor": "root",
+    "job": {
+     "Account_Name": "proj999"
+    },
+    "job_o": {
+     "Account_Name": "proj123"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-user-priority": {
+  "file": "pbs/scripts/cap-user-priority.py",
+  "mode": "hook",
+  "event": "queuejob,modifyjob",
+  "kind": "queuejob and modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no priority",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "low ok",
+    "job": {
+     "Priority": -10
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Priority) == -10"
+    ]
+   },
+   {
+    "name": "clamped",
+    "job": {
+     "Priority": 1000
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Priority) == 0"
+    ]
+   },
+   {
+    "name": "rejected",
+    "cfg": {
+     "REJECT": true
+    },
+    "job": {
+     "Priority": 1000
+    },
+    "expect": "reject",
+    "match": "reserved"
+   },
+   {
+    "name": "qalter clamped",
+    "event": "modifyjob",
+    "job": {
+     "Priority": 500
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Priority) == 0"
+    ]
+   }
+  ]
+ },
+ "limit-queued-core-hours-per-user": {
+  "file": "pbs/scripts/limit-queued-core-hours-per-user.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "under",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=8",
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "over with queue",
+    "cfg": {
+     "MAX_QUEUED_CORE_HOURS": 1000
+    },
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=8",
+      "walltime": "10:00:00"
+     }
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "1.s",
+       "Job_Owner": "alice@login001",
+       "job_state": "Q",
+       "Resource_List": {
+        "ncpus": 100,
+        "walltime": "10:00:00"
+       }
+      },
+      {
+       "id": "2.s",
+       "Job_Owner": "bob@login001",
+       "job_state": "Q",
+       "Resource_List": {
+        "ncpus": 9999,
+        "walltime": "10:00:00"
+       }
+      }
+     ]
+    },
+    "expect": "reject",
+    "match": "1080 core-hours"
+   },
+   {
+    "name": "running not counted",
+    "cfg": {
+     "MAX_QUEUED_CORE_HOURS": 1000
+    },
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=8",
+      "walltime": "10:00:00"
+     }
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "1.s",
+       "Job_Owner": "alice@login001",
+       "job_state": "R",
+       "Resource_List": {
+        "ncpus": 100,
+        "walltime": "10:00:00"
+       }
+      }
+     ]
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "throttle-submission-rate": {
+  "file": "pbs/scripts/throttle-submission-rate.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "first submission",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate"
+    },
+    "now": 1000000,
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/rate/alice').strip() == '1000000.0'"
+    ]
+   },
+   {
+    "name": "over limit",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate",
+     "MAX_PER_WINDOW": 3
+    },
+    "now": 1000000,
+    "files": {
+     "{tmp}/rate/alice": "999990.0 999995.0 999999.0"
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "job array"
+   },
+   {
+    "name": "old stamps expire",
+    "cfg": {
+     "STATE_DIR": "{tmp}/rate",
+     "MAX_PER_WINDOW": 3
+    },
+    "now": 1000000,
+    "files": {
+     "{tmp}/rate/alice": "900000.0 900001.0 900002.0"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/rate/alice').strip() == '1000000.0'"
+    ]
+   }
+  ]
+ },
+ "reject-duplicate-queued-jobs": {
+  "file": "pbs/scripts/reject-duplicate-queued-jobs.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no twin",
+    "job": {
+     "Job_Name": "run1",
+     "Resource_List": {
+      "select": "1:ncpus=4",
+      "walltime": "1:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "twin queued",
+    "job": {
+     "Job_Name": "run1",
+     "Resource_List": {
+      "select": "1:ncpus=4",
+      "walltime": "1:00:00"
+     }
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "7.s",
+       "Job_Owner": "alice@login001",
+       "job_state": "Q",
+       "queue": "workq",
+       "Job_Name": "run1",
+       "Resource_List": {
+        "select": "1:ncpus=4",
+        "walltime": "01:00:00"
+       }
+      }
+     ]
+    },
+    "expect": "reject",
+    "match": "7.s"
+   },
+   {
+    "name": "twin running is fine",
+    "job": {
+     "Job_Name": "run1",
+     "Resource_List": {
+      "select": "1:ncpus=4",
+      "walltime": "1:00:00"
+     }
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "7.s",
+       "Job_Owner": "alice@login001",
+       "job_state": "R",
+       "queue": "workq",
+       "Job_Name": "run1",
+       "Resource_List": {
+        "select": "1:ncpus=4",
+        "walltime": "01:00:00"
+       }
+      }
+     ]
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "STDIN ignored",
+    "job": {
+     "Job_Name": "STDIN"
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "7.s",
+       "Job_Owner": "alice@login001",
+       "job_state": "Q",
+       "Job_Name": "STDIN"
+      }
+     ]
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "block-suspended-users": {
+  "file": "pbs/scripts/block-suspended-users.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no file",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/none"
+    },
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "suspended",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "# user until reason\nalice - running jobs on login nodes\n"
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "login nodes"
+   },
+   {
+    "name": "expired",
+    "now": 1800000000,
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "alice 2020-01-01 old issue\n"
+    },
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "someone else",
+    "cfg": {
+     "SUSPEND_FILE": "{tmp}/s"
+    },
+    "files": {
+     "{tmp}/s": "bob - reason\n"
+    },
+    "job": {},
+    "expect": "accept"
+   }
+  ]
+ },
+ "defer-large-jobs-to-off-hours": {
+  "file": "pbs/scripts/defer-large-jobs-to-off-hours.py",
+  "mode": "hook",
+  "event": "runjob",
+  "kind": "runjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small job daytime",
+    "now": 1800273600,
+    "job": {
+     "Resource_List": {
+      "ncpus": 64
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "big job daytime",
+    "now": 1800273600,
+    "job": {
+     "Resource_List": {
+      "ncpus": 4096
+     }
+    },
+    "expect": "reject",
+    "match": "deferred",
+    "check": [
+     "int(job.Execution_Time) == 1800295200"
+    ]
+   },
+   {
+    "name": "big job night",
+    "now": 1800313200,
+    "job": {
+     "Resource_List": {
+      "ncpus": 4096
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "priority queue",
+    "now": 1800273600,
+    "job": {
+     "queue": "priority",
+     "Resource_List": {
+      "ncpus": 4096
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "set-preempt-targets-for-urgent-queue": {
+  "file": "pbs/scripts/set-preempt-targets-for-urgent-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "urgent",
+    "job": {
+     "queue": "urgent"
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['preempt_targets'] == 'queue=scavenger,queue=low'"
+    ]
+   },
+   {
+    "name": "normal",
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['preempt_targets'] is None"
+    ]
+   },
+   {
+    "name": "user tries",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "preempt_targets": "queue=workq"
+     }
+    },
+    "expect": "reject",
+    "match": "urgent"
+   }
+  ]
+ },
+ "require-gpu-request-in-gpu-queue": {
+  "file": "pbs/scripts/require-gpu-request-in-gpu-queue.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "gpu job",
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "select": "1:ncpus=8:ngpus=1"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "cpu job in gpu queue",
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "select": "1:ncpus=8"
+     }
+    },
+    "expect": "reject",
+    "match": "ngpus=1"
+   },
+   {
+    "name": "cpu queue",
+    "job": {
+     "queue": "workq",
+     "Resource_List": {
+      "select": "1:ncpus=8"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-gpus-per-job": {
+  "file": "pbs/scripts/cap-gpus-per-job.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "within",
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "select": "2:ncpus=8:ngpus=4"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "over",
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "select": "8:ncpus=8:ngpus=4"
+     }
+    },
+    "expect": "reject",
+    "match": "32 GPUs"
+   },
+   {
+    "name": "debug limit",
+    "job": {
+     "queue": "gpu-debug",
+     "Resource_List": {
+      "select": "1:ncpus=8:ngpus=2"
+     }
+    },
+    "expect": "reject",
+    "match": "allows 1"
+   },
+   {
+    "name": "no gpus",
+    "job": {
+     "Resource_List": {
+      "select": "8:ncpus=8"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "enforce-cpus-per-gpu": {
+  "file": "pbs/scripts/enforce-cpus-per-gpu.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "ok",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=16:ngpus=2"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too many cores",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=64:ngpus=1"
+     }
+    },
+    "expect": "reject",
+    "match": "at most 16"
+   },
+   {
+    "name": "too few cores",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=2:ngpus=4"
+     }
+    },
+    "expect": "reject",
+    "match": "at least 1"
+   },
+   {
+    "name": "cpu chunk ignored",
+    "job": {
+     "Resource_List": {
+      "select": "1:ncpus=64"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "check-gpus-before-job": {
+  "file": "pbs/scripts/check-gpus-before-job.py",
+  "mode": "hook",
+  "event": "execjob_begin",
+  "kind": "execjob_begin hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "healthy",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 0; echo 1"
+    },
+    "job": {
+     "Resource_List": {
+      "ngpus": 2
+     }
+    },
+    "vnodes": [
+     {
+      "name": "node001",
+      "resources_available": {
+       "ngpus": 2
+      }
+     }
+    ],
+    "expect": "accept"
+   },
+   {
+    "name": "gpu missing",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 0"
+    },
+    "job": {
+     "Resource_List": {
+      "ngpus": 2
+     }
+    },
+    "vnodes": [
+     {
+      "name": "node001",
+      "resources_available": {
+       "ngpus": 2
+      }
+     }
+    ],
+    "expect": "reject",
+    "match": "1 of 2",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "job._rerun",
+     "'gpu-check' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "smi fails",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "exit 9"
+    },
+    "job": {
+     "Resource_List": {
+      "ngpus": 1
+     }
+    },
+    "expect": "reject",
+    "match": "nvidia-smi failed",
+    "check": [
+     "job._rerun"
+    ]
+   },
+   {
+    "name": "cpu job skipped",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "job": {
+     "Resource_List": {
+      "ncpus": 2
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "kill-leftover-gpu-processes": {
+  "file": "pbs/scripts/kill-leftover-gpu-processes.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no gpu node",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   },
+   {
+    "name": "leftover found (dry run)",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": true
+    },
+    "stubs": {
+     "nvidia-smi": "echo 4001; echo 4002"
+    },
+    "files": {
+     "{tmp}/proc/4001/environ": "HOME=/home/alice\u0000PBS_JOBID=123.pbs-server\u0000",
+     "{tmp}/proc/4002/environ": "PBS_JOBID=999.pbs-server\u0000"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "'would kill leftover GPU process 4001' in joblog",
+     "'4002' not in joblog"
+    ]
+   },
+   {
+    "name": "other job only",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi",
+     "PROC": "{tmp}/proc"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 4002"
+    },
+    "files": {
+     "{tmp}/proc/4002/environ": "PBS_JOBID=999.pbs-server\u0000"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "publish-gpu-health": {
+  "file": "pbs/scripts/publish-gpu-health.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [
+   "gpu_health",
+   "gpu_temp"
+  ],
+  "tests": [
+   {
+    "name": "healthy",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '55, 0'; echo '61, 0'"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['gpu_health'] == 'ok'",
+     "vnl['node001'].resources_available['gpu_temp'] == 61",
+     "vnl['node001'].state is None"
+    ]
+   },
+   {
+    "name": "ecc",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '55, 0'; echo '61, 3'"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['gpu_health'] == 'ecc'",
+     "vnl['node001'].state == pbs.ND_OFFLINE"
+    ]
+   },
+   {
+    "name": "hot",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo '95, [N/A]'"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['gpu_health'] == 'hot'"
+    ]
+   },
+   {
+    "name": "not a gpu node",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "detect-gpu-count-at-startup": {
+  "file": "pbs/scripts/detect-gpu-count-at-startup.py",
+  "mode": "hook",
+  "event": "exechost_startup",
+  "kind": "exechost_startup hook",
+  "language": "python",
+  "custom": [
+   "ngpus",
+   "gpu_model"
+  ],
+  "tests": [
+   {
+    "name": "two gpus",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo 'Tesla V100'; echo 'Tesla V100'"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['ngpus'] == 2",
+     "vnl['node001'].resources_available['gpu_model'] == 'Tesla_V100'"
+    ]
+   },
+   {
+    "name": "cpu node",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "cpu node zero",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none",
+     "KEEP_ZERO": true
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['ngpus'] == 0"
+    ]
+   }
+  ]
+ },
+ "set-gpu-exclusive-process-mode": {
+  "file": "pbs/scripts/set-gpu-exclusive-process-mode.py",
+  "mode": "hook",
+  "event": "execjob_begin,execjob_end",
+  "kind": "execjob_begin and execjob_end hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "begin",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo \"$@\" >> {tmp}/calls"
+    },
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "ngpus": 1
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/calls').strip() == '-c EXCLUSIVE_PROCESS'"
+    ]
+   },
+   {
+    "name": "end",
+    "event": "execjob_end",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "echo \"$@\" >> {tmp}/calls"
+    },
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "ngpus": 1
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/calls').strip() == '-c DEFAULT'"
+    ]
+   },
+   {
+    "name": "failure logged",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/nvidia-smi"
+    },
+    "stubs": {
+     "nvidia-smi": "exit 3"
+    },
+    "job": {
+     "queue": "gpu",
+     "Resource_List": {
+      "ngpus": 1
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'failed' in joblog"
+    ]
+   },
+   {
+    "name": "cpu job",
+    "cfg": {
+     "NVIDIA_SMI": "{tmp}/bin/none"
+    },
+    "job": {
+     "queue": "gpu"
+    },
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "cap-array-size": {
+  "file": "pbs/scripts/cap-array-size.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not an array",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "small",
+    "job": {
+     "array_indices_submitted": "1-100"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too big",
+    "job": {
+     "array_indices_submitted": "1-20000"
+    },
+    "expect": "reject",
+    "match": "20000 subjobs"
+   },
+   {
+    "name": "step counted",
+    "job": {
+     "queue": "debug",
+     "array_indices_submitted": "0-100:10"
+    },
+    "expect": "reject",
+    "match": "11 subjobs"
+   }
+  ]
+ },
+ "default-array-run-limit": {
+  "file": "pbs/scripts/default-array-run-limit.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not array",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "job.max_run_subjobs is None"
+    ]
+   },
+   {
+    "name": "default applied",
+    "job": {
+     "array_indices_submitted": "1-5000"
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.max_run_subjobs) == 100"
+    ]
+   },
+   {
+    "name": "user value kept",
+    "job": {
+     "array_indices_submitted": "1-5000",
+     "max_run_subjobs": 20
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.max_run_subjobs) == 20"
+    ]
+   },
+   {
+    "name": "ceiling",
+    "job": {
+     "array_indices_submitted": "1-5000",
+     "max_run_subjobs": 4000
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.max_run_subjobs) == 500"
+    ]
+   }
+  ]
+ },
+ "block-arrays-in-queues": {
+  "file": "pbs/scripts/block-arrays-in-queues.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "array in workq",
+    "job": {
+     "queue": "workq",
+     "array_indices_submitted": "1-10"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "array in debug",
+    "job": {
+     "queue": "debug",
+     "array_indices_submitted": "1-10"
+    },
+    "expect": "reject",
+    "match": "debug"
+   },
+   {
+    "name": "single in debug",
+    "job": {
+     "queue": "debug"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-interactive-walltime": {
+  "file": "pbs/scripts/cap-interactive-walltime.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "ngpus"
+  ],
+  "tests": [
+   {
+    "name": "batch untouched",
+    "job": {
+     "Resource_List": {
+      "walltime": "100:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "default",
+    "job": {
+     "interactive": 1
+    },
+    "expect": "accept",
+    "check": [
+     "int(job.Resource_List['walltime']) == 3600"
+    ]
+   },
+   {
+    "name": "too long",
+    "job": {
+     "interactive": 1,
+     "Resource_List": {
+      "walltime": "24:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "08:00:00"
+   },
+   {
+    "name": "gpu limit",
+    "job": {
+     "interactive": 1,
+     "Resource_List": {
+      "walltime": "06:00:00",
+      "select": "1:ncpus=4:ngpus=1"
+     }
+    },
+    "expect": "reject",
+    "match": "GPU"
+   }
+  ]
+ },
+ "limit-interactive-sessions-per-user": {
+  "file": "pbs/scripts/limit-interactive-sessions-per-user.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "batch",
+    "job": {},
+    "server": {
+     "jobs": [
+      {
+       "id": "1.s",
+       "Job_Owner": "alice@x",
+       "interactive": 1
+      },
+      {
+       "id": "2.s",
+       "Job_Owner": "alice@x",
+       "interactive": 1
+      }
+     ]
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "first session",
+    "job": {
+     "interactive": 1
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "over",
+    "job": {
+     "interactive": 1
+    },
+    "server": {
+     "jobs": [
+      {
+       "id": "1.s",
+       "Job_Owner": "alice@x",
+       "interactive": 1
+      },
+      {
+       "id": "2.s",
+       "Job_Owner": "alice@x",
+       "interactive": 1
+      },
+      {
+       "id": "3.s",
+       "Job_Owner": "bob@x",
+       "interactive": 1
+      }
+     ]
+    },
+    "expect": "reject",
+    "match": "already have 2"
+   }
+  ]
+ },
+ "kill-idle-interactive-jobs": {
+  "file": "pbs/scripts/kill-idle-interactive-jobs.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "first sighting",
+    "cfg": {
+     "STATE_FILE": "{tmp}/s.json"
+    },
+    "now": 100000,
+    "job_list": [
+     {
+      "id": "5.s",
+      "interactive": 1,
+      "resources_used": {
+       "cput": 10
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "not jl['5.s']._delete",
+     "'5.s' in read(tmp + '/s.json')"
+    ]
+   },
+   {
+    "name": "idle too long",
+    "cfg": {
+     "STATE_FILE": "{tmp}/s.json"
+    },
+    "now": 100000,
+    "files": {
+     "{tmp}/s.json": "{\"5.s\": [10, 90000]}"
+    },
+    "job_list": [
+     {
+      "id": "5.s",
+      "interactive": 1,
+      "resources_used": {
+       "cput": 10
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "jl['5.s']._delete",
+     "'idle for 10000' in joblog"
+    ]
+   },
+   {
+    "name": "active",
+    "cfg": {
+     "STATE_FILE": "{tmp}/s.json"
+    },
+    "now": 100000,
+    "files": {
+     "{tmp}/s.json": "{\"5.s\": [10, 90000]}"
+    },
+    "job_list": [
+     {
+      "id": "5.s",
+      "interactive": 1,
+      "resources_used": {
+       "cput": 500
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "not jl['5.s']._delete"
+    ]
+   },
+   {
+    "name": "batch ignored",
+    "cfg": {
+     "STATE_FILE": "{tmp}/s.json"
+    },
+    "now": 100000,
+    "files": {
+     "{tmp}/s.json": "{\"6.s\": [10, 1]}"
+    },
+    "job_list": [
+     {
+      "id": "6.s",
+      "resources_used": {
+       "cput": 10
+      }
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "not jl['6.s']._delete"
+    ]
+   }
+  ]
+ },
+ "sanitize-job-name": {
+  "file": "pbs/scripts/sanitize-job-name.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "good",
+    "job": {
+     "Job_Name": "run_01.test"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too long",
+    "job": {
+     "Job_Name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "reject",
+    "match": "limit is 64"
+   },
+   {
+    "name": "bad chars",
+    "job": {
+     "Job_Name": "my$(job)"
+    },
+    "expect": "reject",
+    "match": "not allowed"
+   }
+  ]
+ },
+ "restrict-output-paths": {
+  "file": "pbs/scripts/restrict-output-paths.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "shared",
+    "job": {
+     "Output_Path": "login001:/home/alice/out.txt"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "output in tmp",
+    "job": {
+     "Output_Path": "login001:/tmp/out.txt"
+    },
+    "expect": "reject",
+    "match": "node-local"
+   },
+   {
+    "name": "submitted from tmp",
+    "job": {
+     "Variable_List": {
+      "PBS_O_WORKDIR": "/tmp/work"
+     }
+    },
+    "expect": "reject",
+    "match": "submitted from /tmp/work"
+   },
+   {
+    "name": "tmpfoo is not tmp",
+    "job": {
+     "Variable_List": {
+      "PBS_O_WORKDIR": "/tmpfoo"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "restrict-mail-domains": {
+  "file": "pbs/scripts/restrict-mail-domains.py",
+  "mode": "hook",
+  "event": "queuejob,modifyjob",
+  "kind": "queuejob and modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no mail",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "allowed",
+    "job": {
+     "Mail_Users": "alice@example.org,bob@hpc.example.org"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "external",
+    "job": {
+     "Mail_Users": "someone@elsewhere.test"
+    },
+    "expect": "reject",
+    "match": "example.org"
+   },
+   {
+    "name": "lookalike domain",
+    "job": {
+     "Mail_Users": "x@notexample.org"
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "default-mail-address": {
+  "file": "pbs/scripts/default-mail-address.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "mail requested",
+    "job": {
+     "Mail_Points": "ae"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Users) == 'alice@example.org'"
+    ]
+   },
+   {
+    "name": "no mail requested",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "job.Mail_Users is None"
+    ]
+   },
+   {
+    "name": "explicit kept",
+    "job": {
+     "Mail_Points": "e",
+     "Mail_Users": "a@b.org"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Users) == 'a@b.org'"
+    ]
+   },
+   {
+    "name": "alias",
+    "cfg": {
+     "ALIAS_FILE": "{tmp}/a"
+    },
+    "files": {
+     "{tmp}/a": "alice alice.smith@example.org\n"
+    },
+    "job": {
+     "Mail_Points": "e"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Users) == 'alice.smith@example.org'"
+    ]
+   }
+  ]
+ },
+ "strip-subjob-mail-for-arrays": {
+  "file": "pbs/scripts/strip-subjob-mail-for-arrays.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "small array keeps j",
+    "job": {
+     "Mail_Points": "aej",
+     "array_indices_submitted": "1-10"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Points) == 'aej'"
+    ]
+   },
+   {
+    "name": "large array stripped",
+    "job": {
+     "Mail_Points": "aej",
+     "array_indices_submitted": "1-1000"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Points) == 'ae'",
+     "'removed per-subjob mail' in log"
+    ]
+   },
+   {
+    "name": "only j becomes n",
+    "job": {
+     "Mail_Points": "j",
+     "array_indices_submitted": "1-1000"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Points) == 'n'"
+    ]
+   },
+   {
+    "name": "not array",
+    "job": {
+     "Mail_Points": "aej"
+    },
+    "expect": "accept",
+    "check": [
+     "str(job.Mail_Points) == 'aej'"
+    ]
+   }
+  ]
+ },
+ "restrict-job-shell": {
+  "file": "pbs/scripts/restrict-job-shell.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "none",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "bash",
+    "job": {
+     "Shell_Path_List": "/bin/bash"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "host form",
+    "job": {
+     "Shell_Path_List": "/bin/bash@node001,/bin/sh"
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "missing shell",
+    "job": {
+     "Shell_Path_List": "/opt/homebrew/bin/fish"
+    },
+    "expect": "reject",
+    "match": "fish"
+   }
+  ]
+ },
+ "reject-dangerous-env-vars": {
+  "file": "pbs/scripts/reject-dangerous-env-vars.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "clean",
+    "job": {
+     "Variable_List": {
+      "PATH": "/usr/bin"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "ld_preload",
+    "job": {
+     "Variable_List": {
+      "LD_PRELOAD": "/opt/vgl/libdlfaker.so"
+     }
+    },
+    "expect": "reject",
+    "match": "LD_PRELOAD"
+   },
+   {
+    "name": "empty value ok",
+    "job": {
+     "Variable_List": {
+      "LD_PRELOAD": ""
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "cap-reservation-size-and-duration": {
+  "file": "pbs/scripts/cap-reservation-size-and-duration.py",
+  "mode": "hook",
+  "event": "resvsub",
+  "kind": "resvsub hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "ok",
+    "now": 1800000000,
+    "resv": {
+     "reserve_start": 1800003600,
+     "reserve_duration": 7200,
+     "Resource_List": {
+      "select": "2:ncpus=32"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "too long",
+    "now": 1800000000,
+    "resv": {
+     "reserve_start": 1800003600,
+     "reserve_duration": 400000,
+     "Resource_List": {
+      "select": "2:ncpus=32"
+     }
+    },
+    "expect": "reject",
+    "match": "24 hours"
+   },
+   {
+    "name": "too big",
+    "now": 1800000000,
+    "resv": {
+     "reserve_start": 1800003600,
+     "reserve_duration": 7200,
+     "Resource_List": {
+      "select": "64:ncpus=32"
+     }
+    },
+    "expect": "reject",
+    "match": "2048 cores"
+   },
+   {
+    "name": "too far",
+    "now": 1800000000,
+    "resv": {
+     "reserve_start": 1900000000,
+     "reserve_duration": 7200
+    },
+    "expect": "reject",
+    "match": "30 days"
+   },
+   {
+    "name": "operator",
+    "requestor": "root",
+    "now": 1800000000,
+    "resv": {
+     "reserve_duration": 999999
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "restrict-reservation-creators": {
+  "file": "pbs/scripts/restrict-reservation-creators.py",
+  "mode": "hook",
+  "event": "resvsub",
+  "kind": "resvsub hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "allowed user",
+    "requestor": "root",
+    "resv": {},
+    "expect": "accept"
+   },
+   {
+    "name": "not allowed",
+    "requestor": "alice",
+    "resv": {},
+    "expect": "reject",
+    "match": "not allowed"
+   },
+   {
+    "name": "allowed by group",
+    "requestor": "daemon",
+    "cfg": {
+     "ALLOWED_GROUPS": [
+      "daemon"
+     ]
+    },
+    "resv": {},
+    "expect": "accept"
+   },
+   {
+    "name": "standing blocked",
+    "requestor": "daemon",
+    "cfg": {
+     "ALLOWED_GROUPS": [
+      "daemon"
+     ]
+    },
+    "resv": {
+     "reserve_rrule": "FREQ=DAILY;COUNT=5"
+    },
+    "expect": "reject",
+    "match": "Standing"
+   }
+  ]
+ },
+ "lock-reservation-times": {
+  "file": "pbs/scripts/lock-reservation-times.py",
+  "mode": "hook",
+  "event": "modifyresv",
+  "kind": "modifyresv hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "shorten",
+    "resv": {
+     "reserve_end": 1800003600
+    },
+    "resv_o": {
+     "reserve_end": 1800007200
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "extend end",
+    "resv": {
+     "reserve_end": 1800009999
+    },
+    "resv_o": {
+     "reserve_end": 1800007200
+    },
+    "expect": "reject",
+    "match": "not extended"
+   },
+   {
+    "name": "extend duration",
+    "resv": {
+     "reserve_duration": 9000
+    },
+    "resv_o": {
+     "reserve_duration": 7200
+    },
+    "expect": "reject"
+   },
+   {
+    "name": "operator",
+    "requestor": "root",
+    "resv": {
+     "reserve_end": 1800009999
+    },
+    "resv_o": {
+     "reserve_end": 1800007200
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "hold-jobs-crossing-maintenance": {
+  "file": "pbs/scripts/hold-jobs-crossing-maintenance.py",
+  "mode": "hook",
+  "event": "runjob",
+  "kind": "runjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "no windows file",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/none"
+    },
+    "now": 1800000000,
+    "job": {
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "finishes before",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "1800050000 1800090000 quarterly\n"
+    },
+    "now": 1800000000,
+    "job": {
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "overlaps",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "# comment\n1800020000 1800090000 quarterly\n"
+    },
+    "now": 1800000000,
+    "job": {
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "reject",
+    "match": "maintenance",
+    "check": [
+     "int(job.Execution_Time) == 1800090000"
+    ]
+   },
+   {
+    "name": "exempt queue",
+    "cfg": {
+     "WINDOWS_FILE": "{tmp}/w"
+    },
+    "files": {
+     "{tmp}/w": "1800020000 1800090000\n"
+    },
+    "now": 1800000000,
+    "job": {
+     "queue": "maint",
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "submission-freeze-switch": {
+  "file": "pbs/scripts/submission-freeze-switch.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "open",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "frozen with message",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": "Scratch filesystem is down until 14:00.\n"
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "Scratch filesystem"
+   },
+   {
+    "name": "frozen default",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": ""
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "temporarily disabled"
+   },
+   {
+    "name": "root exempt",
+    "requestor": "root",
+    "cfg": {
+     "FLAG_FILE": "{tmp}/NOSUBMIT"
+    },
+    "files": {
+     "{tmp}/NOSUBMIT": "x"
+    },
+    "job": {},
+    "expect": "accept"
+   }
+  ]
+ },
+ "require-license-request": {
+  "file": "pbs/scripts/require-license-request.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [
+   "lic_solver"
+  ],
+  "tests": [
+   {
+    "name": "no software",
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['lic_solver'] is None"
+    ]
+   },
+   {
+    "name": "added",
+    "job": {
+     "Resource_List": {
+      "software": "solver"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['lic_solver'] == 1"
+    ]
+   },
+   {
+    "name": "already requested",
+    "job": {
+     "Resource_List": {
+      "software": "solver",
+      "lic_solver": 4
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "job.Resource_List['lic_solver'] == 4"
+    ]
+   },
+   {
+    "name": "reject mode",
+    "cfg": {
+     "AUTO_ADD": false
+    },
+    "job": {
+     "Resource_List": {
+      "software": "solver"
+     }
+    },
+    "expect": "reject",
+    "match": "lic_solver=1"
+   }
+  ]
+ },
+ "license-count-for-server-dyn-res": {
+  "file": "pbs/scripts/license-count-for-server-dyn-res.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "free seats",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil"
+    },
+    "stubs": {
+     "lmutil": "echo 'Users of solver:  (Total of 10 licenses issued;  Total of 3 licenses in use)'"
+    },
+    "args": [
+     "solver"
+    ],
+    "stdout": "^7\\n$"
+   },
+   {
+    "name": "reserve",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil",
+     "RESERVE": 2
+    },
+    "stubs": {
+     "lmutil": "echo 'Users of solver:  (Total of 10 licenses issued;  Total of 9 licenses in use)'"
+    },
+    "args": [
+     "solver"
+    ],
+    "stdout": "^0\\n$"
+   },
+   {
+    "name": "server down",
+    "cfg": {
+     "LMUTIL": "{tmp}/bin/lmutil"
+    },
+    "stubs": {
+     "lmutil": "echo 'lmgrd is not running'; exit 1"
+    },
+    "args": [
+     "solver"
+    ],
+    "stdout": "^0\\n$"
+   },
+   {
+    "name": "usage",
+    "args": [],
+    "expect_exit": 2,
+    "stderr": "usage"
+   }
+  ]
+ },
+ "create-job-scratch-dir": {
+  "file": "pbs/scripts/create-job-scratch-dir.py",
+  "mode": "hook",
+  "event": "execjob_begin,execjob_launch",
+  "kind": "execjob_begin and execjob_launch hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "created",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr",
+     "CHOWN": false
+    },
+    "dirs": [
+     "{tmp}/scr"
+    ],
+    "job": {
+     "id": "55.pbs-server",
+     "euser": "alice"
+    },
+    "expect": "accept",
+    "check": [
+     "os.path.isdir(tmp + '/scr/55.pbs-server')",
+     "oct(os.stat(tmp + '/scr/55.pbs-server').st_mode)[-3:] == '700'"
+    ]
+   },
+   {
+    "name": "root missing",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/nope",
+     "CHOWN": false
+    },
+    "job": {
+     "id": "55.pbs-server",
+     "euser": "alice"
+    },
+    "expect": "reject",
+    "match": "scratch",
+    "check": [
+     "job._rerun",
+     "'cannot create' in joblog"
+    ]
+   },
+   {
+    "name": "launch exports",
+    "event": "execjob_launch",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "dirs": [
+     "{tmp}/scr/55.pbs-server"
+    ],
+    "job": {
+     "id": "55.pbs-server"
+    },
+    "expect": "accept",
+    "check": [
+     "e.env['JOB_SCRATCH'] == tmp + '/scr/55.pbs-server'"
+    ]
+   },
+   {
+    "name": "launch without dir",
+    "event": "execjob_launch",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "job": {
+     "id": "55.pbs-server"
+    },
+    "expect": "accept",
+    "check": [
+     "'JOB_SCRATCH' not in e.env"
+    ]
+   }
+  ]
+ },
+ "remove-job-scratch-dir": {
+  "file": "pbs/scripts/remove-job-scratch-dir.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "removed",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "files": {
+     "{tmp}/scr/55.pbs-server/data/x": "1"
+    },
+    "job": {
+     "id": "55.pbs-server"
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/scr/55.pbs-server')",
+     "os.path.isdir(tmp + '/scr')"
+    ]
+   },
+   {
+    "name": "kept on failure",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr",
+     "KEEP_ON_FAILURE": true
+    },
+    "files": {
+     "{tmp}/scr/55.pbs-server/x": "1"
+    },
+    "job": {
+     "id": "55.pbs-server",
+     "Exit_status": 1
+    },
+    "expect": "accept",
+    "check": [
+     "os.path.exists(tmp + '/scr/55.pbs-server/x')",
+     "'keeping' in joblog"
+    ]
+   },
+   {
+    "name": "nothing there",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "dirs": [
+     "{tmp}/scr"
+    ],
+    "job": {
+     "id": "56.pbs-server"
+    },
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "clean-old-scratch-at-startup": {
+  "file": "pbs/scripts/clean-old-scratch-at-startup.py",
+  "mode": "hook",
+  "event": "exechost_startup",
+  "kind": "exechost_startup hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "old removed, new kept",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr",
+     "MAX_AGE_DAYS": 0
+    },
+    "files": {
+     "{tmp}/scr/1.s/x": "1",
+     "{tmp}/scr/lost+found/y": "1"
+    },
+    "now": 4102444800,
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/scr/1.s')",
+     "os.path.exists(tmp + '/scr/lost+found')",
+     "'removed 1' in log"
+    ]
+   },
+   {
+    "name": "recent kept",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/scr"
+    },
+    "files": {
+     "{tmp}/scr/1.s/x": "1"
+    },
+    "expect": "accept",
+    "check": [
+     "os.path.exists(tmp + '/scr/1.s/x')",
+     "log == ''"
+    ]
+   },
+   {
+    "name": "no scratch root",
+    "cfg": {
+     "SCRATCH_ROOT": "{tmp}/none"
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "kill-stray-user-processes": {
+  "file": "pbs/scripts/kill-stray-user-processes.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "finds leftovers (dry run)",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "MIN_UID": 0,
+     "DRY_RUN": true
+    },
+    "files": {
+     "{tmp}/proc/9001/environ": "A=1\u0000PBS_JOBID=123.pbs-server\u0000",
+     "{tmp}/proc/9002/environ": "PBS_JOBID=7.pbs-server\u0000",
+     "{tmp}/proc/self/environ": "x"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "'found leftover processes: 9001' in joblog"
+    ]
+   },
+   {
+    "name": "nothing left",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "MIN_UID": 0,
+     "DRY_RUN": true
+    },
+    "files": {
+     "{tmp}/proc/9002/environ": "PBS_JOBID=7.pbs-server\u0000"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   },
+   {
+    "name": "system user skipped",
+    "cfg": {
+     "PROC": "{tmp}/proc",
+     "DRY_RUN": true
+    },
+    "files": {
+     "{tmp}/proc/9001/environ": "PBS_JOBID=123.pbs-server\u0000"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "clean-user-files-in-tmp": {
+  "file": "pbs/scripts/clean-user-files-in-tmp.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "cleaned",
+    "cfg": {
+     "CLEAN_DIRS": [
+      "{tmp}/shm"
+     ],
+     "PROC": "{tmp}/proc",
+     "MIN_UID": 0
+    },
+    "dirs": [
+     "{tmp}/proc"
+    ],
+    "files": {
+     "{tmp}/shm/a": "1",
+     "{tmp}/shm/d/b": "1"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "os.listdir(tmp + '/shm') == []",
+     "'removed 2' in joblog"
+    ]
+   },
+   {
+    "name": "user still active",
+    "cfg": {
+     "CLEAN_DIRS": [
+      "{tmp}/shm"
+     ],
+     "PROC": "{tmp}/proc",
+     "MIN_UID": 0
+    },
+    "files": {
+     "{tmp}/shm/a": "1",
+     "{tmp}/proc/77/stat": "x"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "os.path.exists(tmp + '/shm/a')"
+    ]
+   },
+   {
+    "name": "system user",
+    "cfg": {
+     "CLEAN_DIRS": [
+      "{tmp}/shm"
+     ],
+     "PROC": "{tmp}/proc"
+    },
+    "dirs": [
+     "{tmp}/proc"
+    ],
+    "files": {
+     "{tmp}/shm/a": "1"
+    },
+    "job": {
+     "euser": "root"
+    },
+    "expect": "accept",
+    "check": [
+     "os.path.exists(tmp + '/shm/a')"
+    ]
+   }
+  ]
+ },
+ "drop-page-cache-after-job": {
+  "file": "pbs/scripts/drop-page-cache-after-job.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "dropped",
+    "cfg": {
+     "DROP_FILE": "{tmp}/drop"
+    },
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/drop') == '3\\n'"
+    ]
+   },
+   {
+    "name": "shared queue skipped",
+    "cfg": {
+     "DROP_FILE": "{tmp}/drop"
+    },
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/drop')"
+    ]
+   },
+   {
+    "name": "write fails",
+    "cfg": {
+     "DROP_FILE": "{tmp}/nodir/drop"
+    },
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "'cannot drop caches' in log"
+    ]
+   }
+  ]
+ },
+ "check-filesystems-before-job": {
+  "file": "pbs/scripts/check-filesystems-before-job.py",
+  "mode": "hook",
+  "event": "execjob_begin",
+  "kind": "execjob_begin hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "all good",
+    "cfg": {
+     "REQUIRED_MOUNTS": [
+      "/"
+     ],
+     "WRITE_TEST_DIRS": [
+      "{tmp}"
+     ]
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state is None"
+    ]
+   },
+   {
+    "name": "not mounted",
+    "cfg": {
+     "REQUIRED_MOUNTS": [
+      "{tmp}"
+     ]
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "not mounted",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "job._rerun",
+     "vnl['node001'].comment.startswith('fs-check: ')"
+    ]
+   },
+   {
+    "name": "not writable",
+    "cfg": {
+     "REQUIRED_MOUNTS": [],
+     "WRITE_TEST_DIRS": [
+      "{tmp}/missing"
+     ]
+    },
+    "job": {},
+    "expect": "reject",
+    "match": "not writable"
+   }
+  ]
+ },
+ "append-usage-summary-to-job-output": {
+  "file": "pbs/scripts/append-usage-summary-to-job-output.py",
+  "mode": "hook",
+  "event": "execjob_epilogue",
+  "kind": "execjob_epilogue hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "summary written",
+    "files": {
+     "{tmp}/out": "hello\n"
+    },
+    "job": {
+     "_stdout": "{tmp}/out",
+     "Resource_List": {
+      "walltime": "02:00:00",
+      "mem": "8gb",
+      "ncpus": 4
+     },
+     "resources_used": {
+      "walltime": "01:00:00",
+      "cput": "02:00:00",
+      "mem": "1gb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'cpu use     : 50%' in read(tmp + '/out')",
+     "read(tmp + '/out').startswith('hello')",
+     "'used 1gb of 8gb' in read(tmp + '/out')"
+    ]
+   },
+   {
+    "name": "sister node",
+    "files": {
+     "{tmp}/out": "hello\n"
+    },
+    "job": {
+     "_ms": false,
+     "_stdout": "{tmp}/out"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/out') == 'hello\\n'"
+    ]
+   },
+   {
+    "name": "no stdout file",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "write error logged",
+    "job": {
+     "_stdout": "/proc/version",
+     "resources_used": {
+      "walltime": "10"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'cannot write summary' in joblog"
+    ]
+   }
+  ]
+ },
+ "rerun-job-on-node-failure": {
+  "file": "pbs/scripts/rerun-job-on-node-failure.py",
+  "mode": "hook",
+  "event": "execjob_epilogue",
+  "kind": "execjob_epilogue hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "normal exit",
+    "job": {
+     "Exit_status": 0
+    },
+    "expect": "accept",
+    "check": [
+     "not job._rerun"
+    ]
+   },
+   {
+    "name": "infra code",
+    "job": {
+     "Exit_status": 99,
+     "run_count": 1
+    },
+    "expect": "accept",
+    "check": [
+     "job._rerun",
+     "'requeueing' in joblog"
+    ]
+   },
+   {
+    "name": "too many runs",
+    "job": {
+     "Exit_status": 99,
+     "run_count": 3
+    },
+    "expect": "accept",
+    "check": [
+     "not job._rerun",
+     "'not requeueing' in joblog"
+    ]
+   },
+   {
+    "name": "not rerunnable",
+    "job": {
+     "Exit_status": 99,
+     "run_count": 1,
+     "Rerunable": false
+    },
+    "expect": "accept",
+    "check": [
+     "not job._rerun"
+    ]
+   }
+  ]
+ },
+ "snapshot-processes-before-kill": {
+  "file": "pbs/scripts/snapshot-processes-before-kill.py",
+  "mode": "hook",
+  "event": "execjob_preterm",
+  "kind": "execjob_preterm hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "snapshot saved",
+    "cfg": {
+     "SNAPSHOT_DIR": "{tmp}/snap",
+     "PS": "{tmp}/bin/ps"
+    },
+    "stubs": {
+     "ps": "echo '  PID  PPID STAT ELAPSED %CPU RSS COMMAND'; echo ' 4242 1 R 10:00 99.0 1024 ./solver'"
+    },
+    "job": {
+     "euser": "alice"
+    },
+    "expect": "accept",
+    "check": [
+     "'./solver' in read(tmp + '/snap/123.pbs-server.node001.txt')"
+    ]
+   },
+   {
+    "name": "ps fails",
+    "cfg": {
+     "SNAPSHOT_DIR": "{tmp}/snap",
+     "PS": "{tmp}/bin/none"
+    },
+    "job": {
+     "euser": "alice"
+    },
+    "expect": "accept",
+    "check": [
+     "'ps failed' in read(tmp + '/snap/123.pbs-server.node001.txt')"
+    ]
+   },
+   {
+    "name": "dir not writable",
+    "cfg": {
+     "SNAPSHOT_DIR": "/proc/nope/snap",
+     "PS": "{tmp}/bin/none"
+    },
+    "job": {
+     "euser": "alice"
+    },
+    "expect": "accept",
+    "check": [
+     "'cannot save snapshot' in joblog"
+    ]
+   }
+  ]
+ },
+ "offline-node-on-failed-health-check": {
+  "file": "pbs/scripts/offline-node-on-failed-health-check.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "healthy",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER": "{tmp}/marker"
+    },
+    "stubs": {
+     "health": "exit 0"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "fails",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER": "{tmp}/marker"
+    },
+    "stubs": {
+     "health": "echo 'scratch not mounted'; exit 1"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "vnl['node001'].comment == 'health: scratch not mounted'",
+     "os.path.exists(tmp + '/marker')"
+    ]
+   },
+   {
+    "name": "recovers",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/health",
+     "MARKER": "{tmp}/marker"
+    },
+    "files": {
+     "{tmp}/marker": "x"
+    },
+    "stubs": {
+     "health": "exit 0"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_FREE",
+     "not os.path.exists(tmp + '/marker')",
+     "'back online' in log"
+    ]
+   },
+   {
+    "name": "no script",
+    "cfg": {
+     "HEALTH_SCRIPT": "{tmp}/bin/missing",
+     "MARKER": "{tmp}/marker"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "publish-scratch-free-space": {
+  "file": "pbs/scripts/publish-scratch-free-space.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [
+   "local_scratch_free"
+  ],
+  "tests": [
+   {
+    "name": "published",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}"
+    },
+    "expect": "accept",
+    "check": [
+     "str(vnl['node001'].resources_available['local_scratch_free']).endswith('mb')",
+     "vnl['node001'].state is None"
+    ]
+   },
+   {
+    "name": "low space offlines",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}",
+     "OFFLINE_WHEN_LOW": true,
+     "MIN_FREE_GB": 1000000000
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "'scratch: only' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "path missing",
+    "cfg": {
+     "SCRATCH_PATH": "{tmp}/none"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "check-memory-errors": {
+  "file": "pbs/scripts/check-memory-errors.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "clean",
+    "cfg": {
+     "EDAC_GLOB": "{tmp}/mc*"
+    },
+    "files": {
+     "{tmp}/mc0/ue_count": "0\n",
+     "{tmp}/mc0/ce_count": "3\n"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "uncorrectable",
+    "cfg": {
+     "EDAC_GLOB": "{tmp}/mc*"
+    },
+    "files": {
+     "{tmp}/mc0/ue_count": "0\n",
+     "{tmp}/mc1/ue_count": "2\n"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "'2 uncorrectable' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "many correctable",
+    "cfg": {
+     "EDAC_GLOB": "{tmp}/mc*"
+    },
+    "files": {
+     "{tmp}/mc0/ue_count": "0\n",
+     "{tmp}/mc0/ce_count": "5000\n"
+    },
+    "expect": "accept",
+    "check": [
+     "'correctable' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "no edac",
+    "cfg": {
+     "EDAC_GLOB": "{tmp}/none*"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "check-infiniband-link": {
+  "file": "pbs/scripts/check-infiniband-link.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [
+   "ib_ok"
+  ],
+  "tests": [
+   {
+    "name": "active",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/ib/*/ports/*/state"
+    },
+    "files": {
+     "{tmp}/ib/mlx5_0/ports/1/state": "4: ACTIVE\n"
+    },
+    "expect": "accept",
+    "check": [
+     "bool(vnl['node001'].resources_available['ib_ok'])",
+     "vnl['node001'].state is None"
+    ]
+   },
+   {
+    "name": "down",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/ib/*/ports/*/state"
+    },
+    "files": {
+     "{tmp}/ib/mlx5_0/ports/1/state": "1: DOWN\n"
+    },
+    "expect": "accept",
+    "check": [
+     "not bool(vnl['node001'].resources_available['ib_ok'])",
+     "vnl['node001'].state == pbs.ND_OFFLINE"
+    ]
+   },
+   {
+    "name": "no hardware",
+    "cfg": {
+     "PORT_GLOB": "{tmp}/none/*"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "check-clock-drift": {
+  "file": "pbs/scripts/check-clock-drift.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "in sync",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo 'Reference ID    : 0A000001 (ntp1)'; echo 'System time     : 0.000012345 seconds fast of NTP time'"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "drifted",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo 'System time     : 37.412000000 seconds slow of NTP time'"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "'37.412' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "chrony down tolerated",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc"
+    },
+    "stubs": {
+     "chronyc": "echo '506 Cannot talk to daemon'; exit 1"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "chrony required",
+    "cfg": {
+     "CHRONYC": "{tmp}/bin/chronyc",
+     "REQUIRE_CHRONY": true
+    },
+    "stubs": {
+     "chronyc": "exit 1"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE"
+    ]
+   }
+  ]
+ },
+ "detect-load-without-jobs": {
+  "file": "pbs/scripts/detect-load-without-jobs.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [
+   "load_ok"
+  ],
+  "tests": [
+   {
+    "name": "idle and quiet",
+    "cfg": {
+     "LOADAVG": "{tmp}/loadavg"
+    },
+    "files": {
+     "{tmp}/loadavg": "0.01 0.05 0.10 1/300 1234\n"
+    },
+    "expect": "accept",
+    "check": [
+     "bool(vnl['node001'].resources_available['load_ok'])",
+     "log == ''"
+    ]
+   },
+   {
+    "name": "busy without jobs",
+    "cfg": {
+     "LOADAVG": "{tmp}/loadavg"
+    },
+    "files": {
+     "{tmp}/loadavg": "40.0 38.5 30.0 41/300 1234\n"
+    },
+    "expect": "accept",
+    "check": [
+     "not bool(vnl['node001'].resources_available['load_ok'])",
+     "'load 38.5 but no jobs' in log"
+    ]
+   },
+   {
+    "name": "busy with jobs",
+    "cfg": {
+     "LOADAVG": "{tmp}/loadavg"
+    },
+    "files": {
+     "{tmp}/loadavg": "40.0 38.5 30.0 41/300 1234\n"
+    },
+    "job_list": [
+     {
+      "id": "9.s"
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "bool(vnl['node001'].resources_available['load_ok'])"
+    ]
+   }
+  ]
+ },
+ "publish-kernel-version": {
+  "file": "pbs/scripts/publish-kernel-version.py",
+  "mode": "hook",
+  "event": "exechost_startup",
+  "kind": "exechost_startup hook",
+  "language": "python",
+  "custom": [
+   "kernel_version"
+  ],
+  "tests": [
+   {
+    "name": "set",
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['kernel_version'] != ''",
+     "'kernel' in log"
+    ]
+   },
+   {
+    "name": "other host name",
+    "local_node": "node999",
+    "vnodes": [
+     {
+      "name": "node001"
+     }
+    ],
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   }
+  ]
+ },
+ "verify-node-memory-at-startup": {
+  "file": "pbs/scripts/verify-node-memory-at-startup.py",
+  "mode": "hook",
+  "event": "exechost_startup",
+  "kind": "exechost_startup hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "full memory",
+    "cfg": {
+     "MEMINFO": "{tmp}/meminfo"
+    },
+    "files": {
+     "{tmp}/meminfo": "MemTotal:       263000000 kB\nMemFree: 1 kB\n"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "dimm missing",
+    "cfg": {
+     "MEMINFO": "{tmp}/meminfo"
+    },
+    "files": {
+     "{tmp}/meminfo": "MemTotal:       230000000 kB\n"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].state == pbs.ND_OFFLINE",
+     "'256 GB expected' in vnl['node001'].comment"
+    ]
+   },
+   {
+    "name": "node type pattern",
+    "local_node": "gpu007",
+    "vnodes": [
+     {
+      "name": "gpu007"
+     }
+    ],
+    "cfg": {
+     "MEMINFO": "{tmp}/meminfo"
+    },
+    "files": {
+     "{tmp}/meminfo": "MemTotal:       263000000 kB\n"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['gpu007'].state == pbs.ND_OFFLINE"
+    ]
+   }
+  ]
+ },
+ "flag-oom-killed-jobs": {
+  "file": "pbs/scripts/flag-oom-killed-jobs.py",
+  "mode": "hook",
+  "event": "execjob_epilogue",
+  "kind": "execjob_epilogue hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "oom",
+    "cfg": {
+     "EVENTS_TEMPLATE": "{tmp}/cg/{jobid}/memory.events"
+    },
+    "files": {
+     "{tmp}/cg/123.pbs-server/memory.events": "low 0\nhigh 0\nmax 12\noom 3\noom_kill 2\n",
+     "{tmp}/err": ""
+    },
+    "job": {
+     "_stderr": "{tmp}/err",
+     "Resource_List": {
+      "mem": "4gb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'killed 2 process' in joblog",
+     "'requested mem=4gb' in read(tmp + '/err')"
+    ]
+   },
+   {
+    "name": "no oom",
+    "cfg": {
+     "EVENTS_TEMPLATE": "{tmp}/cg/{jobid}/memory.events"
+    },
+    "files": {
+     "{tmp}/cg/123.pbs-server/memory.events": "oom 0\noom_kill 0\n"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   },
+   {
+    "name": "no cgroup",
+    "cfg": {
+     "EVENTS_TEMPLATE": "{tmp}/cg/{jobid}/memory.events"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "log-submissions-as-json": {
+  "file": "pbs/scripts/log-submissions-as-json.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "record written",
+    "cfg": {
+     "LOG_FILE": "{tmp}/sub.jsonl"
+    },
+    "now": 1800000000,
+    "job": {
+     "queue": "workq",
+     "Job_Name": "run1",
+     "Resource_List": {
+      "select": "1:ncpus=4",
+      "walltime": "01:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'\"user\": \"alice\"' in read(tmp + '/sub.jsonl')",
+     "'\"walltime\": \"01:00:00\"' in read(tmp + '/sub.jsonl')",
+     "read(tmp + '/sub.jsonl').count('\\n') == 1"
+    ]
+   },
+   {
+    "name": "log dir missing",
+    "cfg": {
+     "LOG_FILE": "{tmp}/nodir/sub.jsonl"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "'cannot write' in log"
+    ]
+   }
+  ]
+ },
+ "audit-qalter-changes": {
+  "file": "pbs/scripts/audit-qalter-changes.py",
+  "mode": "hook",
+  "event": "modifyjob",
+  "kind": "modifyjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "walltime change logged",
+    "cfg": {
+     "LOG_FILE": "{tmp}/a.jsonl"
+    },
+    "requestor": "root",
+    "job": {
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "job_o": {
+     "Job_Owner": "alice@login001",
+     "Resource_List": {
+      "walltime": "01:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'\"Resource_List.walltime\": [\"01:00:00\", \"10:00:00\"]' in read(tmp + '/a.jsonl')",
+     "'\"by\": \"root\"' in read(tmp + '/a.jsonl')"
+    ]
+   },
+   {
+    "name": "scheduler skipped",
+    "cfg": {
+     "LOG_FILE": "{tmp}/a.jsonl"
+    },
+    "requestor": "Scheduler",
+    "job": {
+     "Resource_List": {
+      "walltime": "10:00:00"
+     }
+    },
+    "job_o": {
+     "Resource_List": {
+      "walltime": "01:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/a.jsonl') == ''"
+    ]
+   },
+   {
+    "name": "attribute change",
+    "cfg": {
+     "LOG_FILE": "{tmp}/a.jsonl"
+    },
+    "job": {
+     "Account_Name": "proj999"
+    },
+    "job_o": {
+     "Account_Name": "proj123"
+    },
+    "expect": "accept",
+    "check": [
+     "'proj999' in read(tmp + '/a.jsonl')"
+    ]
+   }
+  ]
+ },
+ "audit-qmgr-changes": {
+  "file": "pbs/scripts/audit-qmgr-changes.py",
+  "mode": "hook",
+  "event": "management",
+  "kind": "management hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "set logged",
+    "cfg": {
+     "LOG_FILE": "{tmp}/q.jsonl"
+    },
+    "requestor": "root",
+    "management": {
+     "cmd": "MGR_CMD_SET",
+     "objtype": "MGR_OBJ_QUEUE",
+     "objname": "workq",
+     "attribs": [
+      {
+       "name": "resources_max",
+       "resource": "walltime",
+       "value": "48:00:00"
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "'\"cmd\": \"MGR_CMD_SET\"' in read(tmp + '/q.jsonl')",
+     "'resources_max.walltime' in read(tmp + '/q.jsonl')",
+     "'MGR_OBJ_QUEUE' in read(tmp + '/q.jsonl')"
+    ]
+   },
+   {
+    "name": "list skipped",
+    "cfg": {
+     "LOG_FILE": "{tmp}/q.jsonl"
+    },
+    "management": {
+     "cmd": "MGR_CMD_LIST",
+     "objtype": "MGR_OBJ_SERVER"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/q.jsonl') == ''"
+    ]
+   }
+  ]
+ },
+ "log-node-state-changes": {
+  "file": "pbs/scripts/log-node-state-changes.py",
+  "mode": "hook",
+  "event": "modifyvnode",
+  "kind": "modifyvnode hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "went down",
+    "cfg": {
+     "LOG_FILE": "{tmp}/n.jsonl"
+    },
+    "vnode_o": {
+     "name": "node001",
+     "state": 0
+    },
+    "vnode": {
+     "name": "node001",
+     "state": 2,
+     "comment": "node down: communication closed"
+    },
+    "expect": "accept",
+    "check": [
+     "'ND_STATE_DOWN' in read(tmp + '/n.jsonl')",
+     "'ND_STATE_FREE' in read(tmp + '/n.jsonl')"
+    ]
+   },
+   {
+    "name": "busy transition ignored",
+    "cfg": {
+     "LOG_FILE": "{tmp}/n.jsonl"
+    },
+    "vnode_o": {
+     "name": "node001",
+     "state": 0
+    },
+    "vnode": {
+     "name": "node001",
+     "state": 16
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/n.jsonl') == ''"
+    ]
+   },
+   {
+    "name": "unchanged",
+    "cfg": {
+     "LOG_FILE": "{tmp}/n.jsonl"
+    },
+    "vnode_o": {
+     "name": "node001",
+     "state": 1
+    },
+    "vnode": {
+     "name": "node001",
+     "state": 1
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/n.jsonl') == ''"
+    ]
+   }
+  ]
+ },
+ "write-job-end-record": {
+  "file": "pbs/scripts/write-job-end-record.py",
+  "mode": "hook",
+  "event": "jobobit",
+  "kind": "jobobit hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "record",
+    "cfg": {
+     "LOG_FILE": "{tmp}/e.jsonl"
+    },
+    "job": {
+     "Job_Owner": "alice@login001",
+     "queue": "workq",
+     "Exit_status": 0,
+     "Resource_List": {
+      "ncpus": 4
+     },
+     "resources_used": {
+      "walltime": "00:10:00",
+      "mem": "100mb"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'\"owner\": \"alice\"' in read(tmp + '/e.jsonl')",
+     "'\"walltime\": \"00:10:00\"' in read(tmp + '/e.jsonl')",
+     "'\"exit_status\": 0' in read(tmp + '/e.jsonl')"
+    ]
+   },
+   {
+    "name": "unwritable",
+    "cfg": {
+     "LOG_FILE": "{tmp}/no/e.jsonl"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "'cannot write' in log"
+    ]
+   }
+  ]
+ },
+ "mail-admin-on-abnormal-job-exit": {
+  "file": "pbs/scripts/mail-admin-on-abnormal-job-exit.py",
+  "mode": "hook",
+  "event": "jobobit",
+  "kind": "jobobit hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "normal exit no mail",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "job": {
+     "Exit_status": 1
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/mail')"
+    ]
+   },
+   {
+    "name": "negative exit mails",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "now": 1800000000,
+    "job": {
+     "Exit_status": -3,
+     "Job_Owner": "alice@login001",
+     "exec_host": "node001/0"
+    },
+    "expect": "accept",
+    "check": [
+     "'Subject: PBS job 123.pbs-server ended with status -3' in read(tmp + '/mail')",
+     "read(tmp + '/st').split()[1] == '1'"
+    ]
+   },
+   {
+    "name": "rate limited",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "now": 1800000000,
+    "files": {
+     "{tmp}/st": "500000 10\n"
+    },
+    "job": {
+     "Exit_status": -3
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/mail')"
+    ]
+   }
+  ]
+ },
+ "log-queue-wait-at-run": {
+  "file": "pbs/scripts/log-queue-wait-at-run.py",
+  "mode": "hook",
+  "event": "runjob",
+  "kind": "runjob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "wait recorded",
+    "cfg": {
+     "LOG_FILE": "{tmp}/w.jsonl"
+    },
+    "now": 1800003600,
+    "job": {
+     "qtime": 1800000000,
+     "queue": "workq",
+     "Job_Owner": "alice@login001",
+     "Resource_List": {
+      "ncpus": 8,
+      "walltime": "01:00:00"
+     }
+    },
+    "expect": "accept",
+    "check": [
+     "'\"wait_s\": 3600' in read(tmp + '/w.jsonl')",
+     "'\"ncpus\": 8' in read(tmp + '/w.jsonl')"
+    ]
+   },
+   {
+    "name": "unwritable",
+    "cfg": {
+     "LOG_FILE": "{tmp}/no/w.jsonl"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "'cannot write' in log"
+    ]
+   }
+  ]
+ },
+ "report-stuck-queued-jobs": {
+  "file": "pbs/scripts/report-stuck-queued-jobs.py",
+  "mode": "hook",
+  "event": "periodic",
+  "kind": "periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "stuck job reported",
+    "cfg": {
+     "REPORT_FILE": "{tmp}/r.tsv"
+    },
+    "now": 1800000000,
+    "server": {
+     "jobs": [
+      {
+       "id": "1.s",
+       "Job_Owner": "alice@x",
+       "job_state": "Q",
+       "queue": "workq",
+       "qtime": 1797408000,
+       "comment": "Not Running: Insufficient amount of resource: ncpus"
+      },
+      {
+       "id": "2.s",
+       "Job_Owner": "bob@x",
+       "job_state": "Q",
+       "queue": "workq",
+       "qtime": 1799996400
+      },
+      {
+       "id": "3.s",
+       "Job_Owner": "bob@x",
+       "job_state": "R",
+       "queue": "workq",
+       "qtime": 1792224000
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "'30.0\\t1.s\\talice' in read(tmp + '/r.tsv')",
+     "'2.s' not in read(tmp + '/r.tsv')",
+     "'3.s' not in read(tmp + '/r.tsv')",
+     "'Insufficient' in log"
+    ]
+   },
+   {
+    "name": "nothing stuck",
+    "cfg": {
+     "REPORT_FILE": "{tmp}/r.tsv"
+    },
+    "now": 1800000000,
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/r.tsv').count('\\n') == 1",
+     "log == ''"
+    ]
+   }
+  ]
+ },
+ "report-long-down-nodes": {
+  "file": "pbs/scripts/report-long-down-nodes.py",
+  "mode": "hook",
+  "event": "periodic",
+  "kind": "periodic hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "digest sent",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "now": 1800000000,
+    "server": {
+     "vnodes": [
+      {
+       "name": "node001",
+       "state": 0
+      },
+      {
+       "name": "node002",
+       "state": 1,
+       "comment": "bad fan",
+       "last_state_change_time": 1799740800
+      },
+      {
+       "name": "node003",
+       "state": 2,
+       "last_state_change_time": 1799999400
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "'node002' in read(tmp + '/mail')",
+     "'bad fan' in read(tmp + '/mail')",
+     "'node003' not in read(tmp + '/mail')",
+     "'1 node(s)' in read(tmp + '/mail')"
+    ]
+   },
+   {
+    "name": "already sent today",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "now": 1800000000,
+    "files": {
+     "{tmp}/st": "2027-01-15\n"
+    },
+    "server": {
+     "vnodes": [
+      {
+       "name": "node002",
+       "state": 1,
+       "last_state_change_time": 1
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/mail')"
+    ]
+   },
+   {
+    "name": "all healthy",
+    "cfg": {
+     "SENDMAIL": "{tmp}/bin/sendmail",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "stubs": {
+     "sendmail": "cat > {tmp}/mail"
+    },
+    "now": 1800000000,
+    "server": {
+     "vnodes": [
+      {
+       "name": "node001",
+       "state": 0
+      }
+     ]
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/mail')",
+     "read(tmp + '/st').strip() == '2027-01-15'"
+    ]
+   }
+  ]
+ },
+ "set-cpu-governor-for-jobs": {
+  "file": "pbs/scripts/set-cpu-governor-for-jobs.py",
+  "mode": "hook",
+  "event": "execjob_begin,execjob_end",
+  "kind": "execjob_begin and execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "begin",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "powersave",
+     "{tmp}/cpu1/scaling_governor": "powersave"
+    },
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor') == 'performance'",
+     "read(tmp + '/cpu1/scaling_governor') == 'performance'"
+    ]
+   },
+   {
+    "name": "end",
+    "event": "execjob_end",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "performance"
+    },
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor') == 'powersave'"
+    ]
+   },
+   {
+    "name": "shared queue untouched",
+    "cfg": {
+     "GOVERNOR_GLOB": "{tmp}/cpu[0-9]*/scaling_governor"
+    },
+    "files": {
+     "{tmp}/cpu0/scaling_governor": "powersave"
+    },
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "read(tmp + '/cpu0/scaling_governor') == 'powersave'"
+    ]
+   }
+  ]
+ },
+ "record-job-energy": {
+  "file": "pbs/scripts/record-job-energy.py",
+  "mode": "hook",
+  "event": "execjob_begin,execjob_epilogue",
+  "kind": "execjob_begin and execjob_epilogue hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "begin stores reading",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "1000000000\n",
+     "{tmp}/rapl1/energy_uj": "2000000000\n"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "float(read(tmp + '/st/123.pbs-server')) == 3000.0"
+    ]
+   },
+   {
+    "name": "epilogue computes delta",
+    "event": "execjob_epilogue",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "4600000000\n",
+     "{tmp}/st/123.pbs-server": "1000.0\n"
+    },
+    "job": {
+     "queue": "mpi"
+    },
+    "expect": "accept",
+    "check": [
+     "'3600 J' in joblog",
+     "abs(job.resources_used['energy'] - 0.001) < 1e-9",
+     "not os.path.exists(tmp + '/st/123.pbs-server')"
+    ]
+   },
+   {
+    "name": "counter wrapped",
+    "event": "execjob_epilogue",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/rapl*/energy_uj",
+     "RAPL_MAX_GLOB": "{tmp}/rapl*/max_energy_range_uj",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "files": {
+     "{tmp}/rapl0/energy_uj": "100000000\n",
+     "{tmp}/rapl0/max_energy_range_uj": "262143000000\n",
+     "{tmp}/st/123.pbs-server": "262000.0\n"
+    },
+    "job": {
+     "queue": "workq"
+    },
+    "expect": "accept",
+    "check": [
+     "'243 J' in joblog",
+     "job.resources_used['energy'] is None"
+    ]
+   },
+   {
+    "name": "no rapl",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/none*",
+     "STATE_DIR": "{tmp}/st"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/st')"
+    ]
+   }
+  ]
+ },
+ "publish-node-power-draw": {
+  "file": "pbs/scripts/publish-node-power-draw.py",
+  "mode": "hook",
+  "event": "exechost_periodic",
+  "kind": "exechost_periodic hook",
+  "language": "python",
+  "custom": [
+   "node_power_w"
+  ],
+  "tests": [
+   {
+    "name": "first sample",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/r*/energy_uj",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "now": 1000,
+    "files": {
+     "{tmp}/r0/energy_uj": "5000000000\n"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []",
+     "read(tmp + '/st').split()[1] == '5000.0'"
+    ]
+   },
+   {
+    "name": "watts published",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/r*/energy_uj",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "now": 1100,
+    "files": {
+     "{tmp}/r0/energy_uj": "35000000000\n",
+     "{tmp}/st": "1000.0 5000.0\n"
+    },
+    "expect": "accept",
+    "check": [
+     "vnl['node001'].resources_available['node_power_w'] == 300"
+    ]
+   },
+   {
+    "name": "wrap discarded",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/r*/energy_uj",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "now": 1100,
+    "files": {
+     "{tmp}/r0/energy_uj": "1000000\n",
+     "{tmp}/st": "1000.0 5000.0\n"
+    },
+    "expect": "accept",
+    "check": [
+     "sets == []"
+    ]
+   },
+   {
+    "name": "no rapl",
+    "cfg": {
+     "RAPL_GLOB": "{tmp}/none*",
+     "STATE_FILE": "{tmp}/st"
+    },
+    "expect": "accept",
+    "check": [
+     "not os.path.exists(tmp + '/st')"
+    ]
+   }
+  ]
+ },
+ "guard-cluster-power-cap": {
+  "file": "pbs/scripts/guard-cluster-power-cap.py",
+  "mode": "hook",
+  "event": "runjob",
+  "kind": "runjob hook",
+  "language": "python",
+  "custom": [
+   "node_power_w"
+  ],
+  "tests": [
+   {
+    "name": "under cap",
+    "job": {
+     "Resource_List": {
+      "ncpus": 1024
+     }
+    },
+    "server": {
+     "vnodes": [
+      {
+       "name": "n1",
+       "resources_available": {
+        "node_power_w": 300
+       }
+      }
+     ]
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "over cap big job",
+    "cfg": {
+     "POWER_CAP_KW": 0.5
+    },
+    "job": {
+     "Resource_List": {
+      "ncpus": 1024
+     }
+    },
+    "server": {
+     "vnodes": [
+      {
+       "name": "n1",
+       "resources_available": {
+        "node_power_w": 300
+       }
+      },
+      {
+       "name": "n2",
+       "resources_available": {
+        "node_power_w": 400
+       }
+      }
+     ]
+    },
+    "expect": "reject",
+    "match": "over the"
+   },
+   {
+    "name": "over cap small job",
+    "cfg": {
+     "POWER_CAP_KW": 0.5
+    },
+    "job": {
+     "Resource_List": {
+      "ncpus": 8
+     }
+    },
+    "server": {
+     "vnodes": [
+      {
+       "name": "n1",
+       "resources_available": {
+        "node_power_w": 900
+       }
+      }
+     ]
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "validate-container-image": {
+  "file": "pbs/scripts/validate-container-image.py",
+  "mode": "hook",
+  "event": "queuejob",
+  "kind": "queuejob hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "not a container job",
+    "job": {},
+    "expect": "accept"
+   },
+   {
+    "name": "approved registry",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "registry.example.org/ml/pytorch:2.3"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "public image",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "docker://docker.io/library/ubuntu"
+     }
+    },
+    "expect": "reject",
+    "match": "approved"
+   },
+   {
+    "name": "path traversal",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "/project/../etc/x.sif"
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "name": "privileged",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "/apps/containers/a.sif",
+      "CONTAINER_OPTS": "--nv --privileged"
+     }
+    },
+    "expect": "reject",
+    "match": "--privileged"
+   }
+  ]
+ },
+ "check-container-image-on-node": {
+  "file": "pbs/scripts/check-container-image-on-node.py",
+  "mode": "hook",
+  "event": "execjob_begin",
+  "kind": "execjob_begin hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "image ok",
+    "files": {
+     "{tmp}/a.sif": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "{tmp}/a.sif"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "name": "missing",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "{tmp}/nope.sif"
+     }
+    },
+    "expect": "reject",
+    "match": "does not exist",
+    "check": [
+     "job._delete",
+     "'deleting job' in joblog"
+    ]
+   },
+   {
+    "name": "truncated",
+    "files": {
+     "{tmp}/a.sif": "x"
+    },
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "{tmp}/a.sif"
+     }
+    },
+    "expect": "reject",
+    "match": "only 1 bytes"
+   },
+   {
+    "name": "registry ref skipped",
+    "job": {
+     "Variable_List": {
+      "CONTAINER_IMAGE": "docker://registry.example.org/x"
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "remove-leftover-containers": {
+  "file": "pbs/scripts/remove-leftover-containers.py",
+  "mode": "hook",
+  "event": "execjob_end",
+  "kind": "execjob_end hook",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "containers removed",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/docker"
+    },
+    "stubs": {
+     "docker": "echo \"$@\" >> {tmp}/calls; if [ \"$1\" = ps ]; then echo abc123; echo def456; fi"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "'label=pbs_jobid=123.pbs-server' in read(tmp + '/calls')",
+     "'rm -f abc123' in read(tmp + '/calls')",
+     "'rm -f def456' in read(tmp + '/calls')",
+     "'removed 2' in joblog"
+    ]
+   },
+   {
+    "name": "none left",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/docker"
+    },
+    "stubs": {
+     "docker": "exit 0"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   },
+   {
+    "name": "no runtime",
+    "cfg": {
+     "RUNTIME": "{tmp}/bin/missing"
+    },
+    "job": {},
+    "expect": "accept",
+    "check": [
+     "joblog == ''"
+    ]
+   }
+  ]
+ },
+ "summarize-offline-nodes": {
+  "file": "pbs/scripts/summarize-offline-nodes.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "grouped",
+    "files": {
+     "{tmp}/n.json": "{\"nodes\": {\"node001\": {\"state\": \"free\"}, \"node002\": {\"state\": \"offline\", \"comment\": \"bad fan\"}, \"node003\": {\"state\": \"down,offline\", \"comment\": \"bad fan\"}, \"node004\": {\"state\": \"offline\", \"comment\": \"bad fan\"}}}"
+    },
+    "args": [
+     "{tmp}/n.json"
+    ],
+    "stdout": "2 node\\(s\\)  state=offline.*reason: bad fan.*nodes : node002 node004.*1 node\\(s\\)  state=down,offline"
+   },
+   {
+    "name": "all fine",
+    "files": {
+     "{tmp}/n.json": "{\"nodes\": {\"node001\": {\"state\": \"job-busy\"}}}"
+    },
+    "args": [
+     "{tmp}/n.json"
+    ],
+    "stdout": "all nodes available"
+   },
+   {
+    "name": "live via pbsnodes",
+    "cfg": {
+     "PBSNODES": "{tmp}/bin/pbsnodes"
+    },
+    "stubs": {
+     "pbsnodes": "echo '{\"nodes\": {\"n1\": {\"state\": \"down\"}}}'"
+    },
+    "stdout": "1 node\\(s\\)  state=down.*no comment"
+   },
+   {
+    "name": "bad input",
+    "files": {
+     "{tmp}/n.json": "not json"
+    },
+    "args": [
+     "{tmp}/n.json"
+    ],
+    "expect_exit": 1,
+    "stderr": "cannot read"
+   }
+  ]
+ },
+ "pending-reasons-summary": {
+  "file": "pbs/scripts/pending-reasons-summary.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "ranked",
+    "files": {
+     "{tmp}/j.json": "{\"Jobs\": {\"1.s\": {\"job_state\": \"Q\", \"comment\": \"Not Running: Insufficient amount of resource: ncpus (R: 64 A: 12 T: 128)\", \"Resource_List\": {\"ncpus\": 64}}, \"2.s\": {\"job_state\": \"Q\", \"comment\": \"Not Running: Insufficient amount of resource: ncpus (R: 32 A: 12 T: 128)\", \"Resource_List\": {\"ncpus\": 32}}, \"3.s\": {\"job_state\": \"R\", \"comment\": \"Job run at x\"}, \"4.s\": {\"job_state\": \"Q\", \"Resource_List\": {\"ncpus\": 1}}}}"
+    },
+    "args": [
+     "{tmp}/j.json"
+    ],
+    "stdout": "\\s+2\\s+96\\s+\\S+\\s+Not Running: Insufficient amount of resource: ncpus \\(R: N A: N T: N\\)\\n\\s+1\\s+1\\s+4\\.s\\s+\\(no comment yet\\)"
+   },
+   {
+    "name": "empty",
+    "files": {
+     "{tmp}/j.json": "{\"Jobs\": {}}"
+    },
+    "args": [
+     "{tmp}/j.json"
+    ],
+    "stdout": "no queued jobs"
+   },
+   {
+    "name": "bad file",
+    "args": [
+     "{tmp}/missing.json"
+    ],
+    "expect_exit": 1,
+    "stderr": "cannot read"
+   }
+  ]
+ },
+ "core-hours-by-account": {
+  "file": "pbs/scripts/core-hours-by-account.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "by account",
+    "files": {
+     "{tmp}/20270101": "01/01/2027 10:00:00;E;1.s;user=alice group=chem account=\"proj123\" project=_pbs_project_default jobname=a queue=workq Resource_List.ncpus=8 resources_used.walltime=02:00:00 Exit_status=0\n01/01/2027 11:00:00;E;2.s;user=bob group=phys account=\"proj 456\" queue=workq Resource_List.ncpus=4 resources_used.walltime=00:30:00 Exit_status=0\n01/01/2027 11:00:00;Q;3.s;queue=workq\n01/01/2027 12:00:00;E;4.s;user=alice account=\"proj123\" queue=workq Resource_List.ncpus=2 resources_used.walltime=01:00:00\n"
+    },
+    "args": [
+     "{tmp}/20270101"
+    ],
+    "stdout": "proj123\\s+2\\s+18\\.0\\nproj 456\\s+1\\s+2\\.0"
+   },
+   {
+    "name": "by user",
+    "files": {
+     "{tmp}/a": "01/01/2027 10:00:00;E;1.s;user=alice queue=workq Resource_List.ncpus=8 resources_used.walltime=02:00:00\n"
+    },
+    "args": [
+     "--by",
+     "user",
+     "{tmp}/a"
+    ],
+    "stdout": "alice\\s+1\\s+16\\.0"
+   },
+   {
+    "name": "usage",
+    "args": [],
+    "expect_exit": 2,
+    "stderr": "usage"
+   },
+   {
+    "name": "missing file skipped",
+    "args": [
+     "{tmp}/nope"
+    ],
+    "stderr": "skipping",
+    "stdout": "core-hours"
+   }
+  ]
+ },
+ "walltime-accuracy-by-user": {
+  "file": "pbs/scripts/walltime-accuracy-by-user.py",
+  "mode": "proc",
+  "event": null,
+  "kind": "admin utility",
+  "language": "python",
+  "custom": [],
+  "tests": [
+   {
+    "name": "ranking",
+    "cfg": {
+     "MIN_JOBS": 1
+    },
+    "files": {
+     "{tmp}/a": "01/01/2027 10:00:00;E;1.s;user=alice queue=workq Resource_List.ncpus=4 Resource_List.walltime=10:00:00 resources_used.walltime=01:00:00 Exit_status=0\n01/01/2027 10:00:00;E;2.s;user=bob queue=workq Resource_List.ncpus=4 Resource_List.walltime=02:00:00 resources_used.walltime=01:45:00 Exit_status=0\n01/01/2027 10:00:00;E;3.s;user=alice queue=workq Resource_List.ncpus=4 Resource_List.walltime=10:00:00 resources_used.walltime=00:10:00 Exit_status=1\n"
+    },
+    "args": [
+     "{tmp}/a"
+    ],
+    "stdout": "alice\\s+1\\s+10%\\s+36\\.0\\nbob\\s+1\\s+88%\\s+1\\.0"
+   },
+   {
+    "name": "min jobs filter",
+    "files": {
+     "{tmp}/a": "01/01/2027 10:00:00;E;1.s;user=alice Resource_List.ncpus=4 Resource_List.walltime=10:00:00 resources_used.walltime=01:00:00 Exit_status=0\n"
+    },
+    "args": [
+     "{tmp}/a"
+    ],
+    "check": [
+     "'alice' not in out",
+     "'median' in out"
+    ]
+   },
+   {
+    "name": "usage",
+    "args": [],
+    "expect_exit": 2,
+    "stderr": "usage"
+   }
+  ]
+ }
+}

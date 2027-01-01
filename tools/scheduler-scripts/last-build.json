@@ -1,6 +1,8 @@
 {
  "counts": {
-  "slurm-lua": 475
+  "slurm-lua": 475,
+  "pbs-hooks": 118,
+  "lsf-scripts": 88
  },
  "slurm_cases": 7534,
  "slurm_version": "26.11.2",

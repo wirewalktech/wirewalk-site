@@ -15,7 +15,7 @@ eyebrow: Find the next useful check
 <section class="resource-card"><h2><a href="/guides/distributed-jobs/">Distributed jobs hang or scale poorly</a></h2><p>Work through launch, rank placement, communication paths and concurrent fabric behavior for MPI and NVIDIA GPU jobs.</p></section>
 <section class="resource-card"><h2><a href="/guides/storage-performance/">Storage performance is inconsistent</a></h2><p>Separate client behavior, metadata, cache, concurrency and fabric limits before changing a parallel filesystem.</p></section>
 <section class="resource-card"><h2><a href="/guides/cluster-acceptance/">We need to accept a new cluster</a></h2><p>Plan independent HPC and AI acceptance around useful workloads, correctness, recovery and a reproducible handover.</p></section>
-<section class="resource-card"><h2><a href="/scheduler-scripts/">Scheduler policy scripts</a></h2><p>Hundreds of small, tested Slurm Lua scripts for job_submit, cli_filter, prolog, epilog and health checks, each with source and install steps.</p></section>
+<section class="resource-card"><h2><a href="/scheduler-scripts/">Scheduler policy scripts</a></h2><p>Hundreds of small, tested scripts for Slurm (Lua), PBS (Python hooks) and LSF (esub, elim): submission rules, prologs, epilogs and health checks, each with source and install steps.</p></section>
 </div>
 
 ## Bring a question, not a perfect diagnosis
