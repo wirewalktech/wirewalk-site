@@ -36,6 +36,9 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Validate RoCEv2 GID, VLAN and MTU selection before load testing](/writing/rocev2-gid-vlan-mtu-validation/).** Resolve the intended RDMA session identity first; a successful ping or healthy PFC counters cannot prove it selected the right interface.
 - **[Audit Storage Scale descriptor quorum against real failure domains](/writing/storage-scale-descriptor-quorum-failure-domains/).** Two data replicas do not automatically imply a mounted filesystem after a rack failure. Test the placement of the control-plane descriptor too.
 
+- **[Qualify platform-specific Spectrum-X bundles](/writing/spectrum-x-platform-bundle-admission/).** Compare the complete supported release matrix for each hardware cohort instead of mixing packages across generations.
+- **[Prove BeeGFS file placement](/writing/beegfs-storage-pool-placement-inheritance/).** Distinguish directory policy, file-level stripe inheritance and a rename that leaves the original placement intact.
+
 ## Slurm, research software and scientific workloads
 {: #scientific-workloads}
 
@@ -58,6 +61,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Observe both cooling boundaries in a hybrid-cooled GPU rack](/writing/observe-liquid-cooled-gpu-rack-boundaries/).** Use synchronized facility and IT evidence to distinguish thermal headroom from workload or telemetry problems.
 - **[Plan GPU fleet acceptance sampling without hiding defective nodes](/writing/plan-gpu-fleet-acceptance-sampling/).** Use exact sampling arithmetic for expensive tests without treating a clean sample as proof that every GPU node is healthy.
 - **[Size HPC capacity by surviving failure domains, not spare GPU totals](/writing/size-hpc-capacity-by-failure-domain/).** Make the largest eligible job and simultaneous group count visible in normal and degraded cluster states.
+- **[Benchmark evidence integrity](/guides/benchmark-evidence-integrity/).** Verify explicit file inventories after transferring HPC logs, inputs and results without pretending checksums prove a benchmark ran.
+
 - **[Strong-scaling allocation gate](/guides/strong-scaling-gate/).** Download an offline matched-run decision screen with a synthetic register and explicit failed-run handling.
 - **[Use blocked A/B pairs to avoid misleading HPC benchmark gains](/writing/test-hpc-benchmarks-with-blocked-pairs/).** Reduce confounding from rack choice, cache state and time of day when comparing two HPC software configurations.
 
