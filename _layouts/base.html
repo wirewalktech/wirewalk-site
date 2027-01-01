@@ -64,6 +64,9 @@
 </script>
 {%- endif %}
 {%- if page.layout == 'post' %}
+{%- if page.app_family %}
+<meta name="wirewalk-application-family" content="{{ page.app_family | escape }}">
+{%- endif %}
 {%- assign byline = page.author | default: site.author -%}
 {%- assign byline_url = page.author_url | default: site.author_url -%}
 <meta name="author" content="{{ byline | escape }}">
