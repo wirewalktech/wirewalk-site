@@ -473,12 +473,15 @@ def render_lib(site, lib, cats, entries, extra_intro=""):
         write(os.path.join(asset_dir, e["filename"]), e["code"])
     # one archive of everything
     buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+    import gzip
+    gz = gzip.GzipFile(fileobj=buf, mode="wb", mtime=0)  # fixed mtime keeps the archive byte-identical between runs
+    with tarfile.open(fileobj=gz, mode="w") as tar:
         for e in sorted(entries, key=lambda x: x["slug"]):
             data = e["code"].encode()
             ti = tarfile.TarInfo("wirewalk-%s/%s/%s" % (lib, e["category"], e["filename"]))
             ti.size, ti.mode, ti.mtime = len(data), 0o644, 1798761600
             tar.addfile(ti, io.BytesIO(data))
+    gz.close()
     with open(os.path.join(asset_dir, "wirewalk-%s.tar.gz" % lib), "wb") as fh:
         fh.write(buf.getvalue())
     # category hubs
