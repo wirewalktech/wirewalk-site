@@ -1,8 +1,33 @@
 - week: '2026-12-28'
-  summary: GPU capacity contracting, 800 GbE qualification and cluster recovery lead the update. Research Frontiers
-    covers state offload, GPU scheduling, durable simulation and fabric recovery. Wirewalk Analysis proposes a procurement
-    test at matched service targets.
+  summary: AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
+  - title: NRG signs long-term power agreement for approximately 1 GW of AI data-center load
+    org: NRG Energy / SEC
+    published: '2026-12-30'
+    url: https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm
+    domain: AI data-center power and deployment
+    kind: Reported news
+    report: NRG disclosed a December 29 power purchase agreement covering approximately 1 GW of data-center load, supported
+      by a planned 1.2 GW gas-fired facility. It targets initial commercial operation in late 2029 and full contracted
+      delivery in early 2030. Discussions about another 2.4 GW are not contracted capacity.
+    impact: Separate generation nameplate, contracted load and commissioned power at the rack. Require a dated energization
+      schedule and acceptance tests for electrical and cooling capacity before counting available GPU service.
+    sources:
+    - label: Company announcement
+      url: https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm
+  - title: Digi Power X separates AI capacity handover from commissioning and billing
+    org: Digi Power X / SEC
+    published: '2026-12-31'
+    url: https://www.sec.gov/Archives/edgar/data/1854368/000121390026134622/ea031707001ex99-1.htm
+    domain: GPU data-center deployments
+    kind: Reported news
+    report: The company says its 15 MW first phase entered early access December 15, with commissioning and testing targeted
+      for February 2027 and billing in the first quarter. A further 25 MW phase depends on financing targeted for the
+      first quarter, with early access targeted for the second quarter. It also reports receipt of a December 23 deposit
+      of $21.4 million for a separate 1.6 MW compute contract.
+    impact: Do not aggregate access, installed equipment and billed capacity as deployed GPUs. Track each phase against
+      power and cooling handover, workload acceptance and service commencement; separate conditional expansion from commissioned
+      capacity.
   - title: China Southern Power Grid tenders software for a multi-tenant HPC and AI cluster
     org: China Southern Power Grid / Digital Grid Group
     published: '2026-12-31'
@@ -350,6 +375,249 @@
       with equivalent workloads. Measure the storage target through both restore and export instead of assuming an
       interchangeable checkpoint URI yields interchangeable behavior.
   research:
+  - title: CFD memory efficiency separates solver capacity from HBM size
+    org: Tsinghua University
+    authors: Hanbing Zou, Haotian Chen, Haocheng Wen, Bing Wang
+    venue: arXiv:2612.49712
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49712
+    domain: Scientific GPU computing
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Moderate for a single-device experiment
+    basis: Four physical numerical checks and single-device timing; larger workload and GPU-count estimates are modeled.
+    platform: V100-SXM2 16 GiB; JAX 0.6.2, CUDA plugin, FP32.
+    baseline: Conventional JAX/XLA implementation versus the authors’ fused CUDA kernels through JAX FFI.
+    report: Authors report 94.8 million cells on one GPU, an increase in memory efficiency from 7.4% to 62.8% against
+      their theoretical lower bound, and more than sixfold step speedup. Their 100-million-cell, 10,000-step projection
+      is 35.9 versus 5.54 GPU-hours; their GPU-count reduction is also modeled.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Measure useful solved cells and validated time to solution, including temporary arrays, rather than
+      equating advertised HBM with problem size.
+    follow: Repeat on target GPU and solver precision, verify physical residuals, allocation peaks, initialization and
+      actual multinode scaling.
+  - title: Compression changes the attention-to-FFN handoff in disaggregated inference
+    org: University of Maryland
+    authors: Johnson Umeike, Lindsey Song, Shubh Sharma, Bahar Asgari
+    venue: arXiv:2612.50965
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.50965
+    domain: AI inference and high-speed fabrics
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Moderate for tested local setups
+    basis: Author experiments with fixed codecs and calibrated dynamic precision; perplexity is a quality proxy, not
+      an application-level guarantee.
+    platform: A6000 48 GB with RoCE, A100 40 GB and H100 80 GB with HDR200 InfiniBand, respective EPYC and Xeon hosts;
+      GPUDirect RDMA disabled.
+    baseline: Matched BF16 transfers between attention and FFN pools versus compressed transfers.
+    report: The paper reports up to 2.2× lower median time per output token and 2.03× output throughput with fixed codecs.
+      Its controller stays within 4% of fixed six-bit latency while reducing calibrated quality cost 7.8× on a DS-MoE-16B
+      trace.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Treat compression as a joint fabric, codec and quality decision, not a raw link-speed multiplier.
+    follow: Repeat at target transport including GDR where supported; measure p99, throughput and task quality with matched
+      traffic.
+  - title: IAU explores moving SSD submission and completion work into the host uncore
+    org: Rensselaer Polytechnic Institute and IBM T.J. Watson Research Center
+    authors: Yunhua Fang et al.
+    venue: arXiv:2612.49615
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49615
+    domain: Storage and host CPU efficiency
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory; emulated device and modeled accelerator
+    basis: Host experiments use an emulated SSD and IAU timing model; RTL area and power are estimates.
+    platform: 5th-generation Xeon host, 4 KiB reads, emulated SSD.
+    baseline: Native SPDK host processing versus modeled uncore offload.
+    report: The authors report up to 1.95× host processing throughput and about 1.9× at eight cores.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: A future storage offload could free host cycles but cannot be treated as measured physical SSD or
+      silicon throughput.
+    follow: Validate CPU overhead, queue depth, actual device bandwidth and error handling on real hardware.
+  - title: PassFlow exposes the correctness gate for multipass long-context decoding
+    org: University of Jinan, Sun Yat-sen University and Tsinghua University
+    authors: Ruiyang Ding, Zhicheng Xu, Xianlong Lv, Yuze Sun
+    venue: arXiv:2612.49994
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49994
+    domain: Long-context inference and distributed memory
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Mixed; performance experiment with unresolved output disagreement
+    basis: Eight-GPU prototype; an observed greedy-token divergence limits interpretation of throughput claims.
+    platform: Eight H20 GPUs, 95.1 GiB each, NVSwitch; Dory four-pass 256K prompt.
+    baseline: Elastic sequence-parallel distributed cache.
+    report: Authors report 2.07× decode throughput with 18.2% slower first-token time at this configuration. The first
+      two greedy tokens agree, but the third differs in that run; the paper identifies possible buffer overwrite and
+      does not claim identical outputs.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Treat output correctness and latency as gates before assigning economic value to tokens per second.
+    follow: Reproduce with deterministic sampling, inspect buffer ownership and compare full outputs and quality under
+      the same pass configuration.
+  - title: Timetable schedules inference around external agent tool pauses
+    org: University of Michigan, Tsinghua University, UW–Madison and Microsoft Research
+    authors: Yi Chen, Kaiming Wang, Mengze Tang, Youshan Miao, Fan Yang, Jing Liu, Peng Huang
+    venue: arXiv:2612.49771
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49771
+    domain: Inference scheduling and cache management
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Moderate for tested agent workloads
+    basis: Trace-informed prototype experiments; benchmark workloads have lighter duration tails and shorter contexts
+      than the production trace.
+    platform: vLLM 0.20.2, Azure A100 80 GB and SDSC Expanse H100 80 GB; Devstral and GLM agent workloads.
+    baseline: vLLM, InferCept, Continuum and ThunderAgent.
+    report: The authors report up to 2.1× throughput versus the strongest baseline, up to 1.8× with host KV offload,
+      and 2× to more than 10× lower p90 time to first response.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Tool waits make admission and cache residency part of service capacity; a continuous-generation benchmark
+      misses these gaps.
+    follow: Replay measured tool duration distributions and verify tail latency, cache evictions and task success.
+  - title: Hugging Face artifact inventory distinguishes logical bytes from transfer demand
+    org: Harvard University, University of Virginia and Snowflake
+    authors: Haoran Ni, Yunjia Zheng, Tingfeng Lan, Zirui Wang, Zhaoyuan Su, Yue Cheng, Juncheng Yang
+    venue: arXiv:2612.49480
+    published: '2027-01-01'
+    result: '2026-08-31'
+    url: https://arxiv.org/abs/2612.49480
+    domain: AI artifact storage and data staging
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Moderate for repository metadata; inferred transfer and lineage
+    basis: Observational repository inventory through August 31; download-transfer estimate assumes entire repositories
+      and lineage inference is model-assisted.
+    platform: 3.03 million model and 1.03 million dataset repositories.
+    baseline: Logical versioned sizes, repository categories and public download counters; no physical backing-store
+      or network logs.
+    report: Authors estimate 66.6 PB model and 30.9 PB dataset logical versioned storage. Verified checkpoint repositories
+      are 0.54% of model repositories but account for 27.9% of versioned logical model storage and 0.31% of 30-day downloads.
+    verified: Listed publicly by arXiv January 1; initial submission December 30, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Observation window ends August 31, 2026.
+    interpretation: Use revision and content hashes, retention and actual fetch logs to size caches; logical bytes and
+      downloads do not equal physical occupancy or transferred bytes.
+    follow: Measure cache hit rates, unique blobs and bytes fetched for actual training and deployment workloads.
+  - title: Sliding-window attention audit finds silent correctness faults outside kernels
+    org: Adarsh Dubey
+    authors: Adarsh Dubey
+    venue: arXiv:2612.49167
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49167
+    domain: Inference verification and kernel integration
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory source audit with one targeted reproducer
+    basis: 3,171 issues and pull requests, 636 classified defects; classification uses model assistance and records can
+      overlap. The sample is not all deployed engines.
+    platform: A100 BF16, random-weight Gemma 3 with window 16; targeted Triton comparison.
+    baseline: FP32 Transformers reference versus original and corrected Triton path.
+    report: The paper reports 9% of classified defects in kernels, 45% in KV management and 27% in glue code; 39% are
+      silent. The targeted mean absolute log-probability difference drops from 0.0498 to 0.0035 after the correction.
+    verified: Listed publicly by arXiv January 1; initial submission December 30, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Require correctness cases across scheduler and cache boundaries, not only microkernel throughput.
+    follow: Pin exact commits and reproduce multiple boundary lengths, precisions and model outputs before accepting
+      an optimized implementation.
+  - title: PanAgretti models optical panel-scale disaggregated inference
+    org: UC San Diego, Columbia University and University of Connecticut
+    authors: Tianqi Zhang et al.
+    venue: arXiv:2612.49614
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.49614
+    domain: Optical interconnect and accelerator architecture
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory; architecture simulation
+    basis: Profile-driven simulation calibrated against NVLink behavior; proposed physical system not fabricated or measured.
+    platform: 600 mm glass panel, eight B200-like prefill nodes and 56 near-memory decode nodes.
+    baseline: Modeled 64-B200 NVLink system and modeled wafer-scale architecture.
+    report: Authors report up to 7.7× decoding speedup against their modeled NVLink baseline and up to 2.3× against modeled
+      wafer-scale design.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Treat optical reach, memory and partitioning as a coupled design; exclude simulated benefits from
+      procurement guarantees.
+    follow: Require physical measurements of link BER, yield, repairability, thermals, actual collective and serving
+      workloads.
+  - title: RTA-EP models hardware-assisted expert prefetch for mixture-of-experts inference
+    org: National University of Defense Technology
+    authors: Xinjin Gao, Wei Chen, Sen Yang, Mingxin Tang, Xia Zhao
+    venue: arXiv:2612.50573
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.50573
+    domain: Accelerator memory scheduling
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory; simulated hardware extension
+    basis: Extended Accel-Sim calibrated to nine points with reported 4.8% mean absolute percentage error; five MoE configurations.
+    platform: RTX 4090 model, INT4 and INT8, commonly batch one and 2K context.
+    baseline: No prefetch and idealized software-hint prefetch.
+    report: Authors report 1.07–1.26× layer-time speedup over no prefetch, geometric mean 1.14×, and 7.7% improvement
+      over the software-hint baseline.
+    verified: Listed publicly by arXiv January 1; initial submission December 21, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: Do not interpret this as a shipping GPU feature; the study motivates sensitivity tests for expert-cache
+      and memory contention.
+    follow: Repeat simulations across batch sizes and model placement; measure actual hardware if an implementation is
+      made available.
+  - title: Progressive MXFP4 bit planes explore inference quality and prefill cost
+    org: Aboard AI, Inc.
+    authors: Eduardo Fonseca
+    venue: arXiv:2612.50342
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.50342
+    domain: AI model serving and quantization
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory; author-reported experiments
+    basis: Progressive bit-plane configurations trade precision against time; measured prefill does not establish fleet
+      goodput.
+    platform: Dual GB300 and RTX PRO 6000 system as described in the paper.
+    baseline: High four-bit BP211 configuration versus balanced and fast.
+    report: The author reports +64.9% and +81.0% cold 64K prefill performance in balanced and fast modes relative to
+      the high mode. Reported decode distribution divergence varies by mode; fast decode is not uniformly faster.
+    verified: Listed publicly by arXiv January 1; initial submission December 31, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: A prefill acceleration is not an end-to-end model-safety or quality guarantee.
+    follow: Use real quality suites and separate prefill/decode service targets for matched request loads.
+  - title: Ventus RISC-V GPU repair study emphasizes end-to-end inference correctness
+    org: Ehiway and Nanjing University of Aeronautics and Astronautics
+    authors: Yang Liu et al.
+    venue: arXiv:2612.50579
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.50579
+    domain: Open accelerator reliability
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Exploratory; RTL and simulator verification
+    basis: Author-reported staged fixes to the open SIMT implementation and kernel-level simulator checks.
+    platform: Ventus RISC-V SIMT GPU RTL and simulator.
+    baseline: Original implementation, 37-patch intermediate state, and 41-patch repaired state.
+    report: The paper reports none of three tested inference chains working at the original or formal intermediate stage,
+      all three after the repaired state, and 102 bit-exact kernel cases in the simulator.
+    verified: Listed publicly by arXiv January 1; initial submission December 20, 2026. Paper inspected; results are
+      author-reported, not independently replicated. Experiment or simulation dates not established.
+    interpretation: System acceptance needs complete workloads in addition to formal or per-kernel checks. These data
+      are not commercial throughput measurements.
+    follow: Re-run exact patch sets and test additional numerical workloads and error paths before claiming hardware
+      readiness.
   - title: PPMT measures CPU and GPU energy by MPI phase on Leonardo
     org: INAF and the Italian National Centre for HPC, Big Data and Quantum Computing
     authors: David Goz, Giovanni Lacopo, Cristiano Urban, Giuliano Taffoni, Cristina Knapic
@@ -1571,8 +1839,11 @@
       cost at matched error.
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
-  updated: '2026-12-31'
+  updated: '2027-01-01'
   analysis:
+  - title: Buy validated solver capacity, not GPU memory alone
+    published: '2027-01-01'
+    url: /writing/buy-validated-solver-capacity-not-gpu-memory/
   - title: Accept inference state offload at the service target
     published: '2026-12-31'
     url: /writing/accept-inference-state-offload-at-service-target/

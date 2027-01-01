@@ -9,9 +9,9 @@
   description: Validate parallel pools, numerical libraries, reproducible scientific pipelines, GPU offload,
     and process/thread placement in MATLAB, R, Python and their scientific packages.
 - id: open-scientific-applications
-  title: Open scientific and engineering applications
+  title: Scientific simulation and engineering applications
   short: CFD, molecular dynamics, quantum chemistry and weather
-  description: Benchmark domain-specific codes for molecular dynamics, computational fluid dynamics, electronic
+  description: Benchmark open and licensed domain-specific codes for molecular dynamics, computational fluid dynamics, electronic
     structure and weather modeling with scientific correctness checks.
 - id: architecture-optimization
   title: CPU, GPU and architecture optimization
