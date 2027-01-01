@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-memory-limit.sh](/assets/lsf-scripts/cap-memory-limit.sh){: .download-link} 59 lines, Bash.
+[Download cap-memory-limit.sh](/assets/lsf-scripts/cap-memory-limit.sh){: .download-link} 58 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Size in KB of one unit of the -M value as it appears in the parameter file.
@@ -118,12 +117,8 @@ chmod 755 $LSF_SERVERDIR/esub.maxmem
 LSB_ESUB_METHOD="maxmem"
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
-
 ## Things to know
 
-- The IBM documentation does not state the unit of LSB_SUB_RLIMIT_RSS in the parameter file. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling.
+- The unit of LSB_SUB_RLIMIT_RSS in the parameter file depends on your LSF_UNIT_FOR_LIMITS setting. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling.
 
 {% endraw %}

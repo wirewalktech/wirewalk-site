@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Admin utilities"
 seo_title: "LSF admin utilities: 2 scripts"
-description: "Standalone helpers for LSF administrators. 2 tested LSF scripts with code, settings and install steps. "
+description: "Standalone helpers for LSF administrators. 2 LSF scripts with code, settings and install steps. "
 permalink: /lsf-scripts/admin-utilities/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Standalone helpers for LSF administrators."
 no_contact: true
 ---
-2 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+2 scripts. Each page has the full source, its settings and install steps.
 
 - [Test an LSF esub from the command line without bsub](/lsf-scripts/run-esub-locally/) Debugging an esub by submitting real jobs is slow and fills the queue with test jobs.
 - [Validate the output of an LSF elim before installing it](/lsf-scripts/check-elim-output/) An elim with a malformed report line is ignored without much explanation, and the resource simply never appears in lsload.

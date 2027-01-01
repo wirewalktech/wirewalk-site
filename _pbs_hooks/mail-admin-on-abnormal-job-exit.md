@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download mail-admin-on-abnormal-job-exit.py](/assets/pbs-hooks/mail-admin-on-abnormal-job-exit.py){: .download-link} 78 lines, Python 3.
+[Download mail-admin-on-abnormal-job-exit.py](/assets/pbs-hooks/mail-admin-on-abnormal-job-exit.py){: .download-link} 77 lines, Python 3.
 
 ```python
 # mail-admin-on-abnormal-job-exit.py - Mail admins when PBS jobs end with system-level errors
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: jobobit
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import time
@@ -136,10 +135,6 @@ qmgr -c "set hook mail_admin_on_abnormal_job_exit event = jobobit"
 qmgr -c "import hook mail_admin_on_abnormal_job_exit application/x-python default mail-admin-on-abnormal-job-exit.py"
 qmgr -c "set hook mail_admin_on_abnormal_job_exit enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

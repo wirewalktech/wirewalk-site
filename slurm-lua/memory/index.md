@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Memory requests"
 seo_title: "Slurm memory requests: 18 scripts"
-description: "Require, cap and default memory requests, and catch the common per-CPU versus per-node mistakes. "
+description: "Require, cap and default memory requests, and catch the common per-CPU versus per-node mistakes. 18 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/memory/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Require, cap and default memory requests, and catch the common per-CPU versus per-node mistakes."
 no_contact: true
 ---
-18 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+18 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a memory request on every Slurm job](/slurm-lua/require-memory-request/) Reject jobs that give neither --mem nor --mem-per-cpu (nor --mem-per-gpu).
 - [Cap memory per CPU on Slurm jobs](/slurm-lua/cap-mem-per-cpu/) Reject --mem-per-cpu values above what a core's share of node memory is.

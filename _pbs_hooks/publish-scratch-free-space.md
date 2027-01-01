@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download publish-scratch-free-space.py](/assets/pbs-hooks/publish-scratch-free-space.py){: .download-link} 61 lines, Python 3.
+[Download publish-scratch-free-space.py](/assets/pbs-hooks/publish-scratch-free-space.py){: .download-link} 60 lines, Python 3.
 
 ```python
 # publish-scratch-free-space.py - Publish free local scratch space as a PBS resource
@@ -46,7 +46,6 @@ related:
 # Hook event: exechost_periodic
 # Needs site-defined custom resource(s): local_scratch_free
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -122,10 +121,6 @@ qmgr -c "set hook publish_scratch_free_space freq = 300"
 qmgr -c "import hook publish_scratch_free_space application/x-python default publish-scratch-free-space.py"
 qmgr -c "set hook publish_scratch_free_space enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

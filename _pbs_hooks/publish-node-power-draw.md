@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download publish-node-power-draw.py](/assets/pbs-hooks/publish-node-power-draw.py){: .download-link} 68 lines, Python 3.
+[Download publish-node-power-draw.py](/assets/pbs-hooks/publish-node-power-draw.py){: .download-link} 67 lines, Python 3.
 
 ```python
 # publish-node-power-draw.py - Publish each PBS node's power draw as a resource
@@ -45,7 +45,6 @@ related:
 # Hook event: exechost_periodic
 # Needs site-defined custom resource(s): node_power_w
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import glob
 import time
@@ -127,10 +126,6 @@ qmgr -c "set hook publish_node_power_draw freq = 120"
 qmgr -c "import hook publish_node_power_draw application/x-python default publish-node-power-draw.py"
 qmgr -c "set hook publish_node_power_draw enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

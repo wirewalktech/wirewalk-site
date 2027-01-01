@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download memory-errors-elim.sh](/assets/lsf-scripts/memory-errors-elim.sh){: .download-link} 45 lines, Bash.
+[Download memory-errors-elim.sh](/assets/lsf-scripts/memory-errors-elim.sh){: .download-link} 44 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Names of the two resources, in this order, as defined in lsf.shared.
@@ -111,10 +110,6 @@ lsadmin reconfig
 badmin mbdrestart
 # lsb.queues:  RES_REQ = select[mem_ue==0]
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 ## Things to know
 

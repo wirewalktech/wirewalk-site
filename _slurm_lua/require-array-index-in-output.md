@@ -32,7 +32,7 @@ This is a `job_submit/lua` script. slurmctld calls `slurm_job_submit()` for ever
 
 ## The script
 
-[Download require-array-index-in-output.lua](/assets/slurm-lua/require-array-index-in-output.lua){: .download-link} 43 lines, Lua 5.1 to 5.4.
+[Download require-array-index-in-output.lua](/assets/slurm-lua/require-array-index-in-output.lua){: .download-link} 42 lines, Lua 5.1 to 5.4.
 
 ```lua
 --[[
@@ -47,8 +47,7 @@ This is a `job_submit/lua` script. slurmctld calls `slurm_job_submit()` for ever
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/require-array-index-in-output/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -97,9 +96,9 @@ Edit these at the top of the script.
 
 Slurm loads one `job_submit.lua`. To run this rule together with others, keep each in its own file and use the [rule chain loader](/slurm-lua/job-submit-chain/).
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
@@ -107,8 +106,6 @@ These are the cases the script is tested against. Each row was run, not written 
 | array_inx = "1-10"; std_out = "out-%A_%a.log" | accepted |
 | array_inx = "1-10" | accepted |
 | std_out = "out.log" | accepted |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 4 specific cases, listed above, plus generic smoke requests. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

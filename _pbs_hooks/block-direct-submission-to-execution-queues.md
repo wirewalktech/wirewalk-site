@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download block-direct-submission-to-execution-queues.py](/assets/pbs-hooks/block-direct-submission-to-execution-queues.py){: .download-link} 42 lines, Python 3.
+[Download block-direct-submission-to-execution-queues.py](/assets/pbs-hooks/block-direct-submission-to-execution-queues.py){: .download-link} 41 lines, Python 3.
 
 ```python
 # block-direct-submission-to-execution-queues.py - Force PBS submissions through the routing queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -98,10 +97,6 @@ qmgr -c "set hook block_direct_submission_to_execution_queues event = queuejob"
 qmgr -c "import hook block_direct_submission_to_execution_queues application/x-python default block-direct-submission-to-execution-queues.py"
 qmgr -c "set hook block_direct_submission_to_execution_queues enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

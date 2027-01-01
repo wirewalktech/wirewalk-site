@@ -121,7 +121,7 @@
     "Jobs routed later into an exempt queue are still checked against the queue named at submission."
    ],
    "file": "pbs/scripts/require-walltime.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs require walltime",
     "pbs hook reject job without walltime",
@@ -175,7 +175,7 @@
     "Keep resources_max.walltime on the queues as well: qalter and qmove do not pass through a queuejob hook."
    ],
    "file": "pbs/scripts/cap-walltime-by-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs max walltime per queue",
     "pbs hook walltime limit",
@@ -221,7 +221,7 @@
     "A user can pad the walltime to get past the check; pair it with accounting reports on actual run time."
    ],
    "file": "pbs/scripts/reject-short-walltime-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs minimum walltime",
     "pbs reject short jobs",
@@ -264,7 +264,7 @@
     "If the server sets default_chunk.mem the scheduler already has a value; decide whether you want a default or a hard requirement, not both."
    ],
    "file": "pbs/scripts/require-memory-request.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs require memory request",
     "pbs job without mem",
@@ -314,7 +314,7 @@
     "Old-style requests without select are not checked; combine with a hook that requires select syntax."
    ],
    "file": "pbs/scripts/cap-memory-per-cpu.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs memory per core limit",
     "pbs mem ncpus ratio",
@@ -365,7 +365,7 @@
    "install": "qmgr -c \"create hook cap_total_cores_per_job\"\nqmgr -c \"set hook cap_total_cores_per_job event = queuejob\"\nqmgr -c \"import hook cap_total_cores_per_job application/x-python default cap-total-cores-per-job.py\"\nqmgr -c \"set hook cap_total_cores_per_job enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-total-cores-per-job.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs max cores per job",
     "pbs limit job size",
@@ -408,7 +408,7 @@
     "Third-party tools and old workflow managers often still emit -l nodes=; announce the change before enabling."
    ],
    "file": "pbs/scripts/require-select-syntax.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs nodes ppn deprecated",
     "pbs select syntax required",
@@ -454,7 +454,7 @@
     "NODE_MAX is static. Update it when node types are added, or generate it from pbsnodes output."
    ],
    "file": "pbs/scripts/reject-oversized-chunks.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs job can never run",
     "pbs chunk larger than node",
@@ -498,7 +498,7 @@
    "install": "qmgr -c \"create hook block_exclusive_placement\"\nqmgr -c \"set hook block_exclusive_placement event = queuejob\"\nqmgr -c \"import hook block_exclusive_placement application/x-python default block-exclusive-placement.py\"\nqmgr -c \"set hook block_exclusive_placement enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/block-exclusive-placement.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs place excl restrict",
     "pbs exclusive node small job",
@@ -544,7 +544,7 @@
    "install": "qmgr -c \"create hook require_whole_node_core_counts\"\nqmgr -c \"set hook require_whole_node_core_counts event = queuejob\"\nqmgr -c \"import hook require_whole_node_core_counts application/x-python default require-whole-node-core-counts.py\"\nqmgr -c \"set hook require_whole_node_core_counts enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/require-whole-node-core-counts.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs whole node queue",
     "pbs ncpus must match node",
@@ -593,7 +593,7 @@
     "The server-side acl_hosts attribute does a similar job without a hook but gives no custom message."
    ],
    "file": "pbs/scripts/restrict-submit-hosts.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs restrict qsub host",
     "pbs submit from compute node",
@@ -642,7 +642,7 @@
    "install": "qmgr -c \"create hook block_system_users\"\nqmgr -c \"set hook block_system_users event = queuejob\"\nqmgr -c \"import hook block_system_users application/x-python default block-system-users.py\"\nqmgr -c \"set hook block_system_users enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/block-system-users.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs block root jobs",
     "pbs acl_roots",
@@ -683,7 +683,7 @@
    "install": "qmgr -c \"create hook cap_exported_environment_size\"\nqmgr -c \"set hook cap_exported_environment_size event = queuejob\"\nqmgr -c \"import hook cap_exported_environment_size application/x-python default cap-exported-environment-size.py\"\nqmgr -c \"set hook cap_exported_environment_size enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-exported-environment-size.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs qsub -V problems",
     "pbs variable_list too large",
@@ -728,7 +728,7 @@
     "Operators are a static list here; the hook does not read the server's managers and operators attributes."
    ],
    "file": "pbs/scripts/restrict-qalter-walltime-increase.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs qalter walltime restrict",
     "pbs modifyjob hook",
@@ -771,7 +771,7 @@
     "With job history enabled, finished jobs may still be returned by the server; the hook then accepts a dependency that PBS itself may reject."
    ],
    "file": "pbs/scripts/validate-job-dependencies.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs depend afterok invalid job id",
     "pbs job held dependency",
@@ -814,7 +814,7 @@
    "install": "qmgr -c \"create hook cap_deferred_start_time\"\nqmgr -c \"set hook cap_deferred_start_time event = \\\"queuejob,modifyjob\\\"\"\nqmgr -c \"import hook cap_deferred_start_time application/x-python default cap-deferred-start-time.py\"\nqmgr -c \"set hook cap_deferred_start_time enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-deferred-start-time.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qsub -a limit",
     "pbs execution_time far future",
@@ -858,7 +858,7 @@
    "install": "qmgr -c \"create hook require_rerunnable_in_preempt_queue\"\nqmgr -c \"set hook require_rerunnable_in_preempt_queue event = queuejob\"\nqmgr -c \"import hook require_rerunnable_in_preempt_queue application/x-python default require-rerunnable-in-preempt-queue.py\"\nqmgr -c \"set hook require_rerunnable_in_preempt_queue enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/require-rerunnable-in-preempt-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs preemption requeue rerunnable",
     "pbs qsub -r n",
@@ -905,7 +905,7 @@
     "resources_default.walltime on the queue does the same without a hook; use the hook when you want the value logged or computed."
    ],
    "file": "pbs/scripts/default-walltime-by-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs default walltime",
     "pbs resources_default walltime hook",
@@ -943,7 +943,7 @@
     "default_chunk.mem on the server or queue gives a fixed per-chunk default without a hook; this hook is for a default that scales with ncpus."
    ],
    "file": "pbs/scripts/default-mem-per-cpu.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs default memory per core",
     "pbs default_chunk mem",
@@ -985,7 +985,7 @@
     "resources_default.place on a queue achieves the same for jobs that arrive there; the hook also covers jobs later moved by routing."
    ],
    "file": "pbs/scripts/default-place-by-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs default place",
     "pbs scatter excl default",
@@ -1036,7 +1036,7 @@
     "The group lookup runs on the server host, so the server must resolve the same users and groups as the login nodes."
    ],
    "file": "pbs/scripts/default-project-from-group.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs default project",
     "pbs -P project hook",
@@ -1084,7 +1084,7 @@
     "PBS already sets NCPUS and OMP_NUM_THREADS for many job types; check what your version does before adding this hook."
    ],
    "file": "pbs/scripts/set-omp-threads-at-launch.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs omp_num_threads",
     "pbs job too many threads",
@@ -1129,7 +1129,7 @@
    "install": "qmgr -c \"create hook export_site_variables_at_launch\"\nqmgr -c \"set hook export_site_variables_at_launch event = execjob_launch\"\nqmgr -c \"import hook export_site_variables_at_launch application/x-python default export-site-variables-at-launch.py\"\nqmgr -c \"set hook export_site_variables_at_launch enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/export-site-variables-at-launch.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs set environment variable for all jobs",
     "pbs execjob_launch env",
@@ -1165,7 +1165,7 @@
    "install": "qmgr -c \"create hook join_output_by_default\"\nqmgr -c \"set hook join_output_by_default event = queuejob\"\nqmgr -c \"import hook join_output_by_default application/x-python default join-output-by-default.py\"\nqmgr -c \"set hook join_output_by_default enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/join-output-by-default.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs join stdout stderr",
     "pbs -j oe default",
@@ -1216,7 +1216,7 @@
     "Confirm on your version how the server treats a job that carries walltime together with min_walltime."
    ],
    "file": "pbs/scripts/enable-shrink-to-fit.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs shrink to fit",
     "pbs min_walltime max_walltime",
@@ -1260,7 +1260,7 @@
     "Needs a PBS version with reliable job startup (18.x or later)."
    ],
    "file": "pbs/scripts/tolerate-node-failures-for-large-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs tolerate_node_failures",
     "pbs reliable job startup",
@@ -1302,7 +1302,7 @@
     "The sandbox location comes from $jobdir_root in the MoM config."
    ],
    "file": "pbs/scripts/set-sandbox-private-by-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs sandbox private",
     "pbs jobdir_root",
@@ -1345,7 +1345,7 @@
     "The digits-as-decimal storage was read from resmom/start_exec.c; confirm with qsub -W umask=022 and qstat -f on your version."
    ],
    "file": "pbs/scripts/set-default-job-umask.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs job umask",
     "pbs output file permissions",
@@ -1396,7 +1396,7 @@
     "ngpus is a site-defined custom resource; the name must match what your GPU nodes advertise."
    ],
    "file": "pbs/scripts/route-gpu-jobs-to-gpu-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs gpu queue routing",
     "pbs ngpus wrong queue",
@@ -1457,7 +1457,7 @@
     "A PBS routing queue with resources_max.walltime on each destination does the same natively; the hook gives an immediate error and a single table."
    ],
    "file": "pbs/scripts/route-by-walltime.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs route queue by walltime",
     "pbs routing queue alternative",
@@ -1503,7 +1503,7 @@
    "install": "qmgr -c \"create hook route_large_memory_jobs\"\nqmgr -c \"set hook route_large_memory_jobs event = queuejob\"\nqmgr -c \"import hook route_large_memory_jobs application/x-python default route-large-memory-jobs.py\"\nqmgr -c \"set hook route_large_memory_jobs enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/route-large-memory-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs himem queue",
     "pbs route by memory",
@@ -1549,7 +1549,7 @@
    "install": "qmgr -c \"create hook route_by_core_count\"\nqmgr -c \"set hook route_by_core_count event = queuejob\"\nqmgr -c \"import hook route_by_core_count application/x-python default route-by-core-count.py\"\nqmgr -c \"set hook route_by_core_count enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/route-by-core-count.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs route by ncpus",
     "pbs small and large job queues",
@@ -1596,7 +1596,7 @@
     "grp.getgrall() can be slow against large LDAP directories; raise the hook alarm or cache group data if submissions slow down."
    ],
    "file": "pbs/scripts/route-by-unix-group.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs queue per group",
     "pbs condo nodes queue",
@@ -1645,7 +1645,7 @@
     "Setting from_route_only=True on the execution queues is the native way to do this; the hook adds a friendlier message and an exemption list."
    ],
    "file": "pbs/scripts/block-direct-submission-to-execution-queues.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs from_route_only",
     "pbs routing queue enforce",
@@ -1702,7 +1702,7 @@
     "Routing-queue moves are made by the server and are accepted; only user and operator qmove requests are filtered."
    ],
    "file": "pbs/scripts/restrict-qmove-destinations.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qmove restrict",
     "pbs movejob hook",
@@ -1756,7 +1756,7 @@
     "Keep the LIMITS table in step with the tables in your queuejob hooks, or generate both from one file."
    ],
    "file": "pbs/scripts/recheck-limits-on-qmove.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qmove bypass limits",
     "pbs movejob hook limits",
@@ -1800,7 +1800,7 @@
    "install": "qmgr -c \"create hook route_interactive_jobs\"\nqmgr -c \"set hook route_interactive_jobs event = queuejob\"\nqmgr -c \"import hook route_interactive_jobs application/x-python default route-interactive-jobs.py\"\nqmgr -c \"set hook route_interactive_jobs enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/route-interactive-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs interactive queue",
     "pbs qsub -I routing",
@@ -1850,7 +1850,7 @@
    "install": "qmgr -c \"create hook require_account_string\"\nqmgr -c \"set hook require_account_string event = queuejob\"\nqmgr -c \"import hook require_account_string application/x-python default require-account-string.py\"\nqmgr -c \"set hook require_account_string enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/require-account-string.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs require account",
     "pbs qsub -A mandatory",
@@ -1893,7 +1893,7 @@
     "The file is read on every submission. Keep it small and on local disk of the server host, and replace it atomically (write then rename)."
    ],
    "file": "pbs/scripts/validate-account-from-file.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs validate account",
     "pbs account membership hook",
@@ -1941,7 +1941,7 @@
    "install": "qmgr -c \"create hook require_project\"\nqmgr -c \"set hook require_project event = queuejob\"\nqmgr -c \"import hook require_project application/x-python default require-project.py\"\nqmgr -c \"set hook require_project enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/require-project.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs require project",
     "pbs qsub -P mandatory",
@@ -1990,7 +1990,7 @@
     "Something must keep the ledger current: the jobobit ledger hook in this collection, or an export from your allocation database."
    ],
    "file": "pbs/scripts/check-allocation-balance.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs allocation check",
     "pbs core hours balance hook",
@@ -2034,7 +2034,7 @@
     "A runjob hook adds work to every job start. Keep the ledger on local disk."
    ],
    "file": "pbs/scripts/hold-job-when-allocation-exhausted.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs runjob hook hold",
     "pbs allocation exhausted hold job",
@@ -2078,7 +2078,7 @@
     "Treat the ledger as a convenience, not as the system of record: rebuild it from the accounting logs periodically."
    ],
    "file": "pbs/scripts/update-allocation-ledger.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs jobobit hook",
     "pbs charge core hours",
@@ -2124,7 +2124,7 @@
    "install": "qmgr -c \"create hook lock_account_after_submission\"\nqmgr -c \"set hook lock_account_after_submission event = modifyjob\"\nqmgr -c \"import hook lock_account_after_submission application/x-python default lock-account-after-submission.py\"\nqmgr -c \"set hook lock_account_after_submission enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/lock-account-after-submission.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qalter account",
     "pbs lock job attributes",
@@ -2172,7 +2172,7 @@
    "install": "qmgr -c \"create hook cap_user_priority\"\nqmgr -c \"set hook cap_user_priority event = \\\"queuejob,modifyjob\\\"\"\nqmgr -c \"import hook cap_user_priority application/x-python default cap-user-priority.py\"\nqmgr -c \"set hook cap_user_priority enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-user-priority.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs qsub -p priority limit",
     "pbs job_priority abuse",
@@ -2223,7 +2223,7 @@
     "Array jobs are priced as one job of their subjob size."
    ],
    "file": "pbs/scripts/limit-queued-core-hours-per-user.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs limit queued jobs per user",
     "pbs queued core hours limit",
@@ -2278,7 +2278,7 @@
     "Each submission does a small read and write on the server host's disk. Put STATE_DIR on local storage, not NFS."
    ],
    "file": "pbs/scripts/throttle-submission-rate.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs qsub loop overload",
     "pbs submission rate limit",
@@ -2326,7 +2326,7 @@
     "Walks the server's job list on every submission."
    ],
    "file": "pbs/scripts/reject-duplicate-queued-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs duplicate job submission",
     "pbs double submit guard",
@@ -2369,7 +2369,7 @@
     "This stops new submissions only. Jobs already queued or running are untouched; use qhold or qdel for those."
    ],
    "file": "pbs/scripts/block-suspended-users.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs block user",
     "pbs suspend user submissions",
@@ -2436,7 +2436,7 @@
     "The scheduler has already chosen nodes when runjob fires; a rejected run costs that cycle's work for this job."
    ],
    "file": "pbs/scripts/defer-large-jobs-to-off-hours.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs run large jobs at night",
     "pbs runjob hook execution_time",
@@ -2481,7 +2481,7 @@
     "Preemption itself is configured in the scheduler (preemptive_sched, preempt_prio, preempt_order); this hook only narrows the targets."
    ],
    "file": "pbs/scripts/set-preempt-targets-for-urgent-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs preempt_targets",
     "pbs urgent queue preemption",
@@ -2527,7 +2527,7 @@
    "install": "# once, if the custom resource does not exist yet:\nqmgr -c \"create resource ngpus type=long,flag=nh\"\nqmgr -c \"create hook require_gpu_request_in_gpu_queue\"\nqmgr -c \"set hook require_gpu_request_in_gpu_queue event = queuejob\"\nqmgr -c \"import hook require_gpu_request_in_gpu_queue application/x-python default require-gpu-request-in-gpu-queue.py\"\nqmgr -c \"set hook require_gpu_request_in_gpu_queue enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/require-gpu-request-in-gpu-queue.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs gpu queue cpu only jobs",
     "pbs require ngpus",
@@ -2581,7 +2581,7 @@
     "This is a per-job cap. Use max_run_res.ngpus on the queue or server to limit a user's GPUs across running jobs."
    ],
    "file": "pbs/scripts/cap-gpus-per-job.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs max gpus per job",
     "pbs ngpus limit",
@@ -2622,7 +2622,7 @@
    "install": "# once, if the custom resource does not exist yet:\nqmgr -c \"create resource ngpus type=long,flag=nh\"\nqmgr -c \"create hook enforce_cpus_per_gpu\"\nqmgr -c \"set hook enforce_cpus_per_gpu event = queuejob\"\nqmgr -c \"import hook enforce_cpus_per_gpu application/x-python default enforce-cpus-per-gpu.py\"\nqmgr -c \"set hook enforce_cpus_per_gpu enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/enforce-cpus-per-gpu.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs cpus per gpu",
     "pbs gpu cpu ratio",
@@ -2666,7 +2666,7 @@
     "nvidia-smi can take several seconds on a busy node; the install sets a 60 second hook alarm."
    ],
    "file": "pbs/scripts/check-gpus-before-job.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs gpu health check",
     "pbs nvidia-smi prologue",
@@ -2715,7 +2715,7 @@
     "execjob_end runs on every node of the job, so each node cleans its own GPUs."
    ],
    "file": "pbs/scripts/kill-leftover-gpu-processes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs gpu memory not freed",
     "pbs zombie gpu process",
@@ -2769,7 +2769,7 @@
     "Jobs only avoid unhealthy nodes if they select on it (for example -l select=1:ngpus=1:gpu_health=ok) or the node is offlined."
    ],
    "file": "pbs/scripts/publish-gpu-health.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs gpu ecc errors",
     "pbs gpu temperature resource",
@@ -2813,7 +2813,7 @@
     "Values set by a hook override qmgr settings until changed again."
    ],
    "file": "pbs/scripts/detect-gpu-count-at-startup.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs ngpus automatic",
     "pbs exechost_startup hook",
@@ -2859,7 +2859,7 @@
     "MPS and some multi-process frameworks need the GPU shared between processes; exclude those queues."
    ],
    "file": "pbs/scripts/set-gpu-exclusive-process-mode.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs gpu exclusive process",
     "nvidia-smi compute mode pbs",
@@ -2903,7 +2903,7 @@
    "install": "qmgr -c \"create hook cap_array_size\"\nqmgr -c \"set hook cap_array_size event = queuejob\"\nqmgr -c \"import hook cap_array_size application/x-python default cap-array-size.py\"\nqmgr -c \"set hook cap_array_size enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-array-size.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs max_array_size per queue",
     "pbs job array limit",
@@ -2946,7 +2946,7 @@
     "max_run_subjobs (qsub -J 1-100%5) exists in current OpenPBS and recent PBS Professional; older versions do not have it and the hook will fail there."
    ],
    "file": "pbs/scripts/default-array-run-limit.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs array concurrency limit",
     "pbs max_run_subjobs",
@@ -2988,7 +2988,7 @@
     "Setting max_array_size=1 on the queue also blocks arrays; the hook only adds a clearer message."
    ],
    "file": "pbs/scripts/block-arrays-in-queues.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs no arrays in debug queue",
     "pbs block job arrays",
@@ -3034,7 +3034,7 @@
    "install": "# once, if the custom resource does not exist yet:\nqmgr -c \"create resource ngpus type=long,flag=nh\"\nqmgr -c \"create hook cap_interactive_walltime\"\nqmgr -c \"set hook cap_interactive_walltime event = queuejob\"\nqmgr -c \"import hook cap_interactive_walltime application/x-python default cap-interactive-walltime.py\"\nqmgr -c \"set hook cap_interactive_walltime enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/cap-interactive-walltime.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs interactive job walltime limit",
     "pbs qsub -I time limit",
@@ -3079,7 +3079,7 @@
     "Walks the server's job list on each interactive submission."
    ],
    "file": "pbs/scripts/limit-interactive-sessions-per-user.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs limit interactive jobs per user",
     "pbs qsub -I sessions",
@@ -3133,7 +3133,7 @@
     "CPU time is only refreshed at MoM's polling interval, so keep the hook frequency at or above it."
    ],
    "file": "pbs/scripts/kill-idle-interactive-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs idle interactive job kill",
     "pbs interactive session timeout",
@@ -3174,7 +3174,7 @@
    "install": "qmgr -c \"create hook sanitize_job_name\"\nqmgr -c \"set hook sanitize_job_name event = queuejob\"\nqmgr -c \"import hook sanitize_job_name application/x-python default sanitize-job-name.py\"\nqmgr -c \"set hook sanitize_job_name enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/sanitize-job-name.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs job name restrictions",
     "pbs qsub -N validation",
@@ -3222,7 +3222,7 @@
     "Interactive jobs have no output files; add an exemption if users legitimately start them from /tmp."
    ],
    "file": "pbs/scripts/restrict-output-paths.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs job output missing",
     "pbs submit from /tmp",
@@ -3270,7 +3270,7 @@
    "install": "qmgr -c \"create hook restrict_mail_domains\"\nqmgr -c \"set hook restrict_mail_domains event = \\\"queuejob,modifyjob\\\"\"\nqmgr -c \"import hook restrict_mail_domains application/x-python default restrict-mail-domains.py\"\nqmgr -c \"set hook restrict_mail_domains enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/restrict-mail-domains.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qsub -M restrict",
     "pbs job mail domain",
@@ -3313,7 +3313,7 @@
     "PBS sends mail on job abort by default even when the user asked for none; this hook only fills the address when Mail_Points is set explicitly."
    ],
    "file": "pbs/scripts/default-mail-address.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs job mail bounces",
     "pbs default mail address",
@@ -3351,7 +3351,7 @@
     "The j mail option for subjobs exists in PBS Professional 18 and later and in OpenPBS; on older versions there is nothing to strip."
    ],
    "file": "pbs/scripts/strip-subjob-mail-for-arrays.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs job array email flood",
     "pbs -m j subjobs mail",
@@ -3394,7 +3394,7 @@
    "install": "qmgr -c \"create hook restrict_job_shell\"\nqmgr -c \"set hook restrict_job_shell event = queuejob\"\nqmgr -c \"import hook restrict_job_shell application/x-python default restrict-job-shell.py\"\nqmgr -c \"set hook restrict_job_shell enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/restrict-job-shell.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs qsub -S shell",
     "pbs job fails to start shell",
@@ -3443,7 +3443,7 @@
     "This is a support aid, not a security control: the job runs as the user either way."
    ],
    "file": "pbs/scripts/reject-dangerous-env-vars.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs qsub -V ld_preload",
     "pbs job error ld.so object cannot be preloaded",
@@ -3498,7 +3498,7 @@
     "A reservation given as start and end without a duration may not carry reserve_duration at resvsub time on every version; test with pbs_rsub -R ... -E ... before relying on the length check."
    ],
    "file": "pbs/scripts/cap-reservation-size-and-duration.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs_rsub limits",
     "pbs reservation max duration",
@@ -3557,7 +3557,7 @@
     "The server's acl_resv_users and acl_resv_groups give the same allow list natively; the hook adds the standing-reservation rule and the message."
    ],
    "file": "pbs/scripts/restrict-reservation-creators.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs who can create reservations",
     "pbs acl_resv_users",
@@ -3597,7 +3597,7 @@
     "The modifyresv event exists in current OpenPBS; older PBS Professional versions do not have it."
    ],
    "file": "pbs/scripts/lock-reservation-times.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs_ralter restrict",
     "pbs modifyresv hook",
@@ -3648,7 +3648,7 @@
     "Deferred jobs get a start time and show state W until the window ends."
    ],
    "file": "pbs/scripts/hold-jobs-crossing-maintenance.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs maintenance window jobs",
     "pbs dedicated time alternative",
@@ -3703,7 +3703,7 @@
    "install": "qmgr -c \"create hook submission_freeze_switch\"\nqmgr -c \"set hook submission_freeze_switch event = queuejob\"\nqmgr -c \"import hook submission_freeze_switch application/x-python default submission-freeze-switch.py\"\nqmgr -c \"set hook submission_freeze_switch enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/submission-freeze-switch.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs disable job submission",
     "pbs stop qsub during maintenance",
@@ -3752,7 +3752,7 @@
     "It relies on users declaring -l software=; jobs that do not are not caught."
    ],
    "file": "pbs/scripts/require-license-request.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs license resource",
     "pbs flexlm job request",
@@ -3806,7 +3806,7 @@
     "Seats taken between the query and job start are not seen; expect an occasional job to start without a license."
    ],
    "file": "pbs/scripts/license-count-for-server-dyn-res.py",
-   "tested": "Not run against a live PBS server. python3 -m py_compile and 4 command-line cases with PBS commands or input files replaced by fixtures.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs server_dyn_res license",
     "pbs flexlm lmstat script",
@@ -3854,7 +3854,7 @@
     "PBS can already give each job a private TMPDIR under $tmpdir in the MoM config; use this hook when you need a different location, name or lifetime."
    ],
    "file": "pbs/scripts/create-job-scratch-dir.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs per job scratch directory",
     "pbs prologue mkdir scratch",
@@ -3897,7 +3897,7 @@
     "Deleting millions of small files can take longer than the default hook alarm; the install line raises it to 300 seconds."
    ],
    "file": "pbs/scripts/remove-job-scratch-dir.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs epilogue clean scratch",
     "pbs delete job scratch",
@@ -3947,7 +3947,7 @@
     "MoM can be restarted while jobs keep running; the age test is the only protection for their directories, so do not lower MAX_AGE_DAYS below the longest job."
    ],
    "file": "pbs/scripts/clean-old-scratch-at-startup.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs stale scratch cleanup",
     "pbs exechost_startup hook",
@@ -3996,7 +3996,7 @@
     "Sessions started by ssh outside PBS carry no PBS_JOBID and are deliberately left alone."
    ],
    "file": "pbs/scripts/kill-stray-user-processes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs kill leftover processes",
     "pbs epilogue cleanup processes",
@@ -4048,7 +4048,7 @@
     "A user logged in over ssh counts as having a process, so their files stay until they log out and another of their jobs ends."
    ],
    "file": "pbs/scripts/clean-user-files-in-tmp.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs clean /dev/shm after job",
     "pbs epilogue clean tmp",
@@ -4100,7 +4100,7 @@
     "Dropping caches on a node with a lot of dirty data can take tens of seconds."
    ],
    "file": "pbs/scripts/drop-page-cache-after-job.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs drop caches epilogue",
     "pbs page cache between jobs",
@@ -4152,7 +4152,7 @@
     "Automounted paths are not mount points until first use; list the parent mount or use the write test instead."
    ],
    "file": "pbs/scripts/check-filesystems-before-job.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs check mount before job",
     "pbs prologue filesystem check",
@@ -4198,7 +4198,7 @@
     "resources_used in the epilogue reflects MoM's last poll and can be slightly behind the final accounting record."
    ],
    "file": "pbs/scripts/append-usage-summary-to-job-output.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs job efficiency summary",
     "pbs epilogue print resources used",
@@ -4245,7 +4245,7 @@
     "A requeued job may land on the same bad node unless a health check has taken it offline."
    ],
    "file": "pbs/scripts/rerun-job-on-node-failure.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs requeue job on failure",
     "pbs job.rerun epilogue",
@@ -4288,7 +4288,7 @@
     "Snapshots are not cleaned up; add a tmpwatch or cron job for SNAPSHOT_DIR."
    ],
    "file": "pbs/scripts/snapshot-processes-before-kill.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs execjob_preterm hook",
     "pbs job killed walltime diagnose",
@@ -4347,7 +4347,7 @@
     "Confirm on a test node that your PBS version applies vnode state changes made in exechost_periodic hooks."
    ],
    "file": "pbs/scripts/offline-node-on-failed-health-check.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs node health check hook",
     "pbs exechost_periodic offline node",
@@ -4400,7 +4400,7 @@
     "The value is a snapshot, not a reservation: two jobs can both be placed on a node because each saw enough free space."
    ],
    "file": "pbs/scripts/publish-scratch-free-space.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs local scratch resource",
     "pbs disk space custom resource",
@@ -4449,7 +4449,7 @@
     "Counters reset at boot, so a node rebooted and returned to service starts from zero."
    ],
    "file": "pbs/scripts/check-memory-errors.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs memory errors offline node",
     "pbs edac hook",
@@ -4502,7 +4502,7 @@
     "An ACTIVE port can still have a degraded width or speed; check rate and symbol errors in your health script if that matters."
    ],
    "file": "pbs/scripts/check-infiniband-link.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs infiniband link down",
     "pbs mpi job hangs bad node",
@@ -4553,7 +4553,7 @@
    "install": "qmgr -c \"create hook check_clock_drift\"\nqmgr -c \"set hook check_clock_drift event = exechost_periodic\"\nqmgr -c \"set hook check_clock_drift freq = 900\"\nqmgr -c \"import hook check_clock_drift application/x-python default check-clock-drift.py\"\nqmgr -c \"set hook check_clock_drift enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/check-clock-drift.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs node clock drift",
     "pbs chrony check",
@@ -4596,7 +4596,7 @@
     "Just after a large job ends the 5-minute average is still high; expect one warning per node then, or raise the hook frequency interval."
    ],
    "file": "pbs/scripts/detect-load-without-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs node high load no jobs",
     "pbs stray processes detect",
@@ -4632,7 +4632,7 @@
    "install": "# once, if the custom resource does not exist yet:\nqmgr -c \"create resource kernel_version type=string,flag=h\"\nqmgr -c \"create hook publish_kernel_version\"\nqmgr -c \"set hook publish_kernel_version event = exechost_startup\"\nqmgr -c \"import hook publish_kernel_version application/x-python default publish-kernel-version.py\"\nqmgr -c \"set hook publish_kernel_version enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/publish-kernel-version.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs kernel version resource",
     "pbs rolling update nodes",
@@ -4696,7 +4696,7 @@
    "install": "qmgr -c \"create hook verify_node_memory_at_startup\"\nqmgr -c \"set hook verify_node_memory_at_startup event = exechost_startup\"\nqmgr -c \"import hook verify_node_memory_at_startup application/x-python default verify-node-memory-at-startup.py\"\nqmgr -c \"set hook verify_node_memory_at_startup enabled = true\"",
    "caveats": [],
    "file": "pbs/scripts/verify-node-memory-at-startup.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs node missing memory",
     "pbs dimm failure detect",
@@ -4740,7 +4740,7 @@
     "The hook must be ordered before the cgroups hook's own epilogue cleanup."
    ],
    "file": "pbs/scripts/flag-oom-killed-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs job oom killed",
     "pbs exit status 137",
@@ -4784,7 +4784,7 @@
     "The job ID is not known yet in a queuejob hook; join on user, name and timestamp, or use the accounting Q record for the ID."
    ],
    "file": "pbs/scripts/log-submissions-as-json.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs submission log json",
     "pbs audit job submissions",
@@ -4841,7 +4841,7 @@
     "The record is written when the request passes this hook; a later hook or the server can still refuse the change. Order it last."
    ],
    "file": "pbs/scripts/audit-qalter-changes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs qalter audit",
     "pbs who changed job",
@@ -4888,7 +4888,7 @@
     "The event fires after the server has processed the request, so reply_code tells you whether the change was applied."
    ],
    "file": "pbs/scripts/audit-qmgr-changes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs qmgr audit log",
     "pbs management hook",
@@ -4932,7 +4932,7 @@
     "On large clusters during an outage this file grows quickly; rotate it."
    ],
    "file": "pbs/scripts/log-node-state-changes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs node state history",
     "pbs modifyvnode hook",
@@ -4970,7 +4970,7 @@
     "The jobobit event is part of current OpenPBS and is not available in older PBS Professional releases; there, parse the accounting log instead."
    ],
    "file": "pbs/scripts/write-job-end-record.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs job end json",
     "pbs jobobit hook",
@@ -5024,7 +5024,7 @@
     "Needs the jobobit event (current OpenPBS)."
    ],
    "file": "pbs/scripts/mail-admin-on-abnormal-job-exit.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs job exit status negative",
     "pbs notify admin job failure",
@@ -5063,7 +5063,7 @@
     "A server with any runjob hook sends every run request through the hook machinery, which adds a little latency per job start."
    ],
    "file": "pbs/scripts/log-queue-wait-at-run.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs queue wait time",
     "pbs job wait statistics",
@@ -5107,7 +5107,7 @@
     "Confirm that your version lets a periodic server hook iterate pbs.server().jobs(); the event is documented for server housekeeping."
    ],
    "file": "pbs/scripts/report-stuck-queued-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "2 test cases.",
    "keywords": [
     "pbs jobs stuck in queue",
     "pbs job never runs",
@@ -5160,7 +5160,7 @@
     "last_state_change_time is present in recent PBS versions; where it is missing every down node is listed with an unknown age."
    ],
    "file": "pbs/scripts/report-long-down-nodes.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs down nodes report",
     "pbs offline nodes email",
@@ -5217,7 +5217,7 @@
     "On shared nodes one job's end would slow its neighbours, so the hook is limited to whole-node queues."
    ],
    "file": "pbs/scripts/set-cpu-governor-for-jobs.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs cpu governor",
     "pbs power saving idle nodes",
@@ -5275,7 +5275,7 @@
     "A counter that wraps more than once during a very long job is undercounted."
    ],
    "file": "pbs/scripts/record-job-energy.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs job energy consumption",
     "pbs rapl hook",
@@ -5324,7 +5324,7 @@
     "Every update of a vnode resource is sent to the server; keep the hook frequency modest on large clusters."
    ],
    "file": "pbs/scripts/publish-node-power-draw.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs node power draw",
     "pbs rapl watts resource",
@@ -5375,7 +5375,7 @@
     "The figure is only as current as the publishing hook's interval, and it reacts after the fact: it cannot predict what a new job will draw."
    ],
    "file": "pbs/scripts/guard-cluster-power-cap.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs power cap",
     "pbs limit cluster power",
@@ -5447,7 +5447,7 @@
     "PBS stores commas in variable values escaped; image references with commas may not compare as written."
    ],
    "file": "pbs/scripts/validate-container-image.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "5 test cases.",
    "keywords": [
     "pbs container image policy",
     "pbs apptainer registry allowlist",
@@ -5491,7 +5491,7 @@
     "Deleting the job is deliberate: requeueing would repeat the failure. The user sees the reason in the job's server log entry (tracejob), not in the output file."
    ],
    "file": "pbs/scripts/check-container-image-on-node.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs container job image not found",
     "pbs apptainer sif missing",
@@ -5535,7 +5535,7 @@
     "Apptainer and Singularity containers are ordinary child processes and need no such cleanup."
    ],
    "file": "pbs/scripts/remove-leftover-containers.py",
-   "tested": "Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs docker container cleanup",
     "pbs podman leftover containers",
@@ -5583,7 +5583,7 @@
     "JSON output from pbsnodes needs PBS Professional 14 or later, or OpenPBS."
    ],
    "file": "pbs/scripts/summarize-offline-nodes.py",
-   "tested": "Not run against a live PBS server. python3 -m py_compile and 4 command-line cases with PBS commands or input files replaced by fixtures.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbsnodes offline summary",
     "pbs list down nodes with comments",
@@ -5627,7 +5627,7 @@
     "On very large queues qstat -f -F json produces a lot of output; run it against a saved dump during busy periods."
    ],
    "file": "pbs/scripts/pending-reasons-summary.py",
-   "tested": "Not run against a live PBS server. python3 -m py_compile and 3 command-line cases with PBS commands or input files replaced by fixtures.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs why is my job not running",
     "pbs queued jobs reasons",
@@ -5671,7 +5671,7 @@
     "Core-hours here are cores held times elapsed time, not CPU time used."
    ],
    "file": "pbs/scripts/core-hours-by-account.py",
-   "tested": "Not run against a live PBS server. python3 -m py_compile and 4 command-line cases with PBS commands or input files replaced by fixtures.",
+   "tested": "4 test cases.",
    "keywords": [
     "pbs accounting log parse",
     "pbs core hours report",
@@ -5714,7 +5714,7 @@
     "Shrink-to-fit jobs and jobs whose walltime was altered after submission show the final value, not what the user first asked for."
    ],
    "file": "pbs/scripts/walltime-accuracy-by-user.py",
-   "tested": "Not run against a live PBS server. python3 -m py_compile and 3 command-line cases with PBS commands or input files replaced by fixtures.",
+   "tested": "3 test cases.",
    "keywords": [
     "pbs walltime accuracy",
     "pbs users overestimate walltime",

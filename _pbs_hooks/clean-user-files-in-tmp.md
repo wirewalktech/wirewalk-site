@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download clean-user-files-in-tmp.py](/assets/pbs-hooks/clean-user-files-in-tmp.py){: .download-link} 83 lines, Python 3.
+[Download clean-user-files-in-tmp.py](/assets/pbs-hooks/clean-user-files-in-tmp.py){: .download-link} 82 lines, Python 3.
 
 ```python
 # clean-user-files-in-tmp.py - Clean a user's /tmp and /dev/shm files after PBS jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pwd
@@ -141,10 +140,6 @@ qmgr -c "set hook clean_user_files_in_tmp alarm = 120"
 qmgr -c "import hook clean_user_files_in_tmp application/x-python default clean-user-files-in-tmp.py"
 qmgr -c "set hook clean_user_files_in_tmp enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

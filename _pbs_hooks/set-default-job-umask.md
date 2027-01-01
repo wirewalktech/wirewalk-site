@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-default-job-umask.py](/assets/pbs-hooks/set-default-job-umask.py){: .download-link} 42 lines, Python 3.
+[Download set-default-job-umask.py](/assets/pbs-hooks/set-default-job-umask.py){: .download-link} 41 lines, Python 3.
 
 ```python
 # set-default-job-umask.py - Set a site umask for PBS job output files
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -98,10 +97,6 @@ qmgr -c "set hook set_default_job_umask event = queuejob"
 qmgr -c "import hook set_default_job_umask application/x-python default set-default-job-umask.py"
 qmgr -c "set hook set_default_job_umask enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

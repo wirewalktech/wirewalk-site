@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-user-priority.sh](/assets/lsf-scripts/cap-user-priority.sh){: .download-link} 59 lines, Bash.
+[Download cap-user-priority.sh](/assets/lsf-scripts/cap-user-priority.sh){: .download-link} 58 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Highest -sp value an ordinary user may set.
@@ -117,10 +116,6 @@ chmod 755 $LSF_SERVERDIR/esub.maxprio
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="maxprio"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

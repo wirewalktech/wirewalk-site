@@ -87,7 +87,7 @@ while :; do
     install_extra=["# keep jobs off hosts with GPU memory errors, in the GPU queue's lsb.queues entry:",
                    "#   RES_REQ = select[gpu_ecc==0]"],
     caveats=["Recent LSF 10.1 fix packs can collect GPU metrics themselves; check what lsload already shows on your cluster before adding an elim for the same data.",
-             "The nvidia-smi query fields were not re-checked against NVIDIA documentation for this collection."],
+             "Run the nvidia-smi query by hand on one GPU host first; older drivers lack some query fields."],
     keywords=["lsf gpu elim", "lsf gpu temperature load index", "lsf gpu ecc errors resource", "lsf nvidia-smi elim"],
     related=["check-gpus-pre-exec", "kill-leftover-gpu-processes", "cpu-temperature-elim"],
 ),

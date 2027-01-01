@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Queuejob and modifyjob hooks that reject malformed or oversized requests before they reach the scheduler."
 no_contact: true
 ---
-17 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+17 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

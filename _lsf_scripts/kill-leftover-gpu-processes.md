@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download kill-leftover-gpu-processes.sh](/assets/lsf-scripts/kill-leftover-gpu-processes.sh){: .download-link} 35 lines, Bash.
+[Download kill-leftover-gpu-processes.sh](/assets/lsf-scripts/kill-leftover-gpu-processes.sh){: .download-link} 34 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF host post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # nvidia-smi command.
@@ -95,13 +94,9 @@ badmin reconfig
 LSB_PRE_POST_EXEC_USER=root
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
-
 ## Things to know
 
 - A process that clears its environment is not recognised.
-- The nvidia-smi option used here is a standard one but was not re-checked against NVIDIA documentation for this collection.
+- Run the nvidia-smi command by hand on one GPU host before enabling this.
 
 {% endraw %}

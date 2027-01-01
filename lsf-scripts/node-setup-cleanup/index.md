@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Pre-exec and post-exec"
 seo_title: "LSF pre-exec and post-exec: 5 scripts"
-description: "Queue-level and host-level pre-execution and post-execution scripts for scratch space and cleanup. 5 tested LSF scripts with code, settings and install steps."
+description: "Queue-level and host-level pre-execution and post-execution scripts for scratch space and cleanup. 5 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/node-setup-cleanup/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Queue-level and host-level pre-execution and post-execution scripts for scratch space and cleanup."
 no_contact: true
 ---
-5 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+5 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF pre-exec
 

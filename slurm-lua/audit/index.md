@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Logging and audit"
 seo_title: "Slurm logging and audit: 12 scripts"
-description: "Record what was submitted and what the plugin changed. 12 tested Slurm scripts with code, settings and install steps."
+description: "Record what was submitted and what the plugin changed. 12 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/audit/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Record what was submitted and what the plugin changed."
 no_contact: true
 ---
-12 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+12 scripts. Each page has the full source, its settings and install steps.
 
 - [Log one line per job submission](/slurm-lua/log-every-submission/) Write a compact line to the slurmctld log for every submission: user, account, partition, size and time limit.
 - [Log who changes which job fields](/slurm-lua/log-job-modifications/) Log every scontrol update that touches a job's time limit, partition, QOS, priority or nice, with the old and new values and the uid that made the change.

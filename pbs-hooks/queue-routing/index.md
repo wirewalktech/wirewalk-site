@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that place jobs in the right queue from their resource request and control who can move jobs between queues."
 no_contact: true
 ---
-9 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+9 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

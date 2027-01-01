@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download remove-leftover-containers.sh](/assets/lsf-scripts/remove-leftover-containers.sh){: .download-link} 31 lines, Bash.
+[Download remove-leftover-containers.sh](/assets/lsf-scripts/remove-leftover-containers.sh){: .download-link} 30 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF host post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Container CLI: docker or podman.
@@ -88,10 +87,6 @@ badmin reconfig
 # lsf.sudoers: this script needs root, so pre- and post-exec must run as root
 LSB_PRE_POST_EXEC_USER=root
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

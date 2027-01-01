@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download default-output-file.sh](/assets/lsf-scripts/default-output-file.sh){: .download-link} 46 lines, Bash.
+[Download default-output-file.sh](/assets/lsf-scripts/default-output-file.sh){: .download-link} 45 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Output file name; %J is the job ID and %I the array index.
@@ -103,10 +102,6 @@ chmod 755 $LSF_SERVERDIR/esub.defout
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="defout"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

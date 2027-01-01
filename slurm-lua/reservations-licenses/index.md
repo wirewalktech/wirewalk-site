@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Reservations and licenses"
 seo_title: "Slurm reservations and licenses: 12 scripts"
-description: "Steer jobs into reservations and make license requests explicit. 12 tested Slurm scripts with code, settings and install steps."
+description: "Steer jobs into reservations and make license requests explicit. 12 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/reservations-licenses/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Steer jobs into reservations and make license requests explicit."
 no_contact: true
 ---
-12 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+12 scripts. Each page has the full source, its settings and install steps.
 
 - [Reject jobs naming a reservation that does not exist](/slurm-lua/validate-reservation-exists/) Look the reservation name up in the controller's list and reject unknown names with the list of current ones.
 - [Put users into their reservation automatically](/slurm-lua/auto-join-user-reservation/) When a running reservation lists the submitting user and the job names none, attach the job to it.

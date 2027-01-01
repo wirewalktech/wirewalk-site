@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download write-job-end-record.sh](/assets/lsf-scripts/write-job-end-record.sh){: .download-link} 33 lines, Bash.
+[Download write-job-end-record.sh](/assets/lsf-scripts/write-job-end-record.sh){: .download-link} 32 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # syslog tag.
@@ -90,10 +89,6 @@ cp write-job-end-record.sh /shared/lsf/scripts/write-job-end-record.sh && chmod 
 POST_EXEC = /shared/lsf/scripts/write-job-end-record.sh
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download reject-short-walltime-jobs.py](/assets/pbs-hooks/reject-short-walltime-jobs.py){: .download-link} 54 lines, Python 3.
+[Download reject-short-walltime-jobs.py](/assets/pbs-hooks/reject-short-walltime-jobs.py){: .download-link} 53 lines, Python 3.
 
 ```python
 # reject-short-walltime-jobs.py - Reject very short PBS jobs outside the debug queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -110,10 +109,6 @@ qmgr -c "set hook reject_short_walltime_jobs event = queuejob"
 qmgr -c "import hook reject_short_walltime_jobs application/x-python default reject-short-walltime-jobs.py"
 qmgr -c "set hook reject_short_walltime_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

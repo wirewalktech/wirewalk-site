@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download lock-account-after-submission.py](/assets/pbs-hooks/lock-account-after-submission.py){: .download-link} 48 lines, Python 3.
+[Download lock-account-after-submission.py](/assets/pbs-hooks/lock-account-after-submission.py){: .download-link} 47 lines, Python 3.
 
 ```python
 # lock-account-after-submission.py - Lock the PBS account and project after submission
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -104,9 +103,5 @@ qmgr -c "set hook lock_account_after_submission event = modifyjob"
 qmgr -c "import hook lock_account_after_submission application/x-python default lock-account-after-submission.py"
 qmgr -c "set hook lock_account_after_submission enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download guard-cluster-power-cap.py](/assets/pbs-hooks/guard-cluster-power-cap.py){: .download-link} 57 lines, Python 3.
+[Download guard-cluster-power-cap.py](/assets/pbs-hooks/guard-cluster-power-cap.py){: .download-link} 56 lines, Python 3.
 
 ```python
 # guard-cluster-power-cap.py - Delay large PBS jobs while the cluster is near its power cap
@@ -46,7 +46,6 @@ related:
 # Hook event: runjob
 # Needs site-defined custom resource(s): node_power_w
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -116,10 +115,6 @@ qmgr -c "set hook guard_cluster_power_cap event = runjob"
 qmgr -c "import hook guard_cluster_power_cap application/x-python default guard-cluster-power-cap.py"
 qmgr -c "set hook guard_cluster_power_cap enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

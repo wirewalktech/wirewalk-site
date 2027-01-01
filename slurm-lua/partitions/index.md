@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Partition routing"
 seo_title: "Slurm partition routing: 21 scripts"
-description: "Pick, restrict and rewrite partitions based on what a job asks for. 21 tested Slurm scripts with code, settings and install steps."
+description: "Pick, restrict and rewrite partitions based on what a job asks for. 21 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/partitions/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Pick, restrict and rewrite partitions based on what a job asks for."
 no_contact: true
 ---
-21 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+21 scripts. Each page has the full source, its settings and install steps.
 
 - [Route jobs to a partition by time limit](/slurm-lua/route-by-time-limit/) Choose a partition from the time limit when the user named none: short jobs to the debug partition, long ones to the long partition, the rest to the default.
 - [Route large-memory jobs to the bigmem partition](/slurm-lua/route-bigmem-by-memory/) Move a job to the large-memory partition when its per-node memory request is more than a standard node has and the user named no partition.

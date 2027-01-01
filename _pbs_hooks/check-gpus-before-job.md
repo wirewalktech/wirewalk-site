@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-gpus-before-job.py](/assets/pbs-hooks/check-gpus-before-job.py){: .download-link} 93 lines, Python 3.
+[Download check-gpus-before-job.py](/assets/pbs-hooks/check-gpus-before-job.py){: .download-link} 92 lines, Python 3.
 
 ```python
 # check-gpus-before-job.py - Check GPU health on the node before a PBS job starts
@@ -46,7 +46,6 @@ related:
 # Hook event: execjob_begin
 # Needs site-defined custom resource(s): ngpus
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs
@@ -152,10 +151,6 @@ qmgr -c "set hook check_gpus_before_job alarm = 60"
 qmgr -c "import hook check_gpus_before_job application/x-python default check-gpus-before-job.py"
 qmgr -c "set hook check_gpus_before_job enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Job environment"
 seo_title: "Slurm job environment: 11 scripts"
-description: "Read and set batch job environment variables at submission. 11 tested Slurm scripts with code, settings and install steps."
+description: "Read and set batch job environment variables at submission. 11 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/environment/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Read and set batch job environment variables at submission."
 no_contact: true
 ---
-11 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+11 scripts. Each page has the full source, its settings and install steps.
 
 - [Reject batch jobs submitted with LD_PRELOAD set](/slurm-lua/block-ld-preload/) Reject sbatch submissions whose environment carries LD_PRELOAD.
 - [Set OMP_NUM_THREADS from --cpus-per-task](/slurm-lua/default-omp-num-threads/) Set OMP_NUM_THREADS in the batch environment to the job's CPUs per task when the user has not set it.

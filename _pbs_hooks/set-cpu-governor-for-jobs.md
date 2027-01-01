@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-cpu-governor-for-jobs.py](/assets/pbs-hooks/set-cpu-governor-for-jobs.py){: .download-link} 53 lines, Python 3.
+[Download set-cpu-governor-for-jobs.py](/assets/pbs-hooks/set-cpu-governor-for-jobs.py){: .download-link} 52 lines, Python 3.
 
 ```python
 # set-cpu-governor-for-jobs.py - Switch the CPU governor when PBS jobs start and end
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_begin,execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import glob
 import pbs
@@ -111,10 +110,6 @@ qmgr -c "set hook set_cpu_governor_for_jobs event = \"execjob_begin,execjob_end\
 qmgr -c "import hook set_cpu_governor_for_jobs application/x-python default set-cpu-governor-for-jobs.py"
 qmgr -c "set hook set_cpu_governor_for_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

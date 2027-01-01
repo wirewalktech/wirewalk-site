@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Epilog programs"
 seo_title: "Slurm epilog programs: 13 scripts"
-description: "Lua programs that clean up a node after a job ends. 13 tested Slurm scripts with code, settings and install steps."
+description: "Lua programs that clean up a node after a job ends. 13 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/epilog/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Lua programs that clean up a node after a job ends."
 no_contact: true
 ---
-13 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+13 scripts. Each page has the full source, its settings and install steps.
 
 - [Remove the per-job scratch directory in the Epilog](/slurm-lua/epilog-remove-job-scratch/) Delete the job's private directory on node-local scratch when the job ends.
 - [Kill leftover processes when a user's last job ends](/slurm-lua/epilog-kill-user-processes/) When a job ends, kill any processes the user still has on the node, but only if they have no other job running there.

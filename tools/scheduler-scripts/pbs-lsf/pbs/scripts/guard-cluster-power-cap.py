@@ -7,7 +7,6 @@
 # Hook event: runjob
 # Needs site-defined custom resource(s): node_power_w
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 

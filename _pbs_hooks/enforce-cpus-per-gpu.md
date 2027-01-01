@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download enforce-cpus-per-gpu.py](/assets/pbs-hooks/enforce-cpus-per-gpu.py){: .download-link} 69 lines, Python 3.
+[Download enforce-cpus-per-gpu.py](/assets/pbs-hooks/enforce-cpus-per-gpu.py){: .download-link} 68 lines, Python 3.
 
 ```python
 # enforce-cpus-per-gpu.py - Enforce a CPU-to-GPU ratio in PBS GPU requests
@@ -46,7 +46,6 @@ related:
 # Hook event: queuejob
 # Needs site-defined custom resource(s): ngpus
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -127,9 +126,5 @@ qmgr -c "set hook enforce_cpus_per_gpu event = queuejob"
 qmgr -c "import hook enforce_cpus_per_gpu application/x-python default enforce-cpus-per-gpu.py"
 qmgr -c "set hook enforce_cpus_per_gpu enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

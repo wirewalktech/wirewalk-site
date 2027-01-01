@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download flag-oom-killed-jobs.py](/assets/pbs-hooks/flag-oom-killed-jobs.py){: .download-link} 68 lines, Python 3.
+[Download flag-oom-killed-jobs.py](/assets/pbs-hooks/flag-oom-killed-jobs.py){: .download-link} 67 lines, Python 3.
 
 ```python
 # flag-oom-killed-jobs.py - Record when the kernel OOM killer hit a PBS job
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: execjob_epilogue
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -124,10 +123,6 @@ qmgr -c "set hook flag_oom_killed_jobs event = execjob_epilogue"
 qmgr -c "import hook flag_oom_killed_jobs application/x-python default flag-oom-killed-jobs.py"
 qmgr -c "set hook flag_oom_killed_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

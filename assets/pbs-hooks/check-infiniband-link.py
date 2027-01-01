@@ -7,7 +7,6 @@
 # Hook event: exechost_periodic
 # Needs site-defined custom resource(s): ib_ok
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import glob
 import pbs

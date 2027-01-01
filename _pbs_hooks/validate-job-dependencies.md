@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download validate-job-dependencies.py](/assets/pbs-hooks/validate-job-dependencies.py){: .download-link} 53 lines, Python 3.
+[Download validate-job-dependencies.py](/assets/pbs-hooks/validate-job-dependencies.py){: .download-link} 52 lines, Python 3.
 
 ```python
 # validate-job-dependencies.py - Validate PBS job dependencies at submission
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -109,10 +108,6 @@ qmgr -c "set hook validate_job_dependencies event = queuejob"
 qmgr -c "import hook validate_job_dependencies application/x-python default validate-job-dependencies.py"
 qmgr -c "set hook validate_job_dependencies enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

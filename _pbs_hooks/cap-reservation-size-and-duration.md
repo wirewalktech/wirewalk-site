@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-reservation-size-and-duration.py](/assets/pbs-hooks/cap-reservation-size-and-duration.py){: .download-link} 70 lines, Python 3.
+[Download cap-reservation-size-and-duration.py](/assets/pbs-hooks/cap-reservation-size-and-duration.py){: .download-link} 69 lines, Python 3.
 
 ```python
 # cap-reservation-size-and-duration.py - Cap the size and length of PBS reservations
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: resvsub
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import time
 import pbs
@@ -128,10 +127,6 @@ qmgr -c "set hook cap_reservation_size_and_duration event = resvsub"
 qmgr -c "import hook cap_reservation_size_and_duration application/x-python default cap-reservation-size-and-duration.py"
 qmgr -c "set hook cap_reservation_size_and_duration enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

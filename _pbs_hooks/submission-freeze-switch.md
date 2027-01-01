@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download submission-freeze-switch.py](/assets/pbs-hooks/submission-freeze-switch.py){: .download-link} 55 lines, Python 3.
+[Download submission-freeze-switch.py](/assets/pbs-hooks/submission-freeze-switch.py){: .download-link} 54 lines, Python 3.
 
 ```python
 # submission-freeze-switch.py - Freeze PBS job submission with a flag file
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -113,9 +112,5 @@ qmgr -c "set hook submission_freeze_switch event = queuejob"
 qmgr -c "import hook submission_freeze_switch application/x-python default submission-freeze-switch.py"
 qmgr -c "set hook submission_freeze_switch enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

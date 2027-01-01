@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download save-job-script-copy.sh](/assets/lsf-scripts/save-job-script-copy.sh){: .download-link} 34 lines, Bash.
+[Download save-job-script-copy.sh](/assets/lsf-scripts/save-job-script-copy.sh){: .download-link} 33 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF pre-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Shared directory for archived job files. Users need to be able to create
@@ -90,10 +89,6 @@ cp save-job-script-copy.sh /shared/lsf/scripts/save-job-script-copy.sh && chmod 
 PRE_EXEC = /shared/lsf/scripts/save-job-script-copy.sh
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

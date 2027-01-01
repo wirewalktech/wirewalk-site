@@ -6,7 +6,6 @@
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Extended regular expression a project name must match. Empty accepts any

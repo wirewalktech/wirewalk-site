@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Job arrays and interactive jobs"
 seo_title: "PBS job arrays and interactive jobs: 6 scripts"
-description: "Limits and defaults for job arrays and interactive sessions. 6 tested PBS scripts with code, settings and install steps."
+description: "Limits and defaults for job arrays and interactive sessions. 6 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/arrays-interactive/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Limits and defaults for job arrays and interactive sessions."
 no_contact: true
 ---
-6 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+6 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

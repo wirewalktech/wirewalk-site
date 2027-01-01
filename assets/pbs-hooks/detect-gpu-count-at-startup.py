@@ -7,7 +7,6 @@
 # Hook event: exechost_startup
 # Needs site-defined custom resource(s): ngpus, gpu_model
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs

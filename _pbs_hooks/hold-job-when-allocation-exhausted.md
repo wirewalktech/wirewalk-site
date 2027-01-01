@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download hold-job-when-allocation-exhausted.py](/assets/pbs-hooks/hold-job-when-allocation-exhausted.py){: .download-link} 88 lines, Python 3.
+[Download hold-job-when-allocation-exhausted.py](/assets/pbs-hooks/hold-job-when-allocation-exhausted.py){: .download-link} 87 lines, Python 3.
 
 ```python
 # hold-job-when-allocation-exhausted.py - Hold PBS jobs at run time when the allocation is spent
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: runjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import pbs
@@ -144,10 +143,6 @@ qmgr -c "set hook hold_job_when_allocation_exhausted event = runjob"
 qmgr -c "import hook hold_job_when_allocation_exhausted application/x-python default hold-job-when-allocation-exhausted.py"
 qmgr -c "set hook hold_job_when_allocation_exhausted enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download limit-queued-core-hours-per-user.py](/assets/pbs-hooks/limit-queued-core-hours-per-user.py){: .download-link} 87 lines, Python 3.
+[Download limit-queued-core-hours-per-user.py](/assets/pbs-hooks/limit-queued-core-hours-per-user.py){: .download-link} 86 lines, Python 3.
 
 ```python
 # limit-queued-core-hours-per-user.py - Limit the core-hours one user can have queued in PBS
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -144,10 +143,6 @@ qmgr -c "set hook limit_queued_core_hours_per_user event = queuejob"
 qmgr -c "import hook limit_queued_core_hours_per_user application/x-python default limit-queued-core-hours-per-user.py"
 qmgr -c "set hook limit_queued_core_hours_per_user enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

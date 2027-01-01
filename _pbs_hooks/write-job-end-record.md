@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download write-job-end-record.py](/assets/pbs-hooks/write-job-end-record.py){: .download-link} 59 lines, Python 3.
+[Download write-job-end-record.py](/assets/pbs-hooks/write-job-end-record.py){: .download-link} 58 lines, Python 3.
 
 ```python
 # write-job-end-record.py - Write a JSON record when each PBS job ends
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: jobobit
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -114,10 +113,6 @@ qmgr -c "set hook write_job_end_record event = jobobit"
 qmgr -c "import hook write_job_end_record application/x-python default write-job-end-record.py"
 qmgr -c "set hook write_job_end_record enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download kill-leftover-gpu-processes.py](/assets/pbs-hooks/kill-leftover-gpu-processes.py){: .download-link} 75 lines, Python 3.
+[Download kill-leftover-gpu-processes.py](/assets/pbs-hooks/kill-leftover-gpu-processes.py){: .download-link} 74 lines, Python 3.
 
 ```python
 # kill-leftover-gpu-processes.py - Kill a PBS job's leftover GPU processes at job end
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import signal
@@ -132,10 +131,6 @@ qmgr -c "set hook kill_leftover_gpu_processes alarm = 60"
 qmgr -c "import hook kill_leftover_gpu_processes application/x-python default kill-leftover-gpu-processes.py"
 qmgr -c "set hook kill_leftover_gpu_processes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

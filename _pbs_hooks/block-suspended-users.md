@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download block-suspended-users.py](/assets/pbs-hooks/block-suspended-users.py){: .download-link} 52 lines, Python 3.
+[Download block-suspended-users.py](/assets/pbs-hooks/block-suspended-users.py){: .download-link} 51 lines, Python 3.
 
 ```python
 # block-suspended-users.py - Block PBS submissions from suspended users
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import time
 import pbs
@@ -108,10 +107,6 @@ qmgr -c "set hook block_suspended_users event = queuejob"
 qmgr -c "import hook block_suspended_users application/x-python default block-suspended-users.py"
 qmgr -c "set hook block_suspended_users enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

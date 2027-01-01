@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: cli_filter client-side validation"
 seo_title: "Slurm cli_filter client-side validation: 22 scripts"
-description: "Catch mistakes in the user's terminal before the controller ever sees the job. 22 tested Slurm scripts with code, settings and install steps."
+description: "Catch mistakes in the user's terminal before the controller ever sees the job. 22 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/cli-validation/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Catch mistakes in the user's terminal before the controller ever sees the job."
 no_contact: true
 ---
-22 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+22 scripts. Each page has the full source, its settings and install steps.
 
 - [Require --time in the Slurm client](/slurm-lua/cli-require-time/) Stop sbatch, salloc and srun in the user's terminal when no time limit was given, before the request reaches the controller.
 - [Require --account in the Slurm client](/slurm-lua/cli-require-account/) Refuse to submit without -A, with the error printed by the client.

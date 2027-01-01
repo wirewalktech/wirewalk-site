@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Audit logging and notifications"
 seo_title: "LSF audit logging and notifications: 6 scripts"
-description: "epsub, eexec and post-exec scripts that record submissions and job ends and notify users or admins. "
+description: "epsub, eexec and post-exec scripts that record submissions and job ends and notify users or admins. 6 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/audit-notify/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "epsub, eexec and post-exec scripts that record submissions and job ends and notify users or admins."
 no_contact: true
 ---
-6 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+6 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF epsub
 

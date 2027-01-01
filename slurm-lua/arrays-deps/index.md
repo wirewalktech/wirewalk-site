@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Job arrays and dependencies"
 seo_title: "Slurm job arrays and dependencies: 15 scripts"
-description: "Limit array sizes, force throttles and validate dependency strings. 15 tested Slurm scripts with code, settings and install steps."
+description: "Limit array sizes, force throttles and validate dependency strings. 15 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/arrays-deps/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Limit array sizes, force throttles and validate dependency strings."
 no_contact: true
 ---
-15 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+15 scripts. Each page has the full source, its settings and install steps.
 
 - [Cap the number of tasks in a job array](/slurm-lua/cap-array-size/) Reject job arrays with more tasks than a site limit, with a message that says how many were asked for.
 - [Require a concurrency limit on large arrays](/slurm-lua/require-array-throttle/) Reject arrays above a size threshold unless they set a throttle (the %N suffix).

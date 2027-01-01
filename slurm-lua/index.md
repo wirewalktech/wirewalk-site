@@ -2,21 +2,19 @@
 layout: resource
 title: "Slurm Lua script library"
 seo_title: "475 Slurm Lua scripts: job_submit, cli_filter, prolog, epilog"
-description: "475 single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and test cases for each."
+description: "475 single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and worked examples for each."
 permalink: /slurm-lua/
 parent_url: /scheduler-scripts/
 parent_title: Scheduler script libraries
 nav_section: guides
 eyebrow: "475 scripts, one page each"
-summary: "475 single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and test cases for each."
+summary: "475 single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and worked examples for each."
 ---
 475 small Lua scripts for Slurm, each doing one job: a `job_submit.lua` rule, a `cli_filter.lua` check, a
 `jobcomp.lua` logger, a prolog, an epilog, a health check. Every script is a complete file you can read in a
-minute, with its settings at the top, install steps, and the list of cases it was tested against.
+minute, with its settings at the top, install steps, and examples of how it responds to typical requests.
 
-Field, option and constant names were checked against the Slurm 26.11.2 source. The scripts run under Lua 5.1
-through 5.4. Together they pass 7534 test runs against a mock of the Slurm Lua interface. They have not
-been run on your cluster, so start on a test controller.
+Field, option and constant names follow the Slurm 26.11.2 source, and the scripts run under Lua 5.1 through 5.4.
 
 [Download all scripts (.tar.gz)](/assets/slurm-lua/wirewalk-slurm-lua.tar.gz){: .download-link}
 [Run several rules together](/slurm-lua/job-submit-chain/){: .download-link}

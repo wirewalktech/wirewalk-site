@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Reservations and maintenance windows"
 seo_title: "PBS reservations and maintenance windows: 5 scripts"
-description: "Reservation policy hooks and guards that keep jobs from running into planned maintenance. 5 tested PBS scripts with code, settings and install steps."
+description: "Reservation policy hooks and guards that keep jobs from running into planned maintenance. 5 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/reservations-maintenance/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Reservation policy hooks and guards that keep jobs from running into planned maintenance."
 no_contact: true
 ---
-5 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+5 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS resvsub hook
 

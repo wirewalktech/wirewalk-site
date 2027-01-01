@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: GPU requests"
 seo_title: "Slurm gpu requests: 28 scripts"
-description: "Route, cap, default and sanity-check GPU requests, including CPU and memory per GPU. 28 tested Slurm scripts with code, settings and install steps."
+description: "Route, cap, default and sanity-check GPU requests, including CPU and memory per GPU. 28 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/gpu/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Route, cap, default and sanity-check GPU requests, including CPU and memory per GPU."
 no_contact: true
 ---
-28 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+28 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a GPU request in GPU partitions](/slurm-lua/require-gpu-in-gpu-partition/) Reject jobs submitted to a GPU partition without asking for a GPU.
 - [Reject GPU requests outside GPU partitions](/slurm-lua/block-gpu-outside-gpu-partition/) Reject a GPU request aimed at a partition with no GPUs, and name the right partition.

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download check-container-image-on-node.py](/assets/pbs-hooks/check-container-image-on-node.py){: .download-link} 54 lines, Python 3.
+[Download check-container-image-on-node.py](/assets/pbs-hooks/check-container-image-on-node.py){: .download-link} 53 lines, Python 3.
 
 ```python
 # check-container-image-on-node.py - Check the container image exists before a PBS job starts
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_begin
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -109,10 +108,6 @@ qmgr -c "set hook check_container_image_on_node event = execjob_begin"
 qmgr -c "import hook check_container_image_on_node application/x-python default check-container-image-on-node.py"
 qmgr -c "set hook check_container_image_on_node enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

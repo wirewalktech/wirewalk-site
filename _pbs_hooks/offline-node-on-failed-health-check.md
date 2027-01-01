@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download offline-node-on-failed-health-check.py](/assets/pbs-hooks/offline-node-on-failed-health-check.py){: .download-link} 80 lines, Python 3.
+[Download offline-node-on-failed-health-check.py](/assets/pbs-hooks/offline-node-on-failed-health-check.py){: .download-link} 79 lines, Python 3.
 
 ```python
 # offline-node-on-failed-health-check.py - Run a health script from PBS MoM and offline bad nodes
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: exechost_periodic
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import subprocess
@@ -141,10 +140,6 @@ qmgr -c "set hook offline_node_on_failed_health_check alarm = 120"
 qmgr -c "import hook offline_node_on_failed_health_check application/x-python default offline-node-on-failed-health-check.py"
 qmgr -c "set hook offline_node_on_failed_health_check enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-preempt-targets-for-urgent-queue.py](/assets/pbs-hooks/set-preempt-targets-for-urgent-queue.py){: .download-link} 54 lines, Python 3.
+[Download set-preempt-targets-for-urgent-queue.py](/assets/pbs-hooks/set-preempt-targets-for-urgent-queue.py){: .download-link} 53 lines, Python 3.
 
 ```python
 # set-preempt-targets-for-urgent-queue.py - Limit which PBS jobs an urgent queue may preempt
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -110,10 +109,6 @@ qmgr -c "set hook set_preempt_targets_for_urgent_queue event = queuejob"
 qmgr -c "import hook set_preempt_targets_for_urgent_queue application/x-python default set-preempt-targets-for-urgent-queue.py"
 qmgr -c "set hook set_preempt_targets_for_urgent_queue enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

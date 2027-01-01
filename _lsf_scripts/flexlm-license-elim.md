@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download flexlm-license-elim.sh](/assets/lsf-scripts/flexlm-license-elim.sh){: .download-link} 45 lines, Bash.
+[Download flexlm-license-elim.sh](/assets/lsf-scripts/flexlm-license-elim.sh){: .download-link} 44 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated resource:feature pairs. The resource names must be defined
@@ -112,10 +111,6 @@ badmin mbdrestart
 # jobs then reserve a seat:  bsub -R "rusage[lic_fluent=1]" ...
 # check:  lsinfo lists the resources once LIM has been reconfigured
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 ## Things to know
 

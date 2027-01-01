@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: External load indices (elim)"
 seo_title: "LSF external load indices (elim): 9 scripts"
-description: "elim scripts that report site-defined dynamic resources to LIM for scheduling and host selection. 9 tested LSF scripts with code, settings and install steps."
+description: "elim scripts that report site-defined dynamic resources to LIM for scheduling and host selection. 9 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/load-indices/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "elim scripts that report site-defined dynamic resources to LIM for scheduling and host selection."
 no_contact: true
 ---
-9 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+9 scripts. Each page has the full source, its settings and install steps.
 
 - [Report free local scratch space to LSF with an elim](/lsf-scripts/scratch-free-space-elim/) The built-in tmp index covers /tmp only.
 - [Report GPU temperature and ECC errors to LSF with an elim](/lsf-scripts/gpu-health-elim/) GPU faults usually show as rising temperatures or ECC counts before jobs begin to fail.

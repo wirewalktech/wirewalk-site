@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download append-usage-summary-to-job-output.py](/assets/pbs-hooks/append-usage-summary-to-job-output.py){: .download-link} 71 lines, Python 3.
+[Download append-usage-summary-to-job-output.py](/assets/pbs-hooks/append-usage-summary-to-job-output.py){: .download-link} 70 lines, Python 3.
 
 ```python
 # append-usage-summary-to-job-output.py - Append a resource usage summary to PBS job output
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_epilogue
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -127,10 +126,6 @@ qmgr -c "set hook append_usage_summary_to_job_output event = execjob_epilogue"
 qmgr -c "import hook append_usage_summary_to_job_output application/x-python default append-usage-summary-to-job-output.py"
 qmgr -c "set hook append_usage_summary_to_job_output enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

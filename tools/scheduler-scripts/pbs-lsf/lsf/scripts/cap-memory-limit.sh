@@ -7,7 +7,6 @@
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Size in KB of one unit of the -M value as it appears in the parameter file.

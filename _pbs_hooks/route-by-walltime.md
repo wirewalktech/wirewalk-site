@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-by-walltime.py](/assets/pbs-hooks/route-by-walltime.py){: .download-link} 67 lines, Python 3.
+[Download route-by-walltime.py](/assets/pbs-hooks/route-by-walltime.py){: .download-link} 66 lines, Python 3.
 
 ```python
 # route-by-walltime.py - Route PBS jobs to short, medium or long queues
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -124,10 +123,6 @@ qmgr -c "set hook route_by_walltime event = queuejob"
 qmgr -c "import hook route_by_walltime application/x-python default route-by-walltime.py"
 qmgr -c "set hook route_by_walltime enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

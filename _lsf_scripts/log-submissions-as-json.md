@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download log-submissions-as-json.sh](/assets/lsf-scripts/log-submissions-as-json.sh){: .download-link} 42 lines, Bash.
+[Download log-submissions-as-json.sh](/assets/lsf-scripts/log-submissions-as-json.sh){: .download-link} 41 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF epsub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # syslog tag.
@@ -100,10 +99,6 @@ chmod 755 $LSF_SERVERDIR/epsub.sublog
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="sublog"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

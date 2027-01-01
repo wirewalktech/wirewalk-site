@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download default-project-from-group.py](/assets/pbs-hooks/default-project-from-group.py){: .download-link} 48 lines, Python 3.
+[Download default-project-from-group.py](/assets/pbs-hooks/default-project-from-group.py){: .download-link} 47 lines, Python 3.
 
 ```python
 # default-project-from-group.py - Set the PBS project from the user's Unix group
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import grp
 import pwd
@@ -105,10 +104,6 @@ qmgr -c "set hook default_project_from_group event = queuejob"
 qmgr -c "import hook default_project_from_group application/x-python default default-project-from-group.py"
 qmgr -c "set hook default_project_from_group enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

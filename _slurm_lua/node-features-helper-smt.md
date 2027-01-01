@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It is called by the node_
 
 ## The script
 
-[Download node-features-helper-smt.lua](/assets/slurm-lua/node-features-helper-smt.lua){: .download-link} 42 lines, Lua 5.1 to 5.4.
+[Download node-features-helper-smt.lua](/assets/slurm-lua/node-features-helper-smt.lua){: .download-link} 41 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It is called by the node_
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/node-features-helper-smt/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -92,17 +91,15 @@ MutuallyExclusive=smt_on,smt_off
 
 4. Restart slurmd on the nodes and slurmctld.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | /sys/devices/system/cpu/smt/control contains "on" | exit 0; prints "smt_on" |
 | arguments: smt_off | exit 0; writes "off" to /sys/devices/system/cpu/smt/control |
 | arguments: turbo | exit 1 |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 3 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

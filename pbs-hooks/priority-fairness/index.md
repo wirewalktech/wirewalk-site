@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Priority and fairness guards"
 seo_title: "PBS priority and fairness guards: 7 scripts"
-description: "Hooks that cap user priority, throttle submissions and stop one user from monopolizing a queue. 7 tested PBS scripts with code, settings and install steps."
+description: "Hooks that cap user priority, throttle submissions and stop one user from monopolizing a queue. 7 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/priority-fairness/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that cap user priority, throttle submissions and stop one user from monopolizing a queue."
 no_contact: true
 ---
-7 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+7 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob and modifyjob hook
 

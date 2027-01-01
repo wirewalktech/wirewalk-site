@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download kill-stray-user-processes.py](/assets/pbs-hooks/kill-stray-user-processes.py){: .download-link} 85 lines, Python 3.
+[Download kill-stray-user-processes.py](/assets/pbs-hooks/kill-stray-user-processes.py){: .download-link} 84 lines, Python 3.
 
 ```python
 # kill-stray-user-processes.py - Kill processes a PBS job left behind on the node
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pwd
@@ -142,10 +141,6 @@ qmgr -c "set hook kill_stray_user_processes event = execjob_end"
 qmgr -c "import hook kill_stray_user_processes application/x-python default kill-stray-user-processes.py"
 qmgr -c "set hook kill_stray_user_processes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

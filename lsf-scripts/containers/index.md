@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Containers"
 seo_title: "LSF containers: 3 scripts"
-description: "esub checks and job starters for container images and container runtimes. 3 tested LSF scripts with code, settings and install steps."
+description: "esub checks and job starters for container images and container runtimes. 3 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/containers/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub checks and job starters for container images and container runtimes."
 no_contact: true
 ---
-3 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+3 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF esub
 

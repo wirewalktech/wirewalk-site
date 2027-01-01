@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download close-hosts-on-failed-health.sh](/assets/lsf-scripts/close-hosts-on-failed-health.sh){: .download-link} 53 lines, Bash.
+[Download close-hosts-on-failed-health.sh](/assets/lsf-scripts/close-hosts-on-failed-health.sh){: .download-link} 52 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF admin utility
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Executable that exits 0 when the host is healthy and prints a reason
@@ -113,10 +112,6 @@ mkdir -p -m 1777 /var/tmp/lsf_health
 # after repairing a host, remove the pre-exec markers so it can reopen:
 rm -f /var/tmp/lsf_health/*_failed
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

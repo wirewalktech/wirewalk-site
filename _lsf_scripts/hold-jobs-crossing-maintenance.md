@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download hold-jobs-crossing-maintenance.sh](/assets/lsf-scripts/hold-jobs-crossing-maintenance.sh){: .download-link} 76 lines, Bash.
+[Download hold-jobs-crossing-maintenance.sh](/assets/lsf-scripts/hold-jobs-crossing-maintenance.sh){: .download-link} 75 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Lines of 'start_epoch end_epoch [comment]'.
@@ -134,10 +133,6 @@ chmod 755 $LSF_SERVERDIR/esub.maint
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="maint"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Licenses"
 seo_title: "LSF licenses: 2 scripts"
-description: "esub checks and elim scripts for software license requests and license counts. 2 tested LSF scripts with code, settings and install steps."
+description: "esub checks and elim scripts for software license requests and license counts. 2 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/licenses/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub checks and elim scripts for software license requests and license counts."
 no_contact: true
 ---
-2 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+2 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF esub
 

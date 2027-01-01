@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download drop-page-cache-after-job.py](/assets/pbs-hooks/drop-page-cache-after-job.py){: .download-link} 47 lines, Python 3.
+[Download drop-page-cache-after-job.py](/assets/pbs-hooks/drop-page-cache-after-job.py){: .download-link} 46 lines, Python 3.
 
 ```python
 # drop-page-cache-after-job.py - Drop the page cache after whole-node PBS jobs
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -105,10 +104,6 @@ qmgr -c "set hook drop_page_cache_after_job alarm = 120"
 qmgr -c "import hook drop_page_cache_after_job application/x-python default drop-page-cache-after-job.py"
 qmgr -c "set hook drop_page_cache_after_job enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

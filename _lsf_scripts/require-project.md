@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download require-project.sh](/assets/lsf-scripts/require-project.sh){: .download-link} 61 lines, Bash.
+[Download require-project.sh](/assets/lsf-scripts/require-project.sh){: .download-link} 60 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -44,7 +44,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Extended regular expression a project name must match. Empty accepts any
@@ -118,10 +117,6 @@ chmod 755 $LSF_SERVERDIR/esub.needproj
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="needproj"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

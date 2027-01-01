@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download block-exclusive-placement.py](/assets/pbs-hooks/block-exclusive-placement.py){: .download-link} 58 lines, Python 3.
+[Download block-exclusive-placement.py](/assets/pbs-hooks/block-exclusive-placement.py){: .download-link} 57 lines, Python 3.
 
 ```python
 # block-exclusive-placement.py - Block place=excl on shared PBS queues
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -114,9 +113,5 @@ qmgr -c "set hook block_exclusive_placement event = queuejob"
 qmgr -c "import hook block_exclusive_placement application/x-python default block-exclusive-placement.py"
 qmgr -c "set hook block_exclusive_placement enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-clock-drift.py](/assets/pbs-hooks/check-clock-drift.py){: .download-link} 69 lines, Python 3.
+[Download check-clock-drift.py](/assets/pbs-hooks/check-clock-drift.py){: .download-link} 68 lines, Python 3.
 
 ```python
 # check-clock-drift.py - Offline PBS nodes whose clock has drifted
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: exechost_periodic
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import subprocess
@@ -128,9 +127,5 @@ qmgr -c "set hook check_clock_drift freq = 900"
 qmgr -c "import hook check_clock_drift application/x-python default check-clock-drift.py"
 qmgr -c "set hook check_clock_drift enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

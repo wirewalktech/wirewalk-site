@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Host health checks"
 seo_title: "LSF host health checks: 3 scripts"
-description: "Pre-exec checks and elims that keep jobs off unhealthy hosts. 3 tested LSF scripts with code, settings and install steps."
+description: "Pre-exec checks and elims that keep jobs off unhealthy hosts. 3 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/health-checks/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Pre-exec checks and elims that keep jobs off unhealthy hosts."
 no_contact: true
 ---
-3 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+3 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF pre-exec
 

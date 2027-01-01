@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub scripts that fill in missing bsub options such as run limit, memory, output files and application profile."
 no_contact: true
 ---
-8 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+8 scripts. Each page has the full source, its settings and install steps.
 
 - [Set a default LSF run limit per queue](/lsf-scripts/default-run-limit-by-queue/) A job with no run limit is treated as endless, so nothing can be backfilled around it.
 - [Add a default memory reservation to LSF jobs](/lsf-scripts/default-memory-reservation/) Users who only think in cores submit jobs that reserve no memory, and LSF then packs them onto hosts as if they used none.

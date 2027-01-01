@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-user-priority.py](/assets/pbs-hooks/cap-user-priority.py){: .download-link} 49 lines, Python 3.
+[Download cap-user-priority.py](/assets/pbs-hooks/cap-user-priority.py){: .download-link} 48 lines, Python 3.
 
 ```python
 # cap-user-priority.py - Cap the priority users can give their own PBS jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob,modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -106,9 +105,5 @@ qmgr -c "set hook cap_user_priority event = \"queuejob,modifyjob\""
 qmgr -c "import hook cap_user_priority application/x-python default cap-user-priority.py"
 qmgr -c "set hook cap_user_priority enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

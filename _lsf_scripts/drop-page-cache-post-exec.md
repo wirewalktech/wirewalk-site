@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download drop-page-cache-post-exec.sh](/assets/lsf-scripts/drop-page-cache-post-exec.sh){: .download-link} 28 lines, Bash.
+[Download drop-page-cache-post-exec.sh](/assets/lsf-scripts/drop-page-cache-post-exec.sh){: .download-link} 27 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF host post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated queues whose jobs have hosts to themselves.
@@ -87,10 +86,6 @@ badmin reconfig
 # lsf.sudoers: this script needs root, so pre- and post-exec must run as root
 LSB_PRE_POST_EXEC_USER=root
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

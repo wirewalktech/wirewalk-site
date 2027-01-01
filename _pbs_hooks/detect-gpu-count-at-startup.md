@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download detect-gpu-count-at-startup.py](/assets/pbs-hooks/detect-gpu-count-at-startup.py){: .download-link} 69 lines, Python 3.
+[Download detect-gpu-count-at-startup.py](/assets/pbs-hooks/detect-gpu-count-at-startup.py){: .download-link} 68 lines, Python 3.
 
 ```python
 # detect-gpu-count-at-startup.py - Set a PBS node's GPU count when MoM starts
@@ -46,7 +46,6 @@ related:
 # Hook event: exechost_startup
 # Needs site-defined custom resource(s): ngpus, gpu_model
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs
@@ -130,10 +129,6 @@ qmgr -c "set hook detect_gpu_count_at_startup alarm = 60"
 qmgr -c "import hook detect_gpu_count_at_startup application/x-python default detect-gpu-count-at-startup.py"
 qmgr -c "set hook detect_gpu_count_at_startup enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

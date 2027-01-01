@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download walltime-accuracy-by-user.py](/assets/pbs-hooks/walltime-accuracy-by-user.py){: .download-link} 72 lines, Python 3.
+[Download walltime-accuracy-by-user.py](/assets/pbs-hooks/walltime-accuracy-by-user.py){: .download-link} 71 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -45,7 +45,6 @@ related:
 # shows who they are, with the numbers to start a conversation.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import re
 import sys
@@ -127,10 +126,6 @@ cp walltime-accuracy-by-user.py /usr/local/sbin/pbs-walltime-accuracy
 chmod 755 /usr/local/sbin/pbs-walltime-accuracy
 pbs-walltime-accuracy /var/spool/pbs/server_priv/accounting/202701*
 ```
-
-## How it was checked
-
-Not run against a live PBS server. python3 -m py_compile and 3 command-line cases with PBS commands or input files replaced by fixtures.
 
 ## Things to know
 

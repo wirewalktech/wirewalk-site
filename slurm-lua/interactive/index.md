@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Interactive jobs"
 seo_title: "Slurm interactive jobs: 15 scripts"
-description: "Separate salloc and srun sessions from batch work and keep them short and small. 15 tested Slurm scripts with code, settings and install steps."
+description: "Separate salloc and srun sessions from batch work and keep them short and small. 15 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/interactive/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Separate salloc and srun sessions from batch work and keep them short and small."
 no_contact: true
 ---
-15 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+15 scripts. Each page has the full source, its settings and install steps.
 
 - [Cap the time limit of interactive jobs](/slurm-lua/cap-interactive-time/) Limit salloc and srun sessions to a few hours.
 - [Set a short default time for interactive jobs](/slurm-lua/default-interactive-time/) Give interactive sessions a short default time limit when none is set, instead of the partition default meant for batch jobs.

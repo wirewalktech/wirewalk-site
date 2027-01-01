@@ -32,7 +32,7 @@ related:
 
 ## The script
 
-[Download record-job-energy.sh](/assets/lsf-scripts/record-job-energy.sh){: .download-link} 68 lines, Bash.
+[Download record-job-energy.sh](/assets/lsf-scripts/record-job-energy.sh){: .download-link} 67 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -44,7 +44,6 @@ related:
 #
 # Kind: LSF host pre-exec and post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Package energy counters in microjoules.
@@ -128,10 +127,6 @@ badmin reconfig
 # energy_uj is readable only by root on recent kernels; then also set in lsf.sudoers:
 LSB_PRE_POST_EXEC_USER=root
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

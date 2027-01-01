@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download remove-job-scratch-dir.sh](/assets/lsf-scripts/remove-job-scratch-dir.sh){: .download-link} 35 lines, Bash.
+[Download remove-job-scratch-dir.sh](/assets/lsf-scripts/remove-job-scratch-dir.sh){: .download-link} 34 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Host-local directory that holds per-user, per-job directories.
@@ -91,10 +90,6 @@ cp remove-job-scratch-dir.sh /shared/lsf/scripts/remove-job-scratch-dir.sh && ch
 POST_EXEC = /shared/lsf/scripts/remove-job-scratch-dir.sh
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

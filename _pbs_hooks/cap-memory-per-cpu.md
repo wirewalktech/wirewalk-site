@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-memory-per-cpu.py](/assets/pbs-hooks/cap-memory-per-cpu.py){: .download-link} 78 lines, Python 3.
+[Download cap-memory-per-cpu.py](/assets/pbs-hooks/cap-memory-per-cpu.py){: .download-link} 77 lines, Python 3.
 
 ```python
 # cap-memory-per-cpu.py - Cap memory per CPU in PBS job requests
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -135,10 +134,6 @@ qmgr -c "set hook cap_memory_per_cpu event = queuejob"
 qmgr -c "import hook cap_memory_per_cpu application/x-python default cap-memory-per-cpu.py"
 qmgr -c "set hook cap_memory_per_cpu enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

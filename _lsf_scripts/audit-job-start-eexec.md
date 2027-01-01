@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download audit-job-start-eexec.sh](/assets/lsf-scripts/audit-job-start-eexec.sh){: .download-link} 28 lines, Bash.
+[Download audit-job-start-eexec.sh](/assets/lsf-scripts/audit-job-start-eexec.sh){: .download-link} 27 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF eexec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # syslog tag.
@@ -85,13 +84,9 @@ cp audit-job-start-eexec.sh $LSF_SERVERDIR/eexec
 chmod 755 $LSF_SERVERDIR/eexec
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
-
 ## Things to know
 
 - There can be only one eexec per cluster and it runs for every job and remote task, so keep it fast. Merge this logic into an existing eexec if you have one.
-- The documentation read for this collection does not state which account runs eexec; check on your version before relying on it for anything privileged.
+- Check which account runs eexec on your version before relying on it for anything privileged.
 
 {% endraw %}

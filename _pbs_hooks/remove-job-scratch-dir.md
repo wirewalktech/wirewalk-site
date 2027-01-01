@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download remove-job-scratch-dir.py](/assets/pbs-hooks/remove-job-scratch-dir.py){: .download-link} 51 lines, Python 3.
+[Download remove-job-scratch-dir.py](/assets/pbs-hooks/remove-job-scratch-dir.py){: .download-link} 50 lines, Python 3.
 
 ```python
 # remove-job-scratch-dir.py - Remove the per-job scratch directory when a PBS job ends
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import shutil
@@ -108,10 +107,6 @@ qmgr -c "set hook remove_job_scratch_dir alarm = 300"
 qmgr -c "import hook remove_job_scratch_dir application/x-python default remove-job-scratch-dir.py"
 qmgr -c "set hook remove_job_scratch_dir enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

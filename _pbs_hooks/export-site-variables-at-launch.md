@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download export-site-variables-at-launch.py](/assets/pbs-hooks/export-site-variables-at-launch.py){: .download-link} 50 lines, Python 3.
+[Download export-site-variables-at-launch.py](/assets/pbs-hooks/export-site-variables-at-launch.py){: .download-link} 49 lines, Python 3.
 
 ```python
 # export-site-variables-at-launch.py - Export site variables into every PBS job
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_launch
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -106,9 +105,5 @@ qmgr -c "set hook export_site_variables_at_launch event = execjob_launch"
 qmgr -c "import hook export_site_variables_at_launch application/x-python default export-site-variables-at-launch.py"
 qmgr -c "set hook export_site_variables_at_launch enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

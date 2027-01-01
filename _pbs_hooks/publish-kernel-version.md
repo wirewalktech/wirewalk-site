@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download publish-kernel-version.py](/assets/pbs-hooks/publish-kernel-version.py){: .download-link} 43 lines, Python 3.
+[Download publish-kernel-version.py](/assets/pbs-hooks/publish-kernel-version.py){: .download-link} 42 lines, Python 3.
 
 ```python
 # publish-kernel-version.py - Publish each PBS node's kernel version as a resource
@@ -46,7 +46,6 @@ related:
 # Hook event: exechost_startup
 # Needs site-defined custom resource(s): kernel_version
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -100,9 +99,5 @@ qmgr -c "set hook publish_kernel_version event = exechost_startup"
 qmgr -c "import hook publish_kernel_version application/x-python default publish-kernel-version.py"
 qmgr -c "set hook publish_kernel_version enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

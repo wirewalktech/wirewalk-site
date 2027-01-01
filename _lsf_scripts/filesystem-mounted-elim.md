@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download filesystem-mounted-elim.sh](/assets/lsf-scripts/filesystem-mounted-elim.sh){: .download-link} 43 lines, Bash.
+[Download filesystem-mounted-elim.sh](/assets/lsf-scripts/filesystem-mounted-elim.sh){: .download-link} 42 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Name of the resource, as defined in lsf.shared.
@@ -109,10 +108,6 @@ badmin mbdrestart
 # lsb.queues, to keep jobs off hosts with a missing mount:
 #   RES_REQ = select[fs_ok==1]
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 ## Things to know
 

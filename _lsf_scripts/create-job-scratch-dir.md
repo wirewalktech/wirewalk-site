@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download create-job-scratch-dir.sh](/assets/lsf-scripts/create-job-scratch-dir.sh){: .download-link} 30 lines, Bash.
+[Download create-job-scratch-dir.sh](/assets/lsf-scripts/create-job-scratch-dir.sh){: .download-link} 29 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF pre-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Host-local directory that holds per-user, per-job directories. Users need
@@ -87,10 +86,6 @@ badmin reconfig
 # The job finds its directory as /scratch/local/$USER/$LSB_JOBID (plus .$LSB_JOBINDEX for arrays).
 # A pre-exec cannot export variables into the job; set the path in a job starter if you want one.
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

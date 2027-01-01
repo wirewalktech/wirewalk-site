@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Accounting, audit and notifications"
 seo_title: "PBS accounting, audit and notifications: 9 scripts"
-description: "Hooks that write audit records for submissions, changes and job ends, and notify admins about problems. "
+description: "Hooks that write audit records for submissions, changes and job ends, and notify admins about problems. 9 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/audit-notify/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that write audit records for submissions, changes and job ends, and notify admins about problems."
 no_contact: true
 ---
-9 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+9 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

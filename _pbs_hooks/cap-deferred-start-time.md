@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download cap-deferred-start-time.py](/assets/pbs-hooks/cap-deferred-start-time.py){: .download-link} 48 lines, Python 3.
+[Download cap-deferred-start-time.py](/assets/pbs-hooks/cap-deferred-start-time.py){: .download-link} 47 lines, Python 3.
 
 ```python
 # cap-deferred-start-time.py - Limit how far ahead PBS jobs can be deferred
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: queuejob,modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import time
 import pbs
@@ -103,9 +102,5 @@ qmgr -c "set hook cap_deferred_start_time event = \"queuejob,modifyjob\""
 qmgr -c "import hook cap_deferred_start_time application/x-python default cap-deferred-start-time.py"
 qmgr -c "set hook cap_deferred_start_time enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

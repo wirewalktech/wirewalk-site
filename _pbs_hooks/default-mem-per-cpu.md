@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download default-mem-per-cpu.py](/assets/pbs-hooks/default-mem-per-cpu.py){: .download-link} 62 lines, Python 3.
+[Download default-mem-per-cpu.py](/assets/pbs-hooks/default-mem-per-cpu.py){: .download-link} 61 lines, Python 3.
 
 ```python
 # default-mem-per-cpu.py - Fill in PBS memory from cores when none is requested
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -117,10 +116,6 @@ qmgr -c "set hook default_mem_per_cpu event = queuejob"
 qmgr -c "import hook default_mem_per_cpu application/x-python default default-mem-per-cpu.py"
 qmgr -c "set hook default_mem_per_cpu enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

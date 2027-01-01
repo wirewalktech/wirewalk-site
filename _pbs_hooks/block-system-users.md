@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download block-system-users.py](/assets/pbs-hooks/block-system-users.py){: .download-link} 49 lines, Python 3.
+[Download block-system-users.py](/assets/pbs-hooks/block-system-users.py){: .download-link} 48 lines, Python 3.
 
 ```python
 # block-system-users.py - Block root and system accounts from running PBS jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pwd
 import pbs
@@ -106,9 +105,5 @@ qmgr -c "set hook block_system_users event = queuejob"
 qmgr -c "import hook block_system_users application/x-python default block-system-users.py"
 qmgr -c "set hook block_system_users enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

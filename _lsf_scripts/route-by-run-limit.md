@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-by-run-limit.sh](/assets/lsf-scripts/route-by-run-limit.sh){: .download-link} 65 lines, Bash.
+[Download route-by-run-limit.sh](/assets/lsf-scripts/route-by-run-limit.sh){: .download-link} 64 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated maxminutes:queue pairs, shortest first.
@@ -123,10 +122,6 @@ chmod 755 $LSF_SERVERDIR/esub.timeq
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="timeq"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

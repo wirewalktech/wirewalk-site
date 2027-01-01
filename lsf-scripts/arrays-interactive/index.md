@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Job arrays and interactive jobs"
 seo_title: "LSF job arrays and interactive jobs: 4 scripts"
-description: "Limits for job arrays and interactive sessions. 4 tested LSF scripts with code, settings and install steps."
+description: "Limits for job arrays and interactive sessions. 4 LSF scripts with code, settings and install steps. "
 permalink: /lsf-scripts/arrays-interactive/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Limits for job arrays and interactive sessions."
 no_contact: true
 ---
-4 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+4 scripts. Each page has the full source, its settings and install steps.
 
 - [Cap the size of LSF job arrays per queue](/lsf-scripts/cap-array-size/) The array size limit in lsb.params is one number for the whole cluster.
 - [Give LSF job arrays a default concurrency limit](/lsf-scripts/default-array-slot-limit/) An array of thousands of elements with no slot limit starts on every free slot the moment it becomes eligible.

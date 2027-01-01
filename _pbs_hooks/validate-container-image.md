@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download validate-container-image.py](/assets/pbs-hooks/validate-container-image.py){: .download-link} 63 lines, Python 3.
+[Download validate-container-image.py](/assets/pbs-hooks/validate-container-image.py){: .download-link} 62 lines, Python 3.
 
 ```python
 # validate-container-image.py - Restrict PBS container jobs to approved registries
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -121,10 +120,6 @@ qmgr -c "set hook validate_container_image event = queuejob"
 qmgr -c "import hook validate_container_image application/x-python default validate-container-image.py"
 qmgr -c "set hook validate_container_image enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

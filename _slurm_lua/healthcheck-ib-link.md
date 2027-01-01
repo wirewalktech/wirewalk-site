@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on every 
 
 ## The script
 
-[Download healthcheck-ib-link.lua](/assets/slurm-lua/healthcheck-ib-link.lua){: .download-link} 59 lines, Lua 5.1 to 5.4.
+[Download healthcheck-ib-link.lua](/assets/slurm-lua/healthcheck-ib-link.lua){: .download-link} 58 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on every 
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/healthcheck-ib-link/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -117,19 +116,17 @@ HealthCheckInterval=300
 HealthCheckNodeState=ANY
 ```
 
-4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes.
+4. Run it once by hand with the environment a real call would have and check the exit code.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | SLURMD_NODENAME=n1; /sys/class/infiniband/mlx5_0/ports/1/state contains "4: ACTIVE"; /sys/class/infiniband/mlx5_0/ports/1/rate contains "200 Gb/sec (4X HDR)" | exit 0 |
 | SLURMD_NODENAME=n1; /sys/class/infiniband/mlx5_0/ports/1/state contains "2: INIT" | exit 1; runs `InfiniBand state 2: INIT` |
 | SLURMD_NODENAME=n1 | exit 1; runs `InfiniBand device missing` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 3 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

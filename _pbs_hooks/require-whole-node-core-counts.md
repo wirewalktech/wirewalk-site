@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-whole-node-core-counts.py](/assets/pbs-hooks/require-whole-node-core-counts.py){: .download-link} 73 lines, Python 3.
+[Download require-whole-node-core-counts.py](/assets/pbs-hooks/require-whole-node-core-counts.py){: .download-link} 72 lines, Python 3.
 
 ```python
 # require-whole-node-core-counts.py - Require whole-node core counts in a PBS queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -129,9 +128,5 @@ qmgr -c "set hook require_whole_node_core_counts event = queuejob"
 qmgr -c "import hook require_whole_node_core_counts application/x-python default require-whole-node-core-counts.py"
 qmgr -c "set hook require_whole_node_core_counts enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

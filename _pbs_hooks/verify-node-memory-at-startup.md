@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download verify-node-memory-at-startup.py](/assets/pbs-hooks/verify-node-memory-at-startup.py){: .download-link} 64 lines, Python 3.
+[Download verify-node-memory-at-startup.py](/assets/pbs-hooks/verify-node-memory-at-startup.py){: .download-link} 63 lines, Python 3.
 
 ```python
 # verify-node-memory-at-startup.py - Offline PBS nodes that boot with missing memory
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: exechost_startup
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import pbs
@@ -122,9 +121,5 @@ qmgr -c "set hook verify_node_memory_at_startup event = exechost_startup"
 qmgr -c "import hook verify_node_memory_at_startup application/x-python default verify-node-memory-at-startup.py"
 qmgr -c "set hook verify_node_memory_at_startup enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

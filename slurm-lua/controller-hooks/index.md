@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Controller prolog and epilog"
 seo_title: "Slurm controller prolog and epilog: 7 scripts"
-description: "PrologSlurmctld and EpilogSlurmctld programs that run on the controller around each job. 7 tested Slurm scripts with code, settings and install steps."
+description: "PrologSlurmctld and EpilogSlurmctld programs that run on the controller around each job. 7 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/controller-hooks/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "PrologSlurmctld and EpilogSlurmctld programs that run on the controller around each job."
 no_contact: true
 ---
-7 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+7 scripts. Each page has the full source, its settings and install steps.
 
 ## Slurm PrologSlurmctld in Lua
 

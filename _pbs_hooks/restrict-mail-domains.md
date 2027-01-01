@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-mail-domains.py](/assets/pbs-hooks/restrict-mail-domains.py){: .download-link} 54 lines, Python 3.
+[Download restrict-mail-domains.py](/assets/pbs-hooks/restrict-mail-domains.py){: .download-link} 53 lines, Python 3.
 
 ```python
 # restrict-mail-domains.py - Restrict PBS job mail to approved domains
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob,modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -111,9 +110,5 @@ qmgr -c "set hook restrict_mail_domains event = \"queuejob,modifyjob\""
 qmgr -c "import hook restrict_mail_domains application/x-python default restrict-mail-domains.py"
 qmgr -c "set hook restrict_mail_domains enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

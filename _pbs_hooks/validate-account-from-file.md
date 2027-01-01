@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download validate-account-from-file.py](/assets/pbs-hooks/validate-account-from-file.py){: .download-link} 66 lines, Python 3.
+[Download validate-account-from-file.py](/assets/pbs-hooks/validate-account-from-file.py){: .download-link} 65 lines, Python 3.
 
 ```python
 # validate-account-from-file.py - Check PBS account strings against a membership file
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -122,10 +121,6 @@ qmgr -c "set hook validate_account_from_file event = queuejob"
 qmgr -c "import hook validate_account_from_file application/x-python default validate-account-from-file.py"
 qmgr -c "set hook validate_account_from_file enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

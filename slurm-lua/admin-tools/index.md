@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Admin utilities"
 seo_title: "Slurm admin utilities: 12 scripts"
-description: "Small Lua command-line tools built on squeue, sinfo, sacct and scontrol. 12 tested Slurm scripts with code, settings and install steps."
+description: "Small Lua command-line tools built on squeue, sinfo, sacct and scontrol. 12 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/admin-tools/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Small Lua command-line tools built on squeue, sinfo, sacct and scontrol."
 no_contact: true
 ---
-12 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+12 scripts. Each page has the full source, its settings and install steps.
 
 - [Summarize the queue by user](/slurm-lua/queue-summary-by-user/) Print running and pending job counts and CPUs for each user, busiest first.
 - [Count pending jobs by reason](/slurm-lua/pending-reasons-summary/) Tabulate the reasons jobs are pending, most common first.

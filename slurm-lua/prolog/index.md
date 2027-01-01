@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Prolog programs"
 seo_title: "Slurm prolog programs: 12 scripts"
-description: "Lua programs that prepare a node before a job starts. 12 tested Slurm scripts with code, settings and install steps."
+description: "Lua programs that prepare a node before a job starts. 12 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/prolog/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Lua programs that prepare a node before a job starts."
 no_contact: true
 ---
-12 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+12 scripts. Each page has the full source, its settings and install steps.
 
 - [Create a per-job scratch directory in the Prolog](/slurm-lua/prolog-create-job-scratch/) Create a private scratch directory for the job on the node's local disk, owned by the job user, before the job starts.
 - [Check GPU health before each job](/slurm-lua/prolog-check-gpu-health/) Query nvidia-smi before a GPU job starts and drain the node if a GPU has fallen off the bus or reports uncorrected ECC errors, so the job is requeued elsewhere instead of failing.

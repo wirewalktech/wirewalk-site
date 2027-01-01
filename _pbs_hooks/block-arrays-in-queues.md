@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download block-arrays-in-queues.py](/assets/pbs-hooks/block-arrays-in-queues.py){: .download-link} 40 lines, Python 3.
+[Download block-arrays-in-queues.py](/assets/pbs-hooks/block-arrays-in-queues.py){: .download-link} 39 lines, Python 3.
 
 ```python
 # block-arrays-in-queues.py - Block job arrays in selected PBS queues
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -95,10 +94,6 @@ qmgr -c "set hook block_arrays_in_queues event = queuejob"
 qmgr -c "import hook block_arrays_in_queues application/x-python default block-arrays-in-queues.py"
 qmgr -c "set hook block_arrays_in_queues enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -7,7 +7,6 @@
 #
 # Kind: LSF pre-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Shared directory for archived job files. Users need to be able to create

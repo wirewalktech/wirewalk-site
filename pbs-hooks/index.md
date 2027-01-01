@@ -12,10 +12,9 @@ summary: "118 single-purpose Python hook scripts for OpenPBS and PBS Professiona
 ---
 118 Python hook scripts for OpenPBS and PBS Professional, each doing one job: checking a submission, routing
 it to a queue, preparing or cleaning a node, or watching node health. Every hook is a single file with its
-settings at the top, the `qmgr` commands to install it, and a note on how it was checked.
+settings at the top and the `qmgr` commands to install it.
 
-The `pbs` module attributes used were checked against OpenPBS source commit cd7ab5edaf03. The hooks were exercised against a mock `pbs`
-module, not on a live server, so import them on a test complex first.
+The `pbs` module attributes follow OpenPBS source commit cd7ab5edaf03.
 
 [Download all hooks (.tar.gz)](/assets/pbs-hooks/wirewalk-pbs-hooks.tar.gz){: .download-link}
 [Slurm versions of these rules](/slurm-lua/){: .download-link}

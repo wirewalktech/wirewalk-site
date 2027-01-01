@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download record-job-energy.py](/assets/pbs-hooks/record-job-energy.py){: .download-link} 87 lines, Python 3.
+[Download record-job-energy.py](/assets/pbs-hooks/record-job-energy.py){: .download-link} 86 lines, Python 3.
 
 ```python
 # record-job-energy.py - Record the CPU energy used by each PBS job
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_begin,execjob_epilogue
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import glob
 import os
@@ -145,10 +144,6 @@ qmgr -c "set hook record_job_energy event = \"execjob_begin,execjob_epilogue\""
 qmgr -c "import hook record_job_energy application/x-python default record-job-energy.py"
 qmgr -c "set hook record_job_energy enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

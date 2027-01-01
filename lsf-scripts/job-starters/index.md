@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Job starters"
 seo_title: "LSF job starters: 3 scripts"
-description: "Queue-level job starter wrappers that set up the environment around the user command. 3 tested LSF scripts with code, settings and install steps."
+description: "Queue-level job starter wrappers that set up the environment around the user command. 3 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/job-starters/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Queue-level job starter wrappers that set up the environment around the user command."
 no_contact: true
 ---
-3 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+3 scripts. Each page has the full source, its settings and install steps.
 
 - [LSF job starter that gives jobs a clean module environment](/lsf-scripts/module-environment-starter/) LSF copies the submission environment into the job, including whatever modules the user had loaded at the time.
 - [LSF job starter that sets umask and resource limits](/lsf-scripts/limit-core-and-umask-starter/) Jobs inherit limits and umask from the daemon that starts them, not from the user's login shell, so output files come out with surprising permissions and codes fail on a low stack or file limit.

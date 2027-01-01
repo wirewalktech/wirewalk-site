@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: User and group access"
 seo_title: "Slurm user and group access: 13 scripts"
-description: "Allow, deny and rate-limit submissions by user, host and group. 13 tested Slurm scripts with code, settings and install steps."
+description: "Allow, deny and rate-limit submissions by user, host and group. 13 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/users-access/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Allow, deny and rate-limit submissions by user, host and group."
 no_contact: true
 ---
-13 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+13 scripts. Each page has the full source, its settings and install steps.
 
 - [Reject submissions from users in a deny file](/slurm-lua/deny-user-list/) Refuse jobs from users listed in a local file.
 - [Accept submissions only from an allow list](/slurm-lua/allow-user-list/) Accept jobs only from users named in a local file, for early-access periods and acceptance testing.

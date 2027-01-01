@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-total-cores-per-job.py](/assets/pbs-hooks/cap-total-cores-per-job.py){: .download-link} 82 lines, Python 3.
+[Download cap-total-cores-per-job.py](/assets/pbs-hooks/cap-total-cores-per-job.py){: .download-link} 81 lines, Python 3.
 
 ```python
 # cap-total-cores-per-job.py - Cap the total cores a single PBS job can request
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -139,9 +138,5 @@ qmgr -c "set hook cap_total_cores_per_job event = queuejob"
 qmgr -c "import hook cap_total_cores_per_job application/x-python default cap-total-cores-per-job.py"
 qmgr -c "set hook cap_total_cores_per_job enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

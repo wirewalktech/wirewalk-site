@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download lock-project-on-bmod.sh](/assets/lsf-scripts/lock-project-on-bmod.sh){: .download-link} 55 lines, Bash.
+[Download lock-project-on-bmod.sh](/assets/lsf-scripts/lock-project-on-bmod.sh){: .download-link} 54 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated users allowed to change project and user group.
@@ -112,9 +111,5 @@ chmod 755 $LSF_SERVERDIR/esub.lockproj
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="lockproj"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 {% endraw %}

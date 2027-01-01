@@ -32,7 +32,7 @@ This is a `cli_filter/lua` script. It runs inside the user's own `sbatch`, `sall
 
 ## The script
 
-[Download cli-cap-interactive-tasks.lua](/assets/slurm-lua/cli-cap-interactive-tasks.lua){: .download-link} 44 lines, Lua 5.1 to 5.4.
+[Download cli-cap-interactive-tasks.lua](/assets/slurm-lua/cli-cap-interactive-tasks.lua){: .download-link} 43 lines, Lua 5.1 to 5.4.
 
 ```lua
 --[[
@@ -47,8 +47,7 @@ This is a `cli_filter/lua` script. It runs inside the user's own `sbatch`, `sall
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/cli-cap-interactive-tasks/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -97,16 +96,14 @@ Edit these at the top of the script.
 
 Only one `cli_filter.lua` is loaded. To combine several of these scripts, merge the bodies of their three functions into one file.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | salloc --ntasks=128 | rejected (slurm.ERROR) |
 | salloc --ntasks=8 | accepted |
 | sbatch --ntasks=128 | accepted |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 3 specific cases, listed above, plus generic smoke requests. It has not been run on a production controller by us. Try it on a test system first.
 
 {% endraw %}

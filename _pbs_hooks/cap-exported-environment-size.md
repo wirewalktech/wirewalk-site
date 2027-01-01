@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-exported-environment-size.py](/assets/pbs-hooks/cap-exported-environment-size.py){: .download-link} 51 lines, Python 3.
+[Download cap-exported-environment-size.py](/assets/pbs-hooks/cap-exported-environment-size.py){: .download-link} 50 lines, Python 3.
 
 ```python
 # cap-exported-environment-size.py - Cap the size of the environment passed to PBS jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -107,9 +106,5 @@ qmgr -c "set hook cap_exported_environment_size event = queuejob"
 qmgr -c "import hook cap_exported_environment_size application/x-python default cap-exported-environment-size.py"
 qmgr -c "set hook cap_exported_environment_size enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-filesystems-before-job.py](/assets/pbs-hooks/check-filesystems-before-job.py){: .download-link} 66 lines, Python 3.
+[Download check-filesystems-before-job.py](/assets/pbs-hooks/check-filesystems-before-job.py){: .download-link} 65 lines, Python 3.
 
 ```python
 # check-filesystems-before-job.py - Check required filesystems before a PBS job starts
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_begin
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs
@@ -123,10 +122,6 @@ qmgr -c "set hook check_filesystems_before_job event = execjob_begin"
 qmgr -c "import hook check_filesystems_before_job application/x-python default check-filesystems-before-job.py"
 qmgr -c "set hook check_filesystems_before_job enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

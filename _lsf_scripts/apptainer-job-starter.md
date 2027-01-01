@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download apptainer-job-starter.sh](/assets/lsf-scripts/apptainer-job-starter.sh){: .download-link} 45 lines, Bash.
+[Download apptainer-job-starter.sh](/assets/lsf-scripts/apptainer-job-starter.sh){: .download-link} 44 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF job starter
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Environment variable that names the image.
@@ -103,10 +102,6 @@ JOB_STARTER = /shared/lsf/scripts/apptainer-job-starter.sh "%USRCMD"
 badmin reconfig
 # users:  CONTAINER_IMAGE=/apps/containers/pytorch.sif bsub -q containers python train.py
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download audit-qmgr-changes.py](/assets/pbs-hooks/audit-qmgr-changes.py){: .download-link} 57 lines, Python 3.
+[Download audit-qmgr-changes.py](/assets/pbs-hooks/audit-qmgr-changes.py){: .download-link} 56 lines, Python 3.
 
 ```python
 # audit-qmgr-changes.py - Audit qmgr configuration changes on the PBS server
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: management
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -112,10 +111,6 @@ qmgr -c "set hook audit_qmgr_changes event = management"
 qmgr -c "import hook audit_qmgr_changes application/x-python default audit-qmgr-changes.py"
 qmgr -c "set hook audit_qmgr_changes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

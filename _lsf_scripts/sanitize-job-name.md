@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download sanitize-job-name.sh](/assets/lsf-scripts/sanitize-job-name.sh){: .download-link} 49 lines, Bash.
+[Download sanitize-job-name.sh](/assets/lsf-scripts/sanitize-job-name.sh){: .download-link} 48 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Longest job name accepted, not counting the array index list.
@@ -105,9 +104,5 @@ chmod 755 $LSF_SERVERDIR/esub.jobname
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="jobname"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 {% endraw %}

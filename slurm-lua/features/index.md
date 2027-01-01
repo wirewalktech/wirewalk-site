@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Constraints, features and node selection"
 seo_title: "Slurm constraints, features and node selection: 17 scripts"
-description: "Add, require and validate node features, node lists and placement flags. 17 tested Slurm scripts with code, settings and install steps."
+description: "Add, require and validate node features, node lists and placement flags. 17 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/features/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Add, require and validate node features, node lists and placement flags."
 no_contact: true
 ---
-17 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+17 scripts. Each page has the full source, its settings and install steps.
 
 - [Add a default node feature per partition](/slurm-lua/default-feature-by-partition/) AND a feature onto every job in a partition that gave no constraint of its own, for example to keep jobs on the current CPU generation unless they ask for something else.
 - [Reject unknown node feature names](/slurm-lua/validate-feature-names/) Check every name in --constraint against the list of features defined on the cluster and reject typos, which would otherwise leave the job pending forever.

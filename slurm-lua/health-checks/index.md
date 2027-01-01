@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Node health checks"
 seo_title: "Slurm node health checks: 14 scripts"
-description: "HealthCheckProgram scripts that drain nodes with a specific reason. 14 tested Slurm scripts with code, settings and install steps."
+description: "HealthCheckProgram scripts that drain nodes with a specific reason. 14 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/health-checks/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "HealthCheckProgram scripts that drain nodes with a specific reason."
 no_contact: true
 ---
-14 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+14 scripts. Each page has the full source, its settings and install steps.
 
 - [Health check: required filesystems are mounted](/slurm-lua/healthcheck-filesystems/) Drain the node when a required filesystem is missing from /proc/mounts or is mounted read-only when it should be writable.
 - [Health check: local disk space and inodes](/slurm-lua/healthcheck-disk-space/) Drain the node when any listed local filesystem is above its usage threshold, by space or by inodes.

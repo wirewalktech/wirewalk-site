@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Maintenance windows and time-of-day rules"
 seo_title: "Slurm maintenance windows and time-of-day rules: 11 scripts"
-description: "Apply rules that depend on the clock: maintenance windows, nights and weekends. 11 tested Slurm scripts with code, settings and install steps."
+description: "Apply rules that depend on the clock: maintenance windows, nights and weekends. 11 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/maintenance/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Apply rules that depend on the clock: maintenance windows, nights and weekends."
 no_contact: true
 ---
-11 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+11 scripts. Each page has the full source, its settings and install steps.
 
 - [Close the queue with a flag file](/slurm-lua/block-submissions-flag-file/) Reject all user submissions while a flag file exists, showing the file's contents as the reason.
 - [Accept but hold jobs while a flag file exists](/slurm-lua/hold-submissions-flag-file/) While a flag file exists, accept submissions but place them on hold.

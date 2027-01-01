@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download sanitize-job-name.py](/assets/pbs-hooks/sanitize-job-name.py){: .download-link} 43 lines, Python 3.
+[Download sanitize-job-name.py](/assets/pbs-hooks/sanitize-job-name.py){: .download-link} 42 lines, Python 3.
 
 ```python
 # sanitize-job-name.py - Enforce a naming pattern for PBS jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import pbs
@@ -99,9 +98,5 @@ qmgr -c "set hook sanitize_job_name event = queuejob"
 qmgr -c "import hook sanitize_job_name application/x-python default sanitize-job-name.py"
 qmgr -c "set hook sanitize_job_name enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

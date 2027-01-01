@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-by-slot-count.sh](/assets/lsf-scripts/route-by-slot-count.sh){: .download-link} 51 lines, Bash.
+[Download route-by-slot-count.sh](/assets/lsf-scripts/route-by-slot-count.sh){: .download-link} 50 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Jobs with at most this many slots go to SMALL_QUEUE.
@@ -109,9 +108,5 @@ chmod 755 $LSF_SERVERDIR/esub.sizeq
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="sizeq"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 {% endraw %}

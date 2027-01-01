@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Mail, triggers and alerts"
 seo_title: "Slurm mail, triggers and alerts: 7 scripts"
-description: "MailProg replacements and strigger programs. 7 tested Slurm scripts with code, settings and install steps."
+description: "MailProg replacements and strigger programs. 7 Slurm scripts with code, settings and install steps. "
 permalink: /slurm-lua/notifications/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "MailProg replacements and strigger programs."
 no_contact: true
 ---
-7 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+7 scripts. Each page has the full source, its settings and install steps.
 
 ## Slurm MailProg in Lua
 

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download join-output-by-default.py](/assets/pbs-hooks/join-output-by-default.py){: .download-link} 35 lines, Python 3.
+[Download join-output-by-default.py](/assets/pbs-hooks/join-output-by-default.py){: .download-link} 34 lines, Python 3.
 
 ```python
 # join-output-by-default.py - Join PBS stdout and stderr by default
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -89,9 +88,5 @@ qmgr -c "set hook join_output_by_default event = queuejob"
 qmgr -c "import hook join_output_by_default application/x-python default join-output-by-default.py"
 qmgr -c "set hook join_output_by_default enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

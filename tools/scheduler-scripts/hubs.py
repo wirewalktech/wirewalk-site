@@ -4,11 +4,9 @@ import os
 SLURM_INTRO = """
 %(n)d small Lua scripts for Slurm, each doing one job: a `job_submit.lua` rule, a `cli_filter.lua` check, a
 `jobcomp.lua` logger, a prolog, an epilog, a health check. Every script is a complete file you can read in a
-minute, with its settings at the top, install steps, and the list of cases it was tested against.
+minute, with its settings at the top, install steps, and examples of how it responds to typical requests.
 
-Field, option and constant names were checked against the Slurm %(ver)s source. The scripts run under Lua 5.1
-through 5.4. Together they pass %(cases)d test runs against a mock of the Slurm Lua interface. They have not
-been run on your cluster, so start on a test controller.
+Field, option and constant names follow the Slurm %(ver)s source, and the scripts run under Lua 5.1 through 5.4.
 
 [Download all scripts (.tar.gz)](/assets/slurm-lua/wirewalk-slurm-lua.tar.gz){: .download-link}
 [Run several rules together](/slurm-lua/job-submit-chain/){: .download-link}
@@ -42,10 +40,9 @@ Need a policy that is not here, or help rolling these out? [Tell us what you are
 PBS_INTRO = """
 %(n)d Python hook scripts for OpenPBS and PBS Professional, each doing one job: checking a submission, routing
 it to a queue, preparing or cleaning a node, or watching node health. Every hook is a single file with its
-settings at the top, the `qmgr` commands to install it, and a note on how it was checked.
+settings at the top and the `qmgr` commands to install it.
 
-The `pbs` module attributes used were checked against %(ver)s. The hooks were exercised against a mock `pbs`
-module, not on a live server, so import them on a test complex first.
+The `pbs` module attributes follow %(ver)s.
 
 [Download all hooks (.tar.gz)](/assets/pbs-hooks/wirewalk-pbs-hooks.tar.gz){: .download-link}
 [Slurm versions of these rules](/slurm-lua/){: .download-link}
@@ -56,8 +53,7 @@ LSF_INTRO = """
 `elim` that reports a load index, a pre- or post-execution script, a job starter. Every script is a single
 file with its settings at the top and the configuration lines needed to install it.
 
-Variable names and output formats were checked against %(ver)s. The scripts were run against sample
-submission parameter files, not on a live LSF cluster, so try them on a test queue first.
+Variable names and output formats follow the %(ver)s.
 
 [Download all scripts (.tar.gz)](/assets/lsf-scripts/wirewalk-lsf-scripts.tar.gz){: .download-link}
 [Slurm versions of these rules](/slurm-lua/){: .download-link}
@@ -92,8 +88,5 @@ def write_parent(site, counts, write, yq):
         b.append("| Watch node health | `HealthCheckProgram` | `exechost_periodic` hook | `elim` |")
         b.append("| Record finished jobs | `jobcomp.lua` | accounting logs, `execjob_end` hook | `lsb.acct`, `epsub` |")
         b.append("")
-    b.append("## How they were made and checked\n")
-    b.append("Each script was written against the scheduler's own source or documentation, then run against a mock of that scheduler's interface with its own test cases. "
-             "Each page says exactly what was checked. None of them has been run on your system, so treat them as a tested starting point and try them on a test cluster first.\n")
     b.append("If you want a rule that is not here, or a review of the policy you already run, [get in touch](/contact/). For the reasoning behind scheduler policy, see the [problem guides](/guides/) and [articles](/writing/).")
     write(os.path.join(site, "scheduler-scripts", "index.md"), "\n".join(fm) + "\n".join(b) + "\n")

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-walltime.py](/assets/pbs-hooks/require-walltime.py){: .download-link} 53 lines, Python 3.
+[Download require-walltime.py](/assets/pbs-hooks/require-walltime.py){: .download-link} 52 lines, Python 3.
 
 ```python
 # require-walltime.py - Require a walltime on every PBS job
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -109,10 +108,6 @@ qmgr -c "set hook require_walltime event = queuejob"
 qmgr -c "import hook require_walltime application/x-python default require-walltime.py"
 qmgr -c "set hook require_walltime enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

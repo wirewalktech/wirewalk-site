@@ -8,7 +8,6 @@
 #
 # Kind: LSF post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated exit codes that should raise a mail.

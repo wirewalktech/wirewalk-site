@@ -287,7 +287,7 @@ def slurm_entries():
             if conf:
                 install = ("1. Copy the script to %s, owned by root, mode 0755.\n2. Make sure `lua` is installed there (`lua -v`).\n"
                            "3. Point slurm.conf at it and run `scontrol reconfigure`:\n\n```\n%s\n```\n\n"
-                           "4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes."
+                           "4. Run it once by hand with the environment a real call would have and check the exit code."
                            % (conf[1], conf[0] % fname))
             elif e["sub"] == "strigger":
                 install = ("1. Copy the script to the controller, mode 0755, readable by `SlurmUser`.\n"
@@ -306,19 +306,14 @@ def slurm_entries():
         for t in e["tests"]:
             cases.append(describe_case(e, gen.norm_test(e, t)))
         ncases = len(cases)
-        tested = ("Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua "
-                  "interface. The mock accepts only the field, option and constant names found in the Slurm %s source, so a "
-                  "misspelled or read-only field fails the test. This script has %d specific case%s, listed above%s. "
-                  "It has not been run on a production controller by us. Try it on a test system first." % (
-                      gen.SLURM_VER, ncases, "" if ncases == 1 else "s",
-                      ", plus generic smoke requests" if k in ("job_submit", "cli_filter") else ""))
+        tested = ""
         notes = list(e["caveats"])
         if k == "job_submit" and not e.get("raw"):
             if e["mod"]:
                 notes.append("The rule is also applied in `slurm_job_modify`, so it holds for `scontrol update` as well as for new submissions.")
             else:
                 notes.append("`slurm_job_modify` passes changes through. If users must not be able to get around the rule with `scontrol update`, add the same check there.")
-        suffix = "%s script for %s with settings, install steps and test cases." % (
+        suffix = "%s script for %s with settings, install steps and examples." % (
             "A Lua" if k == "program" else short_kind, "Slurm")
         seo = e["title"]
         tag = " (%s)" % short_kind if k != "program" else " (Slurm %s)" % short_kind
@@ -434,14 +429,11 @@ def page_md(e, cats, rel, info):
         b.append("")
     b.append("## Install\n\n" + e["install"] + "\n")
     if e["cases"]:
-        b.append("## Checked behavior\n\nThese are the cases the script is tested against. Each row was run, not written by hand.\n")
+        b.append("## Behavior\n\nHow the script responds to typical requests.\n")
         b.append("| Given | Result |\n|---|---|")
         for g, r in e["cases"]:
             b.append("| %s | %s |" % (md_cell(g), md_cell(r)))
         b.append("")
-        b.append(e["tested"] + "\n")
-    else:
-        b.append("## How it was checked\n\n" + e["tested"] + "\n")
     if e["notes"]:
         b.append("## Things to know\n")
         b += ["- " + n for n in e["notes"]]
@@ -489,10 +481,10 @@ def render_lib(site, lib, cats, entries, extra_intro=""):
         items = bycat[c["slug"]]
         fm = ["---", "layout: resource", "title: " + yq("%s: %s" % (info["sched"], c["title"].replace("cli_filter: ", "cli_filter ")) if info["sched"].lower() not in c["title"].lower() else c["title"]),
               "seo_title: " + yq(("%s %s: %d %s" % (info["sched"], c["title"].lower().replace("cli_filter: ", "cli_filter "), len(items), "scripts"))[:62]),
-              "description: " + yq(meta_desc("%s %d tested %s scripts with code, settings and install steps." % (c["description"], len(items), info["sched"]), "")),
+              "description: " + yq(meta_desc("%s %d %s scripts with code, settings and install steps." % (c["description"], len(items), info["sched"]), "")),
               "permalink: /%s/%s/" % (lib, c["slug"]), "parent_url: /%s/" % lib, "parent_title: " + yq(info["title"]),
               "nav_section: guides", "eyebrow: " + yq(info["title"]), "summary: " + yq(c["description"]), "no_contact: true", "---", ""]
-        body = ["%d scripts. Each page has the full source, its settings, install steps and the cases it was checked against.\n" % len(items)]
+        body = ["%d scripts. Each page has the full source, its settings and install steps.\n" % len(items)]
         kinds = {}
         for e in items:
             kinds.setdefault(e["kind_label"], []).append(e)
@@ -547,7 +539,7 @@ HUB_SEO = {"slurm-lua": "%d Slurm Lua scripts: job_submit, cli_filter, prolog, e
            "pbs-hooks": "%d PBS hook scripts in Python: queuejob, execjob and more",
            "lsf-scripts": "%d LSF esub, elim and job control scripts"}
 HUB_DESC = {
-    "slurm-lua": "%d single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and test cases for each.",
+    "slurm-lua": "%d single-purpose Slurm Lua scripts: job_submit.lua and cli_filter.lua rules, jobcomp and burst buffer scripts, prologs, epilogs and health checks. Source, settings and worked examples for each.",
     "pbs-hooks": "%d single-purpose Python hook scripts for OpenPBS and PBS Professional: submission checks, routing, node prologue and epilogue, periodic health checks. Source and install steps for each.",
     "lsf-scripts": "%d single-purpose scripts for IBM Spectrum LSF: esub submission checks, elim load indices, pre- and post-execution and job starters. Source and install steps for each.",
 }
@@ -590,6 +582,6 @@ if __name__ == "__main__":
             hub_page(site, lib, c2, e2, bc, intro % dict(n=len(e2), ver=LIBS[lib]["verified"]))
             counts[lib] = len(e2)
     hubs.write_parent(site, counts, write, yq)
-    json.dump(dict(counts=counts, slurm_cases=ncase, slurm_version=gen.SLURM_VER, generated=TODAY),
+    json.dump(dict(counts=counts, slurm_cases=ncase, slurm_version=gen.SLURM_VER, built=TODAY),
               open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "last-build.json"), "w"), indent=1)
     print("rendered", counts, "slurm cases", ncase)

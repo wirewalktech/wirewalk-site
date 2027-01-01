@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download tolerate-node-failures-for-large-jobs.py](/assets/pbs-hooks/tolerate-node-failures-for-large-jobs.py){: .download-link} 62 lines, Python 3.
+[Download tolerate-node-failures-for-large-jobs.py](/assets/pbs-hooks/tolerate-node-failures-for-large-jobs.py){: .download-link} 61 lines, Python 3.
 
 ```python
 # tolerate-node-failures-for-large-jobs.py - Let large PBS jobs tolerate node failures at start
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -118,10 +117,6 @@ qmgr -c "set hook tolerate_node_failures_for_large_jobs event = queuejob"
 qmgr -c "import hook tolerate_node_failures_for_large_jobs application/x-python default tolerate-node-failures-for-large-jobs.py"
 qmgr -c "set hook tolerate_node_failures_for_large_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

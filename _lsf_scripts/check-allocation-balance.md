@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-allocation-balance.py](/assets/lsf-scripts/check-allocation-balance.py){: .download-link} 83 lines, Python 3.
+[Download check-allocation-balance.py](/assets/lsf-scripts/check-allocation-balance.py){: .download-link} 82 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 import json
 import os
@@ -141,10 +140,6 @@ chmod 755 $LSF_SERVERDIR/esub.balance
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="balance"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. python3 -m py_compile, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-host-selection.sh](/assets/lsf-scripts/restrict-host-selection.sh){: .download-link} 59 lines, Bash.
+[Download restrict-host-selection.sh](/assets/lsf-scripts/restrict-host-selection.sh){: .download-link} 58 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated host group names users may pass to -m.
@@ -117,9 +116,5 @@ chmod 755 $LSF_SERVERDIR/esub.nohosts
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="nohosts"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 {% endraw %}

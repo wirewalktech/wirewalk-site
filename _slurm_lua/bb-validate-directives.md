@@ -32,7 +32,7 @@ This is a `burst_buffer/lua` script. slurmctld calls its `slurm_bb_*` functions 
 
 ## The script
 
-[Download bb-validate-directives.lua](/assets/slurm-lua/bb-validate-directives.lua){: .download-link} 93 lines, Lua 5.1 to 5.4.
+[Download bb-validate-directives.lua](/assets/slurm-lua/bb-validate-directives.lua){: .download-link} 92 lines, Lua 5.1 to 5.4.
 
 ```lua
 --[[
@@ -48,8 +48,7 @@ This is a `burst_buffer/lua` script. slurmctld calls its `slurm_bb_*` functions 
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/bb-validate-directives/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -144,17 +143,15 @@ Edit these at the top of the script.
 2. Set `BurstBufferType=burst_buffer/lua` in `slurm.conf` and create `burst_buffer.conf` (the default directive prefix is `#BB_LUA`).
 3. Restart slurmctld, then check with `scontrol show burstbuffer`.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | slurm_bb_job_process("/tmp/s", "1000", "1000", job_info); /tmp/s contains "#!/bin/bash\n#BB_LUA stage_in /projects/d /…" | returns slurm.SUCCESS |
 | slurm_bb_job_process("/tmp/s", "1000", "1000", job_info); /tmp/s contains "#!/bin/bash\n#BB_LUA stagein a b" | returns slurm.ERROR; returns "Unknown burst buffer directive 'stagein'" |
 | slurm_bb_job_process("/tmp/s", "1000", "1000", job_info); /tmp/s contains "#BB_LUA stage_out /fast" | returns slurm.ERROR; returns "needs 2 argument" |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 3 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

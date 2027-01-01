@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-memory-request.py](/assets/pbs-hooks/require-memory-request.py){: .download-link} 73 lines, Python 3.
+[Download require-memory-request.py](/assets/pbs-hooks/require-memory-request.py){: .download-link} 72 lines, Python 3.
 
 ```python
 # require-memory-request.py - Require a memory request on every PBS job
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -129,10 +128,6 @@ qmgr -c "set hook require_memory_request event = queuejob"
 qmgr -c "import hook require_memory_request application/x-python default require-memory-request.py"
 qmgr -c "set hook require_memory_request enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

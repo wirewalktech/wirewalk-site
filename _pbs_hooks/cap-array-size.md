@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download cap-array-size.py](/assets/pbs-hooks/cap-array-size.py){: .download-link} 54 lines, Python 3.
+[Download cap-array-size.py](/assets/pbs-hooks/cap-array-size.py){: .download-link} 53 lines, Python 3.
 
 ```python
 # cap-array-size.py - Cap the size of PBS job arrays
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import pbs
@@ -110,9 +109,5 @@ qmgr -c "set hook cap_array_size event = queuejob"
 qmgr -c "import hook cap_array_size application/x-python default cap-array-size.py"
 qmgr -c "set hook cap_array_size enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

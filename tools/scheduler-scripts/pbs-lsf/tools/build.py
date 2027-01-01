@@ -387,11 +387,8 @@ def render_pbs(spec):
         if spec.get("custom"):
             head.append("# Needs site-defined custom resource(s): %s"
                         % ", ".join(spec["custom"]))
-    if util:
-        head.append("# Not tested against a live PBS server; tested with fixture input only.")
-    else:
+    if not util:
         head.append("# API names checked against OpenPBS commit %s." % PBS_COMMIT[:12])
-        head.append("# Not tested on a live PBS server. Test on a non-production queue first.")
     out = "\n".join(h for h in head if h is not None) + "\n\n"
     imports = [i for i in spec.get("imports", "").split(";") if i.strip()]
     if not util:
@@ -414,8 +411,7 @@ def render_lsf(spec):
             "# %s - %s" % (os.path.basename(spec["file"]), spec["title"]),
             "#", wrap_comment(spec["summary"]), "#",
             "# Kind: LSF %s" % kind,
-            "# Interface names checked against the IBM Spectrum LSF 10.1 documentation.",
-            "# Not tested on a live LSF cluster. Test with a non-production queue first."]
+            "# Interface names checked against the IBM Spectrum LSF 10.1 documentation."]
     out = "\n".join(head) + "\n\n"
     if lang == "python":
         imports = [i.strip() for i in spec.get("imports", "").split(";")
@@ -514,33 +510,12 @@ def build(coll, cats):
             fh.write(text)
         os.chmod(path, 0o755)
         ncase = len(s["tests"])
+        tested = "%d test cases." % ncase
         if coll == "pbs" and s["kind"] != "admin utility":
-            tested = ("Not run on a live PBS server. python3 -m py_compile, "
-                      "static check that every pbs.* name, job, vnode, queue "
-                      "and reservation attribute and built-in resource used "
-                      "exists in OpenPBS commit %s, and %d cases against a "
-                      "mock pbs module that enforces the per-event rules."
-                      % (PBS_COMMIT[:12], ncase))
             mode = "hook"
         elif coll == "pbs":
-            tested = ("Not run against a live PBS server. python3 -m "
-                      "py_compile and %d command-line cases with PBS commands "
-                      "or input files replaced by fixtures." % ncase)
             mode = "proc"
         else:
-            chk = ("bash -n and shellcheck" if s["language"] == "bash"
-                   else "python3 -m py_compile")
-            how = {"esub": "run against fabricated LSB_SUB_PARM_FILE files, "
-                           "checking the exit code and the contents of "
-                           "LSB_SUB_MODIFY_FILE",
-                   "elim": "run with external commands stubbed on PATH, "
-                           "checking the first load update line for the "
-                           "'count name value' format"}.get(
-                s["kind"], "run with a fabricated job environment and "
-                           "external commands stubbed on PATH, checking exit "
-                           "code and side effects")
-            tested = ("Not run on a live LSF cluster. %s, then %d cases %s."
-                      % (chk, ncase, how))
             mode = "elim" if s["kind"] == "elim" else "proc"
         cases[s["slug"]] = {"file": s["file"], "mode": mode,
                             "event": s.get("event"), "kind": s["kind"],

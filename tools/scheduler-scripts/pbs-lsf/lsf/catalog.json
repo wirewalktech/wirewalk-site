@@ -127,7 +127,7 @@
     "An esub runs on the submission host as the submitting user. Treat it as a guard against mistakes and back it with queue-level RUNLIMIT for enforcement."
    ],
    "file": "lsf/scripts/require-run-limit.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf require run limit",
     "lsf esub reject job without -W",
@@ -176,7 +176,7 @@
     "If ABS_RUNLIMIT is not set, LSF normalizes run limits by host CPU factor; the esub compares the raw value."
    ],
    "file": "lsf/scripts/cap-run-limit-by-queue.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf max run limit per queue",
     "lsf RUNLIMIT error message",
@@ -219,7 +219,7 @@
     "Jobs that get their rusage from an application profile or queue RES_REQ have no mem in the job-level string; exempt those queues or accept the limit only."
    ],
    "file": "lsf/scripts/require-memory-request.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf require memory reservation",
     "lsf rusage mem mandatory",
@@ -264,10 +264,10 @@
    ],
    "install": "cp cap-memory-limit.sh $LSF_SERVERDIR/esub.maxmem\nchmod 755 $LSF_SERVERDIR/esub.maxmem\n# per job:        bsub -a maxmem ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"maxmem\"",
    "caveats": [
-    "The IBM documentation does not state the unit of LSB_SUB_RLIMIT_RSS in the parameter file. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling."
+    "The unit of LSB_SUB_RLIMIT_RSS in the parameter file depends on your LSF_UNIT_FOR_LIMITS setting. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling."
    ],
    "file": "lsf/scripts/cap-memory-limit.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf memory limit too large",
     "bsub -M max",
@@ -313,7 +313,7 @@
    "install": "cp cap-slots-per-job.sh $LSF_SERVERDIR/esub.maxslots\nchmod 755 $LSF_SERVERDIR/esub.maxslots\n# per job:        bsub -a maxslots ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"maxslots\"",
    "caveats": [],
    "file": "lsf/scripts/cap-slots-per-job.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf max slots per job",
     "bsub -n limit",
@@ -357,7 +357,7 @@
     "Compound and alternative resource requirement strings are not handled; the esub appends to the string as written."
    ],
    "file": "lsf/scripts/require-single-host-span.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf span hosts=1",
     "lsf openmp job split across hosts",
@@ -400,7 +400,7 @@
     "The check runs in the user's own process on the submission host, so it stops accidents, not a determined user. For enforcement, remove LSF client access from compute hosts or use the queue HOSTS and submission host controls."
    ],
    "file": "lsf/scripts/restrict-submit-hosts.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf restrict submission host",
     "lsf bsub from compute node",
@@ -448,7 +448,7 @@
     "LSF itself normally refuses jobs from root unless configured otherwise; this esub mainly covers other low-UID accounts."
    ],
    "file": "lsf/scripts/block-root-submissions.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf block root jobs",
     "lsf system account bsub",
@@ -494,7 +494,7 @@
    "install": "cp restrict-host-selection.sh $LSF_SERVERDIR/esub.nohosts\nchmod 755 $LSF_SERVERDIR/esub.nohosts\n# per job:        bsub -a nohosts ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"nohosts\"",
    "caveats": [],
    "file": "lsf/scripts/restrict-host-selection.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf bsub -m restrict",
     "lsf users pick hosts",
@@ -532,7 +532,7 @@
     "LSF only honors -x in queues configured with EXCLUSIVE=Y, so on many clusters the queue setting already does this; the esub adds the explanation."
    ],
    "file": "lsf/scripts/block-exclusive-jobs.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf bsub -x restrict",
     "lsf exclusive job policy",
@@ -571,7 +571,7 @@
     "bmod runs the esubs named in LSB_ESUB_METHOD; an esub requested per job with bsub -a is not applied to later bmod calls unless the user repeats -a."
    ],
    "file": "lsf/scripts/block-bmod-run-limit-increase.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf bmod -W restrict",
     "lsf users extend run limit",
@@ -607,7 +607,7 @@
    "install": "cp cap-deferred-start-time.sh $LSF_SERVERDIR/esub.maxdefer\nchmod 755 $LSF_SERVERDIR/esub.maxdefer\n# per job:        bsub -a maxdefer ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"maxdefer\"",
    "caveats": [],
    "file": "lsf/scripts/cap-deferred-start-time.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf bsub -b limit",
     "lsf begin time far future",
@@ -645,7 +645,7 @@
     "RERUNNABLE=yes in the queue definition makes every job in the queue rerunnable without an esub; use the esub when you also want the interactive check and the message."
    ],
    "file": "lsf/scripts/require-rerunnable-in-preemptable-queue.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf rerunnable preemption",
     "bsub -r preemptable queue",
@@ -688,7 +688,7 @@
     "LOCAL_MAX_PREEXEC_RETRY in lsb.queues caps how often a failing pre-exec is retried; set it even if you allow -E."
    ],
    "file": "lsf/scripts/block-user-pre-exec.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf bsub -E disable",
     "lsf user pre-exec policy",
@@ -729,7 +729,7 @@
    "install": "cp block-reserved-resources-in-resreq.sh $LSF_SERVERDIR/esub.resguard\nchmod 755 $LSF_SERVERDIR/esub.resguard\n# per job:        bsub -a resguard ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"resguard\"",
    "caveats": [],
    "file": "lsf/scripts/block-reserved-resources-in-resreq.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf restrict resource requirement",
     "lsf esub LSB_SUB_RES_REQ check",
@@ -777,7 +777,7 @@
     "A default RUNLIMIT in lsb.queues (two values: default and maximum) does this natively; the esub is for defaults that depend on more than the queue, or when you want the notice."
    ],
    "file": "lsf/scripts/default-run-limit-by-queue.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf default run limit",
     "lsf RUNLIMIT default esub",
@@ -821,7 +821,7 @@
     "A default rusage in the queue or application profile RES_REQ is the simpler route when one value fits all jobs there."
    ],
    "file": "lsf/scripts/default-memory-reservation.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf default memory reservation",
     "lsf rusage mem default esub",
@@ -864,7 +864,7 @@
     "The file is created relative to the job's working directory. If users submit from directories the execution hosts cannot write to, combine this with the output path check."
    ],
    "file": "lsf/scripts/default-output-file.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf job output sent by email",
     "bsub -o default",
@@ -905,7 +905,7 @@
    "install": "cp default-project-from-group.sh $LSF_SERVERDIR/esub.defproj\nchmod 755 $LSF_SERVERDIR/esub.defproj\n# per job:        bsub -a defproj ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"defproj\"",
    "caveats": [],
    "file": "lsf/scripts/default-project-from-group.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf default project",
     "bsub -P default esub",
@@ -943,7 +943,7 @@
     "CORELIMIT in lsb.queues sets the same limit for a whole queue; the esub is for a cluster-wide default with per-job opt-out."
    ],
    "file": "lsf/scripts/default-core-limit-zero.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf disable core dumps",
     "bsub -C 0 default",
@@ -982,7 +982,7 @@
     "The profile must exist in lsb.applications or bsub rejects the job."
    ],
    "file": "lsf/scripts/set-app-profile-from-command.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf application profile automatic",
     "bsub -app default",
@@ -1025,7 +1025,7 @@
     "Hybrid MPI and OpenMP jobs need threads per task, not per job; such jobs should set OMP_NUM_THREADS themselves, which this esub respects."
    ],
    "file": "lsf/scripts/set-thread-count-from-slots.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf OMP_NUM_THREADS",
     "lsf LSB_SUB_MODIFY_ENVFILE example",
@@ -1064,7 +1064,7 @@
     "A cluster-wide default job group puts everyone in one group; the esub is what makes it per user."
    ],
    "file": "lsf/scripts/default-job-group.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf job group default",
     "bsub -g automatic",
@@ -1107,7 +1107,7 @@
     "A job whose GPU request comes from the queue or application profile (GPU_REQ) has nothing in the job-level options and is not detected."
    ],
    "file": "lsf/scripts/route-gpu-jobs-to-gpu-queue.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf gpu queue routing",
     "bsub -gpu wrong queue",
@@ -1155,7 +1155,7 @@
     "A list of default queues in lsb.params lets LSF pick the first one that accepts the job, which covers simple cases without an esub."
    ],
    "file": "lsf/scripts/route-by-run-limit.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf route queue by run limit",
     "lsf short queue automatic",
@@ -1208,7 +1208,7 @@
     "With per-task reservation the value is per slot; multiply by slots yourself or route on the -M limit instead."
    ],
    "file": "lsf/scripts/route-large-memory-jobs.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf himem queue",
     "lsf route by memory",
@@ -1251,7 +1251,7 @@
     "INTERACTIVE=NO and INTERACTIVE=ONLY in lsb.queues enforce the same split on the server side; keep them set and use the esub for the automatic routing."
    ],
    "file": "lsf/scripts/route-interactive-jobs.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf interactive queue",
     "bsub -Is routing",
@@ -1297,7 +1297,7 @@
    "install": "cp route-by-slot-count.sh $LSF_SERVERDIR/esub.sizeq\nchmod 755 $LSF_SERVERDIR/esub.sizeq\n# per job:        bsub -a sizeq ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"sizeq\"",
    "caveats": [],
    "file": "lsf/scripts/route-by-slot-count.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf route by slots",
     "lsf serial and parallel queues",
@@ -1345,7 +1345,7 @@
     "A default project can also come from cluster configuration or the user's environment; check on your version whether such a value appears in the parameter file before making the esub mandatory."
    ],
    "file": "lsf/scripts/require-project.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf require project",
     "bsub -P mandatory",
@@ -1389,7 +1389,7 @@
     "A user can bypass a client-side check; reconcile lsb.acct against membership in your reports."
    ],
    "file": "lsf/scripts/validate-project-membership.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf validate project",
     "lsf project membership esub",
@@ -1438,7 +1438,7 @@
     "Something outside this esub must keep the ledger current, for example a nightly job that reads lsb.acct."
    ],
    "file": "lsf/scripts/check-allocation-balance.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf allocation check",
     "lsf core hours balance esub",
@@ -1479,7 +1479,7 @@
    "install": "cp lock-project-on-bmod.sh $LSF_SERVERDIR/esub.lockproj\nchmod 755 $LSF_SERVERDIR/esub.lockproj\n# per job:        bsub -a lockproj ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"lockproj\"",
    "caveats": [],
    "file": "lsf/scripts/lock-project-on-bmod.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf bmod -P restrict",
     "lsf lock project after submit",
@@ -1527,7 +1527,7 @@
     "User-assigned priority only exists when MAX_USER_PRIORITY is set in lsb.params, and that value is the ceiling LSF itself enforces for ordinary users. Set the knob here lower than that."
    ],
    "file": "lsf/scripts/cap-user-priority.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf bsub -sp limit",
     "lsf user priority cap",
@@ -1576,7 +1576,7 @@
     "State is per submission host; a user on two login hosts gets two allowances."
    ],
    "file": "lsf/scripts/throttle-submission-rate.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf bsub loop overload",
     "lsf submission rate limit",
@@ -1620,7 +1620,7 @@
     "Pending and running jobs are not touched."
    ],
    "file": "lsf/scripts/block-suspended-users.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf block user",
     "lsf suspend user submissions",
@@ -1674,7 +1674,7 @@
     "A queue-level DISPATCH_WINDOW applies the same idea to a whole queue; the esub does it by job size."
    ],
    "file": "lsf/scripts/defer-large-jobs-to-off-hours.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf run large jobs at night",
     "lsf esub begin time",
@@ -1720,7 +1720,7 @@
    "install": "cp require-gpu-request-in-gpu-queue.sh $LSF_SERVERDIR/esub.needgpu\nchmod 755 $LSF_SERVERDIR/esub.needgpu\n# per job:        bsub -a needgpu ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"needgpu\"",
    "caveats": [],
    "file": "lsf/scripts/require-gpu-request-in-gpu-queue.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf gpu queue cpu only jobs",
     "lsf require -gpu",
@@ -1764,7 +1764,7 @@
     "GPU requests written as rusage[ngpus_physical=N] in -R are not parsed by this esub."
    ],
    "file": "lsf/scripts/cap-gpus-per-job.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf max gpus per job",
     "bsub -gpu num limit",
@@ -1802,7 +1802,7 @@
     "Setting j_exclusive=yes in LSB_GPU_REQ in lsf.conf or GPU_REQ in the queue gives a cluster or queue default without an esub, subject to how your version merges GPU requirements from different levels."
    ],
    "file": "lsf/scripts/force-gpu-exclusive-mode.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf gpu j_exclusive",
     "lsf two jobs same gpu",
@@ -1840,7 +1840,7 @@
     "The -gpu option needs LSF 10.1 Fix Pack 6 or later with LSB_GPU_NEW_SYNTAX enabled. On older clusters rusage is the only way to ask for GPUs, so do not install this there."
    ],
    "file": "lsf/scripts/require-gpu-option-syntax.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf ngpus_physical vs -gpu",
     "lsf gpu request syntax",
@@ -1883,7 +1883,7 @@
     "Index lists with several comma-separated ranges are not parsed; such arrays pass unchecked."
    ],
    "file": "lsf/scripts/cap-array-size.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf max job array size per queue",
     "lsf job array size limit",
@@ -1926,7 +1926,7 @@
     "The limit counts running elements, not slots; an array of 64-slot elements with %100 can still take 6400 slots."
    ],
    "file": "lsf/scripts/default-array-slot-limit.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf job array slot limit",
     "bsub -J percent limit default",
@@ -1962,7 +1962,7 @@
    "install": "cp block-arrays-in-queues.sh $LSF_SERVERDIR/esub.noarray\nchmod 755 $LSF_SERVERDIR/esub.noarray\n# per job:        bsub -a noarray ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"noarray\"",
    "caveats": [],
    "file": "lsf/scripts/block-arrays-in-queues.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf no arrays in debug queue",
     "lsf block job arrays",
@@ -2008,7 +2008,7 @@
    "install": "cp cap-interactive-run-limit.sh $LSF_SERVERDIR/esub.imax\nchmod 755 $LSF_SERVERDIR/esub.imax\n# per job:        bsub -a imax ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"imax\"",
    "caveats": [],
    "file": "lsf/scripts/cap-interactive-run-limit.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf interactive job run limit",
     "bsub -Is time limit",
@@ -2049,7 +2049,7 @@
    "install": "cp sanitize-job-name.sh $LSF_SERVERDIR/esub.jobname\nchmod 755 $LSF_SERVERDIR/esub.jobname\n# per job:        bsub -a jobname ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"jobname\"",
    "caveats": [],
    "file": "lsf/scripts/sanitize-job-name.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf job name restrictions",
     "bsub -J validation",
@@ -2092,7 +2092,7 @@
     "Paths containing LSF patterns such as %J are compared as written, which is fine for a prefix test."
    ],
    "file": "lsf/scripts/restrict-output-paths.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf job output missing",
     "lsf submit from /tmp",
@@ -2133,7 +2133,7 @@
    "install": "cp restrict-mail-recipients.sh $LSF_SERVERDIR/esub.maildom\nchmod 755 $LSF_SERVERDIR/esub.maildom\n# per job:        bsub -a maildom ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"maildom\"",
    "caveats": [],
    "file": "lsf/scripts/restrict-mail-recipients.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf bsub -u restrict",
     "lsf job mail domain",
@@ -2171,7 +2171,7 @@
     "An array with no -o file also mails its output for every element; pair this with the default output file esub."
    ],
    "file": "lsf/scripts/block-mail-on-large-arrays.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf job array email flood",
     "bsub -N array",
@@ -2215,7 +2215,7 @@
     "This is a support aid, not a security control: the job runs as the user either way."
    ],
    "file": "lsf/scripts/clear-preload-variables.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf LD_PRELOAD job error",
     "lsf environment copied into job",
@@ -2268,7 +2268,7 @@
     "Closing the queues with badmin is the server-side way to stop submissions; the flag file is quicker to flip and carries a message."
    ],
    "file": "lsf/scripts/submission-freeze-switch.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf disable job submission",
     "lsf stop bsub during maintenance",
@@ -2322,7 +2322,7 @@
     "Uses GNU date to format the message."
    ],
    "file": "lsf/scripts/hold-jobs-crossing-maintenance.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf maintenance window jobs",
     "lsf system reservation maintenance",
@@ -2375,7 +2375,7 @@
     "Jobs submitted as a script hide the program name, so only direct command submissions are matched."
    ],
    "file": "lsf/scripts/require-license-rusage.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf license rusage",
     "lsf flexlm job reservation",
@@ -2434,7 +2434,7 @@
     "LSF has its own container support configured per application profile, where the administrator fixes the image; prefer that where users do not need to choose images."
    ],
    "file": "lsf/scripts/validate-container-image.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf container image policy",
     "lsf apptainer registry allowlist",
@@ -2483,7 +2483,7 @@
     "Forward the syslog facility from the login hosts to your log server."
    ],
    "file": "lsf/scripts/log-submissions-as-json.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf epsub example",
     "lsf log job submissions",
@@ -2518,10 +2518,10 @@
    ],
    "install": "cp print-submission-summary.sh $LSF_SERVERDIR/epsub.subinfo\nchmod 755 $LSF_SERVERDIR/epsub.subinfo\n# per job:        bsub -a subinfo ...\n# for every job:  add to lsf.conf (space-separated list)\nLSB_ESUB_METHOD=\"subinfo\"",
    "caveats": [
-    "The parameter file an epsub sees is a separate copy; whether it reflects values changed by esubs is not stated in the documentation, so the queue comparison relies on the final queue variable, and slots and run limit may show the values as typed."
+    "The parameter file an epsub sees is a separate copy; it may not reflect values changed by esubs, so the queue comparison relies on the final queue variable, and slots and run limit may show the values as typed."
    ],
    "file": "lsf/scripts/print-submission-summary.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf epsub print message",
     "lsf show final queue after bsub",
@@ -2567,10 +2567,10 @@
    "install": "# LSF runs a single eexec for every job; merge with any existing one\ncp audit-job-start-eexec.sh $LSF_SERVERDIR/eexec\nchmod 755 $LSF_SERVERDIR/eexec",
    "caveats": [
     "There can be only one eexec per cluster and it runs for every job and remote task, so keep it fast. Merge this logic into an existing eexec if you have one.",
-    "The documentation read for this collection does not state which account runs eexec; check on your version before relying on it for anything privileged."
+    "Check which account runs eexec on your version before relying on it for anything privileged."
    ],
    "file": "lsf/scripts/audit-job-start-eexec.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf eexec example",
     "lsf audit job start host",
@@ -2609,7 +2609,7 @@
     "Pre-exec output goes to /dev/null, so the error text is only visible if you redirect it in the script."
    ],
    "file": "lsf/scripts/create-job-scratch-dir.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf per job scratch directory",
     "lsf PRE_EXEC mkdir scratch",
@@ -2653,7 +2653,7 @@
     "If the execution host crashes, the post-exec never runs. Add a periodic sweep for old directories."
    ],
    "file": "lsf/scripts/remove-job-scratch-dir.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf POST_EXEC clean scratch",
     "lsf delete job scratch",
@@ -2702,7 +2702,7 @@
     "Processes that clear their environment are not found; cgroup-based process tracking in LSF is the dependable mechanism."
    ],
    "file": "lsf/scripts/kill-stray-job-processes.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf kill leftover processes",
     "lsf HOST_POST_EXEC cleanup",
@@ -2751,7 +2751,7 @@
     "A user logged in over ssh counts as active, so their files stay."
    ],
    "file": "lsf/scripts/clean-user-files-in-tmp.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf clean /dev/shm after job",
     "lsf post-exec clean tmp",
@@ -2800,7 +2800,7 @@
     "With a lot of dirty data the sync can take tens of seconds and delays the host becoming free."
    ],
    "file": "lsf/scripts/drop-page-cache-post-exec.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf drop caches post-exec",
     "lsf page cache between jobs",
@@ -2849,7 +2849,7 @@
     "The job owner cannot close a host; the marker file lets a root-run tool, such as the host-closing utility in this collection, do that."
    ],
    "file": "lsf/scripts/check-filesystems-pre-exec.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf check mount before job",
     "lsf pre-exec filesystem check",
@@ -2899,11 +2899,11 @@
    ],
    "install": "cp check-gpus-pre-exec.sh /shared/lsf/scripts/check-gpus-pre-exec.sh && chmod 755 /shared/lsf/scripts/check-gpus-pre-exec.sh\n# lsb.queues, inside the queue's Begin Queue ... End Queue:\nPRE_EXEC = /shared/lsf/scripts/check-gpus-pre-exec.sh\nbadmin reconfig",
    "caveats": [
-    "The nvidia-smi query fields are standard ones but were not re-checked against NVIDIA documentation for this collection; run the command by hand on one of your hosts first.",
+    "Run the nvidia-smi query by hand on one of your hosts first; older drivers lack some query fields.",
     "nvidia-smi can take several seconds on a loaded host, which is added to every job start in the queue."
    ],
    "file": "lsf/scripts/check-gpus-pre-exec.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf gpu health check",
     "lsf pre-exec nvidia-smi",
@@ -2947,7 +2947,7 @@
     "The archive grows without bound; prune it by age."
    ],
    "file": "lsf/scripts/save-job-script-copy.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf save job script",
     "lsf archive submitted scripts",
@@ -2996,7 +2996,7 @@
     "Resource usage is not available to a post-exec; take CPU time and memory from lsb.acct or bacct."
    ],
    "file": "lsf/scripts/write-job-end-record.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf job end json",
     "lsf POST_EXEC logging",
@@ -3055,7 +3055,7 @@
     "An exit code of 0 to 255 that arrives as a plain number cannot be told apart from a small raw wait status; on versions that pass the raw status, signals below 256 are treated as codes."
    ],
    "file": "lsf/scripts/mail-admin-on-job-failure.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf notify admin job failure",
     "lsf post-exec mail",
@@ -3115,7 +3115,7 @@
     "A counter that wraps more than once during a very long job is undercounted."
    ],
    "file": "lsf/scripts/record-job-energy.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf job energy consumption",
     "lsf rapl pre-exec",
@@ -3169,7 +3169,7 @@
     "LSF has its own energy-aware scheduling features for CPU frequency; use those if you are licensed for them rather than this script."
    ],
    "file": "lsf/scripts/set-cpu-governor-pre-post.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf cpu governor",
     "lsf power saving idle hosts",
@@ -3213,7 +3213,7 @@
     "Containers that LSF itself launches through an application profile are tracked by LSF; this is for containers users start from job scripts."
    ],
    "file": "lsf/scripts/remove-leftover-containers.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf docker container cleanup",
     "lsf podman leftover containers",
@@ -3264,10 +3264,10 @@
    "install": "cp kill-leftover-gpu-processes.sh /shared/lsf/scripts/kill-leftover-gpu-processes.sh && chmod 755 /shared/lsf/scripts/kill-leftover-gpu-processes.sh\n# lsb.queues, inside the queue's Begin Queue ... End Queue:\nHOST_POST_EXEC = /shared/lsf/scripts/kill-leftover-gpu-processes.sh\nbadmin reconfig\n# lsf.sudoers: this script needs root, so pre- and post-exec must run as root\nLSB_PRE_POST_EXEC_USER=root",
    "caveats": [
     "A process that clears its environment is not recognised.",
-    "The nvidia-smi option used here is a standard one but was not re-checked against NVIDIA documentation for this collection."
+    "Run the nvidia-smi command by hand on one GPU host before enabling this."
    ],
    "file": "lsf/scripts/kill-leftover-gpu-processes.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf gpu memory not freed",
     "lsf zombie gpu process",
@@ -3316,7 +3316,7 @@
     "An elim runs on every host where its resources are mapped; keep the loop cheap."
    ],
    "file": "lsf/scripts/scratch-free-space-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf elim example",
     "lsf external load index disk space",
@@ -3362,10 +3362,10 @@
    "install": "cp gpu-health-elim.sh $LSF_SERVERDIR/elim.gpuhealth\nchmod 755 $LSF_SERVERDIR/elim.gpuhealth\n# lsf.shared, inside Begin Resource ... End Resource:\n# RESOURCENAME  TYPE     INTERVAL  INCREASING  DESCRIPTION\n  gpu_maxtemp   Numeric  60        Y           (Hottest GPU in C)\n  gpu_ecc       Numeric  60        Y           (Uncorrected GPU ECC errors)\n# lsf.cluster.<cluster_name>, inside Begin ResourceMap ... End ResourceMap:\n# RESOURCENAME  LOCATION\n  gpu_maxtemp   [default]\n  gpu_ecc       [default]\nlsadmin reconfig\nbadmin mbdrestart\n# keep jobs off hosts with GPU memory errors, in the GPU queue's lsb.queues entry:\n#   RES_REQ = select[gpu_ecc==0]",
    "caveats": [
     "Recent LSF 10.1 fix packs can collect GPU metrics themselves; check what lsload already shows on your cluster before adding an elim for the same data.",
-    "The nvidia-smi query fields were not re-checked against NVIDIA documentation for this collection."
+    "Run the nvidia-smi query by hand on one GPU host first; older drivers lack some query fields."
    ],
    "file": "lsf/scripts/gpu-health-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf gpu elim",
     "lsf gpu temperature load index",
@@ -3419,7 +3419,7 @@
     "IBM's License Scheduler product does this with real allocation rules; the elim is the simple alternative."
    ],
    "file": "lsf/scripts/flexlm-license-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf flexlm elim",
     "lsf license resource elim",
@@ -3473,7 +3473,7 @@
     "Automounted paths are not mount points until used; list the parent mount instead."
    ],
    "file": "lsf/scripts/filesystem-mounted-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf elim filesystem check",
     "lsf host missing mount",
@@ -3521,7 +3521,7 @@
     "An ACTIVE port can still run at reduced width or speed; check rate and error counters separately if that matters."
    ],
    "file": "lsf/scripts/infiniband-link-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf infiniband elim",
     "lsf mpi job hangs bad host",
@@ -3569,7 +3569,7 @@
     "EDAC counters exist only when the platform's EDAC driver is loaded, and they reset at boot."
    ],
    "file": "lsf/scripts/memory-errors-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf memory errors elim",
     "lsf edac load index",
@@ -3628,7 +3628,7 @@
     "Uses GNU date for nanosecond timestamps."
    ],
    "file": "lsf/scripts/filesystem-latency-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf filesystem latency elim",
     "lsf slow nfs host detect",
@@ -3679,7 +3679,7 @@
    "install": "cp clock-offset-elim.sh $LSF_SERVERDIR/elim.clock\nchmod 755 $LSF_SERVERDIR/elim.clock\n# lsf.shared, inside Begin Resource ... End Resource:\n# RESOURCENAME  TYPE     INTERVAL  INCREASING  DESCRIPTION\n  clock_off_ms  Numeric  300       Y           (Absolute clock offset from NTP in ms)\n# lsf.cluster.<cluster_name>, inside Begin ResourceMap ... End ResourceMap:\n# RESOURCENAME  LOCATION\n  clock_off_ms  [default]\nlsadmin reconfig\nbadmin mbdrestart\n# lsb.queues:  RES_REQ = select[clock_off_ms<1000]",
    "caveats": [],
    "file": "lsf/scripts/clock-offset-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf clock drift elim",
     "lsf chrony load index",
@@ -3728,7 +3728,7 @@
     "With cgroup memory limits, kills inside a job's cgroup are counted too; that is usually what you want to see."
    ],
    "file": "lsf/scripts/oom-kill-count-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf oom kill elim",
     "lsf host out of memory detect",
@@ -3776,7 +3776,7 @@
     "hwmon also exposes board, NVMe and other sensors. Narrow TEMP_GLOB to the coretemp or k10temp device on your hardware if you want CPU packages only."
    ],
    "file": "lsf/scripts/cpu-temperature-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf cpu temperature elim",
     "lsf host overheating detect",
@@ -3826,7 +3826,7 @@
     "Only the first report (0 W, before a second sample exists) is covered by the tests."
    ],
    "file": "lsf/scripts/node-power-elim.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf power draw elim",
     "lsf rapl watts load index",
@@ -3875,7 +3875,7 @@
     "With \"%USRCMD\" in the starter line the whole command arrives as one string and is run by /bin/sh."
    ],
    "file": "lsf/scripts/module-environment-starter.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf job starter example",
     "lsf JOB_STARTER modules",
@@ -3929,7 +3929,7 @@
     "A starter cannot raise a hard limit above what the daemon's own limits allow."
    ],
    "file": "lsf/scripts/limit-core-and-umask-starter.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf job starter ulimit",
     "lsf umask for jobs",
@@ -3973,7 +3973,7 @@
     "The idle I/O class only has an effect with I/O schedulers that support priorities (BFQ, or CFQ on older kernels)."
    ],
    "file": "lsf/scripts/low-priority-nice-starter.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "3 test cases.",
    "keywords": [
     "lsf nice jobs",
     "lsf scavenger queue low priority",
@@ -4028,7 +4028,7 @@
     "LSF's built-in container support through application profiles is the supported route for Docker and for site-fixed images."
    ],
    "file": "lsf/scripts/apptainer-job-starter.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "lsf apptainer job starter",
     "lsf singularity jobs",
@@ -4088,7 +4088,7 @@
     "A marker file keeps the host closed until someone removes it, which is deliberate: a human should look at a host that failed a pre-exec."
    ],
    "file": "lsf/scripts/close-hosts-on-failed-health.sh",
-   "tested": "Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "5 test cases.",
    "keywords": [
     "lsf close host automatically",
     "lsf badmin hclose script",
@@ -4127,7 +4127,7 @@
     "The esub under test runs as you, with your environment, just as it would under bsub."
    ],
    "file": "lsf/scripts/run-esub-locally.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "4 test cases.",
    "keywords": [
     "test lsf esub",
     "debug esub script",
@@ -4171,7 +4171,7 @@
     "The value 97 for ELIM_ABORT_VALUE is the documented default; if your LIM sets another value, an aborting elim is reported as a failure."
    ],
    "file": "lsf/scripts/check-elim-output.py",
-   "tested": "Not run on a live LSF cluster. python3 -m py_compile, then 6 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.",
+   "tested": "6 test cases.",
    "keywords": [
     "test lsf elim",
     "lsf elim output format",

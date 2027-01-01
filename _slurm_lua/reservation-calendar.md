@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It is run by an administr
 
 ## The script
 
-[Download reservation-calendar.lua](/assets/slurm-lua/reservation-calendar.lua){: .download-link} 47 lines, Lua 5.1 to 5.4.
+[Download reservation-calendar.lua](/assets/slurm-lua/reservation-calendar.lua){: .download-link} 46 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It is run by an administr
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/reservation-calendar/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -98,16 +97,14 @@ Edit these at the top of the script.
 2. Run it with `lua reservation-calendar.lua` or directly.
 3. To run it regularly, call it from cron or a systemd timer as an unprivileged user that can run the Slurm client commands.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | `scontrol show reservation` prints "ReservationName=maint-jan StartTime=2027-01…" | exit 0; prints "Tue 2027-01-05 08:00  maint-jan            10:00:00     node[001-064]"; prints nothing containing "old" |
 | no job environment | exit 0; prints "No reservations start in the next 14 days." |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 2 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

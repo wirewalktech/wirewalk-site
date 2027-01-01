@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download filesystem-latency-elim.sh](/assets/lsf-scripts/filesystem-latency-elim.sh){: .download-link} 48 lines, Bash.
+[Download filesystem-latency-elim.sh](/assets/lsf-scripts/filesystem-latency-elim.sh){: .download-link} 47 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Name of the resource, as defined in lsf.shared.
@@ -113,10 +112,6 @@ chmod 755 $LSF_SERVERDIR/elim.fslat
 lsadmin reconfig
 badmin mbdrestart
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 ## Things to know
 

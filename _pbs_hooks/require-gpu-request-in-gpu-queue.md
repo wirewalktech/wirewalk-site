@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-gpu-request-in-gpu-queue.py](/assets/pbs-hooks/require-gpu-request-in-gpu-queue.py){: .download-link} 79 lines, Python 3.
+[Download require-gpu-request-in-gpu-queue.py](/assets/pbs-hooks/require-gpu-request-in-gpu-queue.py){: .download-link} 78 lines, Python 3.
 
 ```python
 # require-gpu-request-in-gpu-queue.py - Keep CPU-only jobs out of the PBS GPU queue
@@ -46,7 +46,6 @@ related:
 # Hook event: queuejob
 # Needs site-defined custom resource(s): ngpus
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -137,9 +136,5 @@ qmgr -c "set hook require_gpu_request_in_gpu_queue event = queuejob"
 qmgr -c "import hook require_gpu_request_in_gpu_queue application/x-python default require-gpu-request-in-gpu-queue.py"
 qmgr -c "set hook require_gpu_request_in_gpu_queue enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download core-hours-by-account.py](/assets/pbs-hooks/core-hours-by-account.py){: .download-link} 70 lines, Python 3.
+[Download core-hours-by-account.py](/assets/pbs-hooks/core-hours-by-account.py){: .download-link} 69 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -44,7 +44,6 @@ related:
 # usage totals by the field you choose.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import re
 import sys
@@ -126,10 +125,6 @@ chmod 755 /usr/local/sbin/pbs-core-hours
 pbs-core-hours /var/spool/pbs/server_priv/accounting/202701*
 pbs-core-hours --by user /var/spool/pbs/server_priv/accounting/20270101
 ```
-
-## How it was checked
-
-Not run against a live PBS server. python3 -m py_compile and 4 command-line cases with PBS commands or input files replaced by fixtures.
 
 ## Things to know
 

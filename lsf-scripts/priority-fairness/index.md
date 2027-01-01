@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Priority and fairness guards"
 seo_title: "LSF priority and fairness guards: 4 scripts"
-description: "esub and epsub scripts that cap user priority, throttle submissions and limit pending jobs. 4 tested LSF scripts with code, settings and install steps."
+description: "esub and epsub scripts that cap user priority, throttle submissions and limit pending jobs. 4 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/priority-fairness/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub and epsub scripts that cap user priority, throttle submissions and limit pending jobs."
 no_contact: true
 ---
-4 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+4 scripts. Each page has the full source, its settings and install steps.
 
 - [Cap the priority users can give their own LSF jobs](/lsf-scripts/cap-user-priority/) With user-assigned job priority enabled, everyone soon submits at the maximum and the feature stops meaning anything.
 - [Throttle LSF job submissions per user per minute](/lsf-scripts/throttle-submission-rate/) A shell loop that calls bsub ten thousand times slows mbatchd for everyone.

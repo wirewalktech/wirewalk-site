@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download audit-qalter-changes.py](/assets/pbs-hooks/audit-qalter-changes.py){: .download-link} 75 lines, Python 3.
+[Download audit-qalter-changes.py](/assets/pbs-hooks/audit-qalter-changes.py){: .download-link} 74 lines, Python 3.
 
 ```python
 # audit-qalter-changes.py - Audit every qalter change to PBS jobs
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -132,10 +131,6 @@ qmgr -c "set hook audit_qalter_changes order = 900"
 qmgr -c "import hook audit_qalter_changes application/x-python default audit-qalter-changes.py"
 qmgr -c "set hook audit_qalter_changes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download log-node-state-changes.py](/assets/pbs-hooks/log-node-state-changes.py){: .download-link} 57 lines, Python 3.
+[Download log-node-state-changes.py](/assets/pbs-hooks/log-node-state-changes.py){: .download-link} 56 lines, Python 3.
 
 ```python
 # log-node-state-changes.py - Log PBS node state transitions
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: modifyvnode
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -113,10 +112,6 @@ qmgr -c "set hook log_node_state_changes event = modifyvnode"
 qmgr -c "import hook log_node_state_changes application/x-python default log-node-state-changes.py"
 qmgr -c "set hook log_node_state_changes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

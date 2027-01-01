@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Naming, paths and mail hygiene"
 seo_title: "LSF naming, paths and mail hygiene: 5 scripts"
-description: "esub scripts that keep job names, output paths, working directories and mail settings sane. 5 tested LSF scripts with code, settings and install steps."
+description: "esub scripts that keep job names, output paths, working directories and mail settings sane. 5 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/hygiene/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub scripts that keep job names, output paths, working directories and mail settings sane."
 no_contact: true
 ---
-5 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+5 scripts. Each page has the full source, its settings and install steps.
 
 - [Enforce a naming pattern for LSF jobs](/lsf-scripts/sanitize-job-name/) Job names end up in output file names, in dependency expressions and in monitoring dashboards.
 - [Reject LSF jobs whose output cannot be delivered](/lsf-scripts/restrict-output-paths/) A job submitted from /tmp on a login host, or with -o pointing there, runs to the end and then loses its output because that path is different on the execution host.

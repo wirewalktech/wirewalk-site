@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Containers, burst buffers and special flags"
 seo_title: "Slurm containers, burst buffers and special flags: 13 scripts"
-description: "Rules for containers, burst buffer directives, reboot, exclusive and other rarely used options. 13 tested Slurm scripts with code, settings and install steps."
+description: "Rules for containers, burst buffer directives, reboot, exclusive and other rarely used options. 13 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/special-flags/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Rules for containers, burst buffer directives, reboot, exclusive and other rarely used options."
 no_contact: true
 ---
-13 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+13 scripts. Each page has the full source, its settings and install steps.
 
 - [Block --reboot for ordinary users](/slurm-lua/block-reboot-flag/) Reject --reboot from non-administrators.
 - [Allow OCI container bundles only from approved paths](/slurm-lua/restrict-container-paths/) Accept --container only when the bundle path is under an approved directory.

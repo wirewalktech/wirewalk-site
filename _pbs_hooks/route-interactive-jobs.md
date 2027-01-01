@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-interactive-jobs.py](/assets/pbs-hooks/route-interactive-jobs.py){: .download-link} 52 lines, Python 3.
+[Download route-interactive-jobs.py](/assets/pbs-hooks/route-interactive-jobs.py){: .download-link} 51 lines, Python 3.
 
 ```python
 # route-interactive-jobs.py - Route interactive PBS jobs to the interactive queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -108,9 +107,5 @@ qmgr -c "set hook route_interactive_jobs event = queuejob"
 qmgr -c "import hook route_interactive_jobs application/x-python default route-interactive-jobs.py"
 qmgr -c "set hook route_interactive_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

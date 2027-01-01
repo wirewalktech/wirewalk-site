@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on every 
 
 ## The script
 
-[Download healthcheck-services.lua](/assets/slurm-lua/healthcheck-services.lua){: .download-link} 52 lines, Lua 5.1 to 5.4.
+[Download healthcheck-services.lua](/assets/slurm-lua/healthcheck-services.lua){: .download-link} 51 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -48,8 +48,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on every 
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/healthcheck-services/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -109,18 +108,16 @@ HealthCheckInterval=300
 HealthCheckNodeState=ANY
 ```
 
-4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes.
+4. Run it once by hand with the environment a real call would have and check the exit code.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | SLURMD_NODENAME=n1 | exit 0; runs `systemctl is-active --quiet munge` |
 | SLURMD_NODENAME=n1; `is-active --quiet sssd` exits 3 | exit 1; runs `service sssd is not active` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 2 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

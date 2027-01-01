@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-by-unix-group.py](/assets/pbs-hooks/route-by-unix-group.py){: .download-link} 58 lines, Python 3.
+[Download route-by-unix-group.py](/assets/pbs-hooks/route-by-unix-group.py){: .download-link} 57 lines, Python 3.
 
 ```python
 # route-by-unix-group.py - Route PBS jobs to a queue by Unix group
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import grp
 import pwd
@@ -113,10 +112,6 @@ qmgr -c "set hook route_by_unix_group event = queuejob"
 qmgr -c "import hook route_by_unix_group application/x-python default route-by-unix-group.py"
 qmgr -c "set hook route_by_unix_group enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

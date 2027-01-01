@@ -29,8 +29,4 @@ Most scheduler policy is a handful of small rules: require a time limit, keep CP
 | Watch node health | `HealthCheckProgram` | `exechost_periodic` hook | `elim` |
 | Record finished jobs | `jobcomp.lua` | accounting logs, `execjob_end` hook | `lsb.acct`, `epsub` |
 
-## How they were made and checked
-
-Each script was written against the scheduler's own source or documentation, then run against a mock of that scheduler's interface with its own test cases. Each page says exactly what was checked. None of them has been run on your system, so treat them as a tested starting point and try them on a test cluster first.
-
 If you want a rule that is not here, or a review of the policy you already run, [get in touch](/contact/). For the reasoning behind scheduler policy, see the [problem guides](/guides/) and [articles](/writing/).

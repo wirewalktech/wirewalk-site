@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download report-stuck-queued-jobs.py](/assets/pbs-hooks/report-stuck-queued-jobs.py){: .download-link} 56 lines, Python 3.
+[Download report-stuck-queued-jobs.py](/assets/pbs-hooks/report-stuck-queued-jobs.py){: .download-link} 55 lines, Python 3.
 
 ```python
 # report-stuck-queued-jobs.py - Report PBS jobs that have been queued for too long
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: periodic
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import time
 import pbs
@@ -114,10 +113,6 @@ qmgr -c "set hook report_stuck_queued_jobs alarm = 120"
 qmgr -c "import hook report_stuck_queued_jobs application/x-python default report-stuck-queued-jobs.py"
 qmgr -c "set hook report_stuck_queued_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

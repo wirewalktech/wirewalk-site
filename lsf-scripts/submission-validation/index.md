@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Submission validation"
 seo_title: "LSF submission validation: 15 scripts"
-description: "esub scripts that reject jobs with missing or oversized run limits, memory, slots or malformed options. "
+description: "esub scripts that reject jobs with missing or oversized run limits, memory, slots or malformed options. 15 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/submission-validation/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub scripts that reject jobs with missing or oversized run limits, memory, slots or malformed options."
 no_contact: true
 ---
-15 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+15 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a run limit on every LSF job](/lsf-scripts/require-run-limit/) Jobs without a run limit are assumed to run forever, so LSF cannot backfill around them or tell users when work will start.
 - [Cap the LSF run limit per queue with a clear message](/lsf-scripts/cap-run-limit-by-queue/) When a run limit exceeds the queue's RUNLIMIT, bsub answers with a one-line error that does not say what the limit is.

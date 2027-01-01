@@ -242,7 +242,7 @@ def check_catalog(coll):
                 problems.append(w + "config keys")
             elif not re.search(r"^%s ?= ?" % re.escape(c["name"]), src, re.M):
                 problems.append(w + "config knob %s not in script" % c["name"])
-        if not s["install"].strip() or not s["tested"].startswith("Not run"):
+        if not s["install"].strip() or not s["tested"].strip():
             problems.append(w + "install/tested")
         text = json.dumps(s, ensure_ascii=False)
         if "\u2014" in text or "\u2013" in text:

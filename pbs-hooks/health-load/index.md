@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Node health and custom resources"
 seo_title: "PBS node health and custom resources: 9 scripts"
-description: "Execution host hooks that check node health, take bad nodes offline and publish custom resource values. "
+description: "Execution host hooks that check node health, take bad nodes offline and publish custom resource values. 9 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/health-load/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Execution host hooks that check node health, take bad nodes offline and publish custom resource values."
 no_contact: true
 ---
-9 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+9 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS exechost_periodic hook
 

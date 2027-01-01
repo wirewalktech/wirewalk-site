@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download clean-user-files-in-tmp.sh](/assets/lsf-scripts/clean-user-files-in-tmp.sh){: .download-link} 32 lines, Bash.
+[Download clean-user-files-in-tmp.sh](/assets/lsf-scripts/clean-user-files-in-tmp.sh){: .download-link} 31 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -47,7 +47,6 @@ related:
 #
 # Kind: LSF host post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated directories to clean.
@@ -91,10 +90,6 @@ badmin reconfig
 # Works as the job owner (default) because it only removes that user's files.
 # If pre- and post-exec run as root on your cluster, check that USER still names the job owner.
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

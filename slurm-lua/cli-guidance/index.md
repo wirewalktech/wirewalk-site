@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: cli_filter hints and logging"
 seo_title: "Slurm cli_filter hints and logging: 13 scripts"
-description: "Print advice, record submissions and show job information from the client side. 13 tested Slurm scripts with code, settings and install steps."
+description: "Print advice, record submissions and show job information from the client side. 13 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/cli-guidance/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Print advice, record submissions and show job information from the client side."
 no_contact: true
 ---
-13 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+13 scripts. Each page has the full source, its settings and install steps.
 
 - [Print the job id and a status command after submit](/slurm-lua/cli-log-submission/) After a successful submission, print the job id with the exact squeue and scancel commands for it.
 - [Warn about long interactive pty sessions](/slurm-lua/cli-warn-pty-long-time/) Print advice when srun --pty is combined with a time limit over an hour.

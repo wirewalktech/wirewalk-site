@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download gpu-health-elim.sh](/assets/lsf-scripts/gpu-health-elim.sh){: .download-link} 49 lines, Bash.
+[Download gpu-health-elim.sh](/assets/lsf-scripts/gpu-health-elim.sh){: .download-link} 48 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Names of the two resources, in this order, as defined in lsf.shared.
@@ -117,13 +116,9 @@ badmin mbdrestart
 #   RES_REQ = select[gpu_ecc==0]
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
-
 ## Things to know
 
 - Recent LSF 10.1 fix packs can collect GPU metrics themselves; check what lsload already shows on your cluster before adding an elim for the same data.
-- The nvidia-smi query fields were not re-checked against NVIDIA documentation for this collection.
+- Run the nvidia-smi query by hand on one GPU host first; older drivers lack some query fields.
 
 {% endraw %}

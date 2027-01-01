@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-submit-hosts.py](/assets/pbs-hooks/restrict-submit-hosts.py){: .download-link} 41 lines, Python 3.
+[Download restrict-submit-hosts.py](/assets/pbs-hooks/restrict-submit-hosts.py){: .download-link} 40 lines, Python 3.
 
 ```python
 # restrict-submit-hosts.py - Allow PBS job submission only from login nodes
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import pbs
@@ -97,10 +96,6 @@ qmgr -c "set hook restrict_submit_hosts event = queuejob"
 qmgr -c "import hook restrict_submit_hosts application/x-python default restrict-submit-hosts.py"
 qmgr -c "set hook restrict_submit_hosts enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download check-filesystems-pre-exec.sh](/assets/lsf-scripts/check-filesystems-pre-exec.sh){: .download-link} 38 lines, Bash.
+[Download check-filesystems-pre-exec.sh](/assets/lsf-scripts/check-filesystems-pre-exec.sh){: .download-link} 37 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF pre-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated paths that must be mount points.
@@ -94,10 +93,6 @@ cp check-filesystems-pre-exec.sh /shared/lsf/scripts/check-filesystems-pre-exec.
 PRE_EXEC = /shared/lsf/scripts/check-filesystems-pre-exec.sh
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

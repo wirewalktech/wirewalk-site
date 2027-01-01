@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Job names, comments and mail"
 seo_title: "Slurm job names, comments and mail: 17 scripts"
-description: "Normalize job names and comments and control who gets mailed and when. 17 tested Slurm scripts with code, settings and install steps."
+description: "Normalize job names and comments and control who gets mailed and when. 17 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/naming-mail/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Normalize job names and comments and control who gets mailed and when."
 no_contact: true
 ---
-17 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+17 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a meaningful job name](/slurm-lua/require-job-name/) Reject jobs with no name or with a throwaway name, so squeue and accounting reports show something a human can recognize.
 - [Cap the length of job names](/slurm-lua/cap-job-name-length/) Reject job names longer than a limit.

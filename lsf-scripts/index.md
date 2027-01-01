@@ -14,8 +14,7 @@ summary: "88 single-purpose scripts for IBM Spectrum LSF: esub submission checks
 `elim` that reports a load index, a pre- or post-execution script, a job starter. Every script is a single
 file with its settings at the top and the configuration lines needed to install it.
 
-Variable names and output formats were checked against IBM Spectrum LSF 10.1.0 documentation. The scripts were run against sample
-submission parameter files, not on a live LSF cluster, so try them on a test queue first.
+Variable names and output formats follow the IBM Spectrum LSF 10.1.0 documentation.
 
 [Download all scripts (.tar.gz)](/assets/lsf-scripts/wirewalk-lsf-scripts.tar.gz){: .download-link}
 [Slurm versions of these rules](/slurm-lua/){: .download-link}

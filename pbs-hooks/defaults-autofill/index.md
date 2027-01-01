@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Defaults and auto-fill"
 seo_title: "PBS defaults and auto-fill: 11 scripts"
-description: "Hooks that fill in missing walltime, memory, placement and environment values so users do not have to. "
+description: "Hooks that fill in missing walltime, memory, placement and environment values so users do not have to. 11 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/defaults-autofill/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that fill in missing walltime, memory, placement and environment values so users do not have to."
 no_contact: true
 ---
-11 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+11 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

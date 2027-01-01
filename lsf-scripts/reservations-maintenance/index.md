@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Reservations and maintenance windows"
 seo_title: "LSF reservations and maintenance windows: 2 scripts"
-description: "Advance reservation checks and guards that keep jobs out of planned maintenance. 2 tested LSF scripts with code, settings and install steps."
+description: "Advance reservation checks and guards that keep jobs out of planned maintenance. 2 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/reservations-maintenance/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Advance reservation checks and guards that keep jobs out of planned maintenance."
 no_contact: true
 ---
-2 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+2 scripts. Each page has the full source, its settings and install steps.
 
 - [Freeze LSF job submission with a flag file](/lsf-scripts/submission-freeze-switch/) During a filesystem outage or an upgrade you want to stop new jobs arriving without shutting down mbatchd or closing every queue.
 - [Keep LSF jobs from running into a maintenance window](/lsf-scripts/hold-jobs-crossing-maintenance/) Jobs still running when maintenance begins have to be killed.

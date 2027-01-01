@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download update-allocation-ledger.py](/assets/pbs-hooks/update-allocation-ledger.py){: .download-link} 74 lines, Python 3.
+[Download update-allocation-ledger.py](/assets/pbs-hooks/update-allocation-ledger.py){: .download-link} 73 lines, Python 3.
 
 ```python
 # update-allocation-ledger.py - Deduct used core-hours from a ledger when PBS jobs end
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: jobobit
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import os
@@ -130,10 +129,6 @@ qmgr -c "set hook update_allocation_ledger event = jobobit"
 qmgr -c "import hook update_allocation_ledger application/x-python default update-allocation-ledger.py"
 qmgr -c "set hook update_allocation_ledger enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

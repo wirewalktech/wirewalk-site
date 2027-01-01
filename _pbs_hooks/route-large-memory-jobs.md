@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-large-memory-jobs.py](/assets/pbs-hooks/route-large-memory-jobs.py){: .download-link} 82 lines, Python 3.
+[Download route-large-memory-jobs.py](/assets/pbs-hooks/route-large-memory-jobs.py){: .download-link} 81 lines, Python 3.
 
 ```python
 # route-large-memory-jobs.py - Route high-memory PBS jobs to the himem queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -139,9 +138,5 @@ qmgr -c "set hook route_large_memory_jobs event = queuejob"
 qmgr -c "import hook route_large_memory_jobs application/x-python default route-large-memory-jobs.py"
 qmgr -c "set hook route_large_memory_jobs enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

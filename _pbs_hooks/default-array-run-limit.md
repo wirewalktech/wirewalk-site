@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download default-array-run-limit.py](/assets/pbs-hooks/default-array-run-limit.py){: .download-link} 41 lines, Python 3.
+[Download default-array-run-limit.py](/assets/pbs-hooks/default-array-run-limit.py){: .download-link} 40 lines, Python 3.
 
 ```python
 # default-array-run-limit.py - Give large PBS job arrays a default concurrency limit
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -97,10 +96,6 @@ qmgr -c "set hook default_array_run_limit event = queuejob"
 qmgr -c "import hook default_array_run_limit application/x-python default default-array-run-limit.py"
 qmgr -c "set hook default_array_run_limit enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

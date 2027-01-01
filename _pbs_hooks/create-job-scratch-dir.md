@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download create-job-scratch-dir.py](/assets/pbs-hooks/create-job-scratch-dir.py){: .download-link} 62 lines, Python 3.
+[Download create-job-scratch-dir.py](/assets/pbs-hooks/create-job-scratch-dir.py){: .download-link} 61 lines, Python 3.
 
 ```python
 # create-job-scratch-dir.py - Create a per-job scratch directory on PBS nodes
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_begin,execjob_launch
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pwd
@@ -119,10 +118,6 @@ qmgr -c "set hook create_job_scratch_dir event = \"execjob_begin,execjob_launch\
 qmgr -c "import hook create_job_scratch_dir application/x-python default create-job-scratch-dir.py"
 qmgr -c "set hook create_job_scratch_dir enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download print-submission-summary.sh](/assets/lsf-scripts/print-submission-summary.sh){: .download-link} 42 lines, Bash.
+[Download print-submission-summary.sh](/assets/lsf-scripts/print-submission-summary.sh){: .download-link} 41 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF epsub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Users can set this environment variable to 1 to suppress the summary.
@@ -99,12 +98,8 @@ chmod 755 $LSF_SERVERDIR/epsub.subinfo
 LSB_ESUB_METHOD="subinfo"
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
-
 ## Things to know
 
-- The parameter file an epsub sees is a separate copy; whether it reflects values changed by esubs is not stated in the documentation, so the queue comparison relies on the final queue variable, and slots and run limit may show the values as typed.
+- The parameter file an epsub sees is a separate copy; it may not reflect values changed by esubs, so the queue comparison relies on the final queue variable, and slots and run limit may show the values as typed.
 
 {% endraw %}

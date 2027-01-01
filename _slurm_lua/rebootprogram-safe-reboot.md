@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on a node
 
 ## The script
 
-[Download rebootprogram-safe-reboot.lua](/assets/slurm-lua/rebootprogram-safe-reboot.lua){: .download-link} 58 lines, Lua 5.1 to 5.4.
+[Download rebootprogram-safe-reboot.lua](/assets/slurm-lua/rebootprogram-safe-reboot.lua){: .download-link} 57 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on a node
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/rebootprogram-safe-reboot/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -113,18 +112,16 @@ Edit these at the top of the script.
 RebootProgram=/etc/slurm/rebootprogram-safe-reboot.lua
 ```
 
-4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes.
+4. Run it once by hand with the environment a real call would have and check the exit code.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | `ps -eo uid=` prints "0\n0\n81" | exit 0; runs `sync`; runs `systemctl reboot` |
 | `ps -eo uid=` prints "0\n1000" | exit 1; runs `reboot refused: 1 user processes`; does not run `systemctl reboot` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 2 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

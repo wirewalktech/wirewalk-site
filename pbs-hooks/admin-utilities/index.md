@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Admin utilities"
 seo_title: "PBS admin utilities: 4 scripts"
-description: "Standalone Python command-line helpers for PBS administrators, not hooks. 4 tested PBS scripts with code, settings and install steps."
+description: "Standalone Python command-line helpers for PBS administrators, not hooks. 4 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/admin-utilities/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Standalone Python command-line helpers for PBS administrators, not hooks."
 no_contact: true
 ---
-4 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+4 scripts. Each page has the full source, its settings and install steps.
 
 - [Summarize offline and down PBS nodes with reasons](/pbs-hooks/summarize-offline-nodes/) pbsnodes -l lists unavailable nodes one per line with no sense of which share a cause.
 - [Summarize why PBS jobs are waiting](/pbs-hooks/pending-reasons-summary/) With thousands of queued jobs, reading comments one job at a time does not show the pattern.

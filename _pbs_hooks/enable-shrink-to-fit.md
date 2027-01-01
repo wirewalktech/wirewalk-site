@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download enable-shrink-to-fit.py](/assets/pbs-hooks/enable-shrink-to-fit.py){: .download-link} 59 lines, Python 3.
+[Download enable-shrink-to-fit.py](/assets/pbs-hooks/enable-shrink-to-fit.py){: .download-link} 58 lines, Python 3.
 
 ```python
 # enable-shrink-to-fit.py - Turn long PBS jobs into shrink-to-fit jobs
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -116,10 +115,6 @@ qmgr -c "set hook enable_shrink_to_fit event = queuejob"
 qmgr -c "import hook enable_shrink_to_fit application/x-python default enable-shrink-to-fit.py"
 qmgr -c "set hook enable_shrink_to_fit enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

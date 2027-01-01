@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-select-syntax.py](/assets/pbs-hooks/require-select-syntax.py){: .download-link} 53 lines, Python 3.
+[Download require-select-syntax.py](/assets/pbs-hooks/require-select-syntax.py){: .download-link} 52 lines, Python 3.
 
 ```python
 # require-select-syntax.py - Reject old nodes= and ncpus= PBS requests
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -109,10 +108,6 @@ qmgr -c "set hook require_select_syntax event = queuejob"
 qmgr -c "import hook require_select_syntax application/x-python default require-select-syntax.py"
 qmgr -c "set hook require_select_syntax enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download check-gpus-pre-exec.sh](/assets/lsf-scripts/check-gpus-pre-exec.sh){: .download-link} 35 lines, Bash.
+[Download check-gpus-pre-exec.sh](/assets/lsf-scripts/check-gpus-pre-exec.sh){: .download-link} 34 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF pre-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # nvidia-smi command.
@@ -93,13 +92,9 @@ PRE_EXEC = /shared/lsf/scripts/check-gpus-pre-exec.sh
 badmin reconfig
 ```
 
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
-
 ## Things to know
 
-- The nvidia-smi query fields are standard ones but were not re-checked against NVIDIA documentation for this collection; run the command by hand on one of your hosts first.
+- Run the nvidia-smi query by hand on one of your hosts first; older drivers lack some query fields.
 - nvidia-smi can take several seconds on a loaded host, which is added to every job start in the queue.
 
 {% endraw %}

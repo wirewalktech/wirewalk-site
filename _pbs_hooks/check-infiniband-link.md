@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-infiniband-link.py](/assets/pbs-hooks/check-infiniband-link.py){: .download-link} 67 lines, Python 3.
+[Download check-infiniband-link.py](/assets/pbs-hooks/check-infiniband-link.py){: .download-link} 66 lines, Python 3.
 
 ```python
 # check-infiniband-link.py - Offline PBS nodes whose InfiniBand link is down
@@ -46,7 +46,6 @@ related:
 # Hook event: exechost_periodic
 # Needs site-defined custom resource(s): ib_ok
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import glob
 import pbs
@@ -128,10 +127,6 @@ qmgr -c "set hook check_infiniband_link freq = 300"
 qmgr -c "import hook check_infiniband_link application/x-python default check-infiniband-link.py"
 qmgr -c "set hook check_infiniband_link enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-omp-threads-at-launch.py](/assets/pbs-hooks/set-omp-threads-at-launch.py){: .download-link} 46 lines, Python 3.
+[Download set-omp-threads-at-launch.py](/assets/pbs-hooks/set-omp-threads-at-launch.py){: .download-link} 45 lines, Python 3.
 
 ```python
 # set-omp-threads-at-launch.py - Set OMP_NUM_THREADS from the PBS allocation
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_launch
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -102,10 +101,6 @@ qmgr -c "set hook set_omp_threads_at_launch event = execjob_launch"
 qmgr -c "import hook set_omp_threads_at_launch application/x-python default set-omp-threads-at-launch.py"
 qmgr -c "set hook set_omp_threads_at_launch enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

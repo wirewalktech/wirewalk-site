@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download publish-gpu-health.py](/assets/pbs-hooks/publish-gpu-health.py){: .download-link} 89 lines, Python 3.
+[Download publish-gpu-health.py](/assets/pbs-hooks/publish-gpu-health.py){: .download-link} 88 lines, Python 3.
 
 ```python
 # publish-gpu-health.py - Publish GPU health as a PBS node resource
@@ -46,7 +46,6 @@ related:
 # Hook event: exechost_periodic
 # Needs site-defined custom resource(s): gpu_health, gpu_temp
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs
@@ -153,10 +152,6 @@ qmgr -c "set hook publish_gpu_health alarm = 60"
 qmgr -c "import hook publish_gpu_health application/x-python default publish-gpu-health.py"
 qmgr -c "set hook publish_gpu_health enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

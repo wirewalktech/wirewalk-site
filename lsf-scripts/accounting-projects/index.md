@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Projects and accounting"
 seo_title: "LSF projects and accounting: 4 scripts"
-description: "esub scripts that require and validate the project, user group or job group a job is charged to. 4 tested LSF scripts with code, settings and install steps."
+description: "esub scripts that require and validate the project, user group or job group a job is charged to. 4 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/accounting-projects/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub scripts that require and validate the project, user group or job group a job is charged to."
 no_contact: true
 ---
-4 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+4 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a project on every LSF job](/lsf-scripts/require-project/) Usage recorded under the default project cannot be charged or reported.
 - [Check LSF projects against a membership file](/lsf-scripts/validate-project-membership/) A format check does not stop a user charging work to another group's project.

@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Power saving, reboot and node features"
 seo_title: "Slurm power saving, reboot and node features: 5 scripts"
-description: "ResumeProgram, SuspendProgram, RebootProgram and node feature helpers. 5 tested Slurm scripts with code, settings and install steps."
+description: "ResumeProgram, SuspendProgram, RebootProgram and node feature helpers. 5 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/power-boot/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "ResumeProgram, SuspendProgram, RebootProgram and node feature helpers."
 no_contact: true
 ---
-5 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+5 scripts. Each page has the full source, its settings and install steps.
 
 ## Slurm ResumeProgram in Lua
 

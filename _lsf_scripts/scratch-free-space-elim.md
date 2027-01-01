@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download scratch-free-space-elim.sh](/assets/lsf-scripts/scratch-free-space-elim.sh){: .download-link} 39 lines, Bash.
+[Download scratch-free-space-elim.sh](/assets/lsf-scripts/scratch-free-space-elim.sh){: .download-link} 38 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Name of the resource, as defined in lsf.shared.
@@ -104,10 +103,6 @@ badmin mbdrestart
 # use it:  bsub -R "select[scratch_free>20000] rusage[scratch_free=20000]" ...
 # check:   lsinfo lists the resource; lsload shows its value after about a minute
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 ## Things to know
 

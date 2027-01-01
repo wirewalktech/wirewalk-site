@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download require-rerunnable-in-preempt-queue.py](/assets/pbs-hooks/require-rerunnable-in-preempt-queue.py){: .download-link} 52 lines, Python 3.
+[Download require-rerunnable-in-preempt-queue.py](/assets/pbs-hooks/require-rerunnable-in-preempt-queue.py){: .download-link} 51 lines, Python 3.
 
 ```python
 # require-rerunnable-in-preempt-queue.py - Require rerunnable jobs in a preemptible PBS queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -108,9 +107,5 @@ qmgr -c "set hook require_rerunnable_in_preempt_queue event = queuejob"
 qmgr -c "import hook require_rerunnable_in_preempt_queue application/x-python default require-rerunnable-in-preempt-queue.py"
 qmgr -c "set hook require_rerunnable_in_preempt_queue enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

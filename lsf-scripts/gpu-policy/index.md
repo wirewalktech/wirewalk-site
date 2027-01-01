@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: GPU policy"
 seo_title: "LSF gpu policy: 5 scripts"
-description: "esub scripts and execution-side checks for GPU requests and GPU health. 5 tested LSF scripts with code, settings and install steps."
+description: "esub scripts and execution-side checks for GPU requests and GPU health. 5 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/gpu-policy/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "esub scripts and execution-side checks for GPU requests and GPU health."
 no_contact: true
 ---
-5 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+5 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF esub
 

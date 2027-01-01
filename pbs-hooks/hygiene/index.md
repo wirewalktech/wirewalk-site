@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Naming, paths and mail hygiene"
 seo_title: "PBS naming, paths and mail hygiene: 7 scripts"
-description: "Hooks that keep job names, output paths, shells, environment variables and mail settings sane. 7 tested PBS scripts with code, settings and install steps."
+description: "Hooks that keep job names, output paths, shells, environment variables and mail settings sane. 7 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/hygiene/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that keep job names, output paths, shells, environment variables and mail settings sane."
 no_contact: true
 ---
-7 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+7 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

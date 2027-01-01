@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download report-long-down-nodes.py](/assets/pbs-hooks/report-long-down-nodes.py){: .download-link} 78 lines, Python 3.
+[Download report-long-down-nodes.py](/assets/pbs-hooks/report-long-down-nodes.py){: .download-link} 77 lines, Python 3.
 
 ```python
 # report-long-down-nodes.py - Send a daily digest of PBS nodes that stay down
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: periodic
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import time
@@ -138,10 +137,6 @@ qmgr -c "set hook report_long_down_nodes alarm = 120"
 qmgr -c "import hook report_long_down_nodes application/x-python default report-long-down-nodes.py"
 qmgr -c "set hook report_long_down_nodes enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

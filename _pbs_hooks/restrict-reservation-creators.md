@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-reservation-creators.py](/assets/pbs-hooks/restrict-reservation-creators.py){: .download-link} 61 lines, Python 3.
+[Download restrict-reservation-creators.py](/assets/pbs-hooks/restrict-reservation-creators.py){: .download-link} 60 lines, Python 3.
 
 ```python
 # restrict-reservation-creators.py - Restrict who can create PBS reservations
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: resvsub
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import grp
 import pwd
@@ -119,10 +118,6 @@ qmgr -c "set hook restrict_reservation_creators event = resvsub"
 qmgr -c "import hook restrict_reservation_creators application/x-python default restrict-reservation-creators.py"
 qmgr -c "set hook restrict_reservation_creators enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

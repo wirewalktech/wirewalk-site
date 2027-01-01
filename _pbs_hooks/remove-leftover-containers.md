@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download remove-leftover-containers.py](/assets/pbs-hooks/remove-leftover-containers.py){: .download-link} 56 lines, Python 3.
+[Download remove-leftover-containers.py](/assets/pbs-hooks/remove-leftover-containers.py){: .download-link} 55 lines, Python 3.
 
 ```python
 # remove-leftover-containers.py - Remove containers a PBS job left running
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: execjob_end
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs
@@ -112,10 +111,6 @@ qmgr -c "set hook remove_leftover_containers alarm = 120"
 qmgr -c "import hook remove_leftover_containers application/x-python default remove-leftover-containers.py"
 qmgr -c "set hook remove_leftover_containers enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

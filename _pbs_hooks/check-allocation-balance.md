@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download check-allocation-balance.py](/assets/pbs-hooks/check-allocation-balance.py){: .download-link} 97 lines, Python 3.
+[Download check-allocation-balance.py](/assets/pbs-hooks/check-allocation-balance.py){: .download-link} 96 lines, Python 3.
 
 ```python
 # check-allocation-balance.py - Reject PBS jobs that exceed the project's allocation
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import pbs
@@ -154,10 +153,6 @@ qmgr -c "set hook check_allocation_balance event = queuejob"
 qmgr -c "import hook check_allocation_balance application/x-python default check-allocation-balance.py"
 qmgr -c "set hook check_allocation_balance enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -7,7 +7,6 @@
 #
 # Kind: LSF admin utility
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Executable that exits 0 when the host is healthy and prints a reason

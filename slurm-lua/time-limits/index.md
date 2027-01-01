@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Walltime and time limits"
 seo_title: "Slurm walltime and time limits: 20 scripts"
-description: "Require, cap, default and shape job time limits so backfill scheduling has real numbers to work with. "
+description: "Require, cap, default and shape job time limits so backfill scheduling has real numbers to work with. 20 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/time-limits/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Require, cap, default and shape job time limits so backfill scheduling has real numbers to work with."
 no_contact: true
 ---
-20 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+20 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a time limit on every Slurm job](/slurm-lua/require-time-limit/) Reject jobs submitted without --time.
 - [Cap Slurm job time limits cluster-wide](/slurm-lua/cap-time-limit/) Reject any job asking for more walltime than a single cluster-wide maximum, on submit and on scontrol update.

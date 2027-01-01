@@ -32,7 +32,7 @@ This is a `burst_buffer/lua` script. slurmctld calls its `slurm_bb_*` functions 
 
 ## The script
 
-[Download bb-per-job-scratch.lua](/assets/slurm-lua/bb-per-job-scratch.lua){: .download-link} 96 lines, Lua 5.1 to 5.4.
+[Download bb-per-job-scratch.lua](/assets/slurm-lua/bb-per-job-scratch.lua){: .download-link} 95 lines, Lua 5.1 to 5.4.
 
 ```lua
 --[[
@@ -48,8 +48,7 @@ This is a `burst_buffer/lua` script. slurmctld calls its `slurm_bb_*` functions 
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/bb-per-job-scratch/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -147,9 +146,9 @@ Edit these at the top of the script.
 2. Set `BurstBufferType=burst_buffer/lua` in `slurm.conf` and create `burst_buffer.conf` (the default directive prefix is `#BB_LUA`).
 3. Restart slurmctld, then check with `scontrol show burstbuffer`.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
@@ -157,8 +156,6 @@ These are the cases the script is tested against. Each row was run, not written 
 | slurm_bb_paths("55", "/tmp/script", "/tmp/paths", "1000", "1000", job_info) | returns slurm.SUCCESS; writes "BB_SCRATCH=/fast/bb/55" to /tmp/paths |
 | slurm_bb_job_teardown("55", "/tmp/script", "false", "1000", "1000") | returns slurm.SUCCESS; runs `rm -rf --one-file-system /fast/bb/55` |
 | slurm_bb_job_teardown("55; rm -rf /", "/tmp/script", "false", "1000", "1000") | returns slurm.ERROR; does not run `rm -rf` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 4 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

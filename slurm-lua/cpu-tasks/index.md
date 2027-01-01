@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: CPU, task and node counts"
 seo_title: "Slurm cpu, task and node counts: 22 scripts"
-description: "Validate and normalize core, task, thread and node requests before they reach the scheduler. 22 tested Slurm scripts with code, settings and install steps."
+description: "Validate and normalize core, task, thread and node requests before they reach the scheduler. 22 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/cpu-tasks/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Validate and normalize core, task, thread and node requests before they reach the scheduler."
 no_contact: true
 ---
-22 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+22 scripts. Each page has the full source, its settings and install steps.
 
 - [Cap CPUs per task at the node core count](/slurm-lua/cap-cpus-per-task/) Reject --cpus-per-task values larger than the cores on the biggest node.
 - [Cap total CPUs per Slurm job](/slurm-lua/cap-total-cpus/) Reject jobs whose task count times CPUs per task is above a per-job ceiling.

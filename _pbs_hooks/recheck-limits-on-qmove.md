@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download recheck-limits-on-qmove.py](/assets/pbs-hooks/recheck-limits-on-qmove.py){: .download-link} 88 lines, Python 3.
+[Download recheck-limits-on-qmove.py](/assets/pbs-hooks/recheck-limits-on-qmove.py){: .download-link} 87 lines, Python 3.
 
 ```python
 # recheck-limits-on-qmove.py - Re-check walltime and size limits on PBS qmove
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: movejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -144,10 +143,6 @@ qmgr -c "set hook recheck_limits_on_qmove event = movejob"
 qmgr -c "import hook recheck_limits_on_qmove application/x-python default recheck-limits-on-qmove.py"
 qmgr -c "set hook recheck_limits_on_qmove enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

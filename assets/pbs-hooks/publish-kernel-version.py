@@ -7,7 +7,6 @@
 # Hook event: exechost_startup
 # Needs site-defined custom resource(s): kernel_version
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import pbs

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-qalter-walltime-increase.py](/assets/pbs-hooks/restrict-qalter-walltime-increase.py){: .download-link} 58 lines, Python 3.
+[Download restrict-qalter-walltime-increase.py](/assets/pbs-hooks/restrict-qalter-walltime-increase.py){: .download-link} 57 lines, Python 3.
 
 ```python
 # restrict-qalter-walltime-increase.py - Stop users extending PBS walltime with qalter
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: modifyjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -114,10 +113,6 @@ qmgr -c "set hook restrict_qalter_walltime_increase event = modifyjob"
 qmgr -c "import hook restrict_qalter_walltime_increase application/x-python default restrict-qalter-walltime-increase.py"
 qmgr -c "set hook restrict_qalter_walltime_increase enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 5 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

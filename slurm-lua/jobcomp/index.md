@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Job completion records"
 seo_title: "Slurm job completion records: 20 scripts"
-description: "jobcomp/lua scripts that log, export and react to finished jobs. 20 tested Slurm scripts with code, settings and install steps."
+description: "jobcomp/lua scripts that log, export and react to finished jobs. 20 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/jobcomp/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "jobcomp/lua scripts that log, export and react to finished jobs."
 no_contact: true
 ---
-20 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+20 scripts. Each page has the full source, its settings and install steps.
 
 - [Write a one-line text record per finished job](/slurm-lua/jobcomp-text-log/) Append a readable one-line record for each finished job to a local file: id, user, account, partition, state, elapsed time, CPUs and node list.
 - [Write finished jobs as JSON lines](/slurm-lua/jobcomp-jsonl/) Append one JSON object per finished job to a local file for a log shipper such as Filebeat or Vector to pick up.

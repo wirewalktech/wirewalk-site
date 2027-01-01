@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download defer-large-jobs-to-off-hours.py](/assets/pbs-hooks/defer-large-jobs-to-off-hours.py){: .download-link} 86 lines, Python 3.
+[Download defer-large-jobs-to-off-hours.py](/assets/pbs-hooks/defer-large-jobs-to-off-hours.py){: .download-link} 85 lines, Python 3.
 
 ```python
 # defer-large-jobs-to-off-hours.py - Start large PBS jobs only outside business hours
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: runjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import time
 import pbs
@@ -145,10 +144,6 @@ qmgr -c "set hook defer_large_jobs_to_off_hours event = runjob"
 qmgr -c "import hook defer_large_jobs_to_off_hours application/x-python default defer-large-jobs-to-off-hours.py"
 qmgr -c "set hook defer_large_jobs_to_off_hours enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

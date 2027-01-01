@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download license-count-for-server-dyn-res.py](/assets/pbs-hooks/license-count-for-server-dyn-res.py){: .download-link} 46 lines, Python 3.
+[Download license-count-for-server-dyn-res.py](/assets/pbs-hooks/license-count-for-server-dyn-res.py){: .download-link} 45 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -45,7 +45,6 @@ related:
 # PBS.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import re
 import subprocess
@@ -106,10 +105,6 @@ server_dyn_res: "lic_solver !/var/spool/pbs/site/lic_count.py solver"
 # make the scheduler re-read its configuration
 kill -HUP $(cat /var/spool/pbs/sched_priv/sched.lock)
 ```
-
-## How it was checked
-
-Not run against a live PBS server. python3 -m py_compile and 4 command-line cases with PBS commands or input files replaced by fixtures.
 
 ## Things to know
 

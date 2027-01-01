@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download log-queue-wait-at-run.py](/assets/pbs-hooks/log-queue-wait-at-run.py){: .download-link} 61 lines, Python 3.
+[Download log-queue-wait-at-run.py](/assets/pbs-hooks/log-queue-wait-at-run.py){: .download-link} 60 lines, Python 3.
 
 ```python
 # log-queue-wait-at-run.py - Log how long each PBS job waited before it ran
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: runjob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -117,10 +116,6 @@ qmgr -c "set hook log_queue_wait_at_run order = 900"
 qmgr -c "import hook log_queue_wait_at_run application/x-python default log-queue-wait-at-run.py"
 qmgr -c "set hook log_queue_wait_at_run enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

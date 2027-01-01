@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Energy and power"
 seo_title: "PBS energy and power: 4 scripts"
-description: "Hooks that measure job energy, publish node power draw and manage CPU frequency governors. 4 tested PBS scripts with code, settings and install steps."
+description: "Hooks that measure job energy, publish node power draw and manage CPU frequency governors. 4 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/energy-power/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that measure job energy, publish node power draw and manage CPU frequency governors."
 no_contact: true
 ---
-4 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+4 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS execjob_begin and execjob_end hook
 

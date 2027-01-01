@@ -501,8 +501,7 @@ def _header(e, plugin_line, install_line):
     return ("--[[\n  %s.lua\n  %s\n\n%s\n\n  %s\n  %s\n\n"
             "  Field and option names checked against Slurm %s source.\n"
             "  Documentation and test cases: %s%s/\n"
-            "  Wirewalk Advisory. Provided as is, without warranty. Try it on a test\n"
-            "  controller before production.\n]]\n") % (
+            "  Wirewalk Advisory. Provided as is, without warranty.\n]]\n") % (
         e["slug"], e["title"], wrapped, plugin_line, install_line, SLURM_VER, BASE_URL, e["slug"])
 
 

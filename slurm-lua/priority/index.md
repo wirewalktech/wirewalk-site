@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Priority, nice and holds"
 seo_title: "Slurm priority, nice and holds: 13 scripts"
-description: "Adjust nice values, site priority factors and holds at submission. 13 tested Slurm scripts with code, settings and install steps."
+description: "Adjust nice values, site priority factors and holds at submission. 13 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/priority/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Adjust nice values, site priority factors and holds at submission."
 no_contact: true
 ---
-13 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+13 scripts. Each page has the full source, its settings and install steps.
 
 - [Add a nice value to large job arrays](/slurm-lua/nice-large-arrays/) Lower the priority of big job arrays a little by adding a nice value, so a ten-thousand-task array does not sit in front of everyone's single jobs.
 - [Scale nice value with job size](/slurm-lua/nice-by-job-size/) Add a nice value proportional to the CPUs a job requests, nudging small jobs ahead.

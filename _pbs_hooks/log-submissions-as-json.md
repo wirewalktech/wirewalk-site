@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download log-submissions-as-json.py](/assets/pbs-hooks/log-submissions-as-json.py){: .download-link} 62 lines, Python 3.
+[Download log-submissions-as-json.py](/assets/pbs-hooks/log-submissions-as-json.py){: .download-link} 61 lines, Python 3.
 
 ```python
 # log-submissions-as-json.py - Log every PBS job submission as a JSON line
@@ -46,7 +46,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import json
 import time
@@ -119,10 +118,6 @@ qmgr -c "set hook log_submissions_as_json order = 900"
 qmgr -c "import hook log_submissions_as_json application/x-python default log-submissions-as-json.py"
 qmgr -c "set hook log_submissions_as_json enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 2 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

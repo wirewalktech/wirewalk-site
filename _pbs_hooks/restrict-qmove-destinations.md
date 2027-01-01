@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-qmove-destinations.py](/assets/pbs-hooks/restrict-qmove-destinations.py){: .download-link} 52 lines, Python 3.
+[Download restrict-qmove-destinations.py](/assets/pbs-hooks/restrict-qmove-destinations.py){: .download-link} 51 lines, Python 3.
 
 ```python
 # restrict-qmove-destinations.py - Control which PBS queues users can qmove jobs into
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: movejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import re
 import pbs
@@ -109,10 +108,6 @@ qmgr -c "set hook restrict_qmove_destinations event = movejob"
 qmgr -c "import hook restrict_qmove_destinations application/x-python default restrict-qmove-destinations.py"
 qmgr -c "set hook restrict_qmove_destinations enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

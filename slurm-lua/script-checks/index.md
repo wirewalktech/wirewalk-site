@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Batch script checks"
 seo_title: "Slurm batch script checks: 22 scripts"
-description: "Inspect the submitted batch script for mistakes and banned patterns. 22 tested Slurm scripts with code, settings and install steps."
+description: "Inspect the submitted batch script for mistakes and banned patterns. 22 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/script-checks/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Inspect the submitted batch script for mistakes and banned patterns."
 no_contact: true
 ---
-22 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+22 scripts. Each page has the full source, its settings and install steps.
 
 - [Require a shebang line in batch scripts](/slurm-lua/require-shebang/) Reject batch scripts whose first line is not an interpreter line.
 - [Reject batch scripts with Windows line endings](/slurm-lua/reject-crlf-scripts/) Reject scripts containing carriage returns.

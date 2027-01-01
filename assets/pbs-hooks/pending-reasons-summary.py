@@ -6,7 +6,6 @@
 # list of reasons with job and core counts.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import json
 import re

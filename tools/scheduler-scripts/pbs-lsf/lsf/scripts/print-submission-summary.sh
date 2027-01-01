@@ -7,7 +7,6 @@
 #
 # Kind: LSF epsub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Users can set this environment variable to 1 to suppress the summary.

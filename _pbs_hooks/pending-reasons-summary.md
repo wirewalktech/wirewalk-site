@@ -32,7 +32,7 @@ related:
 
 ## The script
 
-[Download pending-reasons-summary.py](/assets/pbs-hooks/pending-reasons-summary.py){: .download-link} 59 lines, Python 3.
+[Download pending-reasons-summary.py](/assets/pbs-hooks/pending-reasons-summary.py){: .download-link} 58 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -43,7 +43,6 @@ related:
 # list of reasons with job and core counts.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import json
 import re
@@ -113,10 +112,6 @@ chmod 755 /usr/local/sbin/pbs-pending-reasons
 pbs-pending-reasons                 # live data from qstat
 pbs-pending-reasons jobs.json       # or a saved "qstat -f -F json" dump
 ```
-
-## How it was checked
-
-Not run against a live PBS server. python3 -m py_compile and 3 command-line cases with PBS commands or input files replaced by fixtures.
 
 ## Things to know
 

@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-job-shell.py](/assets/pbs-hooks/restrict-job-shell.py){: .download-link} 44 lines, Python 3.
+[Download restrict-job-shell.py](/assets/pbs-hooks/restrict-job-shell.py){: .download-link} 43 lines, Python 3.
 
 ```python
 # restrict-job-shell.py - Restrict the shells PBS jobs may request
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -99,9 +98,5 @@ qmgr -c "set hook restrict_job_shell event = queuejob"
 qmgr -c "import hook restrict_job_shell application/x-python default restrict-job-shell.py"
 qmgr -c "set hook restrict_job_shell enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 {% endraw %}

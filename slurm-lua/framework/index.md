@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Running several rules together"
 seo_title: "Slurm running several rules together: 2 scripts"
-description: "Loader and skeleton scripts for combining single-purpose rules into one job_submit.lua. 2 tested Slurm scripts with code, settings and install steps."
+description: "Loader and skeleton scripts for combining single-purpose rules into one job_submit.lua. 2 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/framework/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Loader and skeleton scripts for combining single-purpose rules into one job_submit.lua."
 no_contact: true
 ---
-2 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+2 scripts. Each page has the full source, its settings and install steps.
 
 - [Run several job_submit.lua rule files in order](/slurm-lua/job-submit-chain/) Slurm loads exactly one job_submit.lua.
 - [A commented job_submit.lua starting template](/slurm-lua/job-submit-skeleton/) A minimal job_submit.lua with both required functions, the usual helper for rejecting with a message, and comments on the things that trip people up: unset values, modify semantics and logging.

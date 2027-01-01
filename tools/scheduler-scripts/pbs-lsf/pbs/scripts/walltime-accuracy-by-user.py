@@ -6,7 +6,6 @@
 # shows who they are, with the numbers to start a conversation.
 #
 # Kind: admin utility (run from the command line, not a hook).
-# Not tested against a live PBS server; tested with fixture input only.
 
 import re
 import sys

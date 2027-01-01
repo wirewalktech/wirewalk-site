@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: cli_filter client-side defaults"
 seo_title: "Slurm cli_filter client-side defaults: 16 scripts"
-description: "Set defaults inside sbatch, salloc and srun before the request is sent. 16 tested Slurm scripts with code, settings and install steps."
+description: "Set defaults inside sbatch, salloc and srun before the request is sent. 16 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/cli-defaults/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Set defaults inside sbatch, salloc and srun before the request is sent."
 no_contact: true
 ---
-16 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+16 scripts. Each page has the full source, its settings and install steps.
 
 - [Default --hint=nomultithread in the Slurm client](/slurm-lua/cli-default-hint-nomultithread/) Set --hint=nomultithread as the client default so tasks get whole physical cores unless the user passes a different --hint.
 - [Default --time in the Slurm client](/slurm-lua/cli-default-time/) Give every submission a short default time limit on the client side.

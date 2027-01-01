@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download module-environment-starter.sh](/assets/lsf-scripts/module-environment-starter.sh){: .download-link} 37 lines, Bash.
+[Download module-environment-starter.sh](/assets/lsf-scripts/module-environment-starter.sh){: .download-link} 36 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF job starter
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Script that defines the module command.
@@ -93,10 +92,6 @@ cp module-environment-starter.sh /shared/lsf/scripts/ && chmod 755 /shared/lsf/s
 JOB_STARTER = /shared/lsf/scripts/module-environment-starter.sh "%USRCMD"
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

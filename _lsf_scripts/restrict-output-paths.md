@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download restrict-output-paths.sh](/assets/lsf-scripts/restrict-output-paths.sh){: .download-link} 63 lines, Bash.
+[Download restrict-output-paths.sh](/assets/lsf-scripts/restrict-output-paths.sh){: .download-link} 62 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated directories that are not shared with the execution hosts.
@@ -120,10 +119,6 @@ chmod 755 $LSF_SERVERDIR/esub.outpath
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="outpath"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 

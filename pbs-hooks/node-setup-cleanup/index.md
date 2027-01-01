@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Node setup and cleanup"
 seo_title: "PBS node setup and cleanup: 10 scripts"
-description: "Execution host hooks for per-job scratch space, process cleanup, cache drops and job output. 10 tested PBS scripts with code, settings and install steps."
+description: "Execution host hooks for per-job scratch space, process cleanup, cache drops and job output. 10 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/node-setup-cleanup/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Execution host hooks for per-job scratch space, process cleanup, cache drops and job output."
 no_contact: true
 ---
-10 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+10 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS execjob_begin and execjob_launch hook
 

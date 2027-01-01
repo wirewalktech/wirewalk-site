@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-sandbox-private-by-queue.py](/assets/pbs-hooks/set-sandbox-private-by-queue.py){: .download-link} 39 lines, Python 3.
+[Download set-sandbox-private-by-queue.py](/assets/pbs-hooks/set-sandbox-private-by-queue.py){: .download-link} 38 lines, Python 3.
 
 ```python
 # set-sandbox-private-by-queue.py - Run PBS jobs in a private sandbox per queue
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: queuejob
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -94,10 +93,6 @@ qmgr -c "set hook set_sandbox_private_by_queue event = queuejob"
 qmgr -c "import hook set_sandbox_private_by_queue application/x-python default set-sandbox-private-by-queue.py"
 qmgr -c "set hook set_sandbox_private_by_queue enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

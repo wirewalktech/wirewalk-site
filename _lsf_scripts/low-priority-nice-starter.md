@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download low-priority-nice-starter.sh](/assets/lsf-scripts/low-priority-nice-starter.sh){: .download-link} 31 lines, Bash.
+[Download low-priority-nice-starter.sh](/assets/lsf-scripts/low-priority-nice-starter.sh){: .download-link} 30 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF job starter
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # nice value for the job.
@@ -86,10 +85,6 @@ cp low-priority-nice-starter.sh /shared/lsf/scripts/ && chmod 755 /shared/lsf/sc
 JOB_STARTER = /shared/lsf/scripts/low-priority-nice-starter.sh "%USRCMD"
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

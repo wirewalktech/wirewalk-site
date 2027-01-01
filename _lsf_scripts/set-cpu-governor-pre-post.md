@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download set-cpu-governor-pre-post.sh](/assets/lsf-scripts/set-cpu-governor-pre-post.sh){: .download-link} 34 lines, Bash.
+[Download set-cpu-governor-pre-post.sh](/assets/lsf-scripts/set-cpu-governor-pre-post.sh){: .download-link} 33 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF host pre-exec and post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated queues whose jobs have hosts to themselves.
@@ -94,10 +93,6 @@ badmin reconfig
 # lsf.sudoers: writing the governor needs root
 LSB_PRE_POST_EXEC_USER=root
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 3 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

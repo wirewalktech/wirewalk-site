@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Burst buffer plugin scripts"
 seo_title: "Slurm burst buffer plugin scripts: 7 scripts"
-description: "burst_buffer/lua scripts for staging data, per-job scratch and custom directives. 7 tested Slurm scripts with code, settings and install steps."
+description: "burst_buffer/lua scripts for staging data, per-job scratch and custom directives. 7 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/burst-buffer/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "burst_buffer/lua scripts for staging data, per-job scratch and custom directives."
 no_contact: true
 ---
-7 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+7 scripts. Each page has the full source, its settings and install steps.
 
 - [Per-job directory on a fast shared filesystem](/slurm-lua/bb-per-job-scratch/) Create a private directory for each job on a fast shared filesystem when the job asks for it with a #BB_LUA line, export its path to the job, and remove it when the job is torn down.
 - [Validate #BB_LUA directives at submit time](/slurm-lua/bb-validate-directives/) Check the burst buffer lines in a job script when it is submitted and reject unknown verbs or missing arguments with a readable message, before the job ever queues.

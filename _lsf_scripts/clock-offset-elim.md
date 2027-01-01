@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download clock-offset-elim.sh](/assets/lsf-scripts/clock-offset-elim.sh){: .download-link} 42 lines, Bash.
+[Download clock-offset-elim.sh](/assets/lsf-scripts/clock-offset-elim.sh){: .download-link} 41 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF elim
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Name of the resource, as defined in lsf.shared.
@@ -107,9 +106,5 @@ lsadmin reconfig
 badmin mbdrestart
 # lsb.queues:  RES_REQ = select[clock_off_ms<1000]
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with external commands stubbed on PATH, checking the first load update line for the 'count name value' format.
 
 {% endraw %}

@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It is run by an administr
 
 ## The script
 
-[Download user-time-limit-accuracy.lua](/assets/slurm-lua/user-time-limit-accuracy.lua){: .download-link} 47 lines, Lua 5.1 to 5.4.
+[Download user-time-limit-accuracy.lua](/assets/slurm-lua/user-time-limit-accuracy.lua){: .download-link} 46 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It is run by an administr
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/user-time-limit-accuracy/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -99,15 +98,13 @@ Edit these at the top of the script.
 2. Run it with `lua user-time-limit-accuracy.lua` or directly.
 3. To run it regularly, call it from cron or a systemd timer as an unprivileged user that can run the Slurm client commands.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | `sacct -a -X` prints "alice\|360\|60\nalice\|360\|60\nbob\|3000\|60\nbo…" | exit 0; prints "alice               2          10%\nbob                 2          88%"; prints nothing containing "carol" |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 1 specific case, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

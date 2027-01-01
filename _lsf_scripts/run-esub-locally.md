@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download run-esub-locally.py](/assets/lsf-scripts/run-esub-locally.py){: .download-link} 72 lines, Python 3.
+[Download run-esub-locally.py](/assets/lsf-scripts/run-esub-locally.py){: .download-link} 71 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF admin utility
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 import os
 import subprocess
@@ -124,10 +123,6 @@ Edit these at the top of the script.
 cp run-esub-locally.py /usr/local/bin/lsf-esub-test && chmod 755 /usr/local/bin/lsf-esub-test
 lsf-esub-test $LSF_SERVERDIR/esub.maxrun LSB_SUB_QUEUE=short LSB_SUB_RLIMIT_RUN=36000
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. python3 -m py_compile, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

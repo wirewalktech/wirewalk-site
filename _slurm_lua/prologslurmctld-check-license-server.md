@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It runs as SlurmUser on t
 
 ## The script
 
-[Download prologslurmctld-check-license-server.lua](/assets/slurm-lua/prologslurmctld-check-license-server.lua){: .download-link} 46 lines, Lua 5.1 to 5.4.
+[Download prologslurmctld-check-license-server.lua](/assets/slurm-lua/prologslurmctld-check-license-server.lua){: .download-link} 45 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It runs as SlurmUser on t
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/prologslurmctld-check-license-server/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -101,19 +100,17 @@ Edit these at the top of the script.
 PrologSlurmctld=/etc/slurm/prologslurmctld-check-license-server.lua
 ```
 
-4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes.
+4. Run it once by hand with the environment a real call would have and check the exit code.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
 | SLURM_JOB_LICENSES=matlab:1 | exit 0; runs `lmstat -c 27000@lic1` |
 | SLURM_JOB_LICENSES=matlab:1; `lmstat` exits 1 | exit 1; runs `license server check failed for matlab, job 4242 requeued` |
 | a normal job environment | exit 0; does not run `lmstat` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 3 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

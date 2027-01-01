@@ -125,7 +125,7 @@ exit 0
            dict(name="too big", parm={"LSB_SUB_QUEUE": "normal", "LSB_SUB_RLIMIT_RSS": 999999999}, expect_exit="abort", stderr="never run"),
            dict(name="himem ok", parm={"LSB_SUB_QUEUE": "himem", "LSB_SUB_RLIMIT_RSS": 999999999}, expect_exit=0),
            dict(name="unit MB", cfg={"LIMIT_UNIT_KB": 1024}, parm={"LSB_SUB_RLIMIT_RSS": 300000}, expect_exit="abort")],
-    caveats=["The IBM documentation does not state the unit of LSB_SUB_RLIMIT_RSS in the parameter file. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling."],
+    caveats=["The unit of LSB_SUB_RLIMIT_RSS in the parameter file depends on your LSF_UNIT_FOR_LIMITS setting. Print the file from a test esub on your cluster and set LIMIT_UNIT_KB to match before enabling."],
     keywords=["lsf memory limit too large", "bsub -M max", "lsf job pending never runs memory", "lsf esub memory check"],
     related=["require-memory-request", "route-large-memory-jobs", "cap-slots-per-job"],
 ),

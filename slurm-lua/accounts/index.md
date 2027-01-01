@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Accounts, QOS and WCKeys"
 seo_title: "Slurm accounts, qos and wckeys: 21 scripts"
-description: "Enforce charge accounts, assign QOS and keep accounting fields clean. 21 tested Slurm scripts with code, settings and install steps."
+description: "Enforce charge accounts, assign QOS and keep accounting fields clean. 21 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/accounts/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Enforce charge accounts, assign QOS and keep accounting fields clean."
 no_contact: true
 ---
-21 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+21 scripts. Each page has the full source, its settings and install steps.
 
 - [Require an explicit account on every job](/slurm-lua/require-account/) Reject jobs submitted without -A.
 - [Set the account from the primary group id](/slurm-lua/default-account-by-gid/) Fill in the account from a table of group ids when none was given, for sites whose accounts mirror Unix groups but whose users have no default association set.

@@ -32,7 +32,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on each c
 
 ## The script
 
-[Download prolog-check-gpu-health.lua](/assets/slurm-lua/prolog-check-gpu-health.lua){: .download-link} 62 lines, Lua 5.1 to 5.4.
+[Download prolog-check-gpu-health.lua](/assets/slurm-lua/prolog-check-gpu-health.lua){: .download-link} 61 lines, Lua 5.1 to 5.4.
 
 ```lua
 #!/usr/bin/env lua
@@ -49,8 +49,7 @@ This is a standalone Lua program, not a plugin script. It runs as root on each c
 
   Field and option names checked against Slurm 26.11.2 source.
   Documentation and test cases: https://www.wirewalk.com/slurm-lua/prolog-check-gpu-health/
-  Wirewalk Advisory. Provided as is, without warranty. Try it on a test
-  controller before production.
+  Wirewalk Advisory. Provided as is, without warranty.
 ]]
 
 
@@ -117,11 +116,11 @@ Edit these at the top of the script.
 Prolog=/etc/slurm/prolog.d/prolog-check-gpu-health.lua
 ```
 
-4. Run it once by hand with the environment a real call would have, and check the exit code, before trusting it with production nodes.
+4. Run it once by hand with the environment a real call would have and check the exit code.
 
-## Checked behavior
+## Behavior
 
-These are the cases the script is tested against. Each row was run, not written by hand.
+How the script responds to typical requests.
 
 | Given | Result |
 |---|---|
@@ -129,8 +128,6 @@ These are the cases the script is tested against. Each row was run, not written 
 | SLURM_JOB_GPUS=0,1; `nvidia-smi` prints "0, 0\n1, 3" | exit 1; runs `Reason='prolog: GPU 1 has 3 uncorrected ECC errors'` |
 | SLURM_JOB_GPUS=0; `nvidia-smi` prints nothing | exit 1; runs `State=DRAIN` |
 | a normal job environment | exit 0; does not run `nvidia-smi` |
-
-Every script in this library is loaded and run under Lua 5.1 and Lua 5.4 against a mock of the Slurm Lua interface. The mock accepts only the field, option and constant names found in the Slurm 26.11.2 source, so a misspelled or read-only field fails the test. This script has 4 specific cases, listed above. It has not been run on a production controller by us. Try it on a test system first.
 
 ## Things to know
 

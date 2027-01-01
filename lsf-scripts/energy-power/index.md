@@ -2,7 +2,7 @@
 layout: resource
 title: "LSF: Energy and power"
 seo_title: "LSF energy and power: 3 scripts"
-description: "Scripts that measure job energy, report host power draw and set CPU frequency policy. 3 tested LSF scripts with code, settings and install steps."
+description: "Scripts that measure job energy, report host power draw and set CPU frequency policy. 3 LSF scripts with code, settings and install steps."
 permalink: /lsf-scripts/energy-power/
 parent_url: /lsf-scripts/
 parent_title: "LSF esub and elim scripts"
@@ -11,7 +11,7 @@ eyebrow: "LSF esub and elim scripts"
 summary: "Scripts that measure job energy, report host power draw and set CPU frequency policy."
 no_contact: true
 ---
-3 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+3 scripts. Each page has the full source, its settings and install steps.
 
 ## LSF host pre-exec and post-exec
 

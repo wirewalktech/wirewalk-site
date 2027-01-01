@@ -2,7 +2,7 @@
 layout: resource
 title: "PBS: Containers"
 seo_title: "PBS containers: 3 scripts"
-description: "Hooks that validate container image requests and clean up after containerized jobs. 3 tested PBS scripts with code, settings and install steps."
+description: "Hooks that validate container image requests and clean up after containerized jobs. 3 PBS scripts with code, settings and install steps."
 permalink: /pbs-hooks/containers/
 parent_url: /pbs-hooks/
 parent_title: "PBS hook scripts"
@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that validate container image requests and clean up after containerized jobs."
 no_contact: true
 ---
-3 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+3 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

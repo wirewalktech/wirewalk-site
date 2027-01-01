@@ -2,7 +2,7 @@
 layout: resource
 title: "Slurm: Output paths and working directories"
 seo_title: "Slurm output paths and working directories: 15 scripts"
-description: "Keep job output and working directories on the right filesystems. 15 tested Slurm scripts with code, settings and install steps."
+description: "Keep job output and working directories on the right filesystems. 15 Slurm scripts with code, settings and install steps."
 permalink: /slurm-lua/io-paths/
 parent_url: /slurm-lua/
 parent_title: "Slurm Lua scripts"
@@ -11,7 +11,7 @@ eyebrow: "Slurm Lua scripts"
 summary: "Keep job output and working directories on the right filesystems."
 no_contact: true
 ---
-15 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+15 scripts. Each page has the full source, its settings and install steps.
 
 - [Block job output on forbidden filesystems](/slurm-lua/block-output-prefixes/) Reject jobs whose stdout or stderr path sits under a forbidden prefix such as /tmp, /dev/shm or a read-only software tree, where the job would fail or fill node memory.
 - [Block jobs started from forbidden directories](/slurm-lua/block-workdir-prefixes/) Reject jobs whose working directory is under a path that compute nodes do not share or must not write to, such as /tmp or /root on the login node.

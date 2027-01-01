@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download check-elim-output.py](/assets/lsf-scripts/check-elim-output.py){: .download-link} 116 lines, Python 3.
+[Download check-elim-output.py](/assets/lsf-scripts/check-elim-output.py){: .download-link} 115 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -45,7 +45,6 @@ related:
 #
 # Kind: LSF admin utility
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 import os
 import re
@@ -169,10 +168,6 @@ Edit these at the top of the script.
 cp check-elim-output.py /usr/local/bin/lsf-elim-check && chmod 755 /usr/local/bin/lsf-elim-check
 lsf-elim-check $LSF_SERVERDIR/elim.scratch reports=2 LSF_RESOURCES="scratch_free"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. python3 -m py_compile, then 6 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

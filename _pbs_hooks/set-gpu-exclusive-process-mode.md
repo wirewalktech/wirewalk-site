@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download set-gpu-exclusive-process-mode.py](/assets/pbs-hooks/set-gpu-exclusive-process-mode.py){: .download-link} 63 lines, Python 3.
+[Download set-gpu-exclusive-process-mode.py](/assets/pbs-hooks/set-gpu-exclusive-process-mode.py){: .download-link} 62 lines, Python 3.
 
 ```python
 # set-gpu-exclusive-process-mode.py - Set GPUs to exclusive-process mode for PBS jobs
@@ -46,7 +46,6 @@ related:
 # Hook event: execjob_begin,execjob_end
 # Needs site-defined custom resource(s): ngpus
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import subprocess
 import pbs
@@ -122,10 +121,6 @@ qmgr -c "set hook set_gpu_exclusive_process_mode alarm = 60"
 qmgr -c "import hook set_gpu_exclusive_process_mode application/x-python default set-gpu-exclusive-process-mode.py"
 qmgr -c "set hook set_gpu_exclusive_process_mode enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

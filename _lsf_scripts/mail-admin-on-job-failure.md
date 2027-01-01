@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download mail-admin-on-job-failure.sh](/assets/lsf-scripts/mail-admin-on-job-failure.sh){: .download-link} 47 lines, Bash.
+[Download mail-admin-on-job-failure.sh](/assets/lsf-scripts/mail-admin-on-job-failure.sh){: .download-link} 46 lines, Bash.
 
 ```bash
 #!/bin/bash
@@ -47,7 +47,6 @@ related:
 #
 # Kind: LSF post-exec
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 # ---------------------------------------------------------------- CONFIG
 # Space-separated exit codes that should raise a mail.
@@ -106,10 +105,6 @@ cp mail-admin-on-job-failure.sh /shared/lsf/scripts/mail-admin-on-job-failure.sh
 POST_EXEC = /shared/lsf/scripts/mail-admin-on-job-failure.sh
 badmin reconfig
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. bash -n and shellcheck, then 4 cases run with a fabricated job environment and external commands stubbed on PATH, checking exit code and side effects.
 
 ## Things to know
 

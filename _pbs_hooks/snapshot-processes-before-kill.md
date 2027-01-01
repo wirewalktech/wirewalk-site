@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download snapshot-processes-before-kill.py](/assets/pbs-hooks/snapshot-processes-before-kill.py){: .download-link} 64 lines, Python 3.
+[Download snapshot-processes-before-kill.py](/assets/pbs-hooks/snapshot-processes-before-kill.py){: .download-link} 63 lines, Python 3.
 
 ```python
 # snapshot-processes-before-kill.py - Save a process snapshot before PBS kills a job
@@ -45,7 +45,6 @@ related:
 #
 # Hook event: execjob_preterm
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import os
 import subprocess
@@ -120,10 +119,6 @@ qmgr -c "set hook snapshot_processes_before_kill event = execjob_preterm"
 qmgr -c "import hook snapshot_processes_before_kill application/x-python default snapshot-processes-before-kill.py"
 qmgr -c "set hook snapshot_processes_before_kill enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 3 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

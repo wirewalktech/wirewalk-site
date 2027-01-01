@@ -33,7 +33,7 @@ related:
 
 ## The script
 
-[Download rerun-job-on-node-failure.py](/assets/pbs-hooks/rerun-job-on-node-failure.py){: .download-link} 50 lines, Python 3.
+[Download rerun-job-on-node-failure.py](/assets/pbs-hooks/rerun-job-on-node-failure.py){: .download-link} 49 lines, Python 3.
 
 ```python
 # rerun-job-on-node-failure.py - Requeue PBS jobs that exit with infrastructure error codes
@@ -44,7 +44,6 @@ related:
 #
 # Hook event: execjob_epilogue
 # API names checked against OpenPBS commit cd7ab5edaf03.
-# Not tested on a live PBS server. Test on a non-production queue first.
 
 import pbs
 
@@ -105,10 +104,6 @@ qmgr -c "set hook rerun_job_on_node_failure event = execjob_epilogue"
 qmgr -c "import hook rerun_job_on_node_failure application/x-python default rerun-job-on-node-failure.py"
 qmgr -c "set hook rerun_job_on_node_failure enabled = true"
 ```
-
-## How it was checked
-
-Not run on a live PBS server. python3 -m py_compile, static check that every pbs.* name, job, vnode, queue and reservation attribute and built-in resource used exists in OpenPBS commit cd7ab5edaf03, and 4 cases against a mock pbs module that enforces the per-event rules.
 
 ## Things to know
 

@@ -11,7 +11,7 @@ eyebrow: "PBS hook scripts"
 summary: "Hooks that validate GPU requests, keep CPU-only work off GPU nodes and check GPU health on the execution host."
 no_contact: true
 ---
-8 scripts. Each page has the full source, its settings, install steps and the cases it was checked against.
+8 scripts. Each page has the full source, its settings and install steps.
 
 ## PBS queuejob hook
 

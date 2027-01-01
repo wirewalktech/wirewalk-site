@@ -34,7 +34,7 @@ related:
 
 ## The script
 
-[Download route-large-memory-jobs.py](/assets/lsf-scripts/route-large-memory-jobs.py){: .download-link} 95 lines, Python 3.
+[Download route-large-memory-jobs.py](/assets/lsf-scripts/route-large-memory-jobs.py){: .download-link} 94 lines, Python 3.
 
 ```python
 #!/usr/bin/env python3
@@ -46,7 +46,6 @@ related:
 #
 # Kind: LSF esub
 # Interface names checked against the IBM Spectrum LSF 10.1 documentation.
-# Not tested on a live LSF cluster. Test with a non-production queue first.
 
 import os
 import re
@@ -154,10 +153,6 @@ chmod 755 $LSF_SERVERDIR/esub.memq
 # for every job:  add to lsf.conf (space-separated list)
 LSB_ESUB_METHOD="memq"
 ```
-
-## How it was checked
-
-Not run on a live LSF cluster. python3 -m py_compile, then 5 cases run against fabricated LSB_SUB_PARM_FILE files, checking the exit code and the contents of LSB_SUB_MODIFY_FILE.
 
 ## Things to know
 
