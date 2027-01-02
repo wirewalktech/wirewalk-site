@@ -127,6 +127,10 @@
     "alt": "Illustration of storage repair traffic between the surviving servers after a chassis goes offline.",
     "src": "/assets/article-art/beegfs-buddy-mirroring-resync-recovery.jpg"
   },
+  "beegfs-pool-quota-accounting-qualification": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/beegfs-pool-quota-accounting-qualification.jpg"
+  },
   "beegfs-storage-pool-placement-inheritance": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/beegfs-storage-pool-placement-inheritance.jpg"
@@ -307,6 +311,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-persisting-l2-window-concurrency-qualification.jpg"
   },
+  "cuda-pitched-memory-rectangle-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-pitched-memory-rectangle-qualification.jpg"
+  },
   "cuda-stream-ordered-memory-pool-lifetime-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-stream-ordered-memory-pool-lifetime-acceptance.jpg"
@@ -326,6 +334,10 @@
   "cupy-device-pool-memory-residency-testing": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/cupy-device-pool-memory-residency-testing.jpg"
+  },
+  "cusparse-spmv-preprocess-buffer-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/cusparse-spmv-preprocess-buffer-qualification.jpg"
   },
   "darshan-dxt-storage-tail-latency": {
     "alt": "Illustration of three linked flash storage servers.",
@@ -467,6 +479,10 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/gromacs-checkpoint-append-restart-qualification.jpg"
   },
+  "gromacs-dihedral-circular-shard-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/gromacs-dihedral-circular-shard-qualification.jpg"
+  },
   "gromacs-gpu-resident-update-ensemble-sizing": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/gromacs-gpu-resident-update-ensemble-sizing.jpg"
@@ -590,6 +606,10 @@
   "hpc-open-file-description-lock-lifetime-qualification": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/hpc-open-file-description-lock-lifetime-qualification.jpg"
+  },
+  "hpc-pipe-frame-backpressure-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-pipe-frame-backpressure-qualification.jpg"
   },
   "hpc-posix-fadvise-read-cache-policy-qualification": {
     "alt": "Illustration of three linked flash storage servers.",
@@ -723,6 +743,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/kubernetes-gpu-worker-readiness-gate-qualification.jpg"
   },
+  "kubernetes-indexed-job-partial-result-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/kubernetes-indexed-job-partial-result-qualification.jpg"
+  },
   "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.jpg"
@@ -754,6 +778,10 @@
   "lammps-neighbor-list-skin-rebuild-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/lammps-neighbor-list-skin-rebuild-qualification.jpg"
+  },
+  "lammps-per-atom-stress-pressure-reconciliation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/lammps-per-atom-stress-pressure-reconciliation.jpg"
   },
   "linux-adaptive-tick-housekeeping-hpc-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1087,6 +1115,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/openfoam-domain-decomposition-io-acceptance.jpg"
   },
+  "openfoam-forces-moment-origin-reconciliation": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/openfoam-forces-moment-origin-reconciliation.jpg"
+  },
   "openfoam-pressure-solver-convergence-cost": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/openfoam-pressure-solver-convergence-cost.jpg"
@@ -1102,6 +1134,10 @@
   "openmm-platform-precision-force-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/openmm-platform-precision-force-qualification.jpg"
+  },
+  "openmp-target-data-update-phase-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/openmp-target-data-update-phase-qualification.jpg"
   },
   "openmp-thread-placement-oversubscription-acceptance": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -1371,6 +1407,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/rdma-memory-window-generation-retirement-qualification.jpg"
   },
+  "rdma-selective-signaling-retirement-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/rdma-selective-signaling-retirement-qualification.jpg"
+  },
   "rdma-srq-receive-credit-watermark-qualification": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/rdma-srq-receive-credit-watermark-qualification.jpg"
@@ -1502,6 +1542,10 @@
   "scipy-gaussian-filter-halo-slab-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-gaussian-filter-halo-slab-qualification.jpg"
+  },
+  "scipy-global-assignment-partition-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/scipy-global-assignment-partition-qualification.jpg"
   },
   "scipy-kdtree-periodic-neighbor-search-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1834,6 +1878,10 @@
   "vllm-chunked-prefill-token-budget-qualification": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/vllm-chunked-prefill-token-budget-qualification.jpg"
+  },
+  "vllm-lora-adapter-version-batch-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/vllm-lora-adapter-version-batch-qualification.jpg"
   },
   "vllm-ngram-speculation-acceptance-by-workload": {
     "alt": "Illustration of a processor connected to banks of supporting components.",

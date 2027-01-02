@@ -58,3 +58,5 @@ In a real collection, sum valid token deltas for all compatible streams first, t
 Require cold, warm and post-churn accepted throughput and first-token latency by cohort; cache ratio is supporting evidence, not the service objective. Declare which cache-warming cost is included and keep unsuccessful requests in the denominator. Compare a candidate routing/cache policy against the previous settings on the same workload. If it improves a synthetic warm case but fails the churn or latency contract, retain the previously qualified settings. Use the measurements to decide between more local cache capacity, different routing or a different replica layout—not a universal preferred occupancy percentage. No accelerator or inference server was run for this article; only the offline worksheet and its six boundary cases were executed.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
+
+Related engineering method: [Qualify vLLM LoRA adapter identity and mixed-adapter batches](/writing/vllm-lora-adapter-version-batch-qualification/).

@@ -97,3 +97,5 @@ The release gate is no misplaced newly created files, exact byte identity, a ver
 - [IOR and mdtest for parallel storage](/writing/ior-mdtest-parallel-storage/).
 - [Distributed AI checkpoint storage restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/).
 - [Infrastructure guides](/infrastructure/).
+
+Related engineering method: [Qualify BeeGFS pool quota accounting before checkpoint deployment](/writing/beegfs-pool-quota-accounting-qualification/).

@@ -154,6 +154,12 @@
     "reliability",
     "os-kernel"
   ],
+  "/writing/beegfs-pool-quota-accounting-qualification/": [
+    "storage",
+    "reliability",
+    "benchmarking",
+    "architecture-procurement"
+  ],
   "/writing/beegfs-storage-pool-placement-inheritance/": [
     "storage"
   ],
@@ -398,6 +404,13 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/cuda-pitched-memory-rectangle-qualification/": [
+    "accelerators",
+    "hardware",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/": [
     "accelerators",
     "software-environments",
@@ -429,6 +442,13 @@
   "/writing/cupy-device-pool-memory-residency-testing/": [
     "applications",
     "accelerators"
+  ],
+  "/writing/cusparse-spmv-preprocess-buffer-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "hardware",
+    "reliability"
   ],
   "/writing/darshan-dxt-storage-tail-latency/": [
     "benchmarking",
@@ -579,6 +599,11 @@
     "reliability",
     "schedulers",
     "storage"
+  ],
+  "/writing/gromacs-dihedral-circular-shard-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/gromacs-gpu-resident-update-ensemble-sizing/": [
     "applications",
@@ -780,6 +805,12 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/hpc-pipe-frame-backpressure-qualification/": [
+    "os-kernel",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-posix-fadvise-read-cache-policy-qualification/": [
     "storage",
     "os-kernel",
@@ -960,6 +991,12 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/kubernetes-indexed-job-partial-result-qualification/": [
+    "schedulers",
+    "applications",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/": [
     "accelerators",
     "networking",
@@ -992,6 +1029,11 @@
     "storage"
   ],
   "/writing/lammps-neighbor-list-skin-rebuild-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/lammps-per-atom-stress-pressure-reconciliation/": [
     "applications",
     "parallel-programming",
     "benchmarking"
@@ -1426,6 +1468,11 @@
     "benchmarking",
     "storage"
   ],
+  "/writing/openfoam-forces-moment-origin-reconciliation/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
+  ],
   "/writing/openfoam-pressure-solver-convergence-cost/": [
     "applications",
     "benchmarking",
@@ -1447,6 +1494,13 @@
     "applications",
     "accelerators",
     "benchmarking"
+  ],
+  "/writing/openmp-target-data-update-phase-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "hardware",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/openmp-thread-placement-oversubscription-acceptance/": [
     "benchmarking",
@@ -1795,6 +1849,12 @@
     "benchmarking",
     "architecture-procurement"
   ],
+  "/writing/rdma-selective-signaling-retirement-qualification/": [
+    "networking",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/rdma-srq-receive-credit-watermark-qualification/": [
     "networking",
     "parallel-programming",
@@ -1955,6 +2015,11 @@
     "parallel-programming",
     "benchmarking",
     "reliability"
+  ],
+  "/writing/scipy-global-assignment-partition-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
     "applications",
@@ -2377,6 +2442,13 @@
     "accelerators",
     "schedulers",
     "benchmarking"
+  ],
+  "/writing/vllm-lora-adapter-version-batch-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking",
+    "reliability",
+    "architecture-procurement"
   ],
   "/writing/vllm-ngram-speculation-acceptance-by-workload/": [
     "ai-inference",

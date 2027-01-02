@@ -310,3 +310,13 @@ resources:
   - benchmarking
   - schedulers
   - parallel-programming
+- title: HPC cross-clock timing uncertainty audit
+  url: /guides/clock-interval-audit/
+  download: /assets/lab-tools/clock-interval-audit.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Gate declared event-pair latency with conservative directional clock correction and capture uncertainty intervals.
+  themes:
+  - benchmarking
+  - networking
+  - observability

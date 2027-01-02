@@ -162,3 +162,5 @@ Related engineering method: [Qualify CUDA event timing against work and generati
 Related engineering method: [Qualify CUDA persisting L2 windows under concurrent workloads](/writing/cuda-persisting-l2-window-concurrency-qualification/).
 
 Related engineering method: [Qualify CUDA virtual memory mappings before reusing an address](/writing/cuda-virtual-memory-map-access-generation-qualification/).
+
+Related engineering method: [Qualify cuSPARSE SpMV preprocessing by descriptor and buffer generation](/writing/cusparse-spmv-preprocess-buffer-qualification/).

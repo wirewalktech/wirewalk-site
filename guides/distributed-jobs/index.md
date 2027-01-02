@@ -44,3 +44,5 @@ For normal and degraded path budgets, use the offline [HPC fabric route capacity
 For one-dimensional scientific array shards, check the declared output ownership and input dependencies with the offline [partition ownership and halo audit](/guides/partition-ownership-audit/) before comparing performance.
 
 For a multistage scientific workflow, use the [workflow critical path and deadline audit](/guides/workflow-critical-path-audit/) to distinguish dependency-imposed completion time from resource or scheduler delay.
+
+For cross-node timing evidence, use the [cross-clock interval audit](/guides/clock-interval-audit/) with independently reviewed calibration and capture bounds before claiming that a pair of events satisfies a latency requirement.

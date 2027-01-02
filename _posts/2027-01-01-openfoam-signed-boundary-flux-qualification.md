@@ -143,3 +143,5 @@ If a run fails, retain the original logs and matched-time output, stop any speed
 - [OpenFOAM domain decomposition and I/O acceptance](/writing/openfoam-domain-decomposition-io-acceptance/) covers controlled parallel staging.
 - [OpenFOAM probes and interpolation time contract](/writing/openfoam-probes-interpolation-time-contract/) complements boundary flux with point-observation consistency.
 - [OpenCFD v2312 surfaceFieldValue documentation](https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/surfaceFieldValue/), [v2312 surfaceFieldValue API](https://api.openfoam.com/2312/classFoam_1_1functionObjects_1_1fieldValues_1_1surfaceFieldValue.html) and [v2312 postProcess usage](https://doc.openfoam.com/2312/tools/post-processing/utilities/postProcess/).
+
+Related engineering method: [OpenFOAM forces: qualify moment origin and parallel patch reduction](/writing/openfoam-forces-moment-origin-reconciliation/).

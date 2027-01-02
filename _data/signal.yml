@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. A wave-aware INT4 decode study tests mixed-length GPU batches. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: River reports budgeted collectives and training goodput on 2,304 GB300 GPUs
     org: River AI
@@ -454,6 +454,47 @@
     - label: OLCF PyTorch on Frontier
       url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
+  - title: Wave-aware splits improve INT4 KV-cache attention on mixed-length batches
+    org: National Yang Ming Chiao Tung University
+    authors: Hung-Wei Lai and Chih-Chung Hsu
+    venue: arXiv:2612.48034
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48034
+    domain: AI inference and GPU kernel scheduling
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Author-reported single-H200 kernel and decode tests; default and tuned baseline distinguished; throughput
+      is not end-to-end serving or fleet evidence.
+    basis: WaveFit assigns more attention splits to long sequences, uses smaller thread blocks and predicts the costs of
+      additional waves and partial-state reductions; authors also change the cache representation.
+    platform: One NVIDIA H200, CuTe DSL, six grouped-query attention configurations with 1–8 KV heads and head dimension
+      128; in vLLM 0.28, Qwen2.5-7B-Instruct-1M and Llama-3.1-8B-Instruct; CUDA graphs enabled; chunked prefill and prefix
+      caching disabled.
+    baseline: FOSCAR INT4 default (faster of eager and CUDA-graph plans), best-measured FOSCAR across 15 fixed split counts
+      and both plans, FlashAttention-3 BF16/FP8 and other low-precision kernels; matched batches.
+    report: Across 94 mixed-length batches sampled from three request traces, the authors report a 2.87x median kernel
+      speedup against default FOSCAR, falling to 1.61x against best-measured FOSCAR; the 144 equal-length batches yield
+      1.42x and 1.36x respectively. Median effective KV bandwidth rises from 1.56 to 3.89 TB/s, a derived quantity rather
+      than instrumented total HBM traffic. At a fixed 80 GiB KV-cache budget, long-context decode throughput in their vLLM
+      tests is 1.65–1.85x FOSCAR. At batch size one with a 2K-token context, step speedup is only 1.03–1.04x. Their Llama
+      MATH-500 score declines by 2.53 percentage points versus BF16; the reported 95% interval (−6.07 to +0.93 percentage
+      points) includes zero but allows a larger loss.
+    verified: The December 30 preprint is listed in the December 31 cs.DC batch. Sections 4–6 and Tables 1–3 describe the
+      selected trace-derived batches, separately drawn 58-batch validation set, single-layer medians over 30 randomized
+      CUDA graph replays with L2 flushes, tuned FOSCAR comparison and cache-budget test. Timing includes KV writes and
+      host split selection for matched vLLM batches, not complete service arrival-to-response measurements. Exact experiment
+      dates are not established. No independent benchmark or peer-review confirmation by Wirewalk.
+    interpretation: KV precision alone does not determine effective decode bandwidth. Procurement and tuning need the joint
+      distribution of active sequences, token counts and KV heads, plus the actual cache layout, allocator, reduction overhead
+      and quality gate. Kernel speedup is especially sensitive to how much of each decode step attention consumes.
+    follow: Benchmark equal and mixed-length active batches on the exact supported GPU and runtime, tune matched baselines,
+      report complete request latency and tails, accepted tokens per allocated GPU-hour and task-quality confidence bounds.
+      Include prefill, cache eviction, prefix reuse and queueing where relevant. Hopper-specific kernel and H200-calibrated
+      model are not proven portable.
+    sources:
+    - label: Full preprint, methods, tuned baseline and quality results
+      url: https://arxiv.org/pdf/2612.48034
   - title: Four Blackhole chips emulate double-precision matrix products in task-based factorizations
     org: École de technologie supérieure – Université du Québec
     authors: Camille Coti
@@ -2146,7 +2187,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-02T08:33:48Z'
+  updated_at: '2027-01-02T09:36:31Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

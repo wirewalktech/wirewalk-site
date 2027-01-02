@@ -1,0 +1,17 @@
+{
+  "revision": "synthetic-clocks-v1",
+  "reference": "synthetic-common-anchor",
+  "events": [
+    {"id": "send", "clock": "nic-a", "calibration": "cal-a", "reported_ns": 10000, "offset_low_ns": -100, "offset_high_ns": 200, "capture_uncertainty_ns": 50},
+    {"id": "recv-fast", "clock": "nic-b", "calibration": "cal-b", "reported_ns": 14000, "offset_low_ns": -300, "offset_high_ns": 100, "capture_uncertainty_ns": 100},
+    {"id": "recv-border", "clock": "nic-b", "calibration": "cal-b", "reported_ns": 15100, "offset_low_ns": -300, "offset_high_ns": 100, "capture_uncertainty_ns": 100},
+    {"id": "recv-late", "clock": "nic-b", "calibration": "cal-b", "reported_ns": 18000, "offset_low_ns": -300, "offset_high_ns": 100, "capture_uncertainty_ns": 100},
+    {"id": "recv-near", "clock": "nic-b", "calibration": "cal-b", "reported_ns": 10100, "offset_low_ns": -300, "offset_high_ns": 100, "capture_uncertainty_ns": 100}
+  ],
+  "checks": [
+    {"id": "fast", "start": "send", "end": "recv-fast", "minimum_ns": 0, "maximum_ns": 5000},
+    {"id": "border", "start": "send", "end": "recv-border", "minimum_ns": 0, "maximum_ns": 5000},
+    {"id": "late", "start": "send", "end": "recv-late", "minimum_ns": 0, "maximum_ns": 5000},
+    {"id": "near", "start": "send", "end": "recv-near", "minimum_ns": 0, "maximum_ns": 5000}
+  ]
+}

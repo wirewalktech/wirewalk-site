@@ -127,3 +127,5 @@ Promote only when the accepted curve agrees with the whole-file baseline, frame 
 Related engineering method: [SciPy quaternion trajectories: reconcile sign continuity between shards](/writing/scipy-quaternion-shard-orientation-qualification/).
 
 Related engineering method: [GROMACS gyration: qualify whole-molecule reconstruction and atom weights](/writing/gromacs-gyration-whole-molecule-qualification/).
+
+Related engineering method: [GROMACS dihedral analysis: qualify circular means across trajectory shards](/writing/gromacs-dihedral-circular-shard-qualification/).

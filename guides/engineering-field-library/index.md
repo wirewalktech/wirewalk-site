@@ -101,3 +101,5 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Scientific partition ownership and halo audit](/guides/partition-ownership-audit/).** Check exact output interval ownership and clipped finite input neighborhoods before qualifying distributed scientific results.
 
 - **[HPC workflow critical path and deadline audit](/guides/workflow-critical-path-audit/).** Screen declared workflow durations and dependencies for a deadline hold before modeling finite capacity.
+
+- **[HPC cross-clock timing uncertainty audit](/guides/clock-interval-audit/).** Classify declared latency bounds without assuming that clocks agree or that an ambiguous observation passes.

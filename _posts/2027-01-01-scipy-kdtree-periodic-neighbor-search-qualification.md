@@ -87,3 +87,5 @@ Admit additional workers only when the exact neighborhood contract continues to 
 Related: [LAMMPS neighbor-list validity and rebuild cadence](/writing/lammps-neighbor-list-skin-rebuild-qualification/), [Python ensemble worker memory mapping](/writing/joblib-memmap-scientific-ensemble-workers/), and the [HPC scientific programming collection](/applications/scientific-computing/).
 
 Related engineering method: [Scikit-learn: validate exact neighbor reduction across pairwise row chunks](/writing/scikit-learn-pairwise-row-chunk-neighbor-qualification/).
+
+Related engineering method: [SciPy assignment: qualify global matching before dividing observation rows](/writing/scipy-global-assignment-partition-qualification/).

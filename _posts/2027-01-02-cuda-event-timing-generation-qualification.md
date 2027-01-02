@@ -142,3 +142,5 @@ On timeout or asynchronous error, stop admission into the staging worker. Preser
 - [CUDA stream-ordered pool allocation lifetime](/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/)
 - [PyTorch CUDA graph replay buffer contract](/writing/pytorch-cuda-graph-replay-buffer-contract/)
 - [NCCL asynchronous completion and recovery](/writing/nccl-async-completion-recovery-acceptance/)
+
+Related engineering method: [Qualify CUDA pitched-memory transfers by rectangle and byte stride](/writing/cuda-pitched-memory-rectangle-qualification/).

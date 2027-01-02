@@ -146,3 +146,5 @@ Primary references: [rdma-core 56.1-1 notification](https://manpages.debian.org/
 Read next: [RDMA asynchronous event recovery](/writing/hpc-rdma-async-event-recovery-qualification/), [RDMA object quota admission](/writing/hpc-rdma-object-quota-admission/), [bounded MPI request window](/writing/bounded-mpi-request-window/).
 
 Related engineering method: [Qualify shared RDMA receive credits before scaling connections](/writing/rdma-srq-receive-credit-watermark-qualification/).
+
+Related engineering method: [Qualify selective signaling and send queue retirement in RDMA](/writing/rdma-selective-signaling-retirement-qualification/).

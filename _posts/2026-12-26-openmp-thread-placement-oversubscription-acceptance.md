@@ -78,3 +78,5 @@ Record accepted numerical output, wall time, resource-hours and relevant memory-
 **Sources:** [OpenMP 5.2 places](https://openmp.org/spec-html/5.2/openmpsu281.html), [OpenMP binding](https://www.openmp.org/spec-html/5.1/openmpse61.html), [Slurm srun](https://slurm.schedmd.com/srun.html). Local probe execution only; no HPC performance measurement is claimed.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).
+
+Related engineering method: [Qualify OpenMP target data updates across host and device phases](/writing/openmp-target-data-update-phase-qualification/).
