@@ -97,3 +97,5 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[HPC checkpoint retention dependency audit](/guides/checkpoint-retention-dependency-audit/).** Audit shared restore dependencies and retirement conflicts using a bounded offline graph; no deletion or storage access.
 
 - **[HPC fabric route capacity audit](/guides/fabric-route-capacity-audit/).** Test explicit routed workload demands against reviewed directional link budgets in normal and degraded states; flag missing demand and unavailable paths.
+
+- **[Scientific partition ownership and halo audit](/guides/partition-ownership-audit/).** Check exact output interval ownership and clipped finite input neighborhoods before qualifying distributed scientific results.

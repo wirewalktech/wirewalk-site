@@ -84,3 +84,5 @@ Promote a worker geometry only when all numerical gates pass, field throughput i
 Related method: [FFTW wisdom portability and startup admission](/writing/fftw-wisdom-profile-admission/).
 
 Related engineering method: [NumPy pseudospectral solvers: qualify quadratic FFT dealiasing](/writing/numpy-pseudospectral-quadratic-dealiasing-qualification/).
+
+Related engineering method: [SciPy Welch spectra: preserve global segment ownership and weighting](/writing/scipy-welch-global-segment-ownership-qualification/).

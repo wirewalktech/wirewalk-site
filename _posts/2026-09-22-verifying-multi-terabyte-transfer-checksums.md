@@ -169,3 +169,5 @@ to, and discovering that mid-run costs a restart.
 | Verification cannot read the data | Destination is `0700` and owned elsewhere | run as owner or root; mind ACL-destroying `chmod` |
 
 Report which comparison was performed. If the source provides an independent checksum, name the algorithm and coverage. If it does not, say that sizes and counts match, and document any sample re-downloads without presenting them as full content verification.
+
+Related engineering method: [Verify checkpoint provenance attributes across HPC staging copies](/writing/hpc-checkpoint-xattr-provenance-copy-qualification/).

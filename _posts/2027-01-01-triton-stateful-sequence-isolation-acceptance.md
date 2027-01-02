@@ -103,3 +103,5 @@ Record each step's chosen model/server version, sequence and ordinal, start/end 
 Reject a configuration if one sequence observes another's state, a fresh sequence inherits old state, a duplicate becomes a new accepted operation, or invalid sessions are reported as successful. Preserve the baseline configuration and deploy no changes before the negative-case contract passes. Roll back only the isolated test server to the recorded configuration and restart the staging trace with fresh IDs; do not replay partially advanced sessions into a previous model generation without a proven migration contract.
 
 Related methods: [Triton dynamic batching shape contracts](/writing/triton-dynamic-batching-shape-contract/), [model version rollout](/writing/triton-model-version-rollout-acceptance/) and [inference state offload](/writing/accept-inference-state-offload-at-service-target/). Their concerns are complementary; stateless request aggregation cannot substitute for state isolation.
+
+Related engineering method: [Qualify Triton decoupled responses using a terminal request ledger](/writing/triton-decoupled-terminal-response-ledger-qualification/).

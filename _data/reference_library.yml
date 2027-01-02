@@ -290,3 +290,13 @@ resources:
   - networking
   - reliability
   - architecture-procurement
+- title: Scientific partition ownership and halo audit
+  url: /guides/partition-ownership-audit/
+  download: /assets/lab-tools/partition-ownership-audit.py
+  category: HPC Applications
+  type: Downloadable tool
+  description: Audit declared one-dimensional write coverage and clipped finite read halos without accessing scientific data.
+  themes:
+  - applications
+  - parallel-programming
+  - reliability

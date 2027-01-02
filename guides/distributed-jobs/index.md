@@ -40,3 +40,5 @@ For multi-site services, [design federated HPC allocations and placement records
 [Explore more practical checks in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).
 
 For normal and degraded path budgets, use the offline [HPC fabric route capacity audit](/guides/fabric-route-capacity-audit/) before staging the matched workload and fault-recovery tests.
+
+For one-dimensional scientific array shards, check the declared output ownership and input dependencies with the offline [partition ownership and halo audit](/guides/partition-ownership-audit/) before comparing performance.

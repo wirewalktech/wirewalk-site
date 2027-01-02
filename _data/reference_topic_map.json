@@ -406,6 +406,20 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/cuda-virtual-memory-map-access-generation-qualification/": [
+    "accelerators",
+    "hardware",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/cufft-caller-managed-workspace-concurrency-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "reliability",
+    "architecture-procurement"
+  ],
   "/writing/cumulus-pfc-watchdog-containment-acceptance/": [
     "networking",
     "accelerators",
@@ -683,6 +697,12 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/hpc-checkpoint-xattr-provenance-copy-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-copy-file-range-short-transfer-admission/": [
     "storage",
     "os-kernel",
@@ -727,6 +747,12 @@
     "os-kernel",
     "security",
     "reliability"
+  ],
+  "/writing/hpc-memfd-immutable-payload-seal-qualification/": [
+    "os-kernel",
+    "reliability",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/hpc-open-file-description-lock-lifetime-qualification/": [
     "storage",
@@ -799,6 +825,13 @@
     "os-kernel",
     "observability",
     "reliability",
+    "benchmarking"
+  ],
+  "/writing/hpc-udp-packet-destination-identity-qualification/": [
+    "networking",
+    "os-kernel",
+    "reliability",
+    "observability",
     "benchmarking"
   ],
   "/writing/hpc-worker-pidfd-completion-qualification/": [
@@ -887,6 +920,13 @@
     "schedulers",
     "architecture-procurement"
   ],
+  "/writing/kubernetes-gpu-topology-spread-domain-loss-qualification/": [
+    "schedulers",
+    "ai-inference",
+    "reliability",
+    "provisioning",
+    "benchmarking"
+  ],
   "/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/": [
     "accelerators",
     "networking",
@@ -922,6 +962,14 @@
     "applications",
     "parallel-programming",
     "benchmarking"
+  ],
+  "/writing/linux-adaptive-tick-housekeeping-hpc-qualification/": [
+    "hardware",
+    "os-kernel",
+    "parallel-programming",
+    "schedulers",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/linux-amx-xstate-permission-library-dispatch-acceptance/": [
     "hardware",
@@ -1192,6 +1240,12 @@
     "reliability"
   ],
   "/writing/numpy-packbits-mask-shard-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/numpy-phase-unwrapping-shard-qualification/": [
     "applications",
     "parallel-programming",
     "benchmarking",
@@ -1468,6 +1522,12 @@
     "accelerators",
     "ai-inference",
     "architecture-procurement"
+  ],
+  "/writing/pyarrow-hive-partition-schema-admission/": [
+    "applications",
+    "storage",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/pyarrow-parquet-scientific-scan-rowgroup-validation/": [
     "applications",
@@ -1781,6 +1841,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/scikit-learn-pairwise-row-chunk-neighbor-qualification/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming",
+    "hardware"
+  ],
   "/writing/scikit-learn-randomized-svd-range-residual-qualification/": [
     "applications",
     "parallel-programming",
@@ -1896,6 +1962,12 @@
   ],
   "/writing/scipy-superlu-column-ordering-fill-acceptance/": [
     "applications"
+  ],
+  "/writing/scipy-welch-global-segment-ownership-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/share-hpc-allocation-budgets-keep-placement-specific/": [
     "analysis",
@@ -2162,6 +2234,13 @@
     "applications",
     "benchmarking",
     "parallel-programming"
+  ],
+  "/writing/triton-decoupled-terminal-response-ledger-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "observability",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/triton-dynamic-batching-shape-contract/": [
     "ai-inference",

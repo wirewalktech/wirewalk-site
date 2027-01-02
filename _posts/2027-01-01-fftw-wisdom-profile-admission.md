@@ -162,3 +162,5 @@ Remove or retain the isolated scratch artifact according to the test evidence po
 - [SciPy FFT worker and spectral batch validation](/writing/scipy-fft-worker-spectral-batch-validation/) treats worker geometry and batched numerical correctness separately.
 - [HPC Applications](/applications/) contains other scientific library and architecture acceptance methods.
 - [FFTW 3.3.10 tagged manual source](https://raw.githubusercontent.com/FFTW/fftw3/fftw-3.3.10/doc/fftw3.texi); [FFTW 3.3.11 user manual (online edition)](https://www.fftw.org/fftw3.pdf), sections 3.3, 3.4 and 4.3.2; [planner flags](https://www.fftw.org/fftw3_doc/Planner-Flags.html), [wisdom caveats](https://www.fftw.org/fftw3_doc/Caveats-in-Using-Wisdom.html) and the [public API header](https://github.com/FFTW/fftw3/blob/master/api/fftw3.h) (online documentation and master header track newer code; the executed runtime was 3.3.10). See [official release notes](https://www.fftw.org/release-notes.html) for version history.
+
+Related engineering method: [Qualify cuFFT caller-managed work areas for concurrent transforms](/writing/cufft-caller-managed-workspace-concurrency-qualification/).

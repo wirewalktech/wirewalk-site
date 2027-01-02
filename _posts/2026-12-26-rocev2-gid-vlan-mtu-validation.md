@@ -75,3 +75,5 @@ A fixed numeric GID index may be useful for a tightly scoped diagnosis but is ha
 Accept only when the session uses the intended physical port, address family, RoCE version and path, completes correctness checks at the planned message sizes, and remains stable across the agreed workload. Then investigate [RoCE congestion](/writing/roce-congestion-ecn-pfc-investigation/) or [UCX transport selection](/writing/ucx-transport-gpu-memory-debugging/) if throughput remains below expectation. This guide is documentation-reviewed; the commands have not been run against a real RoCE cluster here.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#fabric-storage).
+
+Related engineering method: [Verify UDP destination identity on multirail HPC control endpoints](/writing/hpc-udp-packet-destination-identity-qualification/).

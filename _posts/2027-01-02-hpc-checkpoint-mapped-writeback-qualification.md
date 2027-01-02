@@ -115,3 +115,5 @@ For benchmarking, measure separately the producer write interval, mapped-range f
 Hold the release if private writes are incorrectly treated as persistent, a sync call fails, the file changes unexpectedly, a target profile is unsupported, or the reader and application do not validate the same immutable generation. If the new mapping approach is not supported, revert the test deployment to the previously supported explicit file writer, maintain the previous checkpoint protocol, and quarantine the failed synthetic output rather than overwriting the accepted generation. Delete only the private fixture directory when complete.
 
 Related methods: [fio completion and readback](/writing/fio-file-verification-sync-boundary/) separates submission and verified storage I/O boundaries, while [NumPy memory-map schema qualification](/writing/numpy-memmap-binary-schema-admission/) addresses interpretation of typed array bytes once the data is available. Neither substitutes for filesystem-specific persistence verification.
+
+Related engineering method: [Qualify sealed node-local HPC payloads before worker handoff](/writing/hpc-memfd-immutable-payload-seal-qualification/).

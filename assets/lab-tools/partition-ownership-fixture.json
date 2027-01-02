@@ -1,0 +1,11 @@
+{
+  "revision": "synthetic-ownership-v1",
+  "length": 12,
+  "left_radius": 2,
+  "right_radius": 1,
+  "shards": [
+    {"id": "a", "write": [0,4], "read": [0,5]},
+    {"id": "b", "write": [3,8], "read": [2,9]},
+    {"id": "c", "write": [9,12], "read": [7,12]}
+  ]
+}

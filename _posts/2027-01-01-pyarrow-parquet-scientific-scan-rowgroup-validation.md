@@ -88,3 +88,5 @@ Next compare layouts with the same schema and compression and record their separ
 Publish an optimized result layout as a new version only after matching correctness, reproducibility and operational resource bounds. Preserve the earlier files and the read manifest as rollback until the new layout is accepted. Use the [Dask chunk-size guide](/writing/dask-array-chunk-task-overhead-hpc/) for distributed downstream reductions and [collective HDF5 metadata validation](/writing/h5py-mpi-collective-metadata-validation/) to evaluate a distinct native scientific I/O path. This test does not establish Parquet as preferable to HDF5 for simulation state.
 
 Related engineering method: [PyArrow: admit scientific result shards by schema and physical units](/writing/pyarrow-scientific-schema-unit-admission/).
+
+Related engineering method: [PyArrow: admit scientific dataset partitions by typed identity](/writing/pyarrow-hive-partition-schema-admission/).

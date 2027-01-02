@@ -79,3 +79,5 @@ The CPU list is the allowed mask for the queried process, not proof of actual sc
 Retain the accepted positive and rejected negative records, plus relevant end-to-end throughput and latency comparisons on matched workloads. A single-NUMA constraint can reduce feasible placements and fragment capacity; multi-device training profiles may legitimately span domains. Keep distinct node pools and workload classes when their topology requirements differ. If the policy fails, remove the staged workload objects and return the staged pool to its prior approved image and policy using the same drain and checkpoint process. Preserve the distinction between placement admission and runtime workload correctness.
 
 See also [GPU sharing capacity contracts](/writing/kubernetes-gpu-sharing-capacity-contract/) and [multi-rail Kubernetes RDMA](/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/).
+
+Related engineering method: [Qualify GPU replica topology spread when a rack disappears](/writing/kubernetes-gpu-topology-spread-domain-loss-qualification/).

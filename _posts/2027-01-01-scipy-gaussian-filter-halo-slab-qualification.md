@@ -107,3 +107,5 @@ This decomposition is complementary to the [SciPy block interpolation acceptance
 Related engineering method: [SciPy connected components: qualify labels across volume slabs](/writing/scipy-connected-components-slab-stitching/).
 
 Related engineering method: [SciPy distance transforms: prove a physical-radius halo before tiling](/writing/scipy-capped-distance-transform-halo-qualification/).
+
+For a separate declaration-level check, use the [scientific partition ownership and halo audit](/guides/partition-ownership-audit/) for one-dimensional contiguous output slabs and clipped input neighborhoods before executing this numerical seam fixture.

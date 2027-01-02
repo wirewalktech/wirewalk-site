@@ -160,3 +160,5 @@ Accept the placement only with complete per-thread evidence matching the agreed 
 Related engineering method: [Audit ancestor CPU bandwidth quotas before sizing HPC host workers](/writing/hpc-cgroup-cpu-bandwidth-ancestor-quota-admission/).
 
 Related engineering method: [Qualify relative and static NUMA memory policies across HPC allocations](/writing/linux-numa-relative-static-memory-policy-qualification/).
+
+Related engineering method: [Qualify Linux adaptive-tick CPU placement for synchronized HPC jobs](/writing/linux-adaptive-tick-housekeeping-hpc-qualification/).

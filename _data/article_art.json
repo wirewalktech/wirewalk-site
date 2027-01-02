@@ -311,6 +311,14 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-stream-ordered-memory-pool-lifetime-acceptance.jpg"
   },
+  "cuda-virtual-memory-map-access-generation-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-virtual-memory-map-access-generation-qualification.jpg"
+  },
+  "cufft-caller-managed-workspace-concurrency-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cufft-caller-managed-workspace-concurrency-qualification.jpg"
+  },
   "cumulus-pfc-watchdog-containment-acceptance": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/cumulus-pfc-watchdog-containment-acceptance.jpg"
@@ -531,6 +539,10 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-rooted-path-resolution-qualification.jpg"
   },
+  "hpc-checkpoint-xattr-provenance-copy-qualification": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-checkpoint-xattr-provenance-copy-qualification.jpg"
+  },
   "hpc-copy-file-range-short-transfer-admission": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/hpc-copy-file-range-short-transfer-admission.jpg"
@@ -558,6 +570,10 @@
   "hpc-machine-id-clone-admission": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-machine-id-clone-admission.jpg"
+  },
+  "hpc-memfd-immutable-payload-seal-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-memfd-immutable-payload-seal-qualification.jpg"
   },
   "hpc-open-file-description-lock-lifetime-qualification": {
     "alt": "Illustration of three linked flash storage servers.",
@@ -602,6 +618,10 @@
   "hpc-tcp-storage-receive-queue-backpressure": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/hpc-tcp-storage-receive-queue-backpressure.jpg"
+  },
+  "hpc-udp-packet-destination-identity-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/hpc-udp-packet-destination-identity-qualification.jpg"
   },
   "hpc-worker-pidfd-completion-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -679,6 +699,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/kubernetes-gpu-sharing-capacity-contract.jpg"
   },
+  "kubernetes-gpu-topology-spread-domain-loss-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/kubernetes-gpu-topology-spread-domain-loss-qualification.jpg"
+  },
   "kubernetes-multi-rail-rdma-gpu-setup-troubleshooting": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting.jpg"
@@ -710,6 +734,10 @@
   "lammps-neighbor-list-skin-rebuild-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/lammps-neighbor-list-skin-rebuild-qualification.jpg"
+  },
+  "linux-adaptive-tick-housekeeping-hpc-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/linux-adaptive-tick-housekeeping-hpc-qualification.jpg"
   },
   "linux-amx-xstate-permission-library-dispatch-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -935,6 +963,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numpy-packbits-mask-shard-qualification.jpg"
   },
+  "numpy-phase-unwrapping-shard-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/numpy-phase-unwrapping-shard-qualification.jpg"
+  },
   "numpy-pseudospectral-quadratic-dealiasing-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numpy-pseudospectral-quadratic-dealiasing-qualification.jpg"
@@ -1158,6 +1190,10 @@
   "put-cold-starts-in-the-inference-capacity-plan": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/put-cold-starts-in-the-inference-capacity-plan.jpg"
+  },
+  "pyarrow-hive-partition-schema-admission": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/pyarrow-hive-partition-schema-admission.jpg"
   },
   "pyarrow-parquet-scientific-scan-rowgroup-validation": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -1395,6 +1431,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/scikit-learn-kmeans-weighted-objective-qualification.jpg"
   },
+  "scikit-learn-pairwise-row-chunk-neighbor-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scikit-learn-pairwise-row-chunk-neighbor-qualification.jpg"
+  },
   "scikit-learn-randomized-svd-range-residual-qualification": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/scikit-learn-randomized-svd-range-residual-qualification.jpg"
@@ -1478,6 +1518,10 @@
   "scipy-superlu-column-ordering-fill-acceptance": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-superlu-column-ordering-fill-acceptance.jpg"
+  },
+  "scipy-welch-global-segment-ownership-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-welch-global-segment-ownership-qualification.jpg"
   },
   "selinux-denials-without-disabling": {
     "alt": "Illustration of a protective boundary around a computing system.",
@@ -1694,6 +1738,10 @@
   "trilinos-tpetra-halo-import-export-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/trilinos-tpetra-halo-import-export-qualification.jpg"
+  },
+  "triton-decoupled-terminal-response-ledger-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/triton-decoupled-terminal-response-ledger-qualification.jpg"
   },
   "triton-dynamic-batching-shape-contract": {
     "alt": "Illustration of a processor connected to banks of supporting components.",

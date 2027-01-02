@@ -82,3 +82,5 @@ Only then raise the number of independent channel groups or increase the number 
 For storage layout and follow-on work see [Dask array chunk overhead](/writing/dask-array-chunk-task-overhead-hpc/), [h5py MPI metadata correctness](/writing/h5py-mpi-collective-metadata-validation/) and [SciPy FFT worker spectral validation](/writing/scipy-fft-worker-spectral-batch-validation/).
 
 Related engineering method: [SciPy overlap-add convolution: qualify finite-signal shard seams](/writing/scipy-overlap-add-convolution-shard-seams/).
+
+Related engineering method: [NumPy phase unwrapping: reconcile winding across scientific record shards](/writing/numpy-phase-unwrapping-shard-qualification/).

@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: River reports budgeted collectives and training goodput on 2,304 GB300 GPUs
     org: River AI
@@ -454,6 +454,46 @@
     - label: OLCF PyTorch on Frontier
       url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
+  - title: GPU tile summaries compress connectivity in trillion-scale scientific graph scans
+    org: Nick Oak
+    authors: Nick Oak
+    venue: arXiv:2612.50591
+    published: '2027-01-01'
+    result: null
+    url: https://arxiv.org/abs/2612.50591
+    domain: Scientific computing and GPU systems
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Author-reported computation and formal proof for a specific crossing predicate; cross-system timing comparison
+      is not controlled.
+    basis: Independent tile-local graph reductions, ordered interface summaries, streamed frontier composition and author-described
+      Lean 4 proof; separate CPU superset-graph checks on selected negative results.
+    platform: NVIDIA GeForce RTX 4090 with Intel Core i9-13900KF for the fixed-radius census; RTX 4090 host for the December
+      large annular scan; RTX 5090 and A100 used in separate reported checks.
+    baseline: Tsuchimura's 2004 fixed-reach computation on 38 Pentium III CPUs at 1.4 GHz (approximately 80 hours); Tinsman's
+      separate RTX 5070 Ti/Ryzen 7 9800X3D sweep (22.7 minutes). Hardware, algorithm and stopping rule differ.
+    report: For the Gaussian-prime graph with jump distance at most the square root of 32, the author reports recovering
+      a prior farthest prime and 103,711,268,594 reachable primes in one octant. A fixed-radius census took 563.186 seconds
+      (median of three warmed runs). The crossing-only tile summaries occupy 12.23 GB, excluding framing and samples. A
+      May 2026 separating-annulus result was repeated in December; for jump distance at most the square root of 40, the
+      RTX 4090 scan processed an estimated 5.45 trillion distinct primes in 8.62 hours, streaming 688.6 GB of summaries
+      through the host. The observed peak sampled host-process-group RSS was 448.65 MiB, not a memory bound or GPU memory
+      measurement.
+    verified: The December 31 preprint is listed in arXiv's January 1 batch. Sections 6.1–6.4, Tables 6.2 and 6.5 and Appendix
+      D describe the May and December computations (exact days of the principal scans not established here), the estimated
+      prime count, and explicit exclusions from the fixed-radius census timing (compilation, initial reach search and independent
+      verification). The author reports separate CPU superset checks and Lean formalization; no independent rerun or peer-review
+      confirmation by Wirewalk.
+    interpretation: A decomposable connectivity predicate can move compact interface state instead of retaining a global
+      graph. Specify exactly which queries the summary preserves, how halo identities agree and how merge ordering and
+      frontier memory are bounded. A compressed host result does not eliminate GPU computation, transfer volume or the
+      cost of checking correctness.
+    follow: Reproduce small tiles against a direct graph oracle, validate boundary ordering and report overflow handling,
+      measure actual device/host memory and amended full end-to-end time, then evaluate scheduling and composition on multiple
+      workers. Do not generalize the cross-era timing ratio to arbitrary graph workloads or multi-GPU systems.
+    sources:
+    - label: Full preprint, methods, caveats and tables
+      url: https://arxiv.org/pdf/2612.50591
   - title: Vernier GPU simulator study tests kernel-level accuracy beyond application totals
     org: ShanghaiTech University
     authors: Yunxiang He, Quanyu Chen, Xin Lou
@@ -2065,7 +2105,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-02T06:34:26Z'
+  updated_at: '2027-01-02T07:29:51Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

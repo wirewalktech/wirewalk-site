@@ -160,3 +160,5 @@ Related engineering method: [Qualify CUDA IPC allocation generations and importe
 Related engineering method: [Qualify CUDA event timing against work and generation boundaries](/writing/cuda-event-timing-generation-qualification/).
 
 Related engineering method: [Qualify CUDA persisting L2 windows under concurrent workloads](/writing/cuda-persisting-l2-window-concurrency-qualification/).
+
+Related engineering method: [Qualify CUDA virtual memory mappings before reusing an address](/writing/cuda-virtual-memory-map-access-generation-qualification/).
