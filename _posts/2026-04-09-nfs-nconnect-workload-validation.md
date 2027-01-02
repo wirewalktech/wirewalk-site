@@ -100,3 +100,5 @@ Keep the original mount definition and a tested way to restore it. Apply the sel
 Record kernel and client-package versions with the result. Repeat qualification after changes that can affect the transport path. The useful outcome is a known client configuration for a defined workload, with an explanation of why it helps and where it does not.
 
 For a wider server-side investigation, see [PowerScale NFS performance troubleshooting](/writing/powerscale-isilon-nfs-performance-troubleshooting/). Connection tuning belongs inside that larger workload and service picture.
+
+Related engineering method: [Separate TCP receive-queue backpressure from HPC storage fabric congestion](/writing/hpc-tcp-storage-receive-queue-backpressure/).

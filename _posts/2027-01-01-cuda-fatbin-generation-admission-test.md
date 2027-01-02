@@ -71,3 +71,5 @@ Use the actual dynamic operators, CUDA graph or compilation paths, distributed c
 Require each supported device class to pass ordinary execution and the site's explicit portability policy. Document any conditional-feature path as a separate architecture-specific release. Never mask a launch failure by silently redirecting the workload to CPU. Rollback means retaining the prior image and scheduler admission mapping, not modifying a working driver to accommodate an unqualified image.
 
 This complements [driver and kernel release units](/writing/nvidia-driver-kernel-upgrade-release-unit/) and [scientific correctness with CUDA debugging](/writing/cuda-gdb-compute-sanitizer-correctness/). The binary acceptance gate converts a vague "CUDA-compatible" claim into a device- and artifact-specific decision.
+
+Related engineering method: [Qualify CUDA cooperative grid residency before fusing device-wide phases](/writing/cuda-cooperative-grid-residency-admission/).

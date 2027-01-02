@@ -337,6 +337,13 @@
     "benchmarking",
     "hardware"
   ],
+  "/writing/cuda-cooperative-grid-residency-admission/": [
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "reliability",
+    "software-environments"
+  ],
   "/writing/cuda-fatbin-generation-admission-test/": [
     "accelerators"
   ],
@@ -522,6 +529,13 @@
     "accelerators",
     "benchmarking"
   ],
+  "/writing/gromacs-rdf-shard-normalization-qualification/": [
+    "applications",
+    "parallel-programming",
+    "storage",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/gromacs-replica-exchange-ladder-placement-validation/": [
     "applications",
     "parallel-programming",
@@ -553,6 +567,13 @@
     "hardware",
     "parallel-programming",
     "benchmarking"
+  ],
+  "/writing/hpc-checkpoint-preallocation-keep-size-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking",
+    "economics"
   ],
   "/writing/hpc-checkpoint-reflink-cow-capacity-qualification/": [
     "storage",
@@ -633,11 +654,26 @@
     "benchmarking",
     "economics"
   ],
+  "/writing/hpc-systemd-shared-mount-admission/": [
+    "provisioning",
+    "os-kernel",
+    "storage",
+    "reliability",
+    "observability"
+  ],
   "/writing/hpc-task-limit-launch-headroom-acceptance/": [
     "schedulers",
     "os-kernel",
     "parallel-programming",
     "reliability"
+  ],
+  "/writing/hpc-tcp-storage-receive-queue-backpressure/": [
+    "networking",
+    "storage",
+    "os-kernel",
+    "observability",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/hpcg-benchmarking/": [
     "benchmarking",
@@ -744,10 +780,24 @@
     "parallel-programming",
     "benchmarking"
   ],
+  "/writing/lammps-msd-restart-reference-continuity/": [
+    "applications",
+    "benchmarking",
+    "reliability",
+    "storage"
+  ],
   "/writing/lammps-neighbor-list-skin-rebuild-qualification/": [
     "applications",
     "parallel-programming",
     "benchmarking"
+  ],
+  "/writing/linux-amx-xstate-permission-library-dispatch-acceptance/": [
+    "hardware",
+    "os-kernel",
+    "ai-inference",
+    "software-environments",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/linux-edac-memory-error-epoch-validation/": [
     "hardware",
@@ -768,6 +818,13 @@
     "security",
     "accelerators",
     "reliability"
+  ],
+  "/writing/linux-thp-mapping-residency-hpc-acceptance/": [
+    "hardware",
+    "os-kernel",
+    "benchmarking",
+    "reliability",
+    "architecture-procurement"
   ],
   "/writing/lora-qlora-fine-tuning-memory-quality/": [
     "accelerators",
@@ -1214,11 +1271,26 @@
     "applications",
     "storage"
   ],
+  "/writing/pyarrow-scientific-schema-unit-admission/": [
+    "applications",
+    "storage",
+    "software-environments",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/pytorch-amp-applied-update-accounting/": [
     "ai-training",
     "accelerators",
     "benchmarking",
     "observability"
+  ],
+  "/writing/pytorch-compile-shape-guard-bucket-admission/": [
+    "ai-inference",
+    "ai-training",
+    "accelerators",
+    "software-environments",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/pytorch-cuda-graph-replay-buffer-contract/": [
     "ai-inference",
@@ -1608,6 +1680,13 @@
     "reliability",
     "accelerators"
   ],
+  "/writing/slurm-static-feature-matching-or-placement/": [
+    "schedulers",
+    "provisioning",
+    "hardware",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/slurm-tree-leaf-switch-allocation-qualification/": [
     "schedulers",
     "networking",
@@ -1663,6 +1742,12 @@
     "os-kernel",
     "software-environments",
     "benchmarking"
+  ],
+  "/writing/sympy-scaled-parameter-jacobian-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/tensorrt-dynamic-optimization-profile-boundaries/": [
     "ai-inference",

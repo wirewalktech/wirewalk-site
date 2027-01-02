@@ -95,3 +95,5 @@ Publish only a reference to the new environment after staging, not an in-place d
 **Sources:** [Spack 0.23.1 environments](https://spack.readthedocs.io/en/v0.23.1/environments.html), [binary caches](https://spack.readthedocs.io/en/v0.23.1/binary_caches.html), [basic usage](https://spack.readthedocs.io/en/v0.23.1/basic_usage.html).
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).
+
+Related engineering method: [Prove x86 AMX permission and library dispatch inside the HPC allocation](/writing/linux-amx-xstate-permission-library-dispatch-acceptance/).

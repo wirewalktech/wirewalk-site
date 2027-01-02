@@ -103,3 +103,5 @@ For every accepted repetition, collect wall time, loop time, atom-steps/s, neigh
 | Candidate passes all checks and reduces allocation time on multiple representative cases | Promote only for the tested force style, build, scale and dynamics envelope |
 
 Accelerated packages can impose additional neighbor-list constraints or use their own implementations. Repeat the same acceptance checks with the exact accelerator package and supported settings rather than applying CPU conclusions unchanged. See [LAMMPS Kokkos rank/thread qualification](/writing/lammps-kokkos-rank-thread-precision-qualification/) and [scientific simulation guide collection](/applications/open-scientific-applications/).
+
+Related engineering method: [LAMMPS MSD: qualify displacement references across restart partitions](/writing/lammps-msd-restart-reference-continuity/).

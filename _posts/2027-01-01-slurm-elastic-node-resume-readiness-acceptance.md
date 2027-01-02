@@ -73,3 +73,5 @@ If the test fails, keep the lab node unavailable to workload scheduling, preserv
 - [SchedMD scontrol documentation](https://slurm.schedmd.com/scontrol.html).
 - [SchedMD sacct documentation](https://slurm.schedmd.com/sacct.html).
 - Related: [Slurm controller failover validation](/writing/slurm-controller-ha-failover-state-validation/), [maintenance queue impact](/writing/slurm-what-if-drain-maintenance-queue-impact/), and [GPU rack power feed failure domains](/writing/gpu-rack-power-feed-failure-domains/).
+
+Related engineering method: [Verify shared mount identity before HPC node service admission](/writing/hpc-systemd-shared-mount-admission/).

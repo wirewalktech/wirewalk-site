@@ -145,3 +145,5 @@ For a failed migration, retain the previous committed generation and diagnostics
 Primary references: [lseek(2)](https://manpages.debian.org/bookworm/manpages-dev/lseek.2.en.html), [stat(2)](https://manpages.debian.org/bookworm/manpages-dev/stat.2.en.html), [cp(1)](https://manpages.debian.org/bookworm/coreutils/cp.1.en.html), reviewed January 1, 2027.
 
 Read next: [checkpoint reflink capacity qualification](/writing/hpc-checkpoint-reflink-cow-capacity-qualification/), [deleted-but-open checkpoint files](/writing/hpc-scratch-deleted-open-checkpoint-capacity/), [node-local scratch staging and publication](/writing/slurm-node-local-scratch-staging-result-publication/), [fio verification and synchronization boundary](/writing/fio-file-verification-sync-boundary/).
+
+Related engineering method: [Qualify checkpoint preallocation without publishing an unwritten file](/writing/hpc-checkpoint-preallocation-keep-size-qualification/).

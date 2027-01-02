@@ -81,3 +81,5 @@ An architecture tradeoff is that fewer repeated operations need not imply less m
 Adopt the CSE candidate only when its derivative identities and application-level nonlinear convergence criteria pass, memory usage is acceptable and total workflow time improves for the intended evaluation count. Preserve the original symbolic expression, generated-function options, dependency versions and previous non-CSE path. If the candidate changes exceptional values, near-singular behavior or convergence, revert and inspect the input domain and intermediate arithmetic before modifying tolerances.
 
 The [JAX compile/cache evaluation guide](/writing/jax-compile-cache-execution-benchmark/) illustrates a separate setup-versus-execution boundary, while [Numba loop correctness and scaling](/writing/numba-prange-race-correctness-thread-scaling/) covers parallel evaluation hazards rather than symbolic optimization. The local SymPy test does not establish a code-generation speedup or a GPU-supported workflow.
+
+Related engineering method: [SymPy inverse models: qualify scaled Jacobian columns before parallel fitting](/writing/sympy-scaled-parameter-jacobian-qualification/).

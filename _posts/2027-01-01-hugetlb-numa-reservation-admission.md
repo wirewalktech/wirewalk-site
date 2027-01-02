@@ -87,3 +87,5 @@ A pass requires all of: the intended mapping actually backs the target region, t
 If the candidate fails, stop the canary, release its mappings and return to the previously approved application settings. An administrator should restore any staging-only pool changes using the recorded prior configuration and verify both large-page pool and ordinary memory recovery. Do not change kernel boot parameters or resize pools on active production nodes.
 
 Combine this screen with [NUMA first-touch placement](/writing/test-hpc-solver-numa-first-touch-memory-placement/), [GPU NUMA admission](/writing/kubernetes-gpu-numa-admission-contract/), and [Slurm device isolation](/writing/slurm-cgroup-v2-gpu-isolation-validation/) before treating a node's installed RAM as eligible solver capacity.
+
+Related engineering method: [Measure transparent hugepage residency in the actual HPC working set](/writing/linux-thp-mapping-residency-hpc-acceptance/).
