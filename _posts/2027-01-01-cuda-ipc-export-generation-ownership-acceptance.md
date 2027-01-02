@@ -201,3 +201,5 @@ A mapping error on a particular node is a compatibility observation, not a fabri
 - [CUDA stream-ordered allocation lifetime](/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/)
 - [GPU peer-memory pair admission](/writing/gpu-peer-memory-pair-admission-matrix/)
 - [PyTorch pinned-transfer ring generation acceptance](/writing/pytorch-pinned-transfer-ring-generation-acceptance/)
+
+Related engineering method: [Qualify Triton shared-memory tensor regions and slice ownership](/writing/triton-shared-memory-region-slice-qualification/).

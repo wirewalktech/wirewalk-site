@@ -351,6 +351,12 @@
     "reliability",
     "software-environments"
   ],
+  "/writing/cuda-event-timing-generation-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cuda-fatbin-generation-admission-test/": [
     "accelerators"
   ],
@@ -612,6 +618,12 @@
     "reliability",
     "observability"
   ],
+  "/writing/hpc-checkpoint-atomic-exchange-generation-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-checkpoint-inotify-reconciliation-qualification/": [
     "storage",
     "os-kernel",
@@ -682,6 +694,13 @@
     "os-kernel",
     "security",
     "reliability"
+  ],
+  "/writing/hpc-open-file-description-lock-lifetime-qualification/": [
+    "storage",
+    "os-kernel",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/hpc-posix-fadvise-read-cache-policy-qualification/": [
     "storage",
@@ -1031,6 +1050,12 @@
     "benchmarking",
     "parallel-programming"
   ],
+  "/writing/mpi-rma-completion-visibility-qualification/": [
+    "networking",
+    "reliability",
+    "benchmarking",
+    "parallel-programming"
+  ],
   "/writing/mpi-troubleshooting-playbook/": [
     "networking",
     "parallel-programming"
@@ -1115,6 +1140,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/numpy-memmap-binary-schema-admission/": [
+    "applications",
+    "storage",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/numpy-pseudospectral-quadratic-dealiasing-qualification/": [
     "applications",
     "parallel-programming",
@@ -1187,6 +1218,13 @@
     "storage",
     "networking",
     "reliability",
+    "architecture-procurement"
+  ],
+  "/writing/nvml-device-energy-valid-work-qualification/": [
+    "accelerators",
+    "facilities",
+    "observability",
+    "benchmarking",
     "architecture-procurement"
   ],
   "/writing/nvswitch-fabric-manager-boot-registration-gate/": [
@@ -1279,6 +1317,12 @@
   "/writing/pandas-asof-partition-halo-acceptance/": [
     "applications",
     "storage",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/pandas-categorical-shard-dictionary-admission/": [
+    "applications",
     "parallel-programming",
     "benchmarking",
     "reliability"
@@ -1397,6 +1441,13 @@
     "accelerators",
     "benchmarking",
     "observability"
+  ],
+  "/writing/pytorch-autograd-saved-tensor-offload-qualification/": [
+    "accelerators",
+    "ai-training",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/pytorch-compile-shape-guard-bucket-admission/": [
     "ai-inference",
@@ -1559,6 +1610,12 @@
     "schedulers",
     "os-kernel"
   ],
+  "/writing/rdma-memory-window-generation-retirement-qualification/": [
+    "networking",
+    "reliability",
+    "benchmarking",
+    "architecture-procurement"
+  ],
   "/writing/rdma-srq-receive-credit-watermark-qualification/": [
     "networking",
     "parallel-programming",
@@ -1685,6 +1742,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/scipy-coo-finite-element-assembly-admission/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scipy-eigsh-shift-invert-eigenspace-acceptance/": [
     "applications",
     "parallel-programming",
@@ -1725,6 +1788,12 @@
     "reliability"
   ],
   "/writing/scipy-overlap-add-convolution-shard-seams/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/scipy-paired-bootstrap-resampling-admission/": [
     "applications",
     "parallel-programming",
     "benchmarking",
@@ -2040,6 +2109,13 @@
   "/writing/triton-response-cache-request-identity-qualification/": [
     "ai-inference",
     "accelerators",
+    "software-environments",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/triton-shared-memory-region-slice-qualification/": [
+    "accelerators",
+    "ai-inference",
     "software-environments",
     "benchmarking",
     "reliability"

@@ -77,3 +77,5 @@ The normal cell has all its required declarations; the degraded cell has neither
 This is a deliberately conservative workflow for mandatory cells, not a replacement for risk-based sampling. It screens entered declarations only, does not authenticate approvals, does not reject reused opaque evidence references, cannot establish whether the roster itself covers all real risks, and has no authority to release a cluster. No production cluster, physical failure case or measured benchmark was exercised to create this resource.
 
 **Related:** [Reference library](/library/) · [HPC applications](/applications/) · [HPC engineering field library](/guides/engineering-field-library/).
+
+For a fixed-sample reliability trial design, use the separate [HPC failure probability confidence gate](/guides/failure-risk-gate/) after verifying that the observation unit and scenario-specific evidence satisfy the required assumptions.

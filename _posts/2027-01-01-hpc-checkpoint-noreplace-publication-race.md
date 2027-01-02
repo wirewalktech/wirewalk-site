@@ -164,3 +164,5 @@ Primary references: [Linux man-pages 6.9.1 rename(2)](https://manpages.debian.or
 Read next: [node-local scratch staging and result publication](/writing/slurm-node-local-scratch-staging-result-publication/), [checkpoint preallocation qualification](/writing/hpc-checkpoint-preallocation-keep-size-qualification/), [distributed checkpoint storage and restart tests](/writing/distributed-ai-checkpoint-storage-restart-testing/).
 
 Related engineering method: [Reconcile checkpoint discovery after missed filesystem notifications](/writing/hpc-checkpoint-inotify-reconciliation-qualification/).
+
+Related engineering method: [Qualify atomic checkpoint manifest exchange and reader generations](/writing/hpc-checkpoint-atomic-exchange-generation-qualification/).

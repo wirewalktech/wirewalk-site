@@ -84,3 +84,5 @@ Use the same scientific input for candidate configurations and run independent p
 In a second run, hold total physical cores fixed and compare worker counts and native-thread limits that fit that allocation. Preserve input ordering and all numerical gates. Multi-socket execution requires measurement of remote memory access and first-touch effects. For multi-node ensembles, use scheduler arrays or a separately validated distributed runtime and explicitly account for inter-node transfers.
 
 Keep a previous copy-based configuration and the same deterministic checksum as rollback. Revert on scratch exhaustion, mapping failure, incorrect outputs or resource-limit violations; do not manually delete active worker mappings. Review [NUMA memory placement](/writing/test-hpc-solver-numa-first-touch-memory-placement/) and the [NumPy/SciPy BLAS limits guide](/writing/numpy-scipy-blas-fixed-solve-benchmark/) for the related placement and native-thread experiments.
+
+Related engineering method: [NumPy memmap: qualify binary layout before mapping large arrays](/writing/numpy-memmap-binary-schema-admission/).

@@ -131,3 +131,5 @@ The observed checks establish local fixture behavior only. They are not results 
 Advisory locks are not a mechanism for excluding noncooperating processes. The probe does not exercise failover/reclaim, client restart, lease expiry, client cache modes not used by the test, mandatory access enforcement, application-specific byte-range concurrency, server power failure or physical persistence after a storage fault. Require separate approved nonproduction tests if those are contractual requirements; never induce failures on a production cluster.
 
 For storage path qualification beyond lock behavior, see [Validate the pNFS data path for HPC and AI datasets](/writing/nfs-pnfs-data-path-validation-for-hpc/) and the [engineering field library](/guides/engineering-field-library/).
+
+Related engineering method: [Qualify open-file-description lock lifetimes before sharing HPC checkpoint writers](/writing/hpc-open-file-description-lock-lifetime-qualification/).

@@ -156,3 +156,5 @@ Related methods: [PyTorch allocator OOM forensics](/writing/pytorch-gpu-allocato
 Related engineering method: [Qualify cuBLAS scalar pointer modes and asynchronous lifetime before optimized solver admission](/writing/cublas-pointer-mode-scalar-lifetime-acceptance/).
 
 Related engineering method: [Qualify CUDA IPC allocation generations and importer ownership](/writing/cuda-ipc-export-generation-ownership-acceptance/).
+
+Related engineering method: [Qualify CUDA event timing against work and generation boundaries](/writing/cuda-event-timing-generation-qualification/).

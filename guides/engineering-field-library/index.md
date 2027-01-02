@@ -89,6 +89,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 
 - **[HPC mixed-job placement feasibility gate](/guides/mixed-job-placement-gate/).** Test mixed-width simultaneous whole-node jobs across qualified disjoint pools using bounded exact search.
 
+- **[HPC failure probability confidence gate](/guides/failure-risk-gate/).** Plan fixed reliability trial counts and evaluate conditional failure-probability limits across predeclared workload strata.
+
 [All articles](/writing/) · [Problem-based guides](/guides/) · [Wirewalk Signal](/signal/)
 
 

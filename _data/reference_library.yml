@@ -269,3 +269,14 @@ resources:
   - storage
   - reliability
   - architecture-procurement
+- title: HPC failure probability confidence gate
+  url: /guides/failure-risk-gate/
+  download: /assets/lab-tools/hpc-failure-risk-gate.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Plan fixed reliability trial counts and check conditional exact one-sided
+    failure-probability limits across predeclared workload scenarios.
+  themes:
+  - benchmarking
+  - reliability
+  - architecture-procurement

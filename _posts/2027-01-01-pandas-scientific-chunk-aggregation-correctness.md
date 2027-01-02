@@ -97,3 +97,5 @@ Promote a chunk size only when row and valid-value totals match the ingest manif
 For binary result tables consider the [PyArrow Parquet row-group test](/writing/pyarrow-parquet-scientific-scan-rowgroup-validation/). When scaling task distribution rather than a single reader, use the [Dask array task overhead guide](/writing/dask-array-chunk-task-overhead-hpc/) to measure the scheduler boundary independently. The count/sum contract still applies to every distributed partition.
 
 **Related acceptance guide:** [Partition-safe time alignment with an as-of join and tolerance halo](/writing/pandas-asof-partition-halo-acceptance/).
+
+Related engineering method: [Pandas categorical shards: qualify category identity before aggregation](/writing/pandas-categorical-shard-dictionary-admission/).

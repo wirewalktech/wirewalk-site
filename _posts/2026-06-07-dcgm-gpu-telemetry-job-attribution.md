@@ -90,3 +90,5 @@ Attach the device identity, interval, relevant job mapping and recent inventory 
 Use [GPU utilization and useful work](/writing/reading-gpu-utilization-mfu-honestly/) alongside this monitoring contract. Reliable telemetry can tell you what the device was doing; application progress is still needed to decide whether the research benefited.
 
 The [GPU benchmarking and troubleshooting guide](/guides/gpu-benchmarking/#input-and-compute) connects job telemetry to input, compute and communication tests.
+
+Related engineering method: [Qualify GPU device energy per validated result with NVML counters](/writing/nvml-device-energy-valid-work-qualification/).

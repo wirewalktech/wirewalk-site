@@ -130,3 +130,5 @@ A useful acceptance report counts valid iterations, discrepant partitions, rejec
 A library may pass correctness yet show little observed early reception; choose ordinary nonblocking MPI or keep partitioned communication only where its workload design and throughput justify the additional complexity. A correctness failure blocks the candidate. Withdraw it from the staging allocation, restore the previous verified application build and MPI module, and rerun the conventional known-answer path before returning nodes. Preserve logs of generation, counts, layout and completion; no production MPI commands were executed here.
 
 Related guides: [Bounded MPI request windows](/writing/bounded-mpi-request-window/), [MPI routing and rail validation](/writing/mpi-multirail-multileg/), and [MPI layered test methodology](/writing/mpi-layered-test-methodology/).
+
+Related engineering method: [Qualify MPI RMA completion before handing a scientific tile to its consumer](/writing/mpi-rma-completion-visibility-qualification/).

@@ -1,0 +1,9 @@
+{
+  "family_confidence": 0.95,
+  "plan_frozen_before_trials": true,
+  "strata": [
+    {"id": "cold-start", "trials": 400, "failures": 0, "target_failure_probability": 0.01, "iid_justified": true},
+    {"id": "restart", "trials": 100, "failures": 0, "target_failure_probability": 0.01, "iid_justified": true},
+    {"id": "mixed-load", "trials": 400, "failures": 0, "target_failure_probability": 0.01, "iid_justified": false}
+  ]
+}

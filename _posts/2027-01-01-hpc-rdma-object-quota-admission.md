@@ -115,3 +115,5 @@ If the job fails, RDMA quota, userspace memory locking, driver allocation and pr
 Changing RDMA caps in scheduler-owned groups is not part of this runbook. Use the site policy owner, staging window and configuration backup for any adjustment; avoid global resets or unbounded quotas. Size capacity for peak legitimate jobs plus documented services and coexistence, and require correctness through repeated launch and teardown.
 
 For complementary failure domains, see [RDMA memory registration and memlock](/writing/rdma-memory-registration-memlock-context/), [bounded MPI outstanding requests](/writing/budget-outstanding-mpi-requests/), and [UCX GPU transport diagnosis](/writing/ucx-transport-gpu-memory-debugging/). Passing any one of those checks does not establish that this quota boundary is correct.
+
+Related engineering method: [Qualify RDMA memory-window generations before recycling remote buffers](/writing/rdma-memory-window-generation-retirement-qualification/).

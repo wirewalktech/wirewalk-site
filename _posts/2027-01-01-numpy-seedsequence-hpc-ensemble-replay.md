@@ -91,3 +91,5 @@ Once random streams and replay pass, compare end-to-end valid replica throughput
 Related: [mpi4py rank binding and reduction validation](/writing/mpi4py-rank-binding-reduction-validation/), [Numba race correctness](/writing/numba-prange-race-correctness-thread-scaling/), and the [scientific computing application collection](/applications/scientific-computing/).
 
 **Related acceptance guide:** [Preserving a coupled Sobol quadrature design across retries](/writing/scipy-sobol-block-replay-ensemble-acceptance/).
+
+Related engineering method: [SciPy bootstrap: preserve paired observations across resampling workers](/writing/scipy-paired-bootstrap-resampling-admission/).
