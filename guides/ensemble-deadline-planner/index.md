@@ -82,3 +82,5 @@ For a Slurm deployment, review your installed release's [job-array documentation
 5. Require a representative deadline rehearsal before procurement or a contractual completion commitment. If the rehearsal misses the target or results are invalid, stop expansion and revise the assumptions; no capacity acceptance follows from this arithmetic alone.
 
 Use the [strong-scaling allocation gate](/guides/strong-scaling-gate/) if a single member can use more processors, the [license reservation reconciliation guide](/writing/slurm-license-token-admission-reconciliation/) for shared feature demand, and the [benchmark evidence integrity tool](/guides/benchmark-evidence-integrity/) to retain workload records. [HPC application guides](/applications/) supply domain-specific correctness methods.
+
+For an observed cohort, use the [HPC admission timestamp audit](/guides/admission-timestamp-audit/) to check release, submission, eligibility, execution and acceptance clocks without losing rejected or unobserved cases.

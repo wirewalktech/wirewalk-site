@@ -1,0 +1,17 @@
+{
+  "cutoff": 200,
+  "required": ["a", "b", "c", "d"],
+  "cohorts": [
+    {"id": "full", "records": [
+      {"id":"a","release":100,"submit":110,"eligible":115,"start":120,"end":140,"decision":145,"outcome":"accepted"},
+      {"id":"b","release":100,"submit":105,"eligible":105,"start":120,"end":135,"decision":140,"outcome":"accepted"},
+      {"id":"c","release":110,"submit":120,"eligible":130,"start":140,"end":160,"decision":170,"outcome":"accepted"},
+      {"id":"d","release":110,"submit":110,"eligible":110,"start":140,"end":160,"decision":175,"outcome":"accepted"}
+    ]},
+    {"id": "partial", "records": [
+      {"id":"a","release":100,"submit":101,"eligible":101,"start":102,"end":110,"decision":112,"outcome":"accepted"},
+      {"id":"b","release":100,"submit":null,"eligible":null,"start":null,"end":null,"decision":104,"outcome":"rejected"},
+      {"id":"c","release":110,"submit":120,"eligible":null,"start":null,"end":null,"decision":null,"outcome":"pending"}
+    ]}
+  ]
+}

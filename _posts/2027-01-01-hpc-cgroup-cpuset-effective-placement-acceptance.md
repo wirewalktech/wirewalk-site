@@ -156,3 +156,5 @@ Accept the placement only with complete per-thread evidence matching the agreed 
 - [Slurm cgroup v2 GPU isolation validation](/writing/slurm-cgroup-v2-gpu-isolation-validation/).
 - [HPC solver NUMA first-touch and memory placement](/writing/test-hpc-solver-numa-first-touch-memory-placement/).
 - [Wirewalk Reference Library](/library/).
+
+Related engineering method: [Audit ancestor CPU bandwidth quotas before sizing HPC host workers](/writing/hpc-cgroup-cpu-bandwidth-ancestor-quota-admission/).

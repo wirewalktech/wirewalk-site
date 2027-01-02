@@ -236,3 +236,14 @@ resources:
   category: Parallel Storage
   type: Downloadable tool
   description: Audit synchronized read, write and metadata demand across a declared complete job cohort before a mixed-load acceptance decision.
+- title: HPC admission timestamp audit
+  url: /guides/admission-timestamp-audit/
+  download: /assets/lab-tools/admission-timestamp-audit.py
+  themes:
+  - schedulers
+  - benchmarking
+  - reliability
+  - architecture-procurement
+  category: Scheduling
+  type: Downloadable tool
+  description: Audit complete release cohorts, preserving rejected, pending and missing cases while separating admission, queue, execution and acceptance clocks.

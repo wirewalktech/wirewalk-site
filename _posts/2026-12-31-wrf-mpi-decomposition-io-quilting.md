@@ -79,3 +79,5 @@ Check actual NetCDF files with the site's approved tools, including `ncdump -h` 
 Record integration and writing times, complete forecast time, allocated core-hours, peak memory and shared-filesystem behavior across repeat runs. If quilting stalls, writes incomplete data or fails restart, stop the staging job and return to the known-good synchronous configuration. Select a decomposition and I/O strategy based on verified deadline margin, complete downstream-readable outputs and resource cost rather than average integration speed alone.
 
 **Primary sources:** [WRF release history](https://github.com/wrf-model/WRF/releases), [UCAR WRF computation and quilting](https://www2.mmm.ucar.edu/wrf/users/wrf_users_guide/build/html/wrf_software.html), [UCAR namelist controls](https://www2.mmm.ucar.edu/wrf/user_guide/namelist_variables.html).
+
+Related engineering method: [WRF staggered winds: qualify tile boundaries before distributed destaggering](/writing/wrf-staggered-wind-tile-ownership-qualification/).

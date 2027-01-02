@@ -79,3 +79,5 @@ Use single-case fresh processes first, measuring solve wall time and peak reside
 A sparse Jacobian can reduce storage relative to a dense one but its factors may fill substantially. Capture the actual peak memory under the allocation and leave room for concurrent case processes. Hold fixed the parameters, executable and node placement until candidate solver results are qualified. Revert to the last qualified method if domain checks fail during rollout.
 
 Related: [SciPy sparse LU ordering and fill](/writing/scipy-superlu-column-ordering-fill-acceptance/), [NumPy and SciPy BLAS benchmarking](/writing/numpy-scipy-blas-fixed-solve-benchmark/), and [scientific computing guides](/applications/scientific-computing/).
+
+Related engineering method: [SciPy matrix exponential actions: qualify conservation and time-grid identity](/writing/scipy-matrix-exponential-action-conservation/).

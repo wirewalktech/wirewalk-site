@@ -279,6 +279,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-gdb-compute-sanitizer-correctness.jpg"
   },
+  "cuda-managed-prefetch-phase-handoff-admission": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-managed-prefetch-phase-handoff-admission.jpg"
+  },
   "cuda-mps-shared-gpu-admission-evidence": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-mps-shared-gpu-admission-evidence.jpg"
@@ -407,6 +411,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/gpu-fabric-breakout-port-identity.jpg"
   },
+  "gpu-optical-lane-loss-uncertainty-admission": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/gpu-optical-lane-loss-uncertainty-admission.jpg"
+  },
   "gpu-optics-module-power-state-admission": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/gpu-optics-module-power-state-admission.jpg"
@@ -459,9 +467,17 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-block-queue-checkpoint-tail-qualification.jpg"
   },
+  "hpc-cgroup-cpu-bandwidth-ancestor-quota-admission": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/hpc-cgroup-cpu-bandwidth-ancestor-quota-admission.jpg"
+  },
   "hpc-cgroup-cpuset-effective-placement-acceptance": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-cgroup-cpuset-effective-placement-acceptance.jpg"
+  },
+  "hpc-checkpoint-noreplace-publication-race": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-checkpoint-noreplace-publication-race.jpg"
   },
   "hpc-checkpoint-preallocation-keep-size-qualification": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
@@ -955,6 +971,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/pandas-scientific-chunk-aggregation-correctness.jpg"
   },
+  "pandas-scientific-join-cardinality-admission": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/pandas-scientific-join-cardinality-admission.jpg"
+  },
   "parallel-data-analysis-skew-shuffle": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/parallel-data-analysis-skew-shuffle.jpg"
@@ -1059,6 +1079,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/pytorch-dataloader-bottlenecks-hpc-gpu-training.jpg"
   },
+  "pytorch-ddp-accumulation-weighted-token-contract": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/pytorch-ddp-accumulation-weighted-token-contract.jpg"
+  },
   "pytorch-ddp-communication-hook-numerical-contract": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/pytorch-ddp-communication-hook-numerical-contract.jpg"
@@ -1115,6 +1139,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/quantum-espresso-clean-stop-walltime-restart.jpg"
   },
+  "quantum-espresso-dos-integration-unit-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/quantum-espresso-dos-integration-unit-qualification.jpg"
+  },
   "quantum-espresso-mpi-pools-fft-diagonalization": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/quantum-espresso-mpi-pools-fft-diagonalization.jpg"
@@ -1138,6 +1166,10 @@
   "ray-placement-group-bundle-qualification": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/ray-placement-group-bundle-qualification.jpg"
+  },
+  "rdma-cq-notification-rearm-drain-acceptance": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/rdma-cq-notification-rearm-drain-acceptance.jpg"
   },
   "rdma-memory-registration-memlock-context": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -1195,6 +1227,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/retraining-drift-labels-promotion.jpg"
   },
+  "rocblas-strided-batch-layout-acceptance": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/rocblas-strided-batch-layout-acceptance.jpg"
+  },
   "roce-congestion-ecn-pfc-investigation": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/roce-congestion-ecn-pfc-investigation.jpg"
@@ -1250,6 +1286,10 @@
   "scipy-kdtree-periodic-neighbor-search-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-kdtree-periodic-neighbor-search-qualification.jpg"
+  },
+  "scipy-matrix-exponential-action-conservation": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/scipy-matrix-exponential-action-conservation.jpg"
   },
   "scipy-overlap-add-convolution-shard-seams": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1326,6 +1366,10 @@
   "slurm-elastic-node-resume-readiness-acceptance": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/slurm-elastic-node-resume-readiness-acceptance.jpg"
+  },
+  "slurm-exact-overlap-job-step-admission": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-exact-overlap-job-step-admission.jpg"
   },
   "slurm-fair-tree-allocation-decay-review": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1546,6 +1590,10 @@
   "wrf-restart-checkpoint-continuity-validation": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/wrf-restart-checkpoint-continuity-validation.jpg"
+  },
+  "wrf-staggered-wind-tile-ownership-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/wrf-staggered-wind-tile-ownership-qualification.jpg"
   },
   "xarray-coordinate-alignment-scientific-reduction-acceptance": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",

@@ -99,3 +99,5 @@ Restore the trial's port and fabric configuration through the approved rollback,
 Primary references: [rdma-core upstream](https://github.com/linux-rdma/rdma-core), [rdma-core 56.1-1 ibv_asyncwatch](https://manpages.debian.org/trixie/ibverbs-utils/ibv_asyncwatch.1.en.html), [ibv_devinfo](https://manpages.debian.org/trixie/ibverbs-utils/ibv_devinfo.1.en.html), and [ibv_get_async_event](https://manpages.debian.org/trixie/libibverbs-dev/ibv_get_async_event.3.en.html). Reviewed January 1, 2027.
 
 Read next: [mlx5 devlink health recovery evidence](/writing/mlx5-devlink-health-recovery-evidence/), [InfiniBand error-counter deltas](/writing/infiniband-error-counters-deltas-not-totals/), [RoCEv2 GID, VLAN and MTU validation](/writing/rocev2-gid-vlan-mtu-validation/), [RDMA object quota admission](/writing/hpc-rdma-object-quota-admission/).
+
+Related engineering method: [Qualify RDMA completion-channel rearming before accepting event-driven progress](/writing/rdma-cq-notification-rearm-drain-acceptance/).

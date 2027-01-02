@@ -351,6 +351,13 @@
     "accelerators",
     "os-kernel"
   ],
+  "/writing/cuda-managed-prefetch-phase-handoff-admission/": [
+    "accelerators",
+    "parallel-programming",
+    "software-environments",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cuda-mps-shared-gpu-admission-evidence/": [
     "accelerators",
     "schedulers",
@@ -485,6 +492,13 @@
     "accelerators",
     "security"
   ],
+  "/writing/gpu-optical-lane-loss-uncertainty-admission/": [
+    "networking",
+    "hardware",
+    "observability",
+    "architecture-procurement",
+    "benchmarking"
+  ],
   "/writing/gpu-optics-module-power-state-admission/": [
     "networking",
     "os-kernel",
@@ -561,11 +575,25 @@
     "os-kernel",
     "schedulers"
   ],
+  "/writing/hpc-cgroup-cpu-bandwidth-ancestor-quota-admission/": [
+    "hardware",
+    "os-kernel",
+    "schedulers",
+    "ai-inference",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/hpc-cgroup-cpuset-effective-placement-acceptance/": [
     "schedulers",
     "os-kernel",
     "hardware",
     "parallel-programming",
+    "benchmarking"
+  ],
+  "/writing/hpc-checkpoint-noreplace-publication-race/": [
+    "storage",
+    "os-kernel",
+    "reliability",
     "benchmarking"
   ],
   "/writing/hpc-checkpoint-preallocation-keep-size-qualification/": [
@@ -1187,6 +1215,13 @@
     "applications",
     "storage"
   ],
+  "/writing/pandas-scientific-join-cardinality-admission/": [
+    "applications",
+    "parallel-programming",
+    "storage",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/parallel-data-analysis-skew-shuffle/": [
     "observability",
     "accelerators"
@@ -1304,6 +1339,13 @@
     "ai-training",
     "storage"
   ],
+  "/writing/pytorch-ddp-accumulation-weighted-token-contract/": [
+    "ai-training",
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/pytorch-ddp-communication-hook-numerical-contract/": [
     "ai-training",
     "parallel-programming",
@@ -1386,6 +1428,12 @@
     "reliability",
     "parallel-programming"
   ],
+  "/writing/quantum-espresso-dos-integration-unit-qualification/": [
+    "applications",
+    "benchmarking",
+    "reliability",
+    "parallel-programming"
+  ],
   "/writing/quantum-espresso-mpi-pools-fft-diagonalization/": [
     "applications",
     "parallel-programming"
@@ -1413,6 +1461,13 @@
     "accelerators",
     "schedulers",
     "networking"
+  ],
+  "/writing/rdma-cq-notification-rearm-drain-acceptance/": [
+    "networking",
+    "parallel-programming",
+    "reliability",
+    "observability",
+    "benchmarking"
   ],
   "/writing/rdma-memory-registration-memlock-context/": [
     "networking",
@@ -1469,6 +1524,13 @@
   "/writing/retraining-drift-labels-promotion/": [
     "accelerators",
     "observability"
+  ],
+  "/writing/rocblas-strided-batch-layout-acceptance/": [
+    "accelerators",
+    "parallel-programming",
+    "software-environments",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/roce-congestion-ecn-pfc-investigation/": [
     "networking",
@@ -1539,6 +1601,12 @@
   "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
     "applications",
     "hardware"
+  ],
+  "/writing/scipy-matrix-exponential-action-conservation/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/scipy-overlap-add-convolution-shard-seams/": [
     "applications",
@@ -1633,6 +1701,13 @@
     "schedulers",
     "accelerators",
     "reliability"
+  ],
+  "/writing/slurm-exact-overlap-job-step-admission/": [
+    "schedulers",
+    "os-kernel",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/slurm-fair-tree-allocation-decay-review/": [
     "schedulers"
@@ -1879,6 +1954,13 @@
     "reliability",
     "storage",
     "schedulers"
+  ],
+  "/writing/wrf-staggered-wind-tile-ownership-qualification/": [
+    "applications",
+    "parallel-programming",
+    "storage",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/xarray-coordinate-alignment-scientific-reduction-acceptance/": [
     "applications",

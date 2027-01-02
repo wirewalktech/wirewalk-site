@@ -80,6 +80,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Size HPC capacity by surviving failure domains, not spare GPU totals](/writing/size-hpc-capacity-by-failure-domain/).** Make the largest eligible job and simultaneous group count visible in normal and degraded cluster states.
 - **[Benchmark evidence integrity](/guides/benchmark-evidence-integrity/).** Verify explicit file inventories after transferring HPC logs, inputs and results without pretending checksums prove a benchmark ran.
 
+- **[HPC admission timestamp audit](/guides/admission-timestamp-audit/).** Audit external release-to-acceptance clocks and make pending, rejected and missing work visible before comparing scheduler policies.
+
 - **[HPC ensemble deadline and license capacity planner](/guides/ensemble-deadline-planner/).** Model the simultaneous resource and license limits, bounded retries and fixed-wave campaign window before committing scientific capacity.
 
 - **[Strong-scaling allocation gate](/guides/strong-scaling-gate/).** Download an offline matched-run decision screen with a synthetic register and explicit failed-run handling.

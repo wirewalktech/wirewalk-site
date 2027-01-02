@@ -130,3 +130,5 @@ Keep right-record identity in an opaque string or validated nullable integer rep
 ## Primary reference
 
 - [pandas 2.2.3: merge_asof](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.merge_asof.html) — ordering, grouping, backward selection, tolerance and exact-match handling. Accessed January 1, 2027.
+
+Related engineering method: [pandas scientific joins: qualify cardinality and nullable key identity](/writing/pandas-scientific-join-cardinality-admission/).

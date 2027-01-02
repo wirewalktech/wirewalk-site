@@ -95,3 +95,5 @@ The fallback design is a validated staging pipeline using dependency jobs, separ
 **Sources:** [SchedMD heterogeneous jobs](https://slurm.schedmd.com/heterogeneous_jobs.html), [srun manual](https://slurm.schedmd.com/srun.html), [Slurm GRES guide](https://slurm.schedmd.com/gres.html). Verified documentation only; no live Slurm, GPU or MPI execution is claimed here.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#scientific-workloads).
+
+Related engineering method: [Validate Slurm job-step resource isolation before overlapping HPC phases](/writing/slurm-exact-overlap-job-step-admission/).

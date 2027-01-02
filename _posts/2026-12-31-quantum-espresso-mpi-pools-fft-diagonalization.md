@@ -67,3 +67,5 @@ The [timing guide](https://www.quantum-espresso.org/Doc/pw_user_guide/node19.htm
 Compare median time to solution across repeat runs, strong-scaling efficiency relative to a known-good resource baseline, and reserved core-hours per accepted calculation. If the best fixed-size layout still spends time in tightly coupled communications, compare node placement and network only after validating the workload and rank mapping. Preserve the tested input and previous launch parameters for rollback.
 
 **Primary sources:** [PWscf v7.5 user guide](https://www.quantum-espresso.org/Doc/pw_user_guide/), [parallelization levels](https://quantum-espresso.org/Doc/user_guide/node20.html), [PWscf timing guide](https://www.quantum-espresso.org/Doc/pw_user_guide/node19.html).
+
+Related engineering method: [Quantum ESPRESSO DOS: qualify energy units and weighted spectral integration](/writing/quantum-espresso-dos-integration-unit-qualification/).

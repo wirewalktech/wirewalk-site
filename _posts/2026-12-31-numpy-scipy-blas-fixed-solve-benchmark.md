@@ -103,3 +103,5 @@ Choose the layout with the best accepted cases per allocated core-hour that fits
 - [threadpoolctl project documentation](https://github.com/joblib/threadpoolctl)
 
 **Related acceptance guide:** [Rank-threshold decisions for least-squares workloads](/writing/numpy-lstsq-rank-physical-observable-acceptance/).
+
+Related engineering method: [Certify rocBLAS strided-batch matrix layout before GPU GEMM comparisons](/writing/rocblas-strided-batch-layout-acceptance/).

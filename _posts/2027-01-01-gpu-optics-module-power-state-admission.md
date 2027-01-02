@@ -95,3 +95,5 @@ The acceptance evidence should include the module and port map, platform build i
 Primary references: [Linux 6.12 ethtool MODULE_GET and MODULE_SET](https://kernel.org/doc/html/v6.12/networking/ethtool-netlink.html#module-get) and [ethtool 6.1 CLI manual](https://manpages.debian.org/bookworm/ethtool/ethtool.8.en.html). Documentation checked January 1, 2027. Driver-specific hardware behavior must be validated against the installed combination.
 
 Read next: [GPU fabric breakout port identity](/writing/gpu-fabric-breakout-port-identity/), [Qualify GPU fabric optics with FEC](/writing/qualify-gpu-fabric-optics-with-fec/), [Certify MPO fiber lanes before GPU fabric activation](/writing/certify-mpo-fiber-lanes-before-gpu-fabric-activation/).
+
+Related engineering method: [Qualify GPU fabric optical lanes by directional loss and measurement uncertainty](/writing/gpu-optical-lane-loss-uncertainty-admission/).
