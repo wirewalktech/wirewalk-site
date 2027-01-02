@@ -114,3 +114,5 @@ If qualification fails, drain the isolated streams, preserve the manifest and co
 ## Primary source
 
 - NVIDIA: [cuSPARSE 12.8.1 generic SpMV — buffer size, preprocess, active buffer and algorithm notes](https://docs.nvidia.com/cuda/archive/12.8.1/cusparse/index.html#cusparsespmv).
+
+Related engineering method: [rocSPARSE SpGEMM: qualify symbolic pattern reuse before numeric updates](/writing/rocsparse-spgemm-symbolic-pattern-reuse-qualification/).

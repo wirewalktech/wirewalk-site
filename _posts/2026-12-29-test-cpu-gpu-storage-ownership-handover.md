@@ -38,3 +38,5 @@ Which interface supplies these properties varies by application and storage syst
 4. **Restore with the supported reader.** Check artifact completeness, actual load, and progress to a known next step. Track mismatches, missing artifacts, stale generations and duplicate publication explicitly. Set an acceptance bound for recovery time and tolerated lost work before running the test.
 
 Use the [mixed-path acceptance worksheet](/assets/lab-tools/mixed-path-checkpoint-acceptance.csv) to capture separate outcomes and evidence references. It is a test plan. The [direct-path validation guide](/writing/gpudirect-storage-direct-path-validation/) explains how to establish which path the bytes took, and the [storage performance guide](/guides/storage-performance/) covers workload and cache controls.
+
+For a related host-side concurrency study with measured CPU replay but modeled media throughput, see [RefillIO in Wirewalk Signal](/signal/2026-12-28/#research-frontiers-refillio-separates-host-completion-capacity-from-high-bandwidth-flash-read-concurrency).

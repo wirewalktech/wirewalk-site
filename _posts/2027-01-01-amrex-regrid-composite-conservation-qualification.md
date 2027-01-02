@@ -107,3 +107,5 @@ Promote only those build/layout candidates that satisfy the volume, per-regrid a
 - [OpenFOAM signed boundary flux qualification](/writing/openfoam-signed-boundary-flux-qualification/) addresses conservation diagnostics with physical boundary flux.
 - [WRF restart checkpoint continuity](/writing/wrf-restart-checkpoint-continuity-validation/) covers state continuity after restart.
 - [HPC Applications](/applications/) and the [Reference Library](/library/) organize related solver and architecture workflows.
+
+Related engineering method: [AMReX face-centered fluxes: qualify shared-face identity before computing divergence](/writing/amrex-shared-face-divergence-qualification/).

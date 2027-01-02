@@ -343,3 +343,13 @@ resources:
   - networking
   - hardware
   - architecture-procurement
+- title: HPC spare compatibility and service-case audit
+  url: /guides/spare-compatibility-audit/
+  download: /assets/lab-tools/spare-compatibility-audit.py
+  category: HPC Architecture
+  type: Downloadable tool
+  description: Test one-to-one physical spare matching across declared simultaneous service cases with unresolved compatibility and stock evidence.
+  themes:
+  - hardware
+  - reliability
+  - architecture-procurement

@@ -118,3 +118,5 @@ A useful procurement requirement is therefore not that a provider implements one
 
 - MPI Forum, MPI 4.1: [distributed graph construction](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node227.htm), [inquiries](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node228.htm), [neighborhood rules](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node232.htm), [alltoall](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node234.htm).
 - [MPI layered test methodology](/writing/mpi-layered-test-methodology/) and [partitioned readiness generation qualification](/writing/mpi-partitioned-readiness-generation-qualification/) cover transport testing and asynchronous lifecycle boundaries respectively.
+
+Related engineering method: [Qualify MPI persistent collective requests before reusing solver buffers](/writing/mpi-persistent-collective-request-epoch-qualification/).

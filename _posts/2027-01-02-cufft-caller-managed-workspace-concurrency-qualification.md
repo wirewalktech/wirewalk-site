@@ -125,3 +125,5 @@ Native promotion requires correct workspace readback for each generation, verifi
 - [CUDA stream-ordered memory pool lifetime](/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/)
 - [FFTW wisdom profile admission](/writing/fftw-wisdom-profile-admission/)
 - [SciPy FFT worker spectral batch validation](/writing/scipy-fft-worker-spectral-batch-validation/)
+
+Related engineering method: [rocFFT real transforms: qualify in-place Hermitian batch layout](/writing/rocfft-real-inplace-batch-layout-qualification/).

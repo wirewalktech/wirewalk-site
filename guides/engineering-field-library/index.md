@@ -108,3 +108,5 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 
 - **[HPC sharded latency bound audit](/guides/sharded-latency-bound-audit/).** Bound pooled observed-success quantiles and offered deadline success without interpolating heterogeneous histogram bins or discarding unresolved offers.
 
+
+- **[HPC spare compatibility and service-case audit](/guides/spare-compatibility-audit/).** Verify one-to-one spare assignment in each declared concurrent replacement scenario, including unknown stock and compatibility.

@@ -139,3 +139,5 @@ Hold acceptance when a receiver erroneously admits any intentionally invalid cas
 For deeper endpoint diagnosis, [TCP receive-queue backpressure](/writing/hpc-tcp-storage-receive-queue-backpressure/) examines the distinct question of bytes waiting for consumption, and [checkpoint copy and publish boundaries](/writing/hpc-copy-file-range-short-transfer-admission/) explains why transfer progress must be checked rather than assumed. This guide specifically concerns application-level frame completion and identity, not queue tuning or file-copy syscall progress.
 
 Related engineering method: [Qualify UNIX control-socket identity before HPC worker handoff](/writing/hpc-unix-peer-credential-handoff-qualification/).
+
+Related engineering method: [Qualify TCP zero-copy completion before reusing HPC checkpoint buffers](/writing/hpc-tcp-zerocopy-buffer-retirement-qualification/).

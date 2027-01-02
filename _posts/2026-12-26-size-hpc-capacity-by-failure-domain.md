@@ -68,3 +68,5 @@ Ask bidders to demonstrate the defined normal and degraded workload envelope und
 Where domains contain heterogeneous nodes, measure eligibility by class and do not count the same physical units twice when estimating simultaneous classes. A demand matrix is more useful than a single fleet-wide percentage. The small utility was tested offline for domain loss and invalid widths, not against a physical topology. The acceptance gate is the scheduler-plus-workload demonstration, with the modeled calculation as a procurement aid.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#acceptance).
+
+Model the associated physical replacement inventory with the [spare compatibility and service-case audit](/guides/spare-compatibility-audit/); coverage of service scenarios is separate from installed usable capacity.

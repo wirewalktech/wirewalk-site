@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+feed_title: 'Wirewalk: MDAnalysis'
+feed_subtitle: MDAnalysis testing, optimization and scientific validation guides.
+feed_hub: /applications/open-scientific-applications/#app-mdanalysis
+feed_scope: application
+feed_family: open-scientific-applications
+feed_application: MDAnalysis
+---
+{% include topic-atom.xml %}

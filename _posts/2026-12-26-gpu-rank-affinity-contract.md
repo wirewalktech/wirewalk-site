@@ -78,3 +78,5 @@ Keep the previous launch configuration. Restore it and re-run the map gate when 
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
 
 Related engineering method: [NCCL communicator split: qualify child rank identity before reuse](/writing/nccl-communicator-split-rank-identity-qualification/).
+
+Related engineering method: [rocPRIM segmented radix sort: qualify key range and payload ownership](/writing/rocprim-segmented-radix-key-payload-qualification/).

@@ -1,0 +1,138 @@
+{
+  "expected_spares": [
+    "S-flex",
+    "S-local",
+    "S-held",
+    "S-uncertain"
+  ],
+  "expected_demands": [
+    "D-flex",
+    "D-local",
+    "D-rare",
+    "D-uncovered"
+  ],
+  "availability": [
+    {
+      "spare": "S-flex",
+      "state": "yes"
+    },
+    {
+      "spare": "S-local",
+      "state": "yes"
+    },
+    {
+      "spare": "S-held",
+      "state": "no"
+    }
+  ],
+  "eligibility": [
+    {
+      "demand": "D-flex",
+      "spare": "S-flex",
+      "state": "yes"
+    },
+    {
+      "demand": "D-flex",
+      "spare": "S-local",
+      "state": "yes"
+    },
+    {
+      "demand": "D-flex",
+      "spare": "S-held",
+      "state": "no"
+    },
+    {
+      "demand": "D-flex",
+      "spare": "S-uncertain",
+      "state": "no"
+    },
+    {
+      "demand": "D-local",
+      "spare": "S-flex",
+      "state": "yes"
+    },
+    {
+      "demand": "D-local",
+      "spare": "S-local",
+      "state": "no"
+    },
+    {
+      "demand": "D-local",
+      "spare": "S-held",
+      "state": "no"
+    },
+    {
+      "demand": "D-local",
+      "spare": "S-uncertain",
+      "state": "no"
+    },
+    {
+      "demand": "D-rare",
+      "spare": "S-flex",
+      "state": "no"
+    },
+    {
+      "demand": "D-rare",
+      "spare": "S-local",
+      "state": "no"
+    },
+    {
+      "demand": "D-rare",
+      "spare": "S-held",
+      "state": "no"
+    },
+    {
+      "demand": "D-rare",
+      "spare": "S-uncertain",
+      "state": "unknown"
+    },
+    {
+      "demand": "D-uncovered",
+      "spare": "S-flex",
+      "state": "no"
+    },
+    {
+      "demand": "D-uncovered",
+      "spare": "S-local",
+      "state": "no"
+    },
+    {
+      "demand": "D-uncovered",
+      "spare": "S-held",
+      "state": "yes"
+    },
+    {
+      "demand": "D-uncovered",
+      "spare": "S-uncertain",
+      "state": "no"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "01-two-part-reassignment",
+      "demands": [
+        "D-flex",
+        "D-local"
+      ]
+    },
+    {
+      "id": "02-stock-and-compatibility-unknown",
+      "demands": [
+        "D-rare"
+      ]
+    },
+    {
+      "id": "03-unavailable-only",
+      "demands": [
+        "D-uncovered"
+      ]
+    },
+    {
+      "id": "04-two-part-deficit",
+      "demands": [
+        "D-local",
+        "D-uncovered"
+      ]
+    }
+  ]
+}

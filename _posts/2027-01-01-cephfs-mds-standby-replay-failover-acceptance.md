@@ -66,3 +66,5 @@ Fail the test if a rank remains unavailable, an acknowledged record is missing o
 - [Ceph Tentacle: filesystem administration](https://docs.ceph.com/en/tentacle/cephfs/administration/).
 - [Ceph Tentacle: CephFS health messages](https://docs.ceph.com/en/tentacle/cephfs/health-messages/).
 - Compare with [Lustre metadata operations](/writing/lustre-metadata-capacity-performance-operations/) and [distributed AI checkpoint restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/).
+
+Related engineering method: [Qualify Ceph RBD exclusive-lock takeover before restarting an HPC volume writer](/writing/ceph-rbd-exclusive-lock-takeover-fence-qualification/).

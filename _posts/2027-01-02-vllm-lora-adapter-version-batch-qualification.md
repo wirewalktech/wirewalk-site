@@ -111,3 +111,5 @@ If a new adapter or engine revision fails validation, stop admission for the cha
 
 - vLLM: [0.8.5.post1 LoRA adapters](https://docs.vllm.ai/en/v0.8.5.post1/features/lora.html).
 - vLLM: [0.8.5.post1 engine arguments](https://docs.vllm.ai/en/v0.8.5.post1/serving/engine_args.html).
+
+Related engineering method: [vLLM structured outputs: qualify schema and semantic admission separately](/writing/vllm-structured-output-semantic-admission/).

@@ -129,3 +129,5 @@ Repeat after changing the scheduler version, resource selection or cgroup policy
 Primary references: [Slurm 24.11.5 srun](https://manpages.debian.org/trixie/slurm-client/srun.1.en.html) and [scontrol](https://manpages.debian.org/trixie/slurm-client/scontrol.1.en.html), reviewed January 1, 2027.
 
 Read next: [Slurm heterogeneous component placement](/writing/slurm-heterogeneous-job-component-placement/), [HPC effective CPU placement](/writing/hpc-cgroup-cpuset-effective-placement-acceptance/), [Slurm node feature matching OR](/writing/slurm-static-feature-matching-or-placement/).
+
+Related engineering method: [Qualify Slurm SPANK options across launcher and compute-task contexts](/writing/slurm-spank-context-option-handoff-qualification/).

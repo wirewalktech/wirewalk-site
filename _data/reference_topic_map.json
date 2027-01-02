@@ -85,6 +85,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/amrex-shared-face-divergence-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "accelerators"
+  ],
   "/writing/ansys-cfx-partition-overlap-scalability/": [
     "applications",
     "observability",
@@ -270,6 +276,12 @@
   "/writing/ceph-erasure-coded-data-pool-acceptance/": [
     "storage",
     "reliability",
+    "benchmarking"
+  ],
+  "/writing/ceph-rbd-exclusive-lock-takeover-fence-qualification/": [
+    "storage",
+    "reliability",
+    "architecture-procurement",
     "benchmarking"
   ],
   "/writing/cephfs-mds-standby-replay-failover-acceptance/": [
@@ -555,6 +567,11 @@
     "architecture-procurement",
     "schedulers",
     "software-environments"
+  ],
+  "/writing/dolfinx-load-vector-ghost-accumulation-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking"
   ],
   "/writing/dracut-initramfs-hardware-cohort-gates/": [
     "provisioning",
@@ -938,6 +955,13 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/hpc-tcp-zerocopy-buffer-retirement-qualification/": [
+    "networking",
+    "os-kernel",
+    "storage",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-timerfd-sampler-expiration-accounting-qualification/": [
     "os-kernel",
     "observability",
@@ -1258,6 +1282,12 @@
     "software-environments",
     "benchmarking"
   ],
+  "/writing/mdanalysis-nojump-time-continuity-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage"
+  ],
   "/writing/measure-the-payload-gap-in-optical-fabrics/": [
     "analysis",
     "networking",
@@ -1325,6 +1355,12 @@
     "reliability",
     "benchmarking",
     "parallel-programming"
+  ],
+  "/writing/mpi-persistent-collective-request-epoch-qualification/": [
+    "networking",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/mpi-rma-completion-visibility-qualification/": [
     "networking",
@@ -1602,6 +1638,12 @@
     "applications",
     "parallel-programming",
     "benchmarking"
+  ],
+  "/writing/openmm-force-group-integration-coverage-qualification/": [
+    "applications",
+    "accelerators",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/openmm-platform-precision-force-qualification/": [
     "applications",
@@ -2059,6 +2101,25 @@
     "networking",
     "accelerators"
   ],
+  "/writing/rocfft-real-inplace-batch-layout-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/rocprim-segmented-radix-key-payload-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/rocsparse-spgemm-symbolic-pattern-reuse-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "reliability",
+    "applications"
+  ],
   "/writing/romio-collective-buffering-checkpoint-hint-qualification/": [
     "storage",
     "parallel-programming",
@@ -2371,6 +2432,13 @@
     "reliability",
     "accelerators"
   ],
+  "/writing/slurm-spank-context-option-handoff-qualification/": [
+    "schedulers",
+    "provisioning",
+    "reliability",
+    "software-environments",
+    "benchmarking"
+  ],
   "/writing/slurm-static-feature-matching-or-placement/": [
     "schedulers",
     "provisioning",
@@ -2612,6 +2680,13 @@
     "benchmarking",
     "ai-inference",
     "accelerators"
+  ],
+  "/writing/vllm-structured-output-semantic-admission/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking",
+    "reliability",
+    "security"
   ],
   "/writing/warewulf-overlay-render-admission/": [
     "provisioning",

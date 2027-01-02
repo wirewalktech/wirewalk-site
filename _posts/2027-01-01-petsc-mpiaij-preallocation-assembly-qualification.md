@@ -145,3 +145,5 @@ For genuine mesh assembly, count the cost of deriving the sparsity pattern and d
 Promote a candidate only when the numerical gate and structural counts pass, peak memory remains inside the resource reservation, and setup or total time improves under the real reuse policy. If the structure changes, rebuild and validate it; do not silence allocation errors just to obtain a faster timing. Restore the previous accepted assembly profile if correctness or memory protection regresses. Pair this with [PETSc KSP preconditioner qualification](/writing/petsc-ksp-preconditioner-convergence-scaling/) and the [open scientific applications collection](/applications/open-scientific-applications/).
 
 Related engineering method: [SciPy COO assembly: distinguish shared coordinates from replayed elements](/writing/scipy-coo-finite-element-assembly-admission/).
+
+Related engineering method: [DOLFINx assembly: qualify load-vector ghost accumulation before parallel solves](/writing/dolfinx-load-vector-ghost-accumulation-qualification/).

@@ -127,3 +127,5 @@ One GPU per independent simulation may deliver better aggregate ensemble work th
 Accept a precision choice for a specified scientific system only if the agreed force, integration and statistical checks pass and resource or time savings are measured under identical conditions. Retain the previously qualified platform and precision setting, exact software and device manifest, and independent initial state for rollback. If precision or device selection fails, restore that accepted configuration; avoid drawing conclusions from a changed stochastic trajectory alone. No published performance number can replace actual measurement on the candidate system within those criteria.
 
 Related: [NAMD resident GPU topology qualification](/writing/namd3-resident-peer-topology-molecular-dynamics/), [GROMACS GPU-resident update benchmark](/writing/gromacs-gpu-resident-update-ensemble-sizing/), and [scientific simulation application guides](/applications/open-scientific-applications/).
+
+Related engineering method: [OpenMM force groups: qualify energy decomposition and integration coverage](/writing/openmm-force-group-integration-coverage-qualification/).
