@@ -63,3 +63,5 @@ A reproducible outlier across several samples deserves a targeted comparison: in
 If a mandatory supported pair fails capability, transfer verification or its class-specific limit, isolate that node from the intended multi-GPU profile until diagnosed. Roll back to the prior validated software image or placement contract and rerun the exact matrix. Preserve the physical mapping so maintenance that renumbers devices cannot disguise a regression.
 
 Related procedures: [physical rail identity](/writing/nccl-physical-rail-identity-audit/), [GPU rank affinity](/writing/gpu-rank-affinity-contract/) and [PCIe health diagnostics](/writing/pcie-aer-link-width-gpu-nic-diagnostics/).
+
+Related engineering method: [Qualify SYCL USM across queue and context boundaries](/writing/sycl-usm-context-dependency-qualification/).

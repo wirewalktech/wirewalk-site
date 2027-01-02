@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: River reports budgeted collectives and training goodput on 2,304 GB300 GPUs
     org: River AI
@@ -454,6 +454,47 @@
     - label: OLCF PyTorch on Frontier
       url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
+  - title: Four Blackhole chips emulate double-precision matrix products in task-based factorizations
+    org: École de technologie supérieure – Université du Québec
+    authors: Camille Coti
+    venue: arXiv:2612.47031
+    published: '2026-12-30'
+    result: null
+    url: https://arxiv.org/abs/2612.47031
+    domain: Scientific computing and accelerator systems
+    kind: Paper
+    review: arXiv preprint; peer review not established
+    strength: Author-reported workstation experiments with explicit CPU and mixed-precision comparators; no server-grade
+      CPU or native FP64 GPU comparison.
+    basis: StarPU task graph expresses Ozaki scheme II residue conversions and products as reusable tasks; host performs
+      panel and diagonal factorizations in FP64; accelerator tasks update matrix blocks with direct neighbor transfers
+      over Ethernet.
+    platform: Tenstorrent QuietBox 2 with two p300c cards (four Blackhole chips), ring with two links per neighboring pair,
+      Ryzen 7 9700X eight-core host, 256 GB RAM, Ubuntu 24.04, TT-Metalium 0.82.0 and research StarPU branch.
+    baseline: OpenBLAS on eight host threads; separate same-machine FP32 factorization followed by iterative refinement;
+      ablation of task ordering and other optimizations.
+    report: At matrix order 65,536 the author reports 15.1 TFLOP/s for Cholesky, 18 times the workstation OpenBLAS rate,
+      with estimated relative factorization error up to 4e-15 (64 randomly sampled columns, not an error bound). At order
+      32,768 the reported LU and QR speedups are 12 and 19 times, respectively. Optimizations together reportedly improve
+      Cholesky by 3.2 times over the initial implementation. Comparisons with FP32 factorization plus refinement vary from
+      1.2 to 9.4 times on the studied machine; The LU factorization times exclude the CPU butterfly transformation and
+      two subsequent refinement steps; the dense-operation timings begin with matrices in device memory, reporting initial/final
+      host transfers separately.
+    verified: The December 29 version is listed in arXiv's December 30 cs.DC batch. Sections 4–7 disclose the driver, task
+      graph, algorithms, configurations and comparisons, including medians of three runs after discarding an initial potentially
+      compiling run; Section 7.1 explicitly states the absence of server-grade CPUs and FP64 GPUs. Exact experiment dates
+      are not identified here. Wirewalk verified the paper and configuration disclosures, not the measured results or peer
+      review.
+    interpretation: For dense scientific solvers on low-precision accelerators, conversion reuse, host panel work, device
+      capacity, dependency ordering and peer transfer paths all belong in the acceptance baseline. An emulated accurate
+      matrix product does not constitute native FP64 throughput or establish accuracy for every sparse or ill-conditioned
+      problem.
+    follow: Test representative matrix sizes, conditioning, pivot patterns and residual targets against native FP64 and
+      an optimized server CPU; include conversion, transfers, host tasks and refinement in end-to-end timings. Verify supported
+      runtime and direct-copy paths before treating the four-chip prototype as a cluster deployment option.
+    sources:
+    - label: Full preprint, including platform, method and ablation
+      url: https://arxiv.org/pdf/2612.47031
   - title: GPU tile summaries compress connectivity in trillion-scale scientific graph scans
     org: Nick Oak
     authors: Nick Oak
@@ -2105,7 +2146,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-02T07:29:51Z'
+  updated_at: '2027-01-02T08:33:48Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

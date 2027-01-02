@@ -77,3 +77,5 @@ For architecture decisions, report accepted cases per node-hour and peak host/de
 - [MathWorks, Measure and Improve GPU Performance](https://www.mathworks.com/help/parallel-computing/measure-and-improve-gpu-performance.html)
 - [MathWorks, gputimeit reference](https://www.mathworks.com/help/parallel-computing/gputimeit.html)
 - [MathWorks, Run MATLAB Functions on a GPU](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html)
+
+Related engineering method: [MATLAB pagemtimes: qualify complex Gram matrices and page identity](/writing/matlab-pagemtimes-complex-page-identity-qualification/).

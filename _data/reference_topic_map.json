@@ -586,6 +586,13 @@
     "hardware",
     "architecture-procurement"
   ],
+  "/writing/gromacs-gyration-whole-molecule-qualification/": [
+    "applications",
+    "parallel-programming",
+    "storage",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/gromacs-pme-offload-rank-gpu-qualification/": [
     "applications",
     "accelerators",
@@ -654,6 +661,12 @@
     "observability"
   ],
   "/writing/hpc-checkpoint-atomic-exchange-generation-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/hpc-checkpoint-hardlink-alias-qualification/": [
     "storage",
     "os-kernel",
     "reliability",
@@ -734,6 +747,12 @@
     "os-kernel",
     "benchmarking",
     "reliability"
+  ],
+  "/writing/hpc-eventfd-completion-generation-qualification/": [
+    "os-kernel",
+    "parallel-programming",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/hpc-lacp-storage-service-admission/": [
     "networking",
@@ -834,6 +853,13 @@
     "observability",
     "benchmarking"
   ],
+  "/writing/hpc-unix-peer-credential-handoff-qualification/": [
+    "os-kernel",
+    "networking",
+    "security",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-worker-pidfd-completion-qualification/": [
     "schedulers",
     "os-kernel",
@@ -925,6 +951,13 @@
     "ai-inference",
     "reliability",
     "provisioning",
+    "benchmarking"
+  ],
+  "/writing/kubernetes-gpu-worker-readiness-gate-qualification/": [
+    "schedulers",
+    "ai-inference",
+    "accelerators",
+    "reliability",
     "benchmarking"
   ],
   "/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/": [
@@ -1083,6 +1116,12 @@
     "benchmarking",
     "economics"
   ],
+  "/writing/matlab-pagemtimes-complex-page-identity-qualification/": [
+    "applications",
+    "accelerators",
+    "parallel-programming",
+    "benchmarking"
+  ],
   "/writing/matlab-parfor-worker-thread-sizing/": [
     "applications",
     "architecture-procurement",
@@ -1097,6 +1136,14 @@
   "/writing/measuring-compression-parallel-filesystem/": [
     "storage",
     "schedulers"
+  ],
+  "/writing/miopen-convolution-solution-admission/": [
+    "accelerators",
+    "ai-inference",
+    "parallel-programming",
+    "hardware",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/mlx5-devlink-health-recovery-evidence/": [
     "networking",
@@ -1359,6 +1406,14 @@
     "reliability",
     "storage"
   ],
+  "/writing/onednn-blocked-memory-padding-reorder-qualification/": [
+    "ai-inference",
+    "hardware",
+    "parallel-programming",
+    "benchmarking",
+    "software-environments",
+    "reliability"
+  ],
   "/writing/onnxruntime-io-binding-device-transfer-qualification/": [
     "ai-inference",
     "accelerators",
@@ -1413,6 +1468,13 @@
   "/writing/opensm-routing-engines/": [
     "networking",
     "observability"
+  ],
+  "/writing/openvino-stateful-infer-request-reset-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/osu-micro-benchmarks/": [
     "benchmarking",
@@ -1470,6 +1532,12 @@
     "benchmarking",
     "hardware",
     "parallel-programming"
+  ],
+  "/writing/petsc-neumann-nullspace-compatibility-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/petsc-snes-nonlinear-branch-jacobian-acceptance/": [
     "applications",
@@ -2157,6 +2225,14 @@
     "ai-inference",
     "accelerators"
   ],
+  "/writing/sycl-usm-context-dependency-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "hardware",
+    "software-environments",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/sympy-lambdify-cse-scientific-kernel-qualification/": [
     "applications",
     "os-kernel",
@@ -2334,6 +2410,13 @@
     "parallel-programming",
     "benchmarking",
     "storage"
+  ],
+  "/writing/wrf-precipitation-bucket-counter-reconciliation/": [
+    "applications",
+    "storage",
+    "benchmarking",
+    "reliability",
+    "parallel-programming"
   ],
   "/writing/wrf-restart-checkpoint-continuity-validation/": [
     "applications",

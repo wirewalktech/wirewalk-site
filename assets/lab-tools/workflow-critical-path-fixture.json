@@ -1,0 +1,11 @@
+{
+  "revision": "synthetic-workflow-v1",
+  "deadline_ms": 11000,
+  "tasks": [
+    {"id": "stage", "duration_ms": 2000, "after": []},
+    {"id": "solve-a", "duration_ms": 7000, "after": ["stage"]},
+    {"id": "solve-b", "duration_ms": 4000, "after": ["stage"]},
+    {"id": "validate", "duration_ms": 2000, "after": ["solve-a", "solve-b"]},
+    {"id": "export", "duration_ms": 1000, "after": ["validate"]}
+  ]
+}

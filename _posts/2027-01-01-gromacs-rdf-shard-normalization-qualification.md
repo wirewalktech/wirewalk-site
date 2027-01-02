@@ -125,3 +125,5 @@ Promote only when the accepted curve agrees with the whole-file baseline, frame 
 - [HPC Applications](/applications/) and [Reference Library](/library/) organize reproducibility and performance guides.
 
 Related engineering method: [SciPy quaternion trajectories: reconcile sign continuity between shards](/writing/scipy-quaternion-shard-orientation-qualification/).
+
+Related engineering method: [GROMACS gyration: qualify whole-molecule reconstruction and atom weights](/writing/gromacs-gyration-whole-molecule-qualification/).

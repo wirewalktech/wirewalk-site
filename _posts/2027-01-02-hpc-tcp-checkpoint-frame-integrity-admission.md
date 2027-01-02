@@ -137,3 +137,5 @@ For a performance cohort, report count of accepted records, accepted logical byt
 Hold acceptance when a receiver erroneously admits any intentionally invalid case, loses the link between data identity and result, or fails to provide a supported completion contract. Remove the isolated endpoint when done, and preserve the accepted service configuration if the proposed change fails. The loopback fixture itself uses context managers to close all test sockets; it never changes host TCP tuning.
 
 For deeper endpoint diagnosis, [TCP receive-queue backpressure](/writing/hpc-tcp-storage-receive-queue-backpressure/) examines the distinct question of bytes waiting for consumption, and [checkpoint copy and publish boundaries](/writing/hpc-copy-file-range-short-transfer-admission/) explains why transfer progress must be checked rather than assumed. This guide specifically concerns application-level frame completion and identity, not queue tuning or file-copy syscall progress.
+
+Related engineering method: [Qualify UNIX control-socket identity before HPC worker handoff](/writing/hpc-unix-peer-credential-handoff-qualification/).

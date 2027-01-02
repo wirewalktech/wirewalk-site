@@ -105,3 +105,5 @@ Reject a configuration if one sequence observes another's state, a fresh sequenc
 Related methods: [Triton dynamic batching shape contracts](/writing/triton-dynamic-batching-shape-contract/), [model version rollout](/writing/triton-model-version-rollout-acceptance/) and [inference state offload](/writing/accept-inference-state-offload-at-service-target/). Their concerns are complementary; stateless request aggregation cannot substitute for state isolation.
 
 Related engineering method: [Qualify Triton decoupled responses using a terminal request ledger](/writing/triton-decoupled-terminal-response-ledger-qualification/).
+
+Related engineering method: [Qualify OpenVINO state reset before recycling inference requests](/writing/openvino-stateful-infer-request-reset-qualification/).

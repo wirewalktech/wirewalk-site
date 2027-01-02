@@ -63,3 +63,5 @@ A smaller iteration count alone is not acceptance, and a faster per-iteration ti
 Use the [MPI placement qualification](/writing/benchmark-mpi-placement-before-buying-more-cores/) and [blocked-pair trial method](/writing/test-hpc-benchmarks-with-blocked-pairs/) for the larger run. Archive the previous validated options as rollback; apply new options only to the tested problem class and rerun the numerical gate after any solver or compiler update.
 
 Related engineering method: [PETSc SNES: qualify nonlinear convergence, Jacobians and the intended solution branch](/writing/petsc-snes-nonlinear-branch-jacobian-acceptance/).
+
+Related engineering method: [PETSc Neumann pressure solves: qualify nullspace and source compatibility](/writing/petsc-neumann-nullspace-compatibility-qualification/).

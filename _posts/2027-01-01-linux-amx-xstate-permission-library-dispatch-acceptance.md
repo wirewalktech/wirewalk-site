@@ -127,3 +127,5 @@ Keep verbose production-like comparisons separate from final timing if logging o
 The acceptance record should show the four boundaries, from advertised processor features to observed primitive dispatch, plus numerical comparison and measured completed-work evidence for each admitted cohort. Keep the prior validated non-AMX configuration available as a fallback. If a release fails, restore that configuration in a replacement service or staging job and retest; never add unsupported instruction flags to a build as a shortcut around kernel admission.
 
 Related methods: [CPU target build-cache qualification](/writing/spack-lockfiles-cpu-target-buildcache-qualification/), [CPU effective placement](/writing/hpc-cgroup-cpuset-effective-placement-acceptance/) and [energy per valid result](/writing/hpc-cpu-rapl-energy-per-valid-result/).
+
+Related engineering method: [Qualify oneDNN blocked memory layouts at custom-kernel boundaries](/writing/onednn-blocked-memory-padding-reorder-qualification/).

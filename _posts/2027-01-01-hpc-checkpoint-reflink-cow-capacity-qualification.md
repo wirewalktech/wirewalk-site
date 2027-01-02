@@ -151,3 +151,5 @@ Primary references: [Linux man-pages 6.03 FICLONE/FICLONERANGE](https://manpages
 Read next: [Slurm node-local scratch staging and result publication](/writing/slurm-node-local-scratch-staging-result-publication/), [Distributed AI checkpoint storage and restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/), [Compare checkpoint tails under mixed load](/writing/compare-checkpoint-tails-under-mixed-load/).
 
 Related engineering method: [Qualify sparse HPC checkpoint migration by logical integrity and allocation](/writing/hpc-sparse-checkpoint-copy-capacity-acceptance/).
+
+Related engineering method: [Reject shared-inode checkpoint generations before HPC restart](/writing/hpc-checkpoint-hardlink-alias-qualification/).

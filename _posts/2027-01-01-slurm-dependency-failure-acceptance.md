@@ -81,3 +81,5 @@ SchedMD documents that a dependency that failed due to an antecedent's terminati
 ## 4. Adopt or roll back the DAG
 
 Publish the tested dependency graph alongside a manifest of expected array indices, artifact identifiers and accepted validation results. A postprocessing task that reads "latest" from a reused output folder invalidates the test. Remove staged files and cancel remaining test IDs after recording evidence. Rollback is the previous tested workflow definition and its isolated output namespace; never release a job with failed dependencies by simply stripping the dependency field. This complements [array metadata concurrency](/writing/slurm-job-arrays-metadata-concurrency/) and [checkpoint and requeue contracts](/writing/slurm-checkpoint-signals-requeue-contract/).
+
+Complement the failure-path tests with the offline [workflow critical path and deadline audit](/guides/workflow-critical-path-audit/), which evaluates declared duration dependencies without assuming that scheduler capacity is available.

@@ -300,3 +300,13 @@ resources:
   - applications
   - parallel-programming
   - reliability
+- title: HPC workflow critical path and deadline audit
+  url: /guides/workflow-critical-path-audit/
+  download: /assets/lab-tools/workflow-critical-path-audit.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Calculate the dependency-only makespan, one critical path and task float for a bounded graph of declared workflow durations.
+  themes:
+  - benchmarking
+  - schedulers
+  - parallel-programming
