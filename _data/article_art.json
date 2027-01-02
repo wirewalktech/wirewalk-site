@@ -267,6 +267,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/cp2k-ot-preconditioner-convergence-cost.jpg"
   },
+  "cublas-pointer-mode-scalar-lifetime-acceptance": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cublas-pointer-mode-scalar-lifetime-acceptance.jpg"
+  },
   "cuda-cooperative-grid-residency-admission": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-cooperative-grid-residency-admission.jpg"
@@ -475,6 +479,14 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-cgroup-cpuset-effective-placement-acceptance.jpg"
   },
+  "hpc-cgroup-memory-protection-hierarchy-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-cgroup-memory-protection-hierarchy-qualification.jpg"
+  },
+  "hpc-checkpoint-inotify-reconciliation-qualification": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-checkpoint-inotify-reconciliation-qualification.jpg"
+  },
   "hpc-checkpoint-noreplace-publication-race": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-noreplace-publication-race.jpg"
@@ -510,6 +522,10 @@
   "hpc-machine-id-clone-admission": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-machine-id-clone-admission.jpg"
+  },
+  "hpc-posix-fadvise-read-cache-policy-qualification": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/hpc-posix-fadvise-read-cache-policy-qualification.jpg"
   },
   "hpc-rack-meter-energy-boundary-reconciliation": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -859,6 +875,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numpy-seedsequence-hpc-ensemble-replay.jpg"
   },
+  "numpy-weighted-histogram-shard-edge-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/numpy-weighted-histogram-shard-edge-qualification.jpg"
+  },
   "nvidia-driver-kernel-upgrade-release-unit": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/nvidia-driver-kernel-upgrade-release-unit.jpg"
@@ -1063,6 +1083,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/pyarrow-scientific-schema-unit-admission.jpg"
   },
+  "pytorch-activation-checkpoint-rng-recompute-admission": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/pytorch-activation-checkpoint-rng-recompute-admission.jpg"
+  },
   "pytorch-amp-applied-update-accounting": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/pytorch-amp-applied-update-accounting.jpg"
@@ -1175,6 +1199,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/rdma-memory-registration-memlock-context.jpg"
   },
+  "rdma-srq-receive-credit-watermark-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/rdma-srq-receive-credit-watermark-qualification.jpg"
+  },
   "reading-gpu-utilization-mfu-honestly": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/reading-gpu-utilization-mfu-honestly.jpg"
@@ -1267,6 +1295,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scikit-learn-incremental-standardization-weighted-validation.jpg"
   },
+  "scikit-learn-randomized-svd-range-residual-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/scikit-learn-randomized-svd-range-residual-qualification.jpg"
+  },
   "scipy-connected-components-slab-stitching": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-connected-components-slab-stitching.jpg"
@@ -1286,6 +1318,10 @@
   "scipy-kdtree-periodic-neighbor-search-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-kdtree-periodic-neighbor-search-qualification.jpg"
+  },
+  "scipy-lsqr-regularization-scaled-variable-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/scipy-lsqr-regularization-scaled-variable-qualification.jpg"
   },
   "scipy-matrix-exponential-action-conservation": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -1375,6 +1411,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/slurm-fair-tree-allocation-decay-review.jpg"
   },
+  "slurm-fixed-reservation-acceptance-window": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-fixed-reservation-acceptance-window.jpg"
+  },
   "slurm-heterogeneous-job-component-placement": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/slurm-heterogeneous-job-component-placement.jpg"
@@ -1463,6 +1503,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/sympy-lambdify-cse-scientific-kernel-qualification.jpg"
   },
+  "sympy-piecewise-branch-domain-lowering-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/sympy-piecewise-branch-domain-lowering-qualification.jpg"
+  },
   "sympy-scaled-parameter-jacobian-qualification": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/sympy-scaled-parameter-jacobian-qualification.jpg"
@@ -1518,6 +1562,10 @@
   "triton-dynamic-batching-shape-contract": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/triton-dynamic-batching-shape-contract.jpg"
+  },
+  "triton-instance-group-gpu-placement-capacity-acceptance": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/triton-instance-group-gpu-placement-capacity-acceptance.jpg"
   },
   "triton-model-version-rollout-acceptance": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",

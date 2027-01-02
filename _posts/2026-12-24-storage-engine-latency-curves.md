@@ -45,3 +45,5 @@ Use a nonproduction system with approved workload limits. Record trial durations
 A procurement team should ask for the greatest sustained workload rate that meets the same durability, tail-latency and resource limits, not just a percentage improvement at peak. For an upgrade, first reproduce the incumbent, then compare the candidate with the same protection and resource constraints. If the engine changes several implementation details at once, do not attribute the whole gain to a single optimization.
 
 For parallel file systems and GPU jobs, also measure the time from application submission to useful completion: the [parallel storage benchmark guide](/writing/ior-mdtest-parallel-storage/) covers a different but complementary layer, and [the checkpoint and restart guide](/writing/distributed-ai-checkpoint-storage-restart-testing/) addresses recovery. A storage engine's synthetic results are useful evidence about its behavior; the application-level acceptance record is the evidence that justifies the decision.
+
+Related engineering method: [Qualify file-cache access hints before tuning HPC readers](/writing/hpc-posix-fadvise-read-cache-policy-qualification/).

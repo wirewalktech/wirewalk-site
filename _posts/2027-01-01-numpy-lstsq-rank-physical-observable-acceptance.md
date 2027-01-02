@@ -105,3 +105,5 @@ Accept the faster candidate only when its rank policy is scientifically justifie
 ## Primary reference
 
 - [NumPy 2.3: numpy.linalg.lstsq](https://numpy.org/doc/2.3/reference/generated/numpy.linalg.lstsq.html) — rank cutoff, returned residuals, singular values, rank and failure behavior. Accessed January 1, 2027.
+
+Related engineering method: [SciPy LSQR: preserve the physical regularization objective under column scaling](/writing/scipy-lsqr-regularization-scaled-variable-qualification/).

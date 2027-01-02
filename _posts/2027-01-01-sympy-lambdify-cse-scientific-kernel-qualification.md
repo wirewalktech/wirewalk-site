@@ -83,3 +83,5 @@ Adopt the CSE candidate only when its derivative identities and application-leve
 The [JAX compile/cache evaluation guide](/writing/jax-compile-cache-execution-benchmark/) illustrates a separate setup-versus-execution boundary, while [Numba loop correctness and scaling](/writing/numba-prange-race-correctness-thread-scaling/) covers parallel evaluation hazards rather than symbolic optimization. The local SymPy test does not establish a code-generation speedup or a GPU-supported workflow.
 
 Related engineering method: [SymPy inverse models: qualify scaled Jacobian columns before parallel fitting](/writing/sympy-scaled-parameter-jacobian-qualification/).
+
+Related engineering method: [SymPy Piecewise: qualify physical branch domains before lowering numerical kernels](/writing/sympy-piecewise-branch-domain-lowering-qualification/).

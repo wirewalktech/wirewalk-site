@@ -87,4 +87,7 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Strong-scaling allocation gate](/guides/strong-scaling-gate/).** Download an offline matched-run decision screen with a synthetic register and explicit failed-run handling.
 - **[Use blocked A/B pairs to avoid misleading HPC benchmark gains](/writing/test-hpc-benchmarks-with-blocked-pairs/).** Reduce confounding from rack choice, cache state and time of day when comparing two HPC software configurations.
 
+- **[HPC mixed-job placement feasibility gate](/guides/mixed-job-placement-gate/).** Test mixed-width simultaneous whole-node jobs across qualified disjoint pools using bounded exact search.
+
 [All articles](/writing/) · [Problem-based guides](/guides/) · [Wirewalk Signal](/signal/)
+

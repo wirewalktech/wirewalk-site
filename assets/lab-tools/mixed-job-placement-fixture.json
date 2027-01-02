@@ -1,0 +1,13 @@
+{
+  "pools": [
+    {"id":"A", "nodes":6},
+    {"id":"B", "nodes":5},
+    {"id":"C", "nodes":3}
+  ],
+  "jobs": [
+    {"id":"solve-large", "nodes":5, "eligible_pools":["A","B"]},
+    {"id":"solve-medium", "nodes":4, "eligible_pools":["A","B"]},
+    {"id":"analysis", "nodes":2, "eligible_pools":["A"]},
+    {"id":"preprocess", "nodes":3, "eligible_pools":["B","C"]}
+  ]
+}

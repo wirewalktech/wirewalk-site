@@ -89,3 +89,5 @@ A very wide matrix may still need large singular-vector and temporary buffers; b
 Publish the chosen model alongside preprocessing and sample-order manifests. Roll back to the previous validated full or incremental pipeline if subspace or observable gates fail, then revisit batch size, sampling coverage and algorithm choice independently. Cross-check the [BLAS thread qualification](/writing/numpy-scipy-blas-fixed-solve-benchmark/) and [scientific reduction chunk-sizing guide](/writing/dask-array-chunk-task-overhead-hpc/) for the surrounding compute pipeline.
 
 Related engineering method: [Scikit-learn: keep scientific runs together in cross-validation before scaling model selection](/writing/scikit-learn-grouped-scientific-validation-hpc/).
+
+Related engineering method: [Scikit-learn randomized SVD: qualify range capture and reconstruction residuals](/writing/scikit-learn-randomized-svd-range-residual-qualification/).

@@ -127,3 +127,5 @@ Inspect how many collective phases are exposed on the step critical path and how
 Approve only profiles with declared memory headroom at the largest eligible input, stable step time under representative topology, validated optimizer/parameter behavior and tested restart. If the candidate breaches memory gates or changes correctness, terminate the private trial and restart the previously admitted strategy and wrap configuration with its compatible checkpoint. Do not dynamically change sharding mode in a running process; use the documented checkpoint migration and restore method, with a separate verification before admitting new jobs. Reassess model and process counts whenever the hardware or software release changes.
 
 Related: [GPU allocator OOM investigation](/writing/pytorch-gpu-allocator-oom-forensics/), [checkpoint portability](/writing/pytorch-reshard-checkpoint-portability/), and [distributed training topology](/writing/distributed-training-parallelism-topology/).
+
+Related engineering method: [Qualify PyTorch activation-checkpoint recomputation with gradient and RNG-state evidence](/writing/pytorch-activation-checkpoint-rng-recompute-admission/).

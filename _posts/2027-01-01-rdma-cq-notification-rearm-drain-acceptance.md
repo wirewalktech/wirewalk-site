@@ -144,3 +144,5 @@ Collect completed-work latency and CPU use, including time spent waiting, pollin
 Primary references: [rdma-core 56.1-1 notification](https://manpages.debian.org/trixie/libibverbs-dev/ibv_req_notify_cq.3.en.html), [event get/ack](https://manpages.debian.org/trixie/libibverbs-dev/ibv_get_cq_event.3.en.html), and [completion poll](https://manpages.debian.org/trixie/libibverbs-dev/ibv_poll_cq.3.en.html), reviewed January 1, 2027.
 
 Read next: [RDMA asynchronous event recovery](/writing/hpc-rdma-async-event-recovery-qualification/), [RDMA object quota admission](/writing/hpc-rdma-object-quota-admission/), [bounded MPI request window](/writing/bounded-mpi-request-window/).
+
+Related engineering method: [Qualify shared RDMA receive credits before scaling connections](/writing/rdma-srq-receive-credit-watermark-qualification/).

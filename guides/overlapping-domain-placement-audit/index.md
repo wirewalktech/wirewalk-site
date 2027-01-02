@@ -64,3 +64,5 @@ The [Slurm topology configuration documentation](https://slurm.schedmd.com/topol
 4. Record restore-to-service separately. The capacity count says nothing about failure detection time, interrupted jobs, checkpoint restart, congestion, power-transient response, cooling service, automatic recovery or queue delay. Test those independently and retain all failed results. Requalify when topology, dependencies, software, node type or workload changes.
 
 Related: [GPU rack power feed failure domains](/writing/gpu-rack-power-feed-failure-domains/), [capacity by surviving failure domains](/writing/size-hpc-capacity-by-failure-domain/), [HPC ensemble deadline planner](/guides/ensemble-deadline-planner/) and [benchmark evidence integrity](/guides/benchmark-evidence-integrity/).
+
+For simultaneous jobs with unequal node widths or different eligible pools, use the separate [HPC mixed-job placement feasibility gate](/guides/mixed-job-placement-gate/). Its bounded exact search uses a fixed qualified inventory snapshot; do not sum unlike workload groups from the uniform-width model.

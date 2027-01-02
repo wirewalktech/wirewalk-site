@@ -162,3 +162,5 @@ Keep the last accepted generation until the new generation has passed the real r
 Primary references: [Linux man-pages 6.9.1 rename(2)](https://manpages.debian.org/trixie/manpages-dev/rename.2.en.html) and [fsync(2)](https://manpages.debian.org/trixie/manpages-dev/fsync.2.en.html), reviewed January 1, 2027.
 
 Read next: [node-local scratch staging and result publication](/writing/slurm-node-local-scratch-staging-result-publication/), [checkpoint preallocation qualification](/writing/hpc-checkpoint-preallocation-keep-size-qualification/), [distributed checkpoint storage and restart tests](/writing/distributed-ai-checkpoint-storage-restart-testing/).
+
+Related engineering method: [Reconcile checkpoint discovery after missed filesystem notifications](/writing/hpc-checkpoint-inotify-reconciliation-qualification/).

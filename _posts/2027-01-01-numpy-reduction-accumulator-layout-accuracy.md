@@ -75,3 +75,5 @@ Evaluate representation and layout changes separately. Converting layout may req
 Accept only configurations satisfying the domain tolerance on the cancellation case, typical inputs and extremes, while recording complete throughput and memory costs. Treat the wider accumulator as a candidate until the real workload is checked. If even that path fails, investigate compensated or higher-precision summation, partitioning strategy or a better-conditioned observable. Retain the previous layout, reduction tree and accumulator policy; revalidate when changing CPU architecture, NumPy or parallel process geometry.
 
 Use the [fixed NumPy/SciPy BLAS solve](/writing/numpy-scipy-blas-fixed-solve-benchmark/) for linear algebra and [mpi4py rank-binding and reduction validation](/writing/mpi4py-rank-binding-reduction-validation/) for a distributed reduction. Neither correctness nor the speed of those separate operations is implied by this one-process fixture.
+
+Related engineering method: [NumPy weighted histograms: qualify shard edges, normalization and accumulation](/writing/numpy-weighted-histogram-shard-edge-qualification/).

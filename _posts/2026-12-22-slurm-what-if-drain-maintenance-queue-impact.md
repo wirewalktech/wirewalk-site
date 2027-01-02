@@ -70,3 +70,5 @@ Planning cost grows with queue depth and node count. One thousand pending jobs o
 The code, unit tests and the end-to-end test script are in the [wirewalk-research repository](https://github.com/wirewalktech/wirewalk-research/tree/main/slurm-tools).
 
 Read next: [A pending Slurm job deserves a cause, not a reason code](/writing/slurm-pending-job-causal-chain-explain/), [Redfish firmware rollouts for HPC: from inventory to verified readmission](/writing/redfish-firmware-rollout-slurm-admission-gates/).
+
+Related engineering method: [Qualify the Slurm reservation window before accepting a fixed-node benchmark](/writing/slurm-fixed-reservation-acceptance-window/).

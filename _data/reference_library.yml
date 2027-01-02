@@ -247,3 +247,14 @@ resources:
   category: Scheduling
   type: Downloadable tool
   description: Audit complete release cohorts, preserving rejected, pending and missing cases while separating admission, queue, execution and acceptance clocks.
+- title: HPC mixed-job placement feasibility gate
+  url: /guides/mixed-job-placement-gate/
+  download: /assets/lab-tools/mixed-job-placement-gate.py
+  category: HPC Architecture
+  type: Downloadable tool
+  description: Test mixed-width simultaneous whole-node job placement across disjoint
+    eligible pools using bounded exact search and an explicit witness.
+  themes:
+  - architecture-procurement
+  - schedulers
+  - benchmarking

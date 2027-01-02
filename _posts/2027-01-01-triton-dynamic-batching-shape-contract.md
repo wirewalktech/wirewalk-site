@@ -90,3 +90,5 @@ For each candidate report the offered request distribution, completion/rejection
 Retain the verified previous model/configuration in a separate release directory, roll back in staging by loading the approved version through the installed model control process, and repeat the golden workload before any production promotion. For related measurements consult [service-class goodput](/writing/audit-inference-goodput-by-service-class/) and [inference histogram aggregation](/writing/inference-histogram-aggregation-acceptance/).
 
 Related engineering method: [Prove Triton sequence batching preserves state isolation](/writing/triton-stateful-sequence-isolation-acceptance/).
+
+Related engineering method: [Qualify Triton model instance placement before multiplying GPU serving capacity](/writing/triton-instance-group-gpu-placement-capacity-acceptance/).
