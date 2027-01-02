@@ -76,3 +76,5 @@ If the GPU identifier is wrong, trace device binding through scheduler selection
 Keep the previous launch configuration. Restore it and re-run the map gate when the alternate placement fails. A complete record includes all rank identities and an explicit pass/fail, not a representative rank-zero printout. The acceptance result is specific to the actual allocation and launcher; no GPU/NUMA measurement is claimed for this procedure.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
+
+Related engineering method: [NCCL communicator split: qualify child rank identity before reuse](/writing/nccl-communicator-split-rank-identity-qualification/).

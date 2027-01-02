@@ -111,3 +111,5 @@ Hold any run with incomplete device set, unknown or changed counter generation, 
 - [DCGM GPU telemetry and job attribution](/writing/dcgm-gpu-telemetry-job-attribution/)
 - [CPU RAPL energy per valid result](/writing/hpc-cpu-rapl-energy-per-valid-result/)
 - [Rack-meter energy boundary reconciliation](/writing/hpc-rack-meter-energy-boundary-reconciliation/)
+
+For a recent research example of why strong feasible baseline selection and measurement boundaries matter, see [Wirewalk Signal: microbatch energy and training schedules](/signal/2026-12-28/#research-frontiers-microbatch-energy-study-finds-simple-feasible-training-schedules-hard-to-beat).

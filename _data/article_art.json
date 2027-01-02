@@ -43,6 +43,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/ai-model-selection-operating-criteria.jpg"
   },
+  "amber-cpptraj-radial-volume-normalization-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/amber-cpptraj-radial-volume-normalization-qualification.jpg"
+  },
   "amber-cpptraj-rmsd-shard-reference-validation": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/amber-cpptraj-rmsd-shard-reference-validation.jpg"
@@ -203,6 +207,10 @@
     "alt": "Illustration of protected data copies across linked storage servers.",
     "src": "/assets/article-art/caching-filesystems-where-the-acl-is-authoritative.jpg"
   },
+  "ceph-crush-device-class-rack-placement-qualification": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/ceph-crush-device-class-rack-placement-qualification.jpg"
+  },
   "ceph-erasure-coded-data-pool-acceptance": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/ceph-erasure-coded-data-pool-acceptance.jpg"
@@ -287,6 +295,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-cooperative-grid-residency-admission.jpg"
   },
+  "cuda-dynamic-shared-memory-optin-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-dynamic-shared-memory-optin-qualification.jpg"
+  },
   "cuda-event-timing-generation-qualification": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-event-timing-generation-qualification.jpg"
@@ -346,6 +358,14 @@
   "cupy-device-pool-memory-residency-testing": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/cupy-device-pool-memory-residency-testing.jpg"
+  },
+  "curand-offset-stream-replay-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/curand-offset-stream-replay-qualification.jpg"
+  },
+  "cusolver-batched-cholesky-matrix-admission": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cusolver-batched-cholesky-matrix-admission.jpg"
   },
   "cusparse-spmv-preprocess-buffer-qualification": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -843,6 +863,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/linux-numa-relative-static-memory-policy-qualification.jpg"
   },
+  "linux-schedstat-thread-runqueue-interval-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/linux-schedstat-thread-runqueue-interval-qualification.jpg"
+  },
   "linux-thp-mapping-residency-hpc-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/linux-thp-mapping-residency-hpc-acceptance.jpg"
@@ -963,6 +987,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/mpi-multirail-multileg.jpg"
   },
+  "mpi-neighborhood-collective-halo-order-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-neighborhood-collective-halo-order-qualification.jpg"
+  },
   "mpi-partitioned-readiness-generation-qualification": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/mpi-partitioned-readiness-generation-qualification.jpg"
@@ -994,6 +1022,10 @@
   "nccl-async-completion-recovery-acceptance": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/nccl-async-completion-recovery-acceptance.jpg"
+  },
+  "nccl-communicator-split-rank-identity-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/nccl-communicator-split-rank-identity-qualification.jpg"
   },
   "nccl-multiple-communicator-launch-order-qualification": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -1118,6 +1150,10 @@
   "nvswitch-fabric-manager-boot-registration-gate": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/nvswitch-fabric-manager-boot-registration-gate.jpg"
+  },
+  "nwchem-dft-quadrature-orientation-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/nwchem-dft-quadrature-orientation-qualification.jpg"
   },
   "nwchem-global-array-memory-rank-budget": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1663,6 +1699,10 @@
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/shell-idioms-that-corrupt-a-data-pipeline.jpg"
   },
+  "siesta-kpoint-sampling-coverage-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/siesta-kpoint-sampling-coverage-qualification.jpg"
+  },
   "siesta-mesh-cutoff-eggbox-force-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/siesta-mesh-cutoff-eggbox-force-qualification.jpg"
@@ -1738,6 +1778,10 @@
   "slurm-license-token-admission-reconciliation": {
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
     "src": "/assets/article-art/slurm-license-token-admission-reconciliation.jpg"
+  },
+  "slurm-memory-binding-local-rank-topology-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/slurm-memory-binding-local-rank-topology-qualification.jpg"
   },
   "slurm-node-local-scratch-staging-result-publication": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1870,6 +1914,10 @@
   "transformers-chat-token-contract-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/transformers-chat-token-contract-acceptance.jpg"
+  },
+  "trilinos-belos-multi-rhs-explicit-residual-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/trilinos-belos-multi-rhs-explicit-residual-qualification.jpg"
   },
   "trilinos-tpetra-halo-import-export-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",

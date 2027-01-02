@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. A wave-aware INT4 decode study tests mixed-length GPU batches. A single-GPU GGUF speculation study tests token parity and concurrent serving limits. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. A wave-aware INT4 decode study tests mixed-length GPU batches. A single-GPU GGUF speculation study tests token parity and concurrent serving limits. A decoder microbatch study finds that energy-ranking benefits depend on feasible baseline choices. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: River reports budgeted collectives and training goodput on 2,304 GB300 GPUs
     org: River AI
@@ -454,6 +454,53 @@
     - label: OLCF PyTorch on Frontier
       url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
+  - title: Microbatch energy study finds simple feasible training schedules hard to beat
+    org: Ulsan National Institute of Science and Technology
+    authors: Chiwoo Jeon
+    venue: arXiv:2612.46132
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.46132
+    domain: AI training efficiency and scheduling
+    kind: Paper
+    review: arXiv v2 preprint; peer review not established
+    strength: Author-reported paired, randomized and order-balanced single-device training measurements with failed allocations
+      retained; no multi-GPU, energy-to-accuracy or independent hardware reproduction.
+    basis: The study fixes an optimizer batch of 32 sequences while varying sequential microbatch size and activation checkpointing.
+      It compares energy-ranked feasible schedules against fixed and largest-feasible alternatives, evaluates transfer
+      across decoder shapes, and records cumulative GPU energy, elapsed time, tensor allocation and separate execution
+      traces.
+    platform: One RTX 3080 Laptop GPU with 8 GiB, 7 GiB PyTorch allocator ceiling, Windows WDDM, driver 555.97, PyTorch
+      2.5.1+cu121; BF16 autocast with FP32 parameters and fused AdamW. Nine decoder configurations from 25.7M to 164.8M
+      parameters.
+    baseline: Common fixed schedule, largest feasible microbatch without activation checkpointing, time ranking, and simple
+      fixed eight and fixed sixteen microbatch controls. All comparisons are within the tested device and fixed-work windows,
+      not equal accuracy or multi-GPU scaling.
+    report: On the 81.1M decoder, the new sweep's energy-ranked policy reportedly saved 32.03% against the common fixed
+      setting but only 1.11% against the largest feasible no-checkpoint schedule (round-mean 1.07%, paired interval -0.49
+      to 2.64%). Across six other shapes, the saving from increasing microbatch size one to eight was 31.02 percentage
+      points greater at 128 than at 512 tokens (paired 95% interval 28.09–33.96). A frozen rule tested on two further shapes
+      reportedly saved 8.54% versus fixed eight but spent 3.28% more energy than fixed sixteen; feasibility filtering excluded
+      some candidate schedules. In traces from the crossed and held-out panels, the selected matched-parameter pair showed 44–48% more
+      executed kernels in the deeper, narrower model; the follow-up collected additional unprofiled energy observations.
+    verified: The v1 submission is dated December 29 and v2 revision December 31 UTC. Section 3 describes synchronized
+      cumulative NVML device energy divided by scored targets; host energy is excluded and device-counter accuracy was
+      not independently calibrated. Sections 8–12 and Tables 8–10 report the controls, battery/thermal state confounds,
+      allocator-only limits, and finite numerical checks; actual experiment dates are not established. No energy-to-convergence,
+      other accelerator or multi-device measurements are established; direct CUPTI hardware-counter access was denied. No
+      Wirewalk replication.
+    interpretation: A simple largest-feasible schedule is a crucial acceptance comparator; a restricted feasible search
+      space can make an apparently transferable energy policy look better than it is. For cluster procurement, model shape,
+      sequence-length distribution, validated work, and the memory and power measurement boundary matter more than a universal
+      microbatch rule.
+    follow: Pin model, precision, optimizer update work and allocation scope; sweep feasible microbatch/checkpoint combinations
+      against fixed and largest-feasible controls on the target accelerators. Record allocation failures, thermal and clock
+      states, synchronized energy and independently gated numerical quality; then measure time and energy to target accuracy
+      across the intended distributed layout, including inter-device and host costs. Do not extrapolate this laptop result
+      to fleet energy savings.
+    sources:
+    - label: Full v2 preprint, experiment design and limitations
+      url: https://arxiv.org/pdf/2612.46132v2
   - title: GGUFlash tests token-identical speculation for quantized hybrid models
     org: PayPal
     authors: Chi Liu, Xin Chen, Yuchuan Weng and Srinivasan Manoharan
@@ -2232,7 +2279,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-02T10:41:28Z'
+  updated_at: '2027-01-02T11:30:49Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'

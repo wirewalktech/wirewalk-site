@@ -316,3 +316,5 @@ plateaus, the `osu_latency` small-message number, and the collective curves at
 the job sizes you actually run.
 
 Collect that record while the machine is healthy. During the next incident, compare the same node pairs and node sets before changing libraries or fabric settings.
+
+Related engineering method: [Qualify MPI neighborhood collective ordering before accepting halo exchange](/writing/mpi-neighborhood-collective-halo-order-qualification/).

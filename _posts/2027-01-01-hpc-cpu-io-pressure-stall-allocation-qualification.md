@@ -112,3 +112,5 @@ Use a private comparison table with workload outcome, phase duration, PSI fracti
 Before adopting the candidate, repeat with the representative concurrency and run length permitted by the test allocation. Report variability, failure cases, configuration scope and cost per accepted workload. No universal threshold is implied by the example values; the application owner must set the latency and correctness gate. Rollback is a return to the original job submission and scratch placement. The read-only observation itself needs no kernel or scheduler rollback.
 
 Related: [CPU frequency policy placement](/writing/hpc-cpufreq-policy-placement-qualification/), [checkpoint I/O isolation](/writing/cgroup-io-controller-checkpoint-isolation/) and [Slurm efficiency accounting traps](/writing/slurm-efficiency-accounting-traps/).
+
+Related engineering method: [Qualify per-thread Linux scheduling intervals before blaming HPC fabric stalls](/writing/linux-schedstat-thread-runqueue-interval-qualification/).

@@ -45,3 +45,5 @@ A new accelerator generation, compiler, kernel library or precision mode may alt
 For procurement, put all three gates in the acceptance schedule. For operations, rerun a scoped gate after a firmware, driver, kernel, compiler or preprocessing change; compare against the archived accepted configuration. Reserve the production rollout and the option to roll back until the relevant tests are complete.
 
 The point is not to make every computation deterministic. It is to make discrepancies interpretable. The accompanying [matched training-run audit](/writing/audit-training-acceptance-across-matched-runs/) includes a runnable, offline scorecard for the second gate, and the [PyTorch 2.16 reproducibility notes](https://docs.pytorch.org/docs/2.16/notes/randomness.html) explain why framework and platform changes require particular care.
+
+Related engineering method: [cuRAND offset and stream replay: qualify GPU ensemble sample ownership](/writing/curand-offset-stream-replay-qualification/).

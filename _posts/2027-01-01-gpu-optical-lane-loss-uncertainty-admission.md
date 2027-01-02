@@ -118,3 +118,5 @@ Then run the applicable FEC/error-counter and representative data-integrity and 
 Primary references: [NVIDIA MMA4Z00-NS400 SR4 rev 1.7, pp. 10, 14–15 and 27](https://docs.nvidia.com/mma4z00-ns400-400gb-s-single-port-osfp-400gb-s-multimode-sr4-50m-transceiver.pdf) and [ethtool 6.1](https://manpages.debian.org/bookworm/ethtool/ethtool.8.en.html), reviewed January 1, 2027.
 
 Read next: [GPU optics power-state admission](/writing/gpu-optics-module-power-state-admission/), [MPO lane certification](/writing/certify-mpo-fiber-lanes-before-gpu-fabric-activation/), [GPU optics and FEC qualification](/writing/qualify-gpu-fabric-optics-with-fec/).
+
+For design-time screening rather than paired measurements, use the [GPU fabric optical power envelope planning audit](/guides/optical-envelope-audit/) to account for bounded component loss, both receiver limits and missing lanes.

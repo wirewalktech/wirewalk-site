@@ -56,3 +56,5 @@ Use the [frontend maintenance acceptance worksheet](/assets/lab-tools/hpc-fronte
 ## Plan release dependencies
 
 The [offline acceptance release planner](/guides/acceptance-release-planner/) keeps staged checkout, evidence review and downstream workload release distinct. Download the Python script and synthetic register to identify failed, unrun or unreviewed prerequisites before handover.
+
+At design review, use the [GPU fabric optical power envelope planning audit](/guides/optical-envelope-audit/) to check both sides of a declared receive-power window before independent physical lane and workload qualification.

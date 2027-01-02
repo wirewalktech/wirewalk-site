@@ -50,6 +50,13 @@
     "architecture-procurement",
     "ai-inference"
   ],
+  "/writing/amber-cpptraj-radial-volume-normalization-qualification/": [
+    "applications",
+    "parallel-programming",
+    "storage",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/amber-cpptraj-rmsd-shard-reference-validation/": [
     "applications",
     "benchmarking"
@@ -254,6 +261,12 @@
     "storage",
     "security"
   ],
+  "/writing/ceph-crush-device-class-rack-placement-qualification/": [
+    "storage",
+    "reliability",
+    "architecture-procurement",
+    "benchmarking"
+  ],
   "/writing/ceph-erasure-coded-data-pool-acceptance/": [
     "storage",
     "reliability",
@@ -369,6 +382,12 @@
     "reliability",
     "software-environments"
   ],
+  "/writing/cuda-dynamic-shared-memory-optin-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "software-environments"
+  ],
   "/writing/cuda-event-timing-generation-qualification/": [
     "accelerators",
     "parallel-programming",
@@ -460,6 +479,18 @@
   "/writing/cupy-device-pool-memory-residency-testing/": [
     "applications",
     "accelerators"
+  ],
+  "/writing/curand-offset-stream-replay-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/cusolver-batched-cholesky-matrix-admission/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "architecture-procurement"
   ],
   "/writing/cusparse-spmv-preprocess-buffer-qualification/": [
     "accelerators",
@@ -1131,6 +1162,13 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/linux-schedstat-thread-runqueue-interval-qualification/": [
+    "os-kernel",
+    "observability",
+    "benchmarking",
+    "reliability",
+    "schedulers"
+  ],
   "/writing/linux-thp-mapping-residency-hpc-acceptance/": [
     "hardware",
     "os-kernel",
@@ -1276,6 +1314,12 @@
     "hardware",
     "parallel-programming"
   ],
+  "/writing/mpi-neighborhood-collective-halo-order-qualification/": [
+    "networking",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/mpi-partitioned-readiness-generation-qualification/": [
     "networking",
     "reliability",
@@ -1317,6 +1361,12 @@
   "/writing/nccl-async-completion-recovery-acceptance/": [
     "networking",
     "accelerators",
+    "parallel-programming",
+    "reliability"
+  ],
+  "/writing/nccl-communicator-split-rank-identity-qualification/": [
+    "accelerators",
+    "networking",
     "parallel-programming",
     "reliability"
   ],
@@ -1478,6 +1528,12 @@
     "reliability",
     "observability",
     "os-kernel"
+  ],
+  "/writing/nwchem-dft-quadrature-orientation-qualification/": [
+    "applications",
+    "benchmarking",
+    "parallel-programming",
+    "hardware"
   ],
   "/writing/nwchem-global-array-memory-rank-budget/": [
     "applications",
@@ -2177,6 +2233,12 @@
     "applications",
     "architecture-procurement"
   ],
+  "/writing/siesta-kpoint-sampling-coverage-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "hardware"
+  ],
   "/writing/siesta-mesh-cutoff-eggbox-force-qualification/": [
     "applications",
     "benchmarking",
@@ -2284,6 +2346,13 @@
     "economics",
     "applications",
     "architecture-procurement"
+  ],
+  "/writing/slurm-memory-binding-local-rank-topology-qualification/": [
+    "schedulers",
+    "os-kernel",
+    "hardware",
+    "benchmarking",
+    "parallel-programming"
   ],
   "/writing/slurm-node-local-scratch-staging-result-publication/": [
     "architecture-procurement",
@@ -2445,6 +2514,13 @@
     "ai-inference",
     "software-environments",
     "benchmarking"
+  ],
+  "/writing/trilinos-belos-multi-rhs-explicit-residual-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "hardware",
+    "reliability"
   ],
   "/writing/trilinos-tpetra-halo-import-export-qualification/": [
     "applications",

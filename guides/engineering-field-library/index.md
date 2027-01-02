@@ -33,6 +33,8 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[Find a crossed NCCL rail before blaming collective algorithms](/writing/nccl-physical-rail-identity-audit/).** An adapter named mlx5_0 is not necessarily rail zero on every host. Reconcile actual cable endpoints and isolated canary traffic.
 - **[Validate the pNFS data path for HPC and AI datasets](/writing/nfs-pnfs-data-path-validation-for-hpc/).** A layout can move data access away from the metadata service; multiple socket connections alone do not establish that it happened.
 - **[Qualify GPU fabric optics with FEC, not just link-up status](/writing/qualify-gpu-fabric-optics-with-fec/).** Distinguish a live link from a healthy link by recording optical and coding-layer evidence at both ends under controlled traffic.
+
+- **[GPU fabric optical power envelope planning audit](/guides/optical-envelope-audit/).** Screen both low and high average receive-power limits for planned passive lanes, preserving unresolved component loss evidence.
 - **[Validate RoCEv2 GID, VLAN and MTU selection before load testing](/writing/rocev2-gid-vlan-mtu-validation/).** Resolve the intended RDMA session identity first; a successful ping or healthy PFC counters cannot prove it selected the right interface.
 - **[Audit Storage Scale descriptor quorum against real failure domains](/writing/storage-scale-descriptor-quorum-failure-domains/).** Two data replicas do not automatically imply a mounted filesystem after a rack failure. Test the placement of the control-plane descriptor too.
 
@@ -105,3 +107,4 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[HPC cross-clock timing uncertainty audit](/guides/clock-interval-audit/).** Classify declared latency bounds without assuming that clocks agree or that an ambiguous observation passes.
 
 - **[HPC sharded latency bound audit](/guides/sharded-latency-bound-audit/).** Bound pooled observed-success quantiles and offered deadline success without interpolating heterogeneous histogram bins or discarding unresolved offers.
+

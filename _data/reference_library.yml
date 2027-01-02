@@ -332,3 +332,14 @@ resources:
   - benchmarking
   - observability
   - ai-inference
+- title: GPU fabric optical power envelope planning audit
+  url: /guides/optical-envelope-audit/
+  download: /assets/lab-tools/optical-envelope-audit.py
+  category: Fabric
+  type: Downloadable tool
+  description: Screen planned passive optical paths by directional lane, both receiver
+    power limits, guard bands and component loss uncertainty.
+  themes:
+  - networking
+  - hardware
+  - architecture-procurement

@@ -69,3 +69,5 @@ Repeat with the same model, alternate paired configurations, and compare the med
 Keep the original scheduler launch and configuration as the rollback. Promote the candidate per solver, input-size class and supported node type only after the result is equivalent within the agreed scientific tolerance and time-to-result improves reproducibly. Document the physical node topology and the memory headroom required. For another CPU generation, compiler, mesh or matrix family, repeat the test because optimal placement may change.
 
 See also [OpenMP thread placement](/writing/openmp-thread-placement-oversubscription-acceptance/), [Intel CPU profiling](/writing/intel-vtune-pcm-core-cache-memory-analysis/) and [AMD CPU profiling](/writing/amd-uprof-ibs-core-cache-numa-analysis/).
+
+Related engineering method: [Qualify Slurm memory binding against actual per-node CPU topology](/writing/slurm-memory-binding-local-rank-topology-qualification/).

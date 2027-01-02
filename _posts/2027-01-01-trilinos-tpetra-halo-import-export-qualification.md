@@ -179,3 +179,5 @@ The documented Tpetra Import/Export objects retain a communication plan so repea
 For related qualification, see [PETSc sparse matrix preallocation](/writing/petsc-mpiaij-preallocation-assembly-qualification/), [mpi4py collective correctness](/writing/mpi4py-rank-binding-reduction-validation/) and the [open scientific application collection](/applications/open-scientific-applications/).
 
 Related method: [deal.II distributed-vector ghost and assembly acceptance](/writing/dealii-distributed-vector-ghost-lifecycle/).
+
+Related engineering method: [Trilinos Belos: qualify every right-hand side with an explicit residual](/writing/trilinos-belos-multi-rhs-explicit-residual-qualification/).

@@ -126,3 +126,5 @@ Compare elapsed time and accepted frames per second at fixed input size across w
 Not all CPPTRAJ actions permit independent trajectory shards. History-dependent analyses, workflows comparing a frame to its predecessor, and stateful filters need boundary state or a different decomposition. This guide is limited to per-frame fixed-reference RMSD after a consistent coordinate preprocessing pipeline. A global scientific output review should verify index sets, duplicate/missing frames, numeric errors and the physical rationale for the atom mask. Reject acceleration if reassembled output fails those checks, even if the reported throughput is excellent.
 
 For related molecular qualification methods, read [OpenMM force and precision acceptance](/writing/openmm-platform-precision-force-qualification/), [LAMMPS neighbor-list qualification](/writing/lammps-neighbor-list-skin-rebuild-qualification/) and the [open scientific application collection](/applications/open-scientific-applications/).
+
+Related engineering method: [Amber CPPTRAJ: qualify volume-normalized RDFs before merging trajectory shards](/writing/amber-cpptraj-radial-volume-normalization-qualification/).

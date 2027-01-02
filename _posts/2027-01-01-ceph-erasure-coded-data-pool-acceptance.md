@@ -64,3 +64,5 @@ Recovery testing belongs to a separately approved maintenance window on a dispos
 If the candidate cannot meet the same service target, leave the existing replicated pool as the rollback target and stop admitting new work into the candidate. Any migration needs an independent verified copy, an explicit cutover and retained rollback path; it is not an in-place erasure-profile conversion. Choose protection by total useful capacity **at a measured service target**, not by a shard ratio.
 
 Related: [storage engine latency curves](/writing/storage-engine-latency-curves/), [parallel storage with IOR and mdtest](/writing/ior-mdtest-parallel-storage/) and [checkpoint publication and restart tails](/writing/compare-checkpoint-tails-under-mixed-load/).
+
+Related engineering method: [Qualify Ceph CRUSH device-class placement against rack failure domains](/writing/ceph-crush-device-class-rack-placement-qualification/).
