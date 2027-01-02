@@ -69,3 +69,5 @@ A design review should request the path inventory and a distribution matrix acro
 [More in the HPC engineering field library](/guides/engineering-field-library/#fabric-storage).
 
 Related engineering method: [Qualify LACP member loss against HPC storage service requirements](/writing/hpc-lacp-storage-service-admission/).
+
+Related planning tool: [HPC fabric route capacity audit](/guides/fabric-route-capacity-audit/) checks a declared traffic matrix and explicit path assignments without asserting that a real hash distribution follows them.

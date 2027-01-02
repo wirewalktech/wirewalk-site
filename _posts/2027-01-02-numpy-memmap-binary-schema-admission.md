@@ -123,3 +123,5 @@ After the correctness gate, evaluate bounded read-only tile sizes, data placemen
 - [NumPy reduction accumulator layout and accuracy](/writing/numpy-reduction-accumulator-layout-accuracy/) — numerical traversal validation.
 - [H5py chunk-window amplification and cache qualification](/writing/h5py-chunk-window-amplification-cache-qualification/) — structured chunked datasets and I/O working sets.
 - [HPC Applications](/applications/) and [Reference Library](/library/).
+
+Related engineering method: [NumPy packed masks: preserve bit ownership across shard boundaries](/writing/numpy-packbits-mask-shard-qualification/).

@@ -280,3 +280,13 @@ resources:
   - benchmarking
   - reliability
   - architecture-procurement
+- title: HPC fabric route capacity audit
+  url: /guides/fabric-route-capacity-audit/
+  download: /assets/lab-tools/fabric-route-capacity-audit.py
+  category: Fabric
+  type: Downloadable tool
+  description: Audit explicit directed link paths and simultaneous workload demands against reviewed budgets in normal and degraded fabric states.
+  themes:
+  - networking
+  - reliability
+  - architecture-procurement

@@ -287,6 +287,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-gdb-compute-sanitizer-correctness.jpg"
   },
+  "cuda-graph-executable-update-fallback-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-graph-executable-update-fallback-qualification.jpg"
+  },
   "cuda-ipc-export-generation-ownership-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-ipc-export-generation-ownership-acceptance.jpg"
@@ -298,6 +302,10 @@
   "cuda-mps-shared-gpu-admission-evidence": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-mps-shared-gpu-admission-evidence.jpg"
+  },
+  "cuda-persisting-l2-window-concurrency-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-persisting-l2-window-concurrency-qualification.jpg"
   },
   "cuda-stream-ordered-memory-pool-lifetime-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
@@ -475,6 +483,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/h5py-mpi-collective-metadata-validation.jpg"
   },
+  "hip-host-memory-coherence-release-scope-qualification": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/hip-host-memory-coherence-release-scope-qualification.jpg"
+  },
   "hpc-block-queue-checkpoint-tail-qualification": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-block-queue-checkpoint-tail-qualification.jpg"
@@ -499,6 +511,10 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-inotify-reconciliation-qualification.jpg"
   },
+  "hpc-checkpoint-mapped-writeback-qualification": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-checkpoint-mapped-writeback-qualification.jpg"
+  },
   "hpc-checkpoint-noreplace-publication-race": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-noreplace-publication-race.jpg"
@@ -510,6 +526,10 @@
   "hpc-checkpoint-reflink-cow-capacity-qualification": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-reflink-cow-capacity-qualification.jpg"
+  },
+  "hpc-checkpoint-rooted-path-resolution-qualification": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-checkpoint-rooted-path-resolution-qualification.jpg"
   },
   "hpc-copy-file-range-short-transfer-admission": {
     "alt": "Illustration of three linked flash storage servers.",
@@ -575,9 +595,17 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-task-limit-launch-headroom-acceptance.jpg"
   },
+  "hpc-tcp-checkpoint-frame-integrity-admission": {
+    "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
+    "src": "/assets/article-art/hpc-tcp-checkpoint-frame-integrity-admission.jpg"
+  },
   "hpc-tcp-storage-receive-queue-backpressure": {
     "alt": "Illustration of three linked flash storage servers.",
     "src": "/assets/article-art/hpc-tcp-storage-receive-queue-backpressure.jpg"
+  },
+  "hpc-worker-pidfd-completion-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/hpc-worker-pidfd-completion-qualification.jpg"
   },
   "hpcg-benchmarking": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
@@ -902,6 +930,10 @@
   "numpy-memmap-binary-schema-admission": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numpy-memmap-binary-schema-admission.jpg"
+  },
+  "numpy-packbits-mask-shard-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/numpy-packbits-mask-shard-qualification.jpg"
   },
   "numpy-pseudospectral-quadratic-dealiasing-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1367,6 +1399,10 @@
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/scikit-learn-randomized-svd-range-residual-qualification.jpg"
   },
+  "scipy-capped-distance-transform-halo-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-capped-distance-transform-halo-qualification.jpg"
+  },
   "scipy-connected-components-slab-stitching": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-connected-components-slab-stitching.jpg"
@@ -1410,6 +1446,14 @@
   "scipy-paired-bootstrap-resampling-admission": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-paired-bootstrap-resampling-admission.jpg"
+  },
+  "scipy-polyphase-resampling-shard-phase-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-polyphase-resampling-shard-phase-qualification.jpg"
+  },
+  "scipy-quaternion-shard-orientation-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/scipy-quaternion-shard-orientation-qualification.jpg"
   },
   "scipy-rectilinear-interpolation-block-validation": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1598,6 +1642,10 @@
   "sympy-scaled-parameter-jacobian-qualification": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/sympy-scaled-parameter-jacobian-qualification.jpg"
+  },
+  "tensorrt-data-dependent-output-capacity-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/tensorrt-data-dependent-output-capacity-qualification.jpg"
   },
   "tensorrt-dynamic-optimization-profile-boundaries": {
     "alt": "Illustration of a processor connected to banks of supporting components.",

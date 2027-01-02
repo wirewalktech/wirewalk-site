@@ -126,3 +126,5 @@ Measure accepted runs using the scientific result ledger, with one selected and 
 If a candidate collector assigns a result to the wrong cluster, record or epoch, freeze its acceptance output, withdraw the candidate collector and restore the last approved read-only query and join policy. Preserve previously approved decisions and investigate whether any depended on ambiguous IDs. This is data-analysis rollback, not an instruction to reset Slurm accounting or resubmit jobs. A verified result count and reconciled attempts give the architects a defensible throughput denominator; hardware purchase decisions should not turn on the shortest duration from an unrelated job.
 
 Related guides: [Slurm efficiency accounting traps](/writing/slurm-efficiency-accounting-traps/), [Slurm checkpoint signals and requeue contract](/writing/slurm-checkpoint-signals-requeue-contract/), and [Slurm heterogeneous job component placement](/writing/slurm-heterogeneous-job-component-placement/).
+
+Related engineering method: [Qualify Linux worker completion identity in HPC result collectors](/writing/hpc-worker-pidfd-completion-qualification/).

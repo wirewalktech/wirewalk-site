@@ -132,3 +132,5 @@ Do not change socket buffers, kernel TCP settings or queue policy to conceal an 
 Primary references: [ss(8)](https://manpages.debian.org/trixie/iproute2/ss.8.en.html), [tcp(7)](https://manpages.debian.org/trixie/manpages/tcp.7.en.html), [socket(7)](https://manpages.debian.org/trixie/manpages/socket.7.en.html), and [netstat(8)](https://manpages.debian.org/trixie/net-tools/netstat.8.en.html); reviewed January 1, 2027.
 
 Read next: [NFS nconnect workload validation](/writing/nfs-nconnect-workload-validation/), [HPC LACP storage service admission](/writing/hpc-lacp-storage-service-admission/), [when storage is actually the fabric](/writing/when-storage-is-actually-the-fabric/).
+
+Related engineering method: [Validate TCP checkpoint frame boundaries before crediting delivered work](/writing/hpc-tcp-checkpoint-frame-integrity-admission/).

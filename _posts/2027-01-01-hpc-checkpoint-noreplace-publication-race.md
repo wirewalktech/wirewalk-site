@@ -166,3 +166,5 @@ Read next: [node-local scratch staging and result publication](/writing/slurm-no
 Related engineering method: [Reconcile checkpoint discovery after missed filesystem notifications](/writing/hpc-checkpoint-inotify-reconciliation-qualification/).
 
 Related engineering method: [Qualify atomic checkpoint manifest exchange and reader generations](/writing/hpc-checkpoint-atomic-exchange-generation-qualification/).
+
+Related engineering method: [Qualify rooted checkpoint shard resolution before accepting a manifest](/writing/hpc-checkpoint-rooted-path-resolution-qualification/).

@@ -120,3 +120,5 @@ After a code or layout change, check correctness and measure the uninstrumented 
 For distributed workloads, repeat the communication path and examine whether a faster local kernel changes collective waiting or transfer overlap. A single-device result does not establish an improvement for the whole job.
 
 Save the reproducer, tool versions, device architecture, report configuration, proposed cause and final application outcome. For the CPU side of a heterogeneous pipeline, see [AMD uProf and IBS analysis](/writing/amd-uprof-ibs-core-cache-numa-analysis/). A useful hardware report explains where the application spends time and which controlled change improved its work.
+
+Related engineering method: [Qualify HIP host-memory coherence and completion scope](/writing/hip-host-memory-coherence-release-scope-qualification/).

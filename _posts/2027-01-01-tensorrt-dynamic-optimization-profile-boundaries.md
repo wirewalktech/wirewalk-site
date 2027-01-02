@@ -99,3 +99,5 @@ Compare one broad profile against narrower candidates, with their routing, conte
 Rollback restores the incumbent graph, engine artifact and router/profile manifest as a matched bundle. Verify that old and new bundles remain uniquely named and independently loadable before rollout, and retain smoke inputs for both. Test replacement in staging without changing the production engine.
 
 Related methods: [Triton dynamic batching and shape acceptance](/writing/triton-dynamic-batching-shape-contract/) addresses request coalescing separately; [model version rollout](/writing/triton-model-version-rollout-acceptance/) covers version identity; [workflow-level inference benchmarking](/writing/benchmark-the-workflow-before-picking-an-inference-engine/) establishes the broader workload selection contract.
+
+Related engineering method: [Qualify TensorRT data-dependent output capacity and actual shape](/writing/tensorrt-data-dependent-output-capacity-qualification/).

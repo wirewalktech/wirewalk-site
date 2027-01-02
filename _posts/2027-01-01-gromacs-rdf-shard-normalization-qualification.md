@@ -123,3 +123,5 @@ Promote only when the accepted curve agrees with the whole-file baseline, frame 
 - [Amber CPPTRAJ fixed RMSD reference](/writing/amber-cpptraj-rmsd-shard-reference-validation/) illustrates a distinct trajectory-shard reference contract.
 - [SciPy periodic-neighbor qualification](/writing/scipy-kdtree-periodic-neighbor-search-qualification/) covers periodic geometry in scientific analysis.
 - [HPC Applications](/applications/) and [Reference Library](/library/) organize reproducibility and performance guides.
+
+Related engineering method: [SciPy quaternion trajectories: reconcile sign continuity between shards](/writing/scipy-quaternion-shard-orientation-qualification/).

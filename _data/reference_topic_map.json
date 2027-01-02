@@ -364,6 +364,13 @@
     "accelerators",
     "os-kernel"
   ],
+  "/writing/cuda-graph-executable-update-fallback-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "ai-inference",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cuda-ipc-export-generation-ownership-acceptance/": [
     "accelerators",
     "parallel-programming",
@@ -383,6 +390,13 @@
     "schedulers",
     "benchmarking",
     "parallel-programming"
+  ],
+  "/writing/cuda-persisting-l2-window-concurrency-qualification/": [
+    "accelerators",
+    "hardware",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/": [
     "accelerators",
@@ -589,6 +603,13 @@
     "benchmarking",
     "storage"
   ],
+  "/writing/hip-host-memory-coherence-release-scope-qualification/": [
+    "accelerators",
+    "hardware",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/hpc-block-queue-checkpoint-tail-qualification/": [
     "storage",
     "reliability",
@@ -630,6 +651,12 @@
     "reliability",
     "observability"
   ],
+  "/writing/hpc-checkpoint-mapped-writeback-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-checkpoint-noreplace-publication-race/": [
     "storage",
     "os-kernel",
@@ -649,6 +676,12 @@
     "reliability",
     "benchmarking",
     "economics"
+  ],
+  "/writing/hpc-checkpoint-rooted-path-resolution-qualification/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
   ],
   "/writing/hpc-copy-file-range-short-transfer-admission/": [
     "storage",
@@ -754,6 +787,12 @@
     "parallel-programming",
     "reliability"
   ],
+  "/writing/hpc-tcp-checkpoint-frame-integrity-admission/": [
+    "networking",
+    "storage",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-tcp-storage-receive-queue-backpressure/": [
     "networking",
     "storage",
@@ -761,6 +800,12 @@
     "observability",
     "reliability",
     "benchmarking"
+  ],
+  "/writing/hpc-worker-pidfd-completion-qualification/": [
+    "schedulers",
+    "os-kernel",
+    "reliability",
+    "observability"
   ],
   "/writing/hpcg-benchmarking/": [
     "benchmarking",
@@ -1143,6 +1188,12 @@
   "/writing/numpy-memmap-binary-schema-admission/": [
     "applications",
     "storage",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/numpy-packbits-mask-shard-qualification/": [
+    "applications",
+    "parallel-programming",
     "benchmarking",
     "reliability"
   ],
@@ -1736,6 +1787,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/scipy-capped-distance-transform-halo-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scipy-connected-components-slab-stitching/": [
     "applications",
     "parallel-programming",
@@ -1794,6 +1851,18 @@
     "reliability"
   ],
   "/writing/scipy-paired-bootstrap-resampling-admission/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/scipy-polyphase-resampling-shard-phase-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/scipy-quaternion-shard-orientation-qualification/": [
     "applications",
     "parallel-programming",
     "benchmarking",
@@ -2031,6 +2100,13 @@
   "/writing/sympy-scaled-parameter-jacobian-qualification/": [
     "applications",
     "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/tensorrt-data-dependent-output-capacity-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "software-environments",
     "benchmarking",
     "reliability"
   ],

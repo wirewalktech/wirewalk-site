@@ -105,3 +105,5 @@ Promote only configurations that pass the oracle, full-length, seam/tail and sci
 - [SciPy Gaussian filtering with slab halos](/writing/scipy-gaussian-filter-halo-slab-qualification/) covers finite spatial neighborhoods rather than linear output contributions.
 - [SciPy FFT worker and spectral batch validation](/writing/scipy-fft-worker-spectral-batch-validation/) provides a complementary execution-sizing workflow.
 - [HPC Applications](/applications/) and the [Reference Library](/library/) organize the scientific workflow guides.
+
+Related engineering method: [SciPy polyphase resampling: preserve the output lattice across shards](/writing/scipy-polyphase-resampling-shard-phase-qualification/).

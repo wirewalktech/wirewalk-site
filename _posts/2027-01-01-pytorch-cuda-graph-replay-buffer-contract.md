@@ -118,3 +118,5 @@ Set the pass conditions before measurement: no stale inputs, preserved output ow
 Related Wirewalk guidance: [PyTorch GPU allocator OOM forensics](/writing/pytorch-gpu-allocator-oom-forensics/), [vLLM chunked-prefill token-budget qualification](/writing/vllm-chunked-prefill-token-budget-qualification/) and [inference goodput by service class](/writing/audit-inference-goodput-by-service-class/).
 
 Related engineering method: [Qualify torch.compile shape guards and bucketed request admission](/writing/pytorch-compile-shape-guard-bucket-admission/).
+
+Related engineering method: [Qualify CUDA executable graph updates and fallback generations](/writing/cuda-graph-executable-update-fallback-qualification/).

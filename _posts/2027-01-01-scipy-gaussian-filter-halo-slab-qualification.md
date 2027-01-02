@@ -105,3 +105,5 @@ This decomposition is complementary to the [SciPy block interpolation acceptance
 - [SciPy 1.17.0: gaussian_filter](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.ndimage.gaussian_filter.html) — radius, boundary modes, per-axis settings and intermediate dtype. Accessed January 1, 2027.
 
 Related engineering method: [SciPy connected components: qualify labels across volume slabs](/writing/scipy-connected-components-slab-stitching/).
+
+Related engineering method: [SciPy distance transforms: prove a physical-radius halo before tiling](/writing/scipy-capped-distance-transform-halo-qualification/).

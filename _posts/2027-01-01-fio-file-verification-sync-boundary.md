@@ -70,3 +70,5 @@ Fail the candidate if it reports an unexpected size, I/O error, integrity error,
 Related: [IOR and mdtest](/writing/ior-mdtest-parallel-storage/), [checkpoint restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/), and [matched checkpoint tails](/writing/compare-checkpoint-tails-under-mixed-load/).
 
 Related engineering method: [Qualify direct-I/O alignment on HPC checkpoint files before benchmarking](/writing/hpc-direct-io-alignment-admission/).
+
+Related engineering method: [Qualify shared and private mapped writes before accepting checkpoint shards](/writing/hpc-checkpoint-mapped-writeback-qualification/).

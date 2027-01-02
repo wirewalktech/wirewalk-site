@@ -1,0 +1,23 @@
+{
+  "revision": "synthetic-v1",
+  "links": [
+    {"id":"a-s1","src":"a","dst":"s1","budget_mbps":160000},
+    {"id":"s1-b","src":"s1","dst":"b","budget_mbps":160000},
+    {"id":"a-s2","src":"a","dst":"s2","budget_mbps":160000},
+    {"id":"s2-b","src":"s2","dst":"b","budget_mbps":160000}
+  ],
+  "demands": [
+    {"id":"training","src":"a","dst":"b","required_mbps":130000},
+    {"id":"checkpoint","src":"a","dst":"b","required_mbps":70000}
+  ],
+  "scenarios": [
+    {"id":"normal","unavailable":[],"paths":[
+      {"demand":"training","mbps":130000,"links":["a-s1","s1-b"]},
+      {"demand":"checkpoint","mbps":70000,"links":["a-s2","s2-b"]}
+    ]},
+    {"id":"spine1-out","unavailable":["a-s1","s1-b"],"paths":[
+      {"demand":"training","mbps":130000,"links":["a-s2","s2-b"]},
+      {"demand":"checkpoint","mbps":70000,"links":["a-s2","s2-b"]}
+    ]}
+  ]
+}
