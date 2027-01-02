@@ -67,3 +67,5 @@ Set acceptance against agreed workload-level completion, per-uplink utilization 
 A design review should request the path inventory and a distribution matrix across workload sizes, placements and route states, alongside NCCL or MPI job timing. This complements [multi-rail MPI](/writing/mpi-multirail-multileg/) and [collective benchmark validation](/writing/nccl-tests-collective-bandwidth/). It does not replace them with a theoretical occupancy calculation.
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#fabric-storage).
+
+Related engineering method: [Qualify LACP member loss against HPC storage service requirements](/writing/hpc-lacp-storage-service-admission/).

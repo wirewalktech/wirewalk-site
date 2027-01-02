@@ -181,3 +181,5 @@ If reducing communication appears to improve speed but changes ownership-invaria
 - [Trilinos Tpetra halo import/export qualification](/writing/trilinos-tpetra-halo-import-export-qualification/) describes a distinct distributed linear algebra interface.
 - [PETSc MPIAIJ preallocation and assembly qualification](/writing/petsc-mpiaij-preallocation-assembly-qualification/) covers sparse assembly acceptance.
 - [deal.II 9.6.0 distributed vector API](https://dealii.org/9.6.0/doxygen/deal.II/classLinearAlgebra_1_1distributed_1_1Vector.html); [deal.II build macros and CMake usage](https://dealii.org/9.4.0/users/cmake_user.html) (macro guidance from an older version; the native build pins 9.6.0 and still requires compilation).
+
+Related engineering method: [AMReX: qualify composite conservation when refined grids move](/writing/amrex-regrid-composite-conservation-qualification/).

@@ -72,6 +72,12 @@
     "hardware",
     "os-kernel"
   ],
+  "/writing/amrex-regrid-composite-conservation-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/ansys-cfx-partition-overlap-scalability/": [
     "applications",
     "observability",
@@ -344,6 +350,14 @@
     "benchmarking",
     "parallel-programming"
   ],
+  "/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/": [
+    "accelerators",
+    "software-environments",
+    "ai-training",
+    "ai-inference",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/cumulus-pfc-watchdog-containment-acceptance/": [
     "networking",
     "accelerators",
@@ -567,6 +581,19 @@
     "os-kernel",
     "benchmarking"
   ],
+  "/writing/hpc-direct-io-alignment-admission/": [
+    "storage",
+    "os-kernel",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/hpc-lacp-storage-service-admission/": [
+    "networking",
+    "storage",
+    "reliability",
+    "benchmarking",
+    "architecture-procurement"
+  ],
   "/writing/hpc-machine-id-clone-admission/": [
     "provisioning",
     "os-kernel",
@@ -598,6 +625,13 @@
     "observability",
     "reliability",
     "schedulers"
+  ],
+  "/writing/hpc-sparse-checkpoint-copy-capacity-acceptance/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking",
+    "economics"
   ],
   "/writing/hpc-task-limit-launch-headroom-acceptance/": [
     "schedulers",
@@ -930,6 +964,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/numpy-pseudospectral-quadratic-dealiasing-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/numpy-reduction-accumulator-layout-accuracy/": [
     "applications",
     "benchmarking"
@@ -1210,9 +1250,25 @@
     "ai-training",
     "observability"
   ],
+  "/writing/pytorch-pinned-transfer-ring-generation-acceptance/": [
+    "accelerators",
+    "ai-training",
+    "ai-inference",
+    "software-environments",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/pytorch-reshard-checkpoint-portability/": [
     "accelerators",
     "ai-training",
+    "reliability"
+  ],
+  "/writing/pytorch-sdpa-rectangular-mask-backend-qualification/": [
+    "ai-inference",
+    "ai-training",
+    "accelerators",
+    "software-environments",
+    "benchmarking",
     "reliability"
   ],
   "/writing/qualify-cdu-branch-cooling-capacity/": [
@@ -1346,6 +1402,12 @@
     "networking",
     "accelerators"
   ],
+  "/writing/roce-dcb-priority-classification-admission/": [
+    "networking",
+    "observability",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/rocev2-gid-vlan-mtu-validation/": [
     "networking",
     "accelerators"
@@ -1379,6 +1441,12 @@
     "ai-training",
     "benchmarking"
   ],
+  "/writing/scipy-connected-components-slab-stitching/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scipy-eigsh-shift-invert-eigenspace-acceptance/": [
     "applications",
     "parallel-programming",
@@ -1399,6 +1467,12 @@
   "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
     "applications",
     "hardware"
+  ],
+  "/writing/scipy-overlap-add-convolution-shard-seams/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/scipy-rectilinear-interpolation-block-validation/": [
     "applications",
@@ -1681,6 +1755,13 @@
     "accelerators",
     "schedulers",
     "benchmarking"
+  ],
+  "/writing/vllm-ngram-speculation-acceptance-by-workload/": [
+    "ai-inference",
+    "accelerators",
+    "benchmarking",
+    "reliability",
+    "economics"
   ],
   "/writing/vllm-prefix-cache-residency-acceptance/": [
     "benchmarking",

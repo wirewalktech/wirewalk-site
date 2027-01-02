@@ -83,3 +83,5 @@ Run the screen at increasing, predeclared offered rates using a fixed resource b
 Keep the incumbent serving configuration and tested routing policy available. If a staging candidate fails a class gate, stop promotion, inspect client waits and server metrics together, and isolate scheduling, cache pressure, replica utilization or fabric transfer effects in the next controlled run. An authorized operator should restore the approved staging settings after the experiment. No production configuration change is required by the offline audit.
 
 **Evidence boundary:** vLLM documentation and the DistServe conference publication establish metric definitions and motivation. The local checker and fixtures establish only the reproducibility of this accounting method. The selection and capacity decisions still depend on authorized accelerator-cluster measurement.
+
+Related engineering method: [Qualify PyTorch attention backends with rectangular causal masks](/writing/pytorch-sdpa-rectangular-mask-backend-qualification/).

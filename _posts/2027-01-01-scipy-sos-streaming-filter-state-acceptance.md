@@ -80,3 +80,5 @@ Compare several storage-aligned and nonaligned time block lengths under a fixed 
 Only then raise the number of independent channel groups or increase the number of nodes processing distinct records. Accept the new geometry when the filtered sample count, validity masks, scientific response, time-domain seam error and replay condition pass, and measured valid samples per allocated hour improve. Keep the previously qualified block length, output namespace and filtering settings for rollback.
 
 For storage layout and follow-on work see [Dask array chunk overhead](/writing/dask-array-chunk-task-overhead-hpc/), [h5py MPI metadata correctness](/writing/h5py-mpi-collective-metadata-validation/) and [SciPy FFT worker spectral validation](/writing/scipy-fft-worker-spectral-batch-validation/).
+
+Related engineering method: [SciPy overlap-add convolution: qualify finite-signal shard seams](/writing/scipy-overlap-add-convolution-shard-seams/).

@@ -82,3 +82,5 @@ Record samples or useful tokens per second, step-time distribution, batch wait p
 Compare wall-clock time for the same samples and training semantics after each change. A higher GPU busy percentage is encouraging only if the training work finishes sooner.
 
 Continue with [GPU utilization and model FLOPs utilization](/writing/reading-gpu-utilization-mfu-honestly/), [IOR and mdtest storage benchmarking](/writing/ior-mdtest-parallel-storage/), and [Slurm efficiency accounting](/writing/slurm-efficiency-accounting-traps/).
+
+Related engineering method: [Prove pinned-memory transfer rings do not recycle in-flight GPU data](/writing/pytorch-pinned-transfer-ring-generation-acceptance/).

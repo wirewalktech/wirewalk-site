@@ -71,3 +71,5 @@ Save the current configuration and the exact test. Choose one change justified b
 Repeat the baseline and stressed cases, including the neighboring workload. A successful change improves the intended behavior without creating a new failure at lower load or on another traffic class. Restore the previous state if evidence is inconclusive.
 
 Keep the test report small enough to use during an incident: path diagram, mapping table, software versions, offered load, interval deltas and application outcome. For the broader architectural comparison, see [InfiniBand and Spectrum-X for MPI](/writing/mpi-infiniband-vs-spectrumx/). The architecture explains available mechanisms; this experiment establishes what one deployed fabric actually did.
+
+Related engineering method: [Qualify the DCB priority chain before admitting RoCE workloads](/writing/roce-dcb-priority-classification-admission/).

@@ -68,3 +68,5 @@ Change one variable at a time. For the real acceptance run, choose file counts a
 Fail the candidate if it reports an unexpected size, I/O error, integrity error, timeout or a missed application service objective. Keep raw reports even if the run fails. Use the original supported client configuration as the rollback path; no production settings need change for this fixture. Remove only the disposable directory through the staging owner's approved cleanup after retaining reports. A verified regular file is useful evidence, but checkpoint acceptance still requires that the actual application reads the intended generation and resumes with valid state.
 
 Related: [IOR and mdtest](/writing/ior-mdtest-parallel-storage/), [checkpoint restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/), and [matched checkpoint tails](/writing/compare-checkpoint-tails-under-mixed-load/).
+
+Related engineering method: [Qualify direct-I/O alignment on HPC checkpoint files before benchmarking](/writing/hpc-direct-io-alignment-admission/).

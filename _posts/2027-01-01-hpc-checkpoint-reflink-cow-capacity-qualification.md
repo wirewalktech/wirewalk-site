@@ -149,3 +149,5 @@ Adopt the optimization only when the explicit clone succeeds on the target confi
 Primary references: [Linux man-pages 6.03 FICLONE/FICLONERANGE](https://manpages.debian.org/bookworm/manpages-dev/ioctl_ficlonerange.2.en.html), [GNU coreutils 9.1 cp](https://manpages.debian.org/bookworm/coreutils/cp.1.en.html). Checked January 1, 2027.
 
 Read next: [Slurm node-local scratch staging and result publication](/writing/slurm-node-local-scratch-staging-result-publication/), [Distributed AI checkpoint storage and restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/), [Compare checkpoint tails under mixed load](/writing/compare-checkpoint-tails-under-mixed-load/).
+
+Related engineering method: [Qualify sparse HPC checkpoint migration by logical integrity and allocation](/writing/hpc-sparse-checkpoint-copy-capacity-acceptance/).

@@ -82,3 +82,5 @@ A single successful short run is not enough for a long-lived service. Include lo
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
 
 Related engineering method: [Accept PyTorch CUDA Graph replay only with stable buffer ownership](/writing/pytorch-cuda-graph-replay-buffer-contract/).
+
+Related engineering method: [Accept CUDA stream-ordered memory pools only after proving every buffer lifetime](/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/).
