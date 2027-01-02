@@ -116,3 +116,5 @@ Accept the failure path only if no incomplete step is published, the incident re
 - [Physical rail identity for NCCL](/writing/nccl-physical-rail-identity-audit/).
 - [Distributed AI checkpoint restart testing](/writing/distributed-ai-checkpoint-storage-restart-testing/).
 - [Infrastructure guides](/infrastructure/).
+
+Related engineering method: [Qualify launch ordering across multiple NCCL communicators](/writing/nccl-multiple-communicator-launch-order-qualification/).

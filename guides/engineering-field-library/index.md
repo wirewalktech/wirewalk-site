@@ -91,3 +91,5 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 
 [All articles](/writing/) · [Problem-based guides](/guides/) · [Wirewalk Signal](/signal/)
 
+
+- **[HPC checkpoint retention dependency audit](/guides/checkpoint-retention-dependency-audit/).** Audit shared restore dependencies and retirement conflicts using a bounded offline graph; no deletion or storage access.

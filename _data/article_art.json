@@ -283,6 +283,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-gdb-compute-sanitizer-correctness.jpg"
   },
+  "cuda-ipc-export-generation-ownership-acceptance": {
+    "alt": "Illustration of a processor connected to banks of supporting components.",
+    "src": "/assets/article-art/cuda-ipc-export-generation-ownership-acceptance.jpg"
+  },
   "cuda-managed-prefetch-phase-handoff-admission": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/cuda-managed-prefetch-phase-handoff-admission.jpg"
@@ -499,6 +503,10 @@
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/hpc-checkpoint-reflink-cow-capacity-qualification.jpg"
   },
+  "hpc-copy-file-range-short-transfer-admission": {
+    "alt": "Illustration of three linked flash storage servers.",
+    "src": "/assets/article-art/hpc-copy-file-range-short-transfer-admission.jpg"
+  },
   "hpc-cpu-io-pressure-stall-allocation-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/hpc-cpu-io-pressure-stall-allocation-qualification.jpg"
@@ -683,6 +691,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/linux-kernel-module-signature-image-admission.jpg"
   },
+  "linux-numa-relative-static-memory-policy-qualification": {
+    "alt": "Illustration of a row of server systems with status indicators.",
+    "src": "/assets/article-art/linux-numa-relative-static-memory-policy-qualification.jpg"
+  },
   "linux-thp-mapping-residency-hpc-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/linux-thp-mapping-residency-hpc-acceptance.jpg"
@@ -795,6 +807,10 @@
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/mpi-multirail-multileg.jpg"
   },
+  "mpi-partitioned-readiness-generation-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/mpi-partitioned-readiness-generation-qualification.jpg"
+  },
   "mpi-troubleshooting-playbook": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/mpi-troubleshooting-playbook.jpg"
@@ -818,6 +834,10 @@
   "nccl-async-completion-recovery-acceptance": {
     "alt": "Illustration of a recovery path bypassing an interrupted stage in a workflow.",
     "src": "/assets/article-art/nccl-async-completion-recovery-acceptance.jpg"
+  },
+  "nccl-multiple-communicator-launch-order-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/nccl-multiple-communicator-launch-order-qualification.jpg"
   },
   "nccl-physical-rail-identity-audit": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
@@ -854,6 +874,10 @@
   "numba-prange-race-correctness-thread-scaling": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/numba-prange-race-correctness-thread-scaling.jpg"
+  },
+  "numpy-einsum-contraction-path-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/numpy-einsum-contraction-path-qualification.jpg"
   },
   "numpy-lstsq-rank-physical-observable-acceptance": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1191,6 +1215,10 @@
     "alt": "Illustration of a processor connected to banks of supporting components.",
     "src": "/assets/article-art/ray-placement-group-bundle-qualification.jpg"
   },
+  "rdma-cm-connection-event-ownership-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/rdma-cm-connection-event-ownership-qualification.jpg"
+  },
   "rdma-cq-notification-rearm-drain-acceptance": {
     "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
     "src": "/assets/article-art/rdma-cq-notification-rearm-drain-acceptance.jpg"
@@ -1295,6 +1323,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scikit-learn-incremental-standardization-weighted-validation.jpg"
   },
+  "scikit-learn-kmeans-weighted-objective-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/scikit-learn-kmeans-weighted-objective-qualification.jpg"
+  },
   "scikit-learn-randomized-svd-range-residual-qualification": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/scikit-learn-randomized-svd-range-residual-qualification.jpg"
@@ -1319,6 +1351,10 @@
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/scipy-kdtree-periodic-neighbor-search-qualification.jpg"
   },
+  "scipy-logsumexp-distributed-likelihood-qualification": {
+    "alt": "Abstract benchmark illustration with bars and a measurement trace.",
+    "src": "/assets/article-art/scipy-logsumexp-distributed-likelihood-qualification.jpg"
+  },
   "scipy-lsqr-regularization-scaled-variable-qualification": {
     "alt": "Abstract benchmark illustration with bars and a measurement trace.",
     "src": "/assets/article-art/scipy-lsqr-regularization-scaled-variable-qualification.jpg"
@@ -1342,6 +1378,10 @@
   "scipy-sos-streaming-filter-state-acceptance": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/scipy-sos-streaming-filter-state-acceptance.jpg"
+  },
+  "scipy-sparse-shortest-path-edge-qualification": {
+    "alt": "Illustration of a two-tier network fabric with several paths between endpoints.",
+    "src": "/assets/article-art/scipy-sparse-shortest-path-edge-qualification.jpg"
   },
   "scipy-stiff-ode-solver-ensemble-qualification": {
     "alt": "Illustration of a row of server systems with status indicators.",
@@ -1374,6 +1414,10 @@
   "slinky-slurm-operator-kubernetes-setup-debugging": {
     "alt": "Illustration of a row of server systems with status indicators.",
     "src": "/assets/article-art/slinky-slurm-operator-kubernetes-setup-debugging.jpg"
+  },
+  "slurm-accounting-job-identity-epoch-qualification": {
+    "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
+    "src": "/assets/article-art/slurm-accounting-job-identity-epoch-qualification.jpg"
   },
   "slurm-cgroup-v2-gpu-isolation-validation": {
     "alt": "Illustration of jobs occupying different windows on a scheduling grid.",
@@ -1570,6 +1614,10 @@
   "triton-model-version-rollout-acceptance": {
     "alt": "Illustration of work moving through connected stages of a pipeline.",
     "src": "/assets/article-art/triton-model-version-rollout-acceptance.jpg"
+  },
+  "triton-response-cache-request-identity-qualification": {
+    "alt": "Illustration of work moving through connected stages of a pipeline.",
+    "src": "/assets/article-art/triton-response-cache-request-identity-qualification.jpg"
   },
   "triton-stateful-sequence-isolation-acceptance": {
     "alt": "Illustration of a processor connected to banks of supporting components.",

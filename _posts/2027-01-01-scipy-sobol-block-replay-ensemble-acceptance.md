@@ -129,3 +129,5 @@ For independent pseudo-random trajectories rather than a coupled quadrature desi
 ## Primary reference
 
 - [SciPy 1.17.0: Sobol](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.qmc.Sobol.html) — scrambling, bit depth, generation methods, fast-forwarding and the balance warning. Accessed January 1, 2027.
+
+Related engineering method: [SciPy logsumexp: qualify distributed likelihoods and signed reductions](/writing/scipy-logsumexp-distributed-likelihood-qualification/).

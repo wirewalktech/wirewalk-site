@@ -77,3 +77,5 @@ Accept only configurations satisfying the domain tolerance on the cancellation c
 Use the [fixed NumPy/SciPy BLAS solve](/writing/numpy-scipy-blas-fixed-solve-benchmark/) for linear algebra and [mpi4py rank-binding and reduction validation](/writing/mpi4py-rank-binding-reduction-validation/) for a distributed reduction. Neither correctness nor the speed of those separate operations is implied by this one-process fixture.
 
 Related engineering method: [NumPy weighted histograms: qualify shard edges, normalization and accumulation](/writing/numpy-weighted-histogram-shard-edge-qualification/).
+
+Related engineering method: [NumPy einsum: qualify contraction axes and intermediate memory](/writing/numpy-einsum-contraction-path-qualification/).

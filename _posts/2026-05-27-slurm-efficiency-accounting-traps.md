@@ -611,3 +611,5 @@ $ awk -f tosec.awk -f parked.awk /tmp/acct-apr.psv | sort -k7 -gr | head -20
 
 Run that, and instead of a percentage you have twenty lines, each naming a submission script and
 the number of core-hours it costs per month. That is a conversation you can actually have.
+
+Related engineering method: [Qualify Slurm job-accounting identities before joining benchmark results](/writing/slurm-accounting-job-identity-epoch-qualification/).

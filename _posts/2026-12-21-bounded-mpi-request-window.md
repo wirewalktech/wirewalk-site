@@ -52,3 +52,5 @@ Start with a small correctness case whose output is compared with the unmodified
 Measure wall time and phase tail latency independently of the instrumented runs. Compare peak memory, request counts and drain latency at each allocation size. Distinguish application-level outstanding work from NIC queue depth or in-flight packets; a request may complete locally without corresponding remote application progress. If timing improves but correctness or completion degrades, reject the change.
 
 Use a scheduler-enforced time limit in the test allocation, do not test hangs in production, and keep the pre-change executable and configuration so the application can be rolled back after a failed check. The shipped auditor has been exercised with the fixture only. It does not instrument MPI or establish that any particular cluster, request window or network performs well.
+
+Related engineering method: [Qualify partitioned MPI readiness before promising communication overlap](/writing/mpi-partitioned-readiness-generation-qualification/).

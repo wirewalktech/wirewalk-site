@@ -114,3 +114,5 @@ Related methods: [scikit-learn Incremental PCA batch/subspace validation](/writi
 - [scikit-learn 1.8.0 StratifiedGroupKFold](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) — constrained class balancing.
 - [scikit-learn 1.8.0 parallelism and resource management](https://scikit-learn.org/1.8/computing/parallelism.html) — distinct parallelism layers.
 - Accessed January 1, 2027.
+
+Related engineering method: [Scikit-learn K-means: qualify weighted objectives and cluster identity](/writing/scikit-learn-kmeans-weighted-objective-qualification/).

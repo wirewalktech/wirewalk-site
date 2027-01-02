@@ -358,6 +358,13 @@
     "accelerators",
     "os-kernel"
   ],
+  "/writing/cuda-ipc-export-generation-ownership-acceptance/": [
+    "accelerators",
+    "parallel-programming",
+    "software-environments",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cuda-managed-prefetch-phase-handoff-admission/": [
     "accelerators",
     "parallel-programming",
@@ -631,6 +638,12 @@
     "benchmarking",
     "economics"
   ],
+  "/writing/hpc-copy-file-range-short-transfer-admission/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "benchmarking"
+  ],
   "/writing/hpc-cpu-io-pressure-stall-allocation-qualification/": [
     "os-kernel",
     "hardware",
@@ -874,6 +887,13 @@
     "accelerators",
     "reliability"
   ],
+  "/writing/linux-numa-relative-static-memory-policy-qualification/": [
+    "hardware",
+    "os-kernel",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/linux-thp-mapping-residency-hpc-acceptance/": [
     "hardware",
     "os-kernel",
@@ -1005,6 +1025,12 @@
     "hardware",
     "parallel-programming"
   ],
+  "/writing/mpi-partitioned-readiness-generation-qualification/": [
+    "networking",
+    "reliability",
+    "benchmarking",
+    "parallel-programming"
+  ],
   "/writing/mpi-troubleshooting-playbook/": [
     "networking",
     "parallel-programming"
@@ -1035,6 +1061,13 @@
     "networking",
     "accelerators",
     "parallel-programming",
+    "reliability"
+  ],
+  "/writing/nccl-multiple-communicator-launch-order-qualification/": [
+    "accelerators",
+    "parallel-programming",
+    "benchmarking",
+    "ai-training",
     "reliability"
   ],
   "/writing/nccl-physical-rail-identity-audit/": [
@@ -1069,6 +1102,12 @@
     "benchmarking",
     "hardware",
     "parallel-programming"
+  ],
+  "/writing/numpy-einsum-contraction-path-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/numpy-lstsq-rank-physical-observable-acceptance/": [
     "applications",
@@ -1502,6 +1541,12 @@
     "schedulers",
     "networking"
   ],
+  "/writing/rdma-cm-connection-event-ownership-qualification/": [
+    "networking",
+    "reliability",
+    "benchmarking",
+    "architecture-procurement"
+  ],
   "/writing/rdma-cq-notification-rearm-drain-acceptance/": [
     "networking",
     "parallel-programming",
@@ -1622,6 +1667,12 @@
     "ai-training",
     "benchmarking"
   ],
+  "/writing/scikit-learn-kmeans-weighted-objective-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scikit-learn-randomized-svd-range-residual-qualification/": [
     "applications",
     "parallel-programming",
@@ -1654,6 +1705,12 @@
   "/writing/scipy-kdtree-periodic-neighbor-search-qualification/": [
     "applications",
     "hardware"
+  ],
+  "/writing/scipy-logsumexp-distributed-likelihood-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/scipy-lsqr-regularization-scaled-variable-qualification/": [
     "applications",
@@ -1688,6 +1745,12 @@
     "applications",
     "benchmarking"
   ],
+  "/writing/scipy-sparse-shortest-path-edge-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/scipy-stiff-ode-solver-ensemble-qualification/": [
     "applications",
     "benchmarking",
@@ -1716,6 +1779,13 @@
   ],
   "/writing/slinky-slurm-operator-kubernetes-setup-debugging/": [
     "schedulers"
+  ],
+  "/writing/slurm-accounting-job-identity-epoch-qualification/": [
+    "schedulers",
+    "observability",
+    "reliability",
+    "benchmarking",
+    "architecture-procurement"
   ],
   "/writing/slurm-cgroup-v2-gpu-isolation-validation/": [
     "accelerators",
@@ -1966,6 +2036,13 @@
     "provisioning",
     "reliability",
     "observability"
+  ],
+  "/writing/triton-response-cache-request-identity-qualification/": [
+    "ai-inference",
+    "accelerators",
+    "software-environments",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/triton-stateful-sequence-isolation-acceptance/": [
     "ai-inference",

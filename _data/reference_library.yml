@@ -258,3 +258,14 @@ resources:
   - architecture-procurement
   - schedulers
   - benchmarking
+- title: HPC checkpoint retention dependency audit
+  url: /guides/checkpoint-retention-dependency-audit/
+  download: /assets/lab-tools/checkpoint-retention-dependency-audit.py
+  category: Storage
+  type: Downloadable tool
+  description: Audit declared checkpoint dependency closure, evidence gaps and retirement
+    conflicts before reviewing retention; count shared objects once.
+  themes:
+  - storage
+  - reliability
+  - architecture-procurement

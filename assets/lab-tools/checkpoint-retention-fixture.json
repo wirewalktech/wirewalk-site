@@ -1,0 +1,14 @@
+{
+  "objects": [
+    {"id":"base","bytes":1000,"state":"verified","requires":[]},
+    {"id":"delta-A","bytes":120,"state":"verified","requires":["base"]},
+    {"id":"metadata","bytes":20,"state":"verified","requires":[]},
+    {"id":"point-A","bytes":40,"state":"verified","requires":["delta-A","metadata"]},
+    {"id":"delta-B","bytes":150,"state":"verified","requires":["base"]},
+    {"id":"point-B","bytes":50,"state":"verified","requires":["delta-B","metadata"]},
+    {"id":"old-run","bytes":400,"state":"verified","requires":[]},
+    {"id":"old-manifest","bytes":30,"state":"verified","requires":["old-run"]}
+  ],
+  "keep":["point-A","point-B"],
+  "proposed_retire":["old-run","old-manifest"]
+}

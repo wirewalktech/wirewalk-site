@@ -101,3 +101,5 @@ Primary references: [rdma-core upstream](https://github.com/linux-rdma/rdma-core
 Read next: [mlx5 devlink health recovery evidence](/writing/mlx5-devlink-health-recovery-evidence/), [InfiniBand error-counter deltas](/writing/infiniband-error-counters-deltas-not-totals/), [RoCEv2 GID, VLAN and MTU validation](/writing/rocev2-gid-vlan-mtu-validation/), [RDMA object quota admission](/writing/hpc-rdma-object-quota-admission/).
 
 Related engineering method: [Qualify RDMA completion-channel rearming before accepting event-driven progress](/writing/rdma-cq-notification-rearm-drain-acceptance/).
+
+Related engineering method: [Qualify RDMA connection-manager event ownership before scaling endpoint churn](/writing/rdma-cm-connection-event-ownership-qualification/).

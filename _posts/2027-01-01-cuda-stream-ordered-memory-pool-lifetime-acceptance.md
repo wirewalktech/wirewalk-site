@@ -154,3 +154,5 @@ Accept the pool configuration only when the explicit lifetime ledger is validate
 Related methods: [PyTorch allocator OOM forensics](/writing/pytorch-gpu-allocator-oom-forensics/), [CUDA Graph buffer ownership](/writing/pytorch-cuda-graph-replay-buffer-contract/) and [accepted GPU-hour cost denominators](/writing/model-hpc-gpu-hour-cost-denominators/). The pool here concerns stream-ordered CUDA allocations independently of framework caching or graph replay.
 
 Related engineering method: [Qualify cuBLAS scalar pointer modes and asynchronous lifetime before optimized solver admission](/writing/cublas-pointer-mode-scalar-lifetime-acceptance/).
+
+Related engineering method: [Qualify CUDA IPC allocation generations and importer ownership](/writing/cuda-ipc-export-generation-ownership-acceptance/).

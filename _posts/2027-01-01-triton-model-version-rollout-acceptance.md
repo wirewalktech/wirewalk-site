@@ -104,3 +104,5 @@ Promote only if requested and served versions agree, manifest inputs are indepen
 Related: [Triton dynamic batching acceptance](/writing/triton-dynamic-batching-shape-contract/), [model release acceptance under quantization](/writing/quantized-model-release-acceptance/), and [inference histogram aggregation](/writing/inference-histogram-aggregation-acceptance/).
 
 Related engineering method: [Qualify Kubernetes GPU inference drain with a request ledger](/writing/kubernetes-gpu-inference-drain-request-ledger/).
+
+Related engineering method: [Qualify Triton response-cache identity before measuring inference gains](/writing/triton-response-cache-request-identity-qualification/).

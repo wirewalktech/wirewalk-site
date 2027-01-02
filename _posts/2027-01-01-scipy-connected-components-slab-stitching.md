@@ -125,3 +125,5 @@ Admit a configuration only after it matches the exact fixture partitions, the re
 - [SciPy periodic spatial-neighbor qualification](/writing/scipy-kdtree-periodic-neighbor-search-qualification/) addresses domain-boundary geometry.
 - [h5py chunk-window alignment and cache](/writing/h5py-chunk-window-amplification-cache-qualification/) covers data-access sizing for slab-oriented workloads.
 - [HPC Applications](/applications/) and the [Reference Library](/library/) organize additional scientific computing methods.
+
+Related engineering method: [SciPy sparse shortest paths: preserve zero edges, direction and vertex identity](/writing/scipy-sparse-shortest-path-edge-qualification/).
