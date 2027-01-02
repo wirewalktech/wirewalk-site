@@ -320,3 +320,15 @@ resources:
   - benchmarking
   - networking
   - observability
+- title: HPC sharded latency bound audit
+  url: /guides/sharded-latency-bound-audit/
+  download: /assets/lab-tools/sharded-latency-bound-audit.py
+  category: Benchmarking
+  type: Downloadable tool
+  description: Bound pooled observed-success nearest-rank latency and offered deadline
+    success from heterogeneous integer interval counts, including failures and missing
+    offers.
+  themes:
+  - benchmarking
+  - observability
+  - ai-inference

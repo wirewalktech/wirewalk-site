@@ -104,3 +104,5 @@ The observed changed first byte is deliberate; the final hash is derived from th
 Fail if the required seals cannot be obtained or the generation, length or digest differs. If sealing fails during staging, close the candidate and keep the previously validated generation or original delivery path; do not try to undo inode seals or mutate an accepted file. A fresh memfd must be produced for every update. Document who may retire the final reference, and how the worker proves no result was accepted from a partially built object.
 
 For neighboring boundaries, see [mapped checkpoint writeback](/writing/hpc-checkpoint-mapped-writeback-qualification/) for visibility versus persistence, [worker pidfd completion](/writing/hpc-worker-pidfd-completion-qualification/) for lifecycle identity, and [GPU IPC generation ownership](/writing/cuda-ipc-export-generation-ownership-acceptance/) for a distinct device-memory API contract. A sealed host buffer is not a durable checkpoint or an accelerator export handle.
+
+Related engineering method: [Qualify fs-verity identity for immutable HPC reference datasets](/writing/linux-fsverity-immutable-dataset-admission/).

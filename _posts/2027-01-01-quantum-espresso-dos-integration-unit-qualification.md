@@ -124,3 +124,5 @@ Retain the immutable converged parent data, accepted input and DOS output. Quara
 - [QE clean walltime stop and restart](/writing/quantum-espresso-clean-stop-walltime-restart/) establishes persisted calculation state.
 - [SciPy FFT spectral batches](/writing/scipy-fft-worker-spectral-batch-validation/) addresses another case where numerical convention precedes parallel execution performance.
 - [HPC Applications](/applications/) and [Reference Library](/library/) organize additional scientific methods.
+
+Related engineering method: [Quantum ESPRESSO phonons: qualify the acoustic sum-rule correction](/writing/quantum-espresso-phonon-asr-qualification/).

@@ -103,3 +103,5 @@ Use this collection to choose commissioning checks, diagnose workload constraint
 - **[HPC workflow critical path and deadline audit](/guides/workflow-critical-path-audit/).** Screen declared workflow durations and dependencies for a deadline hold before modeling finite capacity.
 
 - **[HPC cross-clock timing uncertainty audit](/guides/clock-interval-audit/).** Classify declared latency bounds without assuming that clocks agree or that an ambiguous observation passes.
+
+- **[HPC sharded latency bound audit](/guides/sharded-latency-bound-audit/).** Bound pooled observed-success quantiles and offered deadline success without interpolating heterogeneous histogram bins or discarding unresolved offers.

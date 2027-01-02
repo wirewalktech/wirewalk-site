@@ -101,3 +101,5 @@ Rollback restores the incumbent graph, engine artifact and router/profile manife
 Related methods: [Triton dynamic batching and shape acceptance](/writing/triton-dynamic-batching-shape-contract/) addresses request coalescing separately; [model version rollout](/writing/triton-model-version-rollout-acceptance/) covers version identity; [workflow-level inference benchmarking](/writing/benchmark-the-workflow-before-picking-an-inference-engine/) establishes the broader workload selection contract.
 
 Related engineering method: [Qualify TensorRT data-dependent output capacity and actual shape](/writing/tensorrt-data-dependent-output-capacity-qualification/).
+
+Related engineering method: [TensorRT vectorized I/O: qualify physical packing before binding buffers](/writing/tensorrt-vectorized-io-buffer-layout-qualification/).

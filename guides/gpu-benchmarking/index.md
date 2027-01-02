@@ -79,3 +79,5 @@ A meaningful acceptance record keeps successful and unsuccessful trials, missing
 ## Evaluate inference state placement
 
 [Compare CPU/GPU state-offload options at a shared service target](/writing/accept-inference-state-offload-at-service-target/). Use the [staging worksheet](/assets/lab-tools/inference-state-offload-acceptance.csv) to record latency attainment, host resource demand and correctness through migration.
+
+For heterogeneous latency histograms, screen observed-success quantile and offered-deadline uncertainty with the offline [sharded latency bound audit](/guides/sharded-latency-bound-audit/).

@@ -122,3 +122,5 @@ For distributed workloads, repeat the communication path and examine whether a f
 Save the reproducer, tool versions, device architecture, report configuration, proposed cause and final application outcome. For the CPU side of a heterogeneous pipeline, see [AMD uProf and IBS analysis](/writing/amd-uprof-ibs-core-cache-numa-analysis/). A useful hardware report explains where the application spends time and which controlled change improved its work.
 
 Related engineering method: [Qualify HIP host-memory coherence and completion scope](/writing/hip-host-memory-coherence-release-scope-qualification/).
+
+Related engineering method: [HIP occupancy advice: separate launch coverage from resource tuning](/writing/hip-occupancy-grid-coverage-qualification/).

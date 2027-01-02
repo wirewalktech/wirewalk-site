@@ -1,0 +1,14 @@
+{
+  "revision":"synthetic-r1", "cohort":"fixed-offer-10", "unit":"ns",
+  "expected_shards":["A","B"], "deadline_ns":200,
+  "required_success":{"numerator":4,"denominator":5},
+  "quantile":{"numerator":9,"denominator":10}, "quantile_limit_ns":300,
+  "shards":[
+    {"id":"A","offered":6,"failed":1,"missing":0,"bins":[
+      {"low_ns":0,"high_ns":100,"count":3},
+      {"low_ns":101,"high_ns":300,"count":2}]},
+    {"id":"B","offered":4,"failed":0,"missing":1,"bins":[
+      {"low_ns":40,"high_ns":190,"count":2},
+      {"low_ns":201,"high_ns":null,"count":1}]}
+  ]
+}

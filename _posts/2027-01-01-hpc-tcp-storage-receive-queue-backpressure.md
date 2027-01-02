@@ -134,3 +134,5 @@ Primary references: [ss(8)](https://manpages.debian.org/trixie/iproute2/ss.8.en.
 Read next: [NFS nconnect workload validation](/writing/nfs-nconnect-workload-validation/), [HPC LACP storage service admission](/writing/hpc-lacp-storage-service-admission/), [when storage is actually the fabric](/writing/when-storage-is-actually-the-fabric/).
 
 Related engineering method: [Validate TCP checkpoint frame boundaries before crediting delivered work](/writing/hpc-tcp-checkpoint-frame-integrity-admission/).
+
+Related engineering method: [Qualify TCP user-timeout policies before HPC checkpoint recovery](/writing/hpc-tcp-user-timeout-recovery-contract-qualification/).

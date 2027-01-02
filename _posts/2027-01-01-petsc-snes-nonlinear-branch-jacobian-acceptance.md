@@ -105,3 +105,5 @@ Stop a candidate that reports divergence, invalid physical constraints, wrong br
 
 - PETSc 3.26 release series: [SNES example ex1](https://petsc.org/release/src/snes/tutorials/ex1.c.html), [SNESGetConvergedReason](https://petsc.org/release/manualpages/SNES/SNESGetConvergedReason/), [SNESConvergedReason](https://petsc.org/release/manualpages/SNES/SNESConvergedReason/), [SNESSetTolerances](https://petsc.org/release/manualpages/SNES/SNESSetTolerances/), and [SNESTestJacobian](https://petsc.org/release/manualpages/SNES/SNESTestJacobian/), [SNESMonitorSolution](https://petsc.org/release/manualpages/SNES/SNESMonitorSolution/) and [VecView](https://petsc.org/release/manualpages/Vec/VecView/).
 - Accessed January 1, 2027; release-page patch labels varied between 3.26.2 and 3.26.3 during review. Verify the locally installed patch's options before executing.
+
+Related engineering method: [PETSc TS: qualify terminal time before comparing transient solver cost](/writing/petsc-ts-terminal-time-policy-qualification/).

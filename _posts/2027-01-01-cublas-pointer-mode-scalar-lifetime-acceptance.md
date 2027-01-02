@@ -169,3 +169,5 @@ Require a passing scalar chain on both modes, complete traces with the intended 
 The rollback is application-local: restore the checked host-mode solver executable or configuration, drain all in-flight work before resetting or destroying handles and allocations, and rerun the comparable residual check. No scheduler, device clock, or driver policy change is needed for this proof. On a GPU unable to complete the probe, collect the error and preserve the baseline result rather than promoting the path from a simpler CPU model.
 
 Related engineering: [CUDA stream-ordered memory-pool lifetime](/writing/cuda-stream-ordered-memory-pool-lifetime-acceptance/), [GPU rank affinity contract](/writing/gpu-rank-affinity-contract/), and [rocBLAS strided-batch layout acceptance](/writing/rocblas-strided-batch-layout-acceptance/).
+
+Related engineering method: [Qualify cuBLASLt algorithms across views and workspace budgets](/writing/cublaslt-algorithm-alignment-workspace-qualification/).

@@ -337,6 +337,12 @@
     "parallel-programming",
     "accelerators"
   ],
+  "/writing/cp2k-force-central-difference-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/cp2k-ot-preconditioner-convergence-cost/": [
     "applications",
     "parallel-programming",
@@ -349,6 +355,12 @@
     "software-environments",
     "benchmarking",
     "reliability"
+  ],
+  "/writing/cublaslt-algorithm-alignment-workspace-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "software-environments",
+    "ai-inference"
   ],
   "/writing/cuda-cooperative-grid-residency-admission/": [
     "accelerators",
@@ -418,6 +430,12 @@
     "ai-inference",
     "reliability",
     "benchmarking"
+  ],
+  "/writing/cuda-stream-priority-latency-bound-qualification/": [
+    "accelerators",
+    "ai-inference",
+    "benchmarking",
+    "architecture-procurement"
   ],
   "/writing/cuda-virtual-memory-map-access-generation-qualification/": [
     "accelerators",
@@ -656,6 +674,12 @@
     "benchmarking",
     "reliability"
   ],
+  "/writing/hip-occupancy-grid-coverage-qualification/": [
+    "accelerators",
+    "benchmarking",
+    "parallel-programming",
+    "software-environments"
+  ],
   "/writing/hpc-block-queue-checkpoint-tail-qualification/": [
     "storage",
     "reliability",
@@ -877,6 +901,18 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/hpc-tcp-user-timeout-recovery-contract-qualification/": [
+    "networking",
+    "storage",
+    "reliability",
+    "benchmarking"
+  ],
+  "/writing/hpc-timerfd-sampler-expiration-accounting-qualification/": [
+    "os-kernel",
+    "observability",
+    "benchmarking",
+    "reliability"
+  ],
   "/writing/hpc-udp-packet-destination-identity-qualification/": [
     "networking",
     "os-kernel",
@@ -997,6 +1033,13 @@
     "reliability",
     "benchmarking"
   ],
+  "/writing/kubernetes-local-pv-delayed-binding-gpu-admission/": [
+    "schedulers",
+    "storage",
+    "accelerators",
+    "reliability",
+    "architecture-procurement"
+  ],
   "/writing/kubernetes-multi-rail-rdma-gpu-setup-troubleshooting/": [
     "accelerators",
     "networking",
@@ -1059,6 +1102,13 @@
     "os-kernel",
     "reliability",
     "observability",
+    "benchmarking"
+  ],
+  "/writing/linux-fsverity-immutable-dataset-admission/": [
+    "storage",
+    "os-kernel",
+    "reliability",
+    "security",
     "benchmarking"
   ],
   "/writing/linux-irq-rss-numa-network-cpu-tuning/": [
@@ -1468,6 +1518,13 @@
     "benchmarking",
     "storage"
   ],
+  "/writing/openfoam-field-average-restart-statistics-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "storage",
+    "reliability"
+  ],
   "/writing/openfoam-forces-moment-origin-reconciliation/": [
     "applications",
     "parallel-programming",
@@ -1594,6 +1651,12 @@
     "reliability"
   ],
   "/writing/petsc-snes-nonlinear-branch-jacobian-acceptance/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
+  ],
+  "/writing/petsc-ts-terminal-time-policy-qualification/": [
     "applications",
     "parallel-programming",
     "benchmarking",
@@ -1800,6 +1863,12 @@
   "/writing/quantum-espresso-mpi-pools-fft-diagonalization/": [
     "applications",
     "parallel-programming"
+  ],
+  "/writing/quantum-espresso-phonon-asr-qualification/": [
+    "applications",
+    "parallel-programming",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/quantum-switch-port-splitting/": [
     "networking",
@@ -2327,6 +2396,12 @@
     "ai-inference",
     "accelerators",
     "benchmarking"
+  ],
+  "/writing/tensorrt-vectorized-io-buffer-layout-qualification/": [
+    "accelerators",
+    "ai-inference",
+    "benchmarking",
+    "reliability"
   ],
   "/writing/test-cpu-gpu-storage-ownership-handover/": [
     "analysis",

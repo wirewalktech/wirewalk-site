@@ -61,3 +61,5 @@ The acceptance artifact should name the allowed operating environment and config
 A device with a high clock frequency and incorrect output is still not a passing device. A device at a lower clock frequency may be operating normally. Restore the previously approved job/software configuration after a staging change; power and cooling changes require platform/facility authorization. The article makes no hardware-specific temperature threshold, clock or measured performance claim. Pair the diagnosis with [GPU utilization and MFU interpretation](/writing/reading-gpu-utilization-mfu-honestly/) and [rack-power workload comparisons](/writing/compare-gpu-configurations-under-a-power-budget/).
 
 [More in the HPC engineering field library](/guides/engineering-field-library/#gpu-accelerators).
+
+Related engineering method: [CUDA stream priority: qualify latency without assuming preemption](/writing/cuda-stream-priority-latency-bound-qualification/).

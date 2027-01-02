@@ -1,5 +1,5 @@
 - week: '2026-12-28'
-  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. A wave-aware INT4 decode study tests mixed-length GPU batches. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
+  summary: GPU scheduling research distinguishes queue time from complete turnaround. River reports large-scale GB300 training efficiency and custom communication. AI data-center power and commissioning, GPU solver memory efficiency, inference fabrics and scientific workload correctness lead the New Year update. Meep 1.37 adds optional GPU field timestepping. ESDS reports acceptance of its Sydney B300 cluster. OLCF adds Frontier ROCm wheel stubs. A CPU architecture study compares faster simulation with an output-preserving tuned baseline. A temporal graph embedding study reports the quality cost of removing cross-shard communication. A GPU simulator study tests kernel-level timing and power calibration. A tiled scientific graph study reports streamed connectivity summaries. A task-based linear algebra study reports double-precision emulation on Blackhole chips. A wave-aware INT4 decode study tests mixed-length GPU batches. A single-GPU GGUF speculation study tests token parity and concurrent serving limits. Wirewalk Analysis argues for buying validated solver capacity, not nominal memory capacity.
   news:
   - title: River reports budgeted collectives and training goodput on 2,304 GB300 GPUs
     org: River AI
@@ -454,6 +454,51 @@
     - label: OLCF PyTorch on Frontier
       url: https://docs.olcf.ornl.gov/software/analytics/pytorch_frontier.html
   research:
+  - title: GGUFlash tests token-identical speculation for quantized hybrid models
+    org: PayPal
+    authors: Chi Liu, Xin Chen, Yuchuan Weng and Srinivasan Manoharan
+    venue: arXiv:2612.48743
+    published: '2026-12-31'
+    result: null
+    url: https://arxiv.org/abs/2612.48743
+    domain: AI inference and speculative execution
+    kind: Paper
+    review: arXiv v1 preprint; peer review not established
+    strength: Author-reported single-GPU experimental results, two distinct baselines and output equivalence tests; no
+      production service capacity or independent reproduction.
+    basis: The CUDA engine repacks GGUF weights into INT8 tensor-core layouts at load time, fixes reduction order and derives
+      sampling randomness by token position. A tape-and-fold recurrent-state mechanism commits accepted tokens without
+      retaining state from rejected proposals; hybrid recurrent layers cannot simply rewind a KV pointer.
+    platform: H100 80 GB (CUDA 13.0), Qwen3-8B Q4_K_M, Qwen3.8-27B and Qwen3.6-35B-A3B UD-Q4_K_M; 2,048-token context in
+      primary engine tests; DFlash or DFlash 2 drafts with maximum block lengths 15 or 7. Authors also report A100 80 GB
+      and RTX PRO 6000 tests.
+    baseline: llama.cpp commit f5100a8 with flash attention and full GPU layer offload requested, plain and native DFlash
+      or DFlash 2, one server lane, BF16 converted companion drafts for the speculative baseline; same-engine plain GGUFlash.
+      Appendix A specifies llama.cpp context allocation 4,096.
+    report: Across three models and three datasets (80 prompts per cell), the authors report H100 decode throughput 2.96–6.21x
+      plain llama.cpp and 1.29–1.88x llama.cpp with speculation; restricting the latter comparison to prompts that reach
+      256 tokens yields 1.44–1.80x. Speedup over the engine's own plain path is 2.16–4.40x by mean per-prompt ratios, but
+      the full 8B MT-Bench decode-time ratio is 1.95x. The paper reports 5,040 greedy plain/speculative pairs with identical
+      token IDs over three GPU platforms, and 360 H100 sampled pairs at fixed temperature 0.7, top-p 0.95 and seeds. At
+      2,048 context the 27B model's reported peak VRAM is 21.9 GiB plain versus 25.3 GiB speculative; plain batching overtakes
+      speculation above four concurrent 27B streams.
+    verified: December 30 v1 submission appears in December 31 cs.DC cross-list. Sections 5–6, Tables 2–7 and Appendix
+      A/C describe per-prompt timing, separately reported prefill rates, baseline build and token parity; 147 of 720 llama.cpp
+      speculative server requests stopped before 256 tokens. Decode speedups exclude loading/network I/O and sampling parity
+      is conditional on fixed KV precision, prefill chunking and the engine's 64-candidate top-p prefilter. No independent
+      Wirewalk measurements or established experiment dates. Single GPU and three Qwen families; multi-GPU and non-Qwen
+      support not established.
+    interpretation: Weight traffic amortization is only usable after verifying rejected-state rollback and token parity;
+      measured mean speedups do not identify the fastest serving policy for congested concurrent demand. The additional
+      draft/state VRAM can displace active sessions.
+    follow: Pin exact target and draft snapshots, engine builds, context allocation, sampling/RNG and cache precision;
+      measure parity with forced rejection, greedy and matched sampled seeds, stratify full-length and early-EOS prompts,
+      measure total time, TTFT and end-to-end tails, accepted tokens and GPU-hours at intended concurrency, then compare
+      with tuned non-speculative batching. Treat target-quantized plain equivalence as distinct from original full-precision
+      quality.
+    sources:
+    - label: Full preprint, methods, throughput, parity and limitations
+      url: https://arxiv.org/pdf/2612.48743
   - title: Wave-aware splits improve INT4 KV-cache attention on mixed-length batches
     org: National Yang Ming Chiao Tung University
     authors: Hung-Wei Lai and Chih-Chung Hsu
@@ -2187,7 +2232,7 @@
     follow: Test a representative 2D or 3D problem, include spatially parallel baselines and profile coarse solve,
       inter-node traffic, memory and time-to-result under the site scheduler.
   updated: '2027-01-01'
-  updated_at: '2027-01-02T09:36:31Z'
+  updated_at: '2027-01-02T10:41:28Z'
   analysis:
   - title: Buy validated solver capacity, not GPU memory alone
     published: '2027-01-01'
